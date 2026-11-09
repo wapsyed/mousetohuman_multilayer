@@ -180,7 +180,7 @@ For each 1:1 orthologous gene pair across matched experimental conditions:
 ### VI.C Leading-Edge Gene (LEG) Conservation (Fig. 5)
 - **Extraction:** for each enriched BTM ($\text{padj} \le 0.25$), the **Leading-Edge Genes (LEGs)** — genes accounting for the core enrichment signal prior to the peak running enrichment score — were extracted for both species.
 - **Categorization:** genes within each module were partitioned into **Shared LEGs** (leading edge in both species), **Human-specific LEGs**, **Mouse-specific LEGs** and **Non-LEGs**.
-- **Key observations:** shared LEGs accounted for **67.5–79 %** of mouse LEGs in statistically significant enriched modules. Shared LEGs showed higher expression and a **lower $1/SE$** than Not-Shared LEGs (Wilcoxon–Mann–Whitney, adjusted $P < 2.22\times10^{-16}$ and $P < 0.00058$, respectively), although $1/SE$ did not differ significantly in burn and trauma ($P = 0.62$ and $0.39$).
+- **Key observations:** shared LEGs accounted for **63.3 %** of mouse LEGs pooled (95% CI 59.3-69.2; 57.1-72.2 % across conditions) and **43.4 %** of total LEGs (39.8-49.4 %). The unweighted mean of the per-module shared/mouse percentages was **70.4 %**; the previously reported 67.5-79 % (70.5 % pooled) is this module-level mean, not the pooled count ratio. Shared LEGs showed higher expression and a **lower $1/SE$** than Not-Shared LEGs (Wilcoxon-Mann-Whitney, adjusted $P < 2.22\times10^{-16}$ and $P < 0.00058$, respectively), although $1/SE$ did not differ significantly in burn and trauma ($P = 0.62$ and $0.39$).
 - **Visualization:** proportions and counts are visualized via stacked and faceted barplots across conditions.
 
 ### VI.D Gene Rank Conservation in Core Immune Modules

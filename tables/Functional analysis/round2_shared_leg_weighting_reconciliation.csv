@@ -1,0 +1,16 @@
+estimator,condition,value
+"module mean, shared/mouse LEGs",Infection | E. coli | 24h-12h,66.8
+"module mean, shared/mouse LEGs",Infection | S. aureus | 24h-12h,68.9
+"module mean, shared/mouse LEGs",Injury | Burn | Early hours-Day 7,72.5
+"module mean, shared/mouse LEGs",Injury | Trauma | Day 7-Day 3,79.9
+"module mean, shared/mouse LEGs",Pooled,70.4
+"pooled count ratio, shared/mouse LEGs",Infection | E. coli | 24h-12h,57.1
+"pooled count ratio, shared/mouse LEGs",Infection | S. aureus | 24h-12h,64.7
+"pooled count ratio, shared/mouse LEGs",Injury | Burn | Early hours-Day 7,64.5
+"pooled count ratio, shared/mouse LEGs",Injury | Trauma | Day 7-Day 3,72.2
+"pooled count ratio, shared/mouse LEGs",Pooled,63.3
+"pooled count ratio, shared/total LEGs",Infection | E. coli | 24h-12h,42
+"pooled count ratio, shared/total LEGs",Infection | S. aureus | 24h-12h,48.3
+"pooled count ratio, shared/total LEGs",Injury | Burn | Early hours-Day 7,46
+"pooled count ratio, shared/total LEGs",Injury | Trauma | Day 7-Day 3,34.5
+"pooled count ratio, shared/total LEGs",Pooled,43.4

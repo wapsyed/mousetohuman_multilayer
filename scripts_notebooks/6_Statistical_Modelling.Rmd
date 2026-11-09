@@ -1404,6 +1404,10 @@ round2_fit <- function(df, selection, target, tag = "",
   folds <- group_vfold_cv(d, group = !!sym(group_var), v = v)
 
   imap_dfr(wfs, function(wf, nm) {
+# tune 2.1.0 does not expose a seed argument in control_resamples(); resetting
+# the RNG state immediately before each fit_resamples() call is the equivalent
+# and makes every workflow reproducible across runs.
+    set.seed(seed_use)
     cv <- fit_resamples(wf, resamples = folds,
                         control = control_resamples(save_pred = TRUE))
 
