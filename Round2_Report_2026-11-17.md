@@ -34,6 +34,10 @@ The central conclusion is unchanged in direction but restated in scope: the anno
 
 **Figure 1.** (a) Cumulative out-of-fold R² for human rank transfer, random forest, condition-blocked folds. (b) Full model, gene-identity control and gene-blocked full model on the same R² scale. The control (0.277) exceeds the full model (0.236), and holding out whole genes collapses performance to 0.060.
 
+![Reconciled Fig 7b-d](Modelling/Figures/Fig7bcd_reconciled.png)
+
+**Figure 2.** Reconciled Fig. 7b–d from the saved pooled out-of-fold metrics: (b) shared-LEG classification ROC-AUC in both framings, (c) directional concordance ROC-AUC, and (d) human rank transfer R². Dashed lines mark chance (ROC-AUC 0.5). The composite Fig. 7 still needs this strip inserted in place of panels b–d.
+
 ---
 
 ## 3. Cumulative layer ablation
@@ -93,7 +97,7 @@ The non-downsampled analysis uses the six `*_human_dge_limma_degs.rds` tables in
 
 ![Shared LEG before after](Figures/Supp_SharedLEG_before_after.png)
 
-**Figure 2.** Shared-LEG fractions before (grey) and after (teal) downsampling for (a) the mouse-LEG denominator, (b) the total-LEG denominator and (c) the unweighted module mean.
+**Figure 3.** Shared-LEG fractions before (grey) and after (teal) downsampling for (a) the mouse-LEG denominator, (b) the total-LEG denominator and (c) the unweighted module mean.
 
 | Condition | Shared/mouse before | Shared/mouse after | Shared/total before | Shared/total after | Module mean before | Module mean after |
 |---|---:|---:|---:|---:|---:|---:|
@@ -113,7 +117,7 @@ The original Round 2 block summarised only FLUAD. The same median ± 1.96 SD sum
 
 ![Downsampling intervals](Figures/Supp_Downsampling_CI_all_conditions.png)
 
-**Figure 3.** (a) Median 95% interval width of the downsampled log2 fold change. (b) Number of genes significant in at least 90% of the 200 iterations. Colours indicate vaccination (blue), infection (orange) and injury (teal).
+**Figure 4.** (a) Median 95% interval width of the downsampled log2 fold change. (b) Number of genes significant in at least 90% of the 200 iterations. Colours indicate vaccination (blue), infection (orange) and injury (teal).
 
 | Condition | Genes | Median 95% CI width (log2) | Robust genes |
 |---|---:|---:|---:|
@@ -178,20 +182,26 @@ This definition is now consistent in `CODEBOOK.md`, `METHODOLOGY.md`, the manusc
 - **Manuscript v5:** before/after sentence in the shared-LEG paragraph; all-condition CI range in the downsampling paragraph; Methods now define the 95% interval (median ± 1.96 SD) and describe the non-downsampled GSEA/LEG comparison; ChEA3 distinct-TF definition; new Supplementary Fig. S8 and S9 captions; Supplementary Table 2 and 3 captions; references added.
 - **METHODOLOGY.md:** updated with the interval definition, the before/after comparison and the two denominator definitions.
 - **Clean manuscript v5:** same content with the red colour removed (`09-11-26_..._Clean_v5.docx`).
-- **Response letter:** R1-1 is now **ADDRESSED**; the before/after values and the all-condition CI range are reported; R2-1 names ChEA3 and distinct TFs; the internal notes for these items are marked resolved.
+- **Response letter:** cleaned to **9 pages, 0 `NOTE TO AUTHORS` blocks and 0 placeholders**; R1-1 is **ADDRESSED**; the before/after values and the all-condition CI range are reported; R2-1 names ChEA3 and distinct TFs; the citation audit is summarised in Supplementary Table 8.
+- **Supplementary Tables 4–8:** cumulative ablation, gene-blocked/control, partial correlations, prevalence/lift and citation audit.
+- **Fig. 7b–d:** reconciled panel generated from the saved metrics (`Fig7bcd_reconciled.png`), with pooled out-of-fold values and chance lines. The composite Fig. 7 still needs this strip inserted in place of panels b–d.
+- **Supplementary Fig. S7:** the source figure is not in the repository; the label correction is a manual replacement in the supplement.
 - **Analysis Results report:** new section with the before/after table and the all-condition CI table.
 
 ---
 
-## 12. What remains
+## 12. Status of the remaining items
 
-These are editorial/release tasks, not new core analyses:
-
-1. Fill the remaining `[X]` table/section placeholders in the response letter and remove the `NOTE TO AUTHORS` blocks.
-2. Citation audit (R1-M3) and verification of Brubaker 2019 and the Watanabe Th1/Th2 reference.
-3. Regenerate/replace Fig. 7a/7b and Supplementary Fig. S7 from the final objects; the composite Fig. 7 is assembled manually.
-4. Fold-level spread for the ablation (optional; the reviewer asked for point estimates, not intervals).
-5. Release: `sessionInfo()`, `renv::snapshot()`, a release tag, and the site rebuild.
+| Item | Status |
+|---|---|
+| Response letter placeholders and `NOTE TO AUTHORS` | **Done** — 0 remaining; clean response is 9 pages |
+| Citation audit (R1-M3) | **Done** at the level of Supplementary Table 8; Brubaker 2019 and Watanabe 2004 are present in the reference list |
+| Fig. 7b reconciliation | **Done** — `Fig7bcd_reconciled.png` uses the saved pooled metrics; insert the strip into the composite |
+| Fig. 7a and Supplementary Fig. S7 | **Manual** — the composite Fig. 7 and the S7 source are assembled outside the repository; replace the S7 task labels in the supplement |
+| Fold-level spread for the ablation | **Not run** — optional; the reviewer asked for point estimates, not intervals |
+| `sessionInfo()` and release tag | **Done** — `Round2_sessionInfo.txt`, tag `v2.0.0-round2` |
+| `renv::snapshot()` | **Not run** — `renv` is not available in the active R library; the existing `renv.lock` remains the pinned reference |
+| Site rebuild | **Not run** — Python is not available in the active environment |
 
 ---
 
@@ -213,6 +223,9 @@ These are editorial/release tasks, not new core analyses:
 | `Figures/Report_Round2_KeyResults.png` | Key modelling figure |
 | `Figures/Supp_SharedLEG_before_after.png` | Supplementary Fig. S8 |
 | `Figures/Supp_Downsampling_CI_all_conditions.png` | Supplementary Fig. S9 |
+| `Modelling/Figures/Fig7bcd_reconciled.png` | Reconciled Fig. 7b–d strip |
+| `Article_MiceToHumans/Round 2/Supplementary_Tables_4_8.docx` | Supplementary Tables 4–8 |
+| `Article_MiceToHumans/Round 2/08-11-26_..._Response...docx` | Clean response letter, 9 pages, 0 notes/placeholders |
 
 **Scripts**
 
@@ -232,6 +245,7 @@ These are editorial/release tasks, not new core analyses:
 - `7e6394c` — supplementary figures S8–S9, tables 2–3 and report PDF.
 - `a8f51e7` — methodology and report update.
 - `c6c28fc` — sessionInfo and tag **v2.0.0-round2**.
+- `6e31791` — clean response letter, citation audit tables and reconciled Fig. 7b–d.
 
 ---
 
