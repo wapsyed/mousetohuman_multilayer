@@ -322,6 +322,46 @@ gsea_btm_results_all_matched = dge_btm_gsea_mean_wide %>%
 #Save
 saveRDS(gsea_btm_results_all_matched, here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_matched.rds"))
 
+# Round 2 (added 2026-11-17) — non-downsampled GSEA input
+
+This section rebuilds the GSEA on the **non-downsampled** human DEG tables so that the shared-LEG fractions can be compared before and after downsampling. Only the human rows change; mouse and DMD control rows are taken from the existing matched object.
+
+The executable runner is `scripts_notebooks/round2_nosub_leg.R`; it performs this input construction, runs `autoGSEA`, extracts the LEGs and writes `round2_shared_leg_before_after.csv`. The chunk below is kept non-evaluated so that knitting the notebook does not overwrite the saved objects; set `eval=TRUE` only when intentionally rerunning the comparison.
+
+```{r round2_nosub_input, eval=FALSE}
+# Non-downsampled human DEG tables (one per condition family)
+ns_files <- c("influenza", "hepatitisb", "saureus", "ecoli", "burn", "trauma")
+ns <- purrr::map_dfr(ns_files, function(p) {
+  x <- readRDS(here("tables", "Differential gene expression",
+                    paste0(p, "_human_dge_limma_degs.rds")))
+  if ("symbol" %in% names(x)) {
+    x <- x %>% rename(human_symbol = symbol, mean_l2fc = mean,
+                      ci_lower = lower, ci_upper = upper)
+  }
+  x %>% select(condition, human_symbol, mean_l2fc, ci_lower, ci_upper,
+               ave_expr, t, p_value, adj_p_val, b)
+}) %>% distinct(condition, human_symbol, .keep_all = TRUE)
+
+comb <- readRDS(here("tables", "Differential gene expression",
+                     "all_human_mouse_dge_limma_degs_matched_control.rds"))
+
+comb_nosub <- comb %>%
+  left_join(ns %>% select(condition, human_symbol,
+                          mean_l2fc_ns = mean_l2fc,
+                          adj_p_val_ns = adj_p_val),
+            by = c("condition", "human_symbol")) %>%
+  mutate(mean_l2fc = if_else(organism == "Human" & !is.na(mean_l2fc_ns),
+                             mean_l2fc_ns, mean_l2fc),
+         adj_p_val = if_else(organism == "Human" & !is.na(adj_p_val_ns),
+                             adj_p_val_ns, adj_p_val),
+         sd_sampling_stability = if_else(organism == "Human", NA_real_, sd_sampling_stability),
+         pct_iterations_significant = if_else(organism == "Human", NA_real_, pct_iterations_significant)) %>%
+  select(-ends_with("_ns"))
+
+# The rest is the same GSEA pipeline as above, applied to comb_nosub.
+# See scripts_notebooks/round2_nosub_leg.R for the full reproducible run.
+```
+
 
 
 ```

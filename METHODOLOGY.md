@@ -15,7 +15,7 @@
 - **Key Findings (as reported in the manuscript):**
   1. **Functional modules were more conserved between species than individual orthologous genes**, and module-level correlations exceeded gene-level correlations in every condition.
   2. **Translational accuracy depended on stimulus intensity:** acute infections and injuries engaged conserved signatures with higher concordance, while single-dose inactivated/subunit vaccination diverged.
-  3. **Adding evolutionary and regulatory layers improved prediction.** Mouse rank and direction did not predict human responses on their own; adding sequence evolution, TF features, CRE architecture, CTCF status and BTM membership raised the random forest to $R^2 = 0.23$ for human rank transfer and ROC-AUC $= 0.85$ for directional concordance. A lasso-penalised logistic model was marginally better for shared-LEG classification (ROC-AUC $0.617$ predictive / $0.627$ explanatory).
+  3. **Adding evolutionary and regulatory layers improved prediction, but the gain largely reflects gene identity.** Mouse rank and direction did not predict human responses on their own; adding sequence evolution, TF features, CRE architecture, CTCF status and BTM membership raised the random forest to $R^2 = 0.24$ for human rank transfer and ROC-AUC $= 0.85$ for directional concordance. A control model using only each gene's mean human rank reached $R^2 = 0.28$ under condition-blocked folds, and performance fell to $R^2 = 0.06$ when whole genes were held out, so the layers predict but do not explain beyond gene identity. A lasso-penalised logistic model was marginally better for shared-LEG classification (ROC-AUC $0.617$ predictive / $0.627$ explanatory).
   4. **Expression divergence between orthologs was associated with divergent *cis*-regulatory architecture** (promoter/enhancer turnover and TF sharing) rather than protein-coding sequence identity or codon evolution.
 
 ### I.B Study Design
@@ -271,7 +271,7 @@ A gene-wise feature table was assembled from:
 1. **Mouse differential-expression summary:** mouse log2FC, $1/SE$, mouse absolute rank (overall and within BTMs).
 2. **Structural coding evolution:** protein identity (`identity_human2mouse`), CDS Kimura distance (`dist_k80`).
 3. **Cis-regulatory architecture:** PLS/pELS/dELS counts and match percentages, CTCF-bound fractions.
-4. **Transcription-factor features:** total human TFs (`n_tf_total`), mouse–human TF sharing (`pct_tf_shared`).
+4. **Transcription-factor features:** total distinct human TFs (`n_tf_total`), mouse-human TF sharing (`pct_tf_shared`).
 5. **Functional annotation:** BTM membership (immune vs. non-immune designation).
 
 ### IX.B Feature Layers (Two Nested Sets)
@@ -354,7 +354,7 @@ The best workflows are reduced with `butcher()` and stored with `compress = "xz"
 - **Genetic diversity:** the analysis was restricted to two inbred strains (**C57BL/6** and **CB6F1**), narrowing the phenotypic heterogeneity captured. Because host genetics shapes translatability, low correlation in some modules may reflect **strain–hypothesis mismatch** (Th1-biased C57BL/6 vs. Th2-biased BALB/c) rather than species-level failure.
 - **Biological/experimental mismatches:** laboratory mice are immunologically naïve whereas humans carry complex exposure histories (evident in the Fluad® data); mouse vaccinations were **single-dose** whereas human inactivated/subunit vaccines typically use **prime-boost**, limiting comparison of adaptive trajectories; human burn/trauma datasets lacked standardized **severity scores**, precluding adjustment for this confounder.
 - **Genomic resolution:** analyses relied on Ensembl-annotated **one-to-one orthologs**. The ~50 % amino-acid identity baseline captures evolutionary relatedness but not domain-topology conservation, rewiring of protein–protein interactions, or the distinction between neutral and functionally impactful mutations.
-- **Not yet included:** regional constraint (**PhastCons/phyloP**), systematic **transposable-element** mapping, and expression of associated TFs. Confounders such as baseline expression, gene length, GC content, CRE sequence alignment and substitution-rate acceleration were not controlled.
+- **Not yet included:** regional constraint (**PhastCons/phyloP**), systematic **transposable-element** mapping, and expression of associated TFs. Baseline expression, CDS length and GC content were controlled in the partial-correlation analysis; CRE sequence alignment and substitution-rate acceleration were not modelled.
 - **Scope of the scores:** scores were derived from **blood-based BTMs** and require testing in other tissues and gene sets (e.g., **MSigDB**, **Gene Ontology**).
 - **Future work:** test prime-boost and adjuvanted regimens for low-immunogenicity platforms, refine ortholog regulatory annotation, standardize clinical metadata, align strain with the hypothesis, and match timepoints by **biological equivalence** rather than chronological time.
 

@@ -1,0 +1,2 @@
+before_shared,before_mouse_only,before_human_only,before_mouse,before_total,after_shared,after_mouse_only,after_human_only,after_mouse,after_total,before_module_mean,after_module_mean,delta_mouse,delta_total,delta_module_mean
+728,452,525,0.6169491525423729,0.4269794721407625,751,436,543,0.632687447346251,0.43410404624277454,65.6260162601626,70.37777777777778,0.015738294803878117,0.00712457410201206,4.751761517615179

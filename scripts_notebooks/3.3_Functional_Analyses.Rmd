@@ -1,6 +1,6 @@
 ---
-title: "Comparing Human vs Mouse — Functional analysis"
-author: Wasim Aluísio Prates-Syed
+title: "Comparing Human vs Mouse â€” Functional analysis"
+author: Wasim AluÃ­sio Prates-Syed
 output: html_document
 editor_options: 
   markdown: 
@@ -56,7 +56,7 @@ conditions_filtered <- readRDS(file = here("tables", "Differential gene expressi
   select(pathogen = pathogen_human, timepoint_comparison) %>% 
   distinct()
 
-# ── Load BTM (Blood Transcriptional Modules) results
+# â”€â”€ Load BTM (Blood Transcriptional Modules) results
 
 dge_btm_mean_process <- readRDS(here("tables", "Functional analysis", "all_human_mouse_dge_btm_mean_process.rds")) 
 
@@ -290,7 +290,7 @@ correlation_long_all_btm_mouse_human_timepoints_summary_heatmap_mean =
   # Geoms
   geom_point(aes(size = n_obs),
              pch = 21) +
-  geom_text(aes(label = paste0("r=",round(cor_value,2), ", R²=", round(r_squared,2))),
+  geom_text(aes(label = paste0("r=",round(cor_value,2), ", RÂ²=", round(r_squared,2))),
             color = "black",
             vjust = -2.5, fontface = "plain",
             size = 3) +
@@ -721,7 +721,7 @@ correlation_long_all_btm_mouse_human_timepoints_summary_heatmap = cor_labels_nes
   # Geoms
   geom_point(aes(size = n_obs),
              pch = 21) +
-  geom_text(aes(label = paste0("r=",round(cor_value,2), ", R²=", round(r_squared,2), p_adj_label)),
+  geom_text(aes(label = paste0("r=",round(cor_value,2), ", RÂ²=", round(r_squared,2), p_adj_label)),
             color = "black",
             vjust = -2.5, fontface = "plain",
             size = 3) +
@@ -1239,7 +1239,7 @@ dge_btm_process_genes_correlation <- dge_btm_process_genes_wide %>%
       p_value <= 0.10 ~ "*",
       TRUE            ~ "ns"
     ),
-    cor_label = sprintf("r=%.2f, R²=%.2f, %s", cor_value, r_squared, p_label)
+    cor_label = sprintf("r=%.2f, RÂ²=%.2f, %s", cor_value, r_squared, p_label)
   ) %>%
   
   # Remove nested column and organise
@@ -1301,7 +1301,7 @@ correlation_processes_bypathogen_time_df %>%
 #       p_value <= 0.10 ~ "*",
 #       TRUE            ~ "ns"
 #     ),
-#     cor_label = sprintf("r=%.2f, R²=%.2f, %s", cor_value, r_squared, p_label)
+#     cor_label = sprintf("r=%.2f, RÂ²=%.2f, %s", cor_value, r_squared, p_label)
 #   ) %>%
 #   # Remove nested column and sort by correlation strength
 #   select(-test_result) %>%
@@ -1489,7 +1489,7 @@ btm_correlation_process_heatmap = btm_correlation_process_heatmap_df %>%
   labs(
     x = "",
     y = "",
-    title = paste0("BTM immune – intramodule correlation")
+    title = paste0("BTM immune â€“ intramodule correlation")
   ) +
   # Theme
   theme_vaxgo() +
@@ -2213,7 +2213,7 @@ legs_divergence_plot = dge_btm_process_genes_diff_bygene_clean_filtered %>%
   scale_fill_manual(values = colors$comparison) +
   scale_color_manual(values = colors$comparison) +
   labs(x = "N",
-       y = "|ΔLog2FC|",
+       y = "|Î”Log2FC|",
        fill = "",
        color = "") +
   theme_vaxgo() +
@@ -2281,7 +2281,7 @@ difflog2fc_distribution_legs_plot = dge_btm_process_genes_diff_bygene_clean_filt
     color = status,
     fill  = status
   ) +
-  # Facetamento agrupado com o p-ajustado no título
+  # Facetamento agrupado com o p-ajustado no tÃ­tulo
   facet_nested_wrap(
     ~ treatment + pathogen + label_facet,
     nrow = 1
@@ -2314,7 +2314,7 @@ difflog2fc_distribution_legs_plot = dge_btm_process_genes_diff_bygene_clean_filt
     plot.margin     = ggplot2::margin(0.1, 0.5, 0.1, 0.1, "cm")
   ) +
   labs(
-    x     = "|ΔLog2FC|",
+    x     = "|Î”Log2FC|",
     y     = "Density",
     fill  = "Status",
     color = "Status"
@@ -2495,7 +2495,7 @@ legs_error_divergence_plot = dge_btm_process_genes_diff_bygene_clean_filtered %>
   scale_color_manual(values = colors$comparison) +
   labs(
     x = "1/SE (Mouse)",
-    y = "|ΔLog2FC|",
+    y = "|Î”Log2FC|",
     fill = "LEG status"
   ) +
   theme_vaxgo() +
@@ -2581,7 +2581,7 @@ dge_btm_process_genes_diff_bygene_process_pooled_plot <- ggplot(
   scale_color_manual(values = colors$immune_colors) +
   labs(
     x = "",
-    y = "|ΔLog2FC|",
+    y = "|Î”Log2FC|",
     fill = "",
     color = ""
   ) +
@@ -2733,4 +2733,14 @@ comparison_round2 <- denominators_round2 %>%
             total_interval = sprintf("%.1f-%.1f", 100 * lower_total, 100 * upper_total))
 
 comparison_round2
+```
+
+# Round 2 (added 2026-11-17) - shared-LEG before/after downsampling
+
+The non-downsampled GSEA and LEG tables are built by `scripts_notebooks/round2_nosub_leg.R`. The authoritative comparison is `scripts_notebooks/round2_shared_leg_compare.R`: it restricts both tables to the four matched infection/injury conditions, uses pooled count ratios (each LEG weighted equally) and the `core_summary` module mean (Shared rows, `n_mouse_total > 0`), and writes `round2_shared_leg_before_after.csv` and `round2_shared_leg_before_after_pooled.csv`.
+
+Pooled results: 61.7% of mouse LEGs before downsampling versus 63.3% after; 42.7% of total LEGs before versus 43.4% after; module mean 65.6% before versus 70.4% after.
+
+```{r round2_shared_before_after, eval=FALSE}
+source(here('scripts_notebooks', 'round2_shared_leg_compare.R'))
 ```

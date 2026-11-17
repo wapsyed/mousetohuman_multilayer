@@ -5315,3 +5315,37 @@ subsampled_summary_round2
 ## Reporting rule
 
 The interval above replaces the median-only reporting used previously. In the manuscript, every downsampled estimate is reported as median with its 95 percent interval, and the interval is carried into the shared-LEG comparison computed in the functional-analysis notebook.
+
+# Round 2 (added 2026-11-17) — downsampling intervals for all conditions
+
+The original Round 2 block summarised only the FLUAD conditions. The referee asked for intervals for every conservation metric derived from the downsampling procedure, so the same `median ± 1.96 SD` summary is computed here for all six conditions. The six `*_human_dge_subsampled_degs.rds` objects already store the 200-iteration distribution, so this block only re-summarises existing objects; it does not refit limma.
+
+```{r round2_downsampling_ci_all}
+# One row per condition, all six downsampled DEG tables
+subsampled_files_round2 <- c("influenza", "hepatitisb", "saureus",
+                             "ecoli", "burn", "trauma")
+
+subsampled_all_round2 <- purrr::map_dfr(subsampled_files_round2, function(p) {
+  readRDS(here("tables", "Differential gene expression",
+               paste0(p, "_human_dge_subsampled_degs.rds"))) %>%
+    mutate(source_table = p)
+})
+
+subsampled_ci_all_round2 <- subsampled_all_round2 %>%
+  mutate(ci95_low  = mean_l2fc - 1.96 * sd_sampling_stability,
+         ci95_high = mean_l2fc + 1.96 * sd_sampling_stability,
+         ci_width  = ci95_high - ci95_low) %>%
+  group_by(source_table, condition) %>%
+  summarise(n_genes = n(),
+            median_ci_width = median(ci_width, na.rm = TRUE),
+            median_pct_iterations_significant = median(pct_iterations_significant, na.rm = TRUE),
+            n_robust = sum(pct_iterations_significant >= 90, na.rm = TRUE),
+            .groups = "drop") %>%
+  arrange(source_table, condition)
+
+write_csv(subsampled_ci_all_round2,
+          here("tables", "Differential gene expression",
+               "round2_downsampling_ci_all_conditions.csv"))
+
+subsampled_ci_all_round2
+```
