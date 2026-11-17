@@ -224,10 +224,14 @@ These are editorial/release tasks, not new core analyses:
 - `scripts_notebooks/3.2_Compute_GSEA.Rmd` — non-downsampled GSEA input section.
 - `scripts_notebooks/3.3_Functional_Analyses.Rmd` — before/after section and figure references.
 
-**Commits**
+**Commits and tag**
 
 - `9844980` — pipeline: non-downsampled shared-LEG comparison and all-condition CIs.
 - `3cbd91d` — manuscript, response letter and analysis report.
+- `a5964b3` — supplementary figures and mobile report.
+- `7e6394c` — supplementary figures S8–S9, tables 2–3 and report PDF.
+- `a8f51e7` — methodology and report update.
+- `c6c28fc` — sessionInfo and tag **v2.0.0-round2**.
 
 ---
 
