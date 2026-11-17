@@ -175,7 +175,8 @@ This definition is now consistent in `CODEBOOK.md`, `METHODOLOGY.md`, the manusc
 
 ## 11. Manuscript and response changes
 
-- **Manuscript v5:** before/after sentence in the shared-LEG paragraph; all-condition CI range in the downsampling paragraph; ChEA3 distinct-TF definition; new Supplementary Fig. S8 and S9 captions; Supplementary Table 2 and 3 captions; references added.
+- **Manuscript v5:** before/after sentence in the shared-LEG paragraph; all-condition CI range in the downsampling paragraph; Methods now define the 95% interval (median ± 1.96 SD) and describe the non-downsampled GSEA/LEG comparison; ChEA3 distinct-TF definition; new Supplementary Fig. S8 and S9 captions; Supplementary Table 2 and 3 captions; references added.
+- **METHODOLOGY.md:** updated with the interval definition, the before/after comparison and the two denominator definitions.
 - **Clean manuscript v5:** same content with the red colour removed (`09-11-26_..._Clean_v5.docx`).
 - **Response letter:** R1-1 is now **ADDRESSED**; the before/after values and the all-condition CI range are reported; R2-1 names ChEA3 and distinct TFs; the internal notes for these items are marked resolved.
 - **Analysis Results report:** new section with the before/after table and the all-condition CI table.
