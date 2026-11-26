@@ -1,0 +1,19 @@
+folds,feature_set,model,n_rows,rmse,rsq
+LOCO,Covariates only,Lasso,1425,28.54384224816631,0.0038538340768218046
+LOCO,Covariates only,Linear (LM),1425,28.545037004607824,0.003802285050946349
+LOCO,Covariates only,Random Forest,1425,25.248574493843087,0.23264332959304027
+LOCO,Full model + covariates,Lasso,1425,27.23468632488822,0.08991312073729502
+LOCO,Full model + covariates,Linear (LM),1425,27.242332212130293,0.08976061484895263
+LOCO,Full model + covariates,Random Forest,1425,24.4178932282263,0.26706072874754255
+LOCO,"Full model, no covariates",Lasso,1425,27.14342825315571,0.09582519678350974
+LOCO,"Full model, no covariates",Linear (LM),1425,27.150535447191167,0.09568129587552159
+LOCO,"Full model, no covariates",Random Forest,1425,24.526590615946052,0.2589542580187633
+gene-blocked,Covariates only,Lasso,1425,28.583065668623924,0.011216849766103088
+gene-blocked,Covariates only,Linear (LM),1425,28.583079397503926,0.011163203593575746
+gene-blocked,Covariates only,Random Forest,1425,29.566522972817143,0.02426043106041339
+gene-blocked,Full model + covariates,Lasso,1425,27.264000471098,0.09802199337120641
+gene-blocked,Full model + covariates,Linear (LM),1425,27.27510942307678,0.0976474962942148
+gene-blocked,Full model + covariates,Random Forest,1425,26.637126735367634,0.1401447492636933
+gene-blocked,"Full model, no covariates",Lasso,1425,27.1808586984085,0.10190662071615104
+gene-blocked,"Full model, no covariates",Linear (LM),1425,27.190864061079044,0.10155198654948867
+gene-blocked,"Full model, no covariates",Random Forest,1425,26.90365746680738,0.12287718572395902
