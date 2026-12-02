@@ -100,9 +100,9 @@ p_ci <- ggplot(ci, aes(x = condition, y = median_ci_width, fill = family)) +
   geom_text(aes(label = sprintf("%.2f", median_ci_width)),
             hjust = -0.15, size = 2.8) +
   coord_flip() +
-  scale_fill_manual(values = c("Vaccination" = "#669bbc",
-                               "Infection" = "#e07a2f",
-                               "Injury" = "#0f8b8d")) +
+  scale_fill_manual(values = c("Vaccination" = "#b9dbf4",
+                               "Infection" = "#317ec2",
+                               "Injury" = "#155289")) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   labs(x = NULL, y = "Median 95% interval width (log2 units)",
        title = "a  Interval width", fill = NULL) +
@@ -116,9 +116,9 @@ p_robust <- ggplot(ci2, aes(x = condition, y = n_robust, fill = family)) +
   geom_text(aes(label = format(n_robust, big.mark = ",")),
             hjust = -0.15, size = 2.8) +
   coord_flip() +
-  scale_fill_manual(values = c("Vaccination" = "#669bbc",
-                               "Infection" = "#e07a2f",
-                               "Injury" = "#0f8b8d")) +
+  scale_fill_manual(values = c("Vaccination" = "#b9dbf4",
+                               "Infection" = "#317ec2",
+                               "Injury" = "#155289")) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   labs(x = NULL, y = "Genes significant in at least 90% of iterations",
        title = "b  Robust genes", fill = NULL) +
