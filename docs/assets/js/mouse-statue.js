@@ -12,6 +12,8 @@ import * as THREE from '../../dna-3d/vendor/three.module.min.js';
   if (!canvas) return;
 
   var stage = canvas.parentElement;
+  var heroImg = document.querySelector('.hero-marble');
+  if (heroImg && heroImg.complete && heroImg.naturalWidth) return;
   var reduced = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -185,7 +187,7 @@ import * as THREE from '../../dna-3d/vendor/three.module.min.js';
   var first = true;
   function frame() {
     requestAnimationFrame(frame);
-    if (!visible) return;
+    if (!visible || !canvas.offsetParent) return;
     var dt = Math.min(0.05, clock.getDelta());
     if (!reduced && !dragging) targetY += dt * 0.16;   // slow turntable
     mouse.rotation.y += (targetY - mouse.rotation.y) * 0.08;
