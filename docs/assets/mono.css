@@ -151,7 +151,7 @@ blockquote { margin: 1.2rem 0; padding: .4rem 1.1rem; border-left: 2px solid var
 .btn-alt { color: var(--ash); }
 .btn--solid { background: var(--bone); color: var(--void); border-color: var(--bone); }
 .btn--solid:hover { background: var(--silver); border-color: var(--silver); }
-.btn.is-disabled { opacity: .7; pointer-events: none; }
+.btn.is-disabled { opacity: .5; pointer-events: none; }
 
 /* ---- entry rows ---------------------------------------------------------- */
 .entry { max-width: var(--max); margin: 1.6rem auto 0; padding: 0 2rem; }
@@ -294,7 +294,7 @@ img[src*='img.shields.io'] { display: none; }
 .hero { position: relative; overflow: hidden; }
 .hero-dna {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  z-index: 0; opacity: .7; pointer-events: none;
+  z-index: 0; opacity: .5; pointer-events: none;
 }
 .hero-inner, .hero-art-wrap { position: relative; z-index: 2; }
 
