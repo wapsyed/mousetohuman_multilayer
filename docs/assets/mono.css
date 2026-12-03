@@ -280,11 +280,12 @@ img[src*='img.shields.io'] { display: none; }
 
 
 /* ---- 3D hero stage ------------------------------------------------------- */
-.hero-stage { position: relative; height: 440px; }
+.hero-stage { position: relative; height: 560px; }
 .hero-stage canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
 .hero-stage canvas:active { cursor: grabbing; }
 .hero-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--ash); font-family: var(--mono); font-size: .8rem; letter-spacing: .1em; }
-@media (max-width: 900px) { .hero-stage { height: 340px; } }
 
-.hero-marble { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 2; }
+.hero-marble { position: absolute; top: 0; left: -11%; width: 140%; height: 100%; max-width: none; object-fit: contain; z-index: 2; }
+@media (max-width: 900px) { .hero-stage { height: 360px; } .hero-marble { left: 0; width: 100%; } }
+
 
