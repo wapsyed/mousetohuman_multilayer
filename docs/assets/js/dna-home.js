@@ -18,7 +18,7 @@
     autoRotateAxis: 'z',
     paletteMode: 'mono',
     monoLift: 1,
-    framing: (2.2 / 1.9) / 2,
+    framing: 1.05,
     offsetX: 0,
     offsetY: 0,
     rotX: 0,
@@ -60,9 +60,8 @@
   }
 
   function boot() {
-    var canvas = document.querySelector('.dna-stage canvas[data-dna]');
+    var canvas = document.querySelector('canvas[data-dna]');
     if (!canvas) return;
-    var fallback = document.querySelector('.dna-fallback');
 
     import(new URL('dna-3d/webgl.js', document.baseURI).href).then(function (mod) {
       if (!mod.isSupported()) return;
@@ -73,7 +72,6 @@
       }));
       helix.start();
       bindDrag(canvas, helix);
-      if (fallback) fallback.style.display = 'none';
     }).catch(function () {
       /* no WebGL: the stage keeps its fallback label */
     });
@@ -85,5 +83,10 @@
     boot();
   }
 })();
+
+
+
+
+
 
 
