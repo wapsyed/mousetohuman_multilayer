@@ -60,7 +60,6 @@
   }
 
   function boot() {
-    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) return;
     var canvas = document.querySelector('canvas[data-dna]');
     if (!canvas) return;
 
@@ -69,10 +68,36 @@
       if (!window.DnaModel) return;
       var helix = new mod.LeishmaniaWebGL(canvas, Object.assign({}, DNA, {
         modelSource: window.DnaModel,
-        autoRotate: reduced() ? 0 : DNA.autoRotate
+        autoRotate: reduced() ? 0 : DNA.autoRotate,
+        framing: window.matchMedia('(max-width: 900px)').matches ? 1.1 : DNA.framing
       }));
       helix.start();
       bindDrag(canvas, helix);
+
+      /* On phones the hero stacks: pin the helix to the mouse stage so it
+         animates behind the sculpture instead of the whole column. */
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        var hero = document.querySelector('.hero');
+        var stage = document.querySelector('.hero-stage');
+
+        var fit = function () {
+          if (!hero || !stage) return;
+          var hb = hero.getBoundingClientRect();
+          var sb = stage.getBoundingClientRect();
+          canvas.style.inset = 'auto';
+          canvas.style.top = (sb.top - hb.top) + 'px';
+          canvas.style.left = (sb.left - hb.left) + 'px';
+          canvas.style.width = sb.width + 'px';
+          canvas.style.height = sb.height + 'px';
+          helix.resize();
+        };
+
+        fit();
+        window.addEventListener('resize', fit);
+        if (window.ResizeObserver && stage) {
+          new ResizeObserver(fit).observe(stage);
+        }
+      }
     }).catch(function () {
       /* no WebGL: the stage keeps its fallback label */
     });

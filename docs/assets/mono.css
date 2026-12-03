@@ -324,7 +324,6 @@ html, body { max-width: 100%; overflow-x: hidden; }
     width: 100%; height: auto; max-width: 100%;
     object-fit: contain;
   }
-  .hero-dna { opacity: .25; }
 }
 
 @media (max-width: 700px) {
@@ -334,6 +333,5 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .site-nav a { font-size: .64rem; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; padding: .8rem 1rem; }
-  .hero-dna { display: none; }
   .foot { flex-direction: column; }
 }
