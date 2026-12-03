@@ -18,7 +18,7 @@
     autoRotateAxis: 'z',
     paletteMode: 'mono',
     monoLift: 1,
-    framing: 1.05,
+    framing: 0.7,
     offsetX: 0,
     offsetY: 0,
     rotX: 0,
@@ -83,6 +83,7 @@
     boot();
   }
 })();
+
 
 
 
