@@ -69,7 +69,7 @@
       var helix = new mod.LeishmaniaWebGL(canvas, Object.assign({}, DNA, {
         modelSource: window.DnaModel,
         autoRotate: reduced() ? 0 : DNA.autoRotate,
-        framing: window.matchMedia('(max-width: 900px)').matches ? 1.1 : DNA.framing
+        framing: window.matchMedia('(max-width: 900px)').matches ? 0.37 : DNA.framing
       }));
       helix.start();
       bindDrag(canvas, helix);
@@ -109,6 +109,7 @@
     boot();
   }
 })();
+
 
 
 
