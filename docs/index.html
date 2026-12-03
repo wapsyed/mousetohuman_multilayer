@@ -1,35 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mouse2Human — Project site</title>
-  <link rel="stylesheet" href="assets/style.css?v=d23f4625">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+<title>From mice to humans — Mouse2Human</title>
+<meta name="description" content="A multi-omic predictive framework for mouse-to-human translation of blood transcriptomes across vaccination, infection and injury.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/mono.css?v=20261203">
 </head>
 <body>
-  <nav class="site-nav"><div class="inner">
-  <a class="brand" href="index.html">Mouse2Human</a>
-  <a href="overview.html">Overview</a>
-  <a href="methodology.html">Methodology</a>
-  <a href="code-planning.html">Code planning</a>
-  <a href="predict.html">Predict</a>
-  <a href="read-paper.html">Read paper</a>
-  <a href="slides.html">Slides</a>
-</div></nav>
-  <main class="content">
-    <p class="eyebrow">Mouse2Human · Project site</p>
-    <h1>From mice to humans</h1>
-    <p class="lede">A multi-omic predictive framework for translational immunology across vaccination, infection and injury.</p>
-    <div class="cards">
-      <a class="card" href="overview.html"><span class="tag">01</span><h3>Overview</h3><p>Project description, conditions covered and analysis workflow.</p></a>
-      <a class="card" href="methodology.html"><span class="tag">02</span><h3>Methodology</h3><p>Complete study methodology (sections I–XII), including the multilayer mouse-to-human modelling pipeline, its feature layers, LOCO validation, algorithms and scores.</p></a>
-      <a class="card" href="code-planning.html"><span class="tag">03</span><h3>Code planning</h3><p>Pipeline by notebook — sections per script, ending with the statistical modelling notebook (6 · Modelling).</p></a>
-      <a class="card" href="read-paper.html"><span class="tag">04</span><h3>Read paper</h3><p>The manuscript in three editions — an interactive HTML version now, with the bioRxiv preprint and the peer-reviewed article of record linked here as they become available.</p></a>
-      <a class="card" href="article-explore.html"><span class="tag">05</span><h3>Explore the data</h3><p>An immersive, interactive companion to the manuscript: live charts built from the study's own results — filter, hover and zoom through the evidence behind every figure.</p></a>
-      <a class="card" href="predict.html"><span class="tag">06</span><h3>Predict</h3><p>Companion repository <code>mousetohuman_predict</code>: apply the trained models to your own murine dataset — notebook, models and a Binder launcher.</p></a>
-      <a class="card" href="slides.html"><span class="tag">07</span><h3>Slides</h3><p>Presentation decks about the project — lab meetings, conferences and seminars — each with its occasion, date, length and what it is good for.</p></a>
+
+<a class="repo-strip" href="https://github.com/wapsyed/mousetohuman_multilayer" target="_blank" rel="noopener">
+  <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  <span><strong>wapsyed/mousetohuman_multilayer</strong> &middot; source, data and notebooks</span>
+  <span class="arrow">&nearr;</span>
+</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="inner">
+    <a class="brand" href="index.html">Mouse2Human</a>
+    <a href="overview.html">Overview</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="code-planning.html">Code planning</a>
+    <a href="predict.html">Predict</a>
+    <a href="read-paper.html">Read paper</a>
+    <a href="article-explore.html">Explore</a>
+    <a href="slides.html">Slides</a>
+    <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false">◐</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Mouse2Human &middot; multilayer</p>
+    <h1>From mice to humans:<br>a multi-omic predictive <em>framework</em></h1>
+    <p class="lede">Mouse-to-human translation of blood transcriptomes across vaccination, infection and injury, built on sequence evolution, regulatory architecture and functional modules.</p>
+    <div class="hero-actions">
+      <a class="btn btn--solid" href="read-paper.html">Read the paper</a>
+      <a class="btn" href="article-explore.html">Explore the data</a>
+      <a class="btn" href="predict.html">Run a prediction</a>
     </div>
-  </main>
-  <div class="foot"><span>Mouse2Human · multilayer</span><span>September 2026</span></div>
+  </div>
+  <div class="hero-art-wrap" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" class="hero-art" viewBox="0 0 618 280" role="img" aria-label="A mouse, drawn in ASCII">
+  <title>Mouse, drawn in ASCII</title>
+  <g class="mouse-body">
+    <animateTransform attributeName="transform" type="scale" values="1 1; 1.012 1.012; 1 1" keyTimes="0;0.5;1" dur="6.5s" repeatCount="indefinite" additive="sum"/>
+    <text x="10" y="20" textLength="598" lengthAdjust="spacing">﻿                         .:-===----==-:.</text><text x="10" y="33" textLength="598" lengthAdjust="spacing">                        :=*###########+-.                                  =</text><text x="10" y="46" textLength="598" lengthAdjust="spacing">                      .:+#%%%%%%%%%%%%#=.                                  ===</text><text x="10" y="59" textLength="598" lengthAdjust="spacing">                   .:=+*#%@@@@@@@%%%#*+-                                      ==</text><text x="10" y="72" textLength="598" lengthAdjust="spacing">                 ..-*#%%o%@@@@@@@%%#+-:       .......                          =</text><text x="10" y="85" textLength="598" lengthAdjust="spacing">   -  -  -   .:-==+#%%@@@@@@@@@@@@%%+-:::---==========---::..                  ==</text><text x="10" y="98" textLength="598" lengthAdjust="spacing">           .-=*###%%@@@%%%@@@@@@@@@%%#****####%%%%%%#####**+=-----::..          =</text><text x="10" y="111" textLength="598" lengthAdjust="spacing">  -  -  -  -=+*#%%%%%%%@@@@@@@@@@@@@%%%%%%%%%@@@@@@@@%%%%%%%%####***+=-:.       ==</text><text x="10" y="124" textLength="598" lengthAdjust="spacing">   -  -  -  .:-=++****#%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%%%%%#*=:.     ==</text><text x="10" y="137" textLength="598" lengthAdjust="spacing">               ..:::::-=++**#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%#*-.   ==</text><text x="10" y="150" textLength="598" lengthAdjust="spacing">                       ..::-+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%*-  ==</text><text x="10" y="163" textLength="598" lengthAdjust="spacing">                           .=#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=====%+.==</text><text x="10" y="176" textLength="598" lengthAdjust="spacing">                            :+#%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=====</text><text x="10" y="189" textLength="598" lengthAdjust="spacing">                             :=*%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%*-</text><text x="10" y="202" textLength="598" lengthAdjust="spacing">                              .-+*#%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%*=.</text><text x="10" y="215" textLength="598" lengthAdjust="spacing">                                .:=+#%@@@@%%%%%%%%%%%%%%%%%%%%%@@@@@@%%*+-.</text><text x="10" y="228" textLength="598" lengthAdjust="spacing">                                 .-=#%@%%%#*##########***++**##%%%@@@%#+-.</text><text x="10" y="241" textLength="598" lengthAdjust="spacing">                                .-+*#%###+=------------::..::-=*##%%%##+=:</text><text x="10" y="254" textLength="598" lengthAdjust="spacing">                                .:-=====-:.                   .:-=======-.</text><text x="10" y="267" textLength="598" lengthAdjust="spacing">                                   ....                           .....</text>
+  </g>
+</svg>
+  </div>
+</header>
+
+<section class="entry" aria-label="Start here">
+  <div class="entry-row">
+    <a class="entry-item" href="read-paper.html">
+      <span class="entry-title">Read the paper</span>
+      <span class="entry-desc">The full manuscript in an interactive HTML edition, plus the Quarto mirror.</span>
+    </a>
+    <a class="entry-item" href="article-explore.html">
+      <span class="entry-title">Explore the data</span>
+      <span class="entry-desc">Live charts built from the study's own results: datasets, modules, genes and the multilayer model.</span>
+    </a>
+    <a class="entry-item" href="predict.html">
+      <span class="entry-title">Predict on your data</span>
+      <span class="entry-desc">Apply the trained models to a murine dataset with the companion R notebook.</span>
+    </a>
+  </div>
+</section>
+
+<section class="more" aria-label="More pages">
+  <p class="more-label">See more</p>
+  <p class="more-line"><a href="overview.html">Overview</a>, <a href="methodology.html">methodology</a>, <a href="code-planning.html">code planning</a>, <a href="slides.html">slides</a>, and the <a href="https://github.com/wapsyed/mousetohuman_multilayer" target="_blank" rel="noopener">repository</a>.</p>
+</section>
+
+<section class="dna-section" aria-label="DNA">
+  <p class="dna-label">B-DNA &middot; double helix</p>
+  <p class="dna-note">Drag to rotate. The same monochrome particle renderer used across the project site.</p>
+  <div class="dna-stage">
+    <canvas data-dna aria-label="B-DNA double helix, rendered in 3D"></canvas>
+    <div class="dna-fallback">B-DNA</div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Mouse2Human &middot; multilayer</span>
+  <span>December 2026 &middot; <a href="https://github.com/wapsyed/mousetohuman_multilayer" target="_blank" rel="noopener">wapsyed/mousetohuman_multilayer &nearr;</a></span>
+</footer>
+
+<script src="assets/theme.js"></script>
+<script src="dna-3d/dna.js" defer></script>
+<script src="assets/js/dna-home.js" defer></script>
 </body>
 </html>

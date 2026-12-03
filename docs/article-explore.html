@@ -7,6 +7,7 @@
   <meta name="description" content="Immersive, interactive companion to the Mouse2Human manuscript: explore the data behind the figures.">
   <link rel="stylesheet" href="assets/style.css?v=d23f4625">
   <link rel="stylesheet" href="assets/explore.css?v=4">
+  <link rel="stylesheet" href="assets/mono.css?v=20261203">
 </head>
 <body class="explore-page">
 <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
@@ -16,8 +17,10 @@
   <a href="methodology.html">Methodology</a>
   <a href="code-planning.html">Code planning</a>
   <a href="predict.html">Predict</a>
-  <a href="read-paper.html" class="active">Read paper</a>
+  <a href="read-paper.html">Read paper</a>
+  <a href="article-explore.html" class="active">Explore</a>
   <a href="slides.html">Slides</a>
+  <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false">&#9686;</button>
 </div></nav>
 
 <header class="x-hero">
@@ -163,10 +166,14 @@
     <p class="x-kicker">08 · Take-aways</p>
     <h2>The numbers that matter</h2>
     <div class="x-numbers">
-      <div class="x-number"><b>0.23</b><span>R² · human rank transfer (random forest)</span></div>
-      <div class="x-number"><b>0.85</b><span>ROC-AUC · directional concordance</span></div>
-      <div class="x-number"><b>0.62</b><span>ROC-AUC · shared leading-edge genes</span></div>
+      <div class="x-number"><b>0.24</b><span>R&sup2; &middot; human rank transfer (condition-blocked)</span></div>
+      <div class="x-number"><b>0.06</b><span>R&sup2; &middot; same model with genes held out</span></div>
+      <div class="x-number"><b>0.28</b><span>R&sup2; &middot; gene-identity control</span></div>
+      <div class="x-number"><b>0.85</b><span>ROC-AUC &middot; directional concordance</span></div>
+      <div class="x-number"><b>0.62</b><span>ROC-AUC &middot; shared leading-edge genes</span></div>
+      <div class="x-number"><b>63.3%</b><span>shared / mouse LEGs (95% CI 59.3&ndash;69.2)</span></div>
       <div class="x-number"><b>8,742</b><span>genes scored out-of-fold</span></div>
+    </div>
     </div>
     <div class="x-actions" style="margin-top:1.6rem;">
       <a class="x-btn" href="article.html">Read the full article →</a>
@@ -183,5 +190,6 @@
 
 <script src="assets/vendor/echarts.min.js"></script>
 <script src="assets/explore.js?v=15"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>

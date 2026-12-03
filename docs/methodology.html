@@ -93,6 +93,7 @@
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
   type="text/javascript"></script>
+  <link rel="stylesheet" href="assets/mono.css?v=20261203">
 </head>
 <body>
 <nav class="site-nav"><div class="inner">
@@ -102,7 +103,9 @@
   <a href="code-planning.html">Code planning</a>
   <a href="predict.html">Predict</a>
   <a href="read-paper.html">Read paper</a>
+  <a href="article-explore.html">Explore</a>
   <a href="slides.html">Slides</a>
+  <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false">&#9686;</button>
 </div></nav>
 <main class="content">
 <h1 id="complete-study-methodology">Complete Study Methodology</h1>
@@ -143,7 +146,7 @@ inactivated/subunit vaccination diverged.</li>
 prediction.</strong> Mouse rank and direction did not predict human
 responses on their own; adding sequence evolution, TF features, CRE
 architecture, CTCF status and BTM membership raised the random forest to
-<span class="math inline">\(R^2 = 0.23\)</span> for human rank transfer
+<span class="math inline">\(R^2 = 0.24\)</span> for human rank transfer
 and ROC-AUC <span class="math inline">\(= 0.85\)</span> for directional
 concordance. A lasso-penalised logistic model was marginally better for
 shared-LEG classification (ROC-AUC <span
@@ -1132,7 +1135,7 @@ class="math inline">\(R^2\)</span> and RMSE.</li>
 <td style="text-align: left;">Human rank transfer (Mouse + layers)</td>
 <td style="text-align: left;"><span
 class="math inline">\(R^2\)</span></td>
-<td style="text-align: center;"><strong>0.234</strong></td>
+<td style="text-align: center;"><strong>0.24</strong></td>
 <td style="text-align: center;">0.068</td>
 <td style="text-align: center;">0.072</td>
 <td style="text-align: center;">0.072</td>
@@ -1158,7 +1161,7 @@ direction is predominantly <strong>non-linear and multivariate</strong>,
 while LEG sharing is largely captured by a <strong>linear,
 modular</strong> signal. Mouse-only features reduced every algorithm to
 near chance for direction, whereas adding the BTM context raised the
-random forest to <span class="math inline">\(R^2 = 0.23\)</span> for
+random forest to <span class="math inline">\(R^2 = 0.24\)</span> for
 human rank and ROC-AUC <span class="math inline">\(= 0.85\)</span> for
 directional concordance.</p>
 <h3 id="ixg-translational-scores">IX.G Translational Scores</h3>
@@ -1371,6 +1374,8 @@ across multiple respiratory viruses. <em>Immunity</em>.
 2015;43(6):1199-1211.</li>
 </ol>
 </main>
-<div class="foot"><span>Mouse2Human · multilayer</span><span>September 2026</span></div>
+<div class="note"><strong>Round 2 update.</strong> Condition-blocked cross-validation gives R&sup2; = 0.24 for human rank and ROC-AUC = 0.85 for direction, but R&sup2; falls to 0.06 when genes are held out entirely. A control that uses only each gene&rsquo;s mean human rank reaches 0.28 under the original folds. Shared leading-edge genes were 63.3% of mouse LEGs (95% CI 59.3&ndash;69.2).</div>
+<div class="foot"><span>Mouse2Human · multilayer</span><span>December 2026</span></div>
+<script src="assets/theme.js"></script>
 </body>
 </html>

@@ -301,7 +301,7 @@ datatable(priority, rownames = FALSE, filter = "top",
 
 ::: {.columns}
 ::: {.column width="25%"}
-### 0.23
+### 0.24
 R² · human rank transfer (random forest)
 :::
 ::: {.column width="25%"}

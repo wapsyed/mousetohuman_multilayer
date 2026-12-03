@@ -67,7 +67,9 @@ NAV = """<nav class="site-nav"><div class="inner">
   <a href="code-planning.html">Code planning</a>
   <a href="predict.html">Predict</a>
   <a href="read-paper.html" class="active">Read paper</a>
+  <a href="article-explore.html">Explore</a>
   <a href="slides.html">Slides</a>
+  <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false">&#9686;</button>
 </div></nav>"""
 
 SHELL = """<!DOCTYPE html>
@@ -79,6 +81,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="description" content="__DESC__">
 <link rel="stylesheet" href="assets/style.css?v=d23f4625">
 <link rel="stylesheet" href="assets/article.css?v=2">
+<link rel="stylesheet" href="assets/mono.css?v=20261203">
 </head>
 <body class="article-page">
 <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
@@ -108,7 +111,7 @@ __NAV__
 __CONTENT__
   </main>
 </div>
-<div class="foot"><span>Mouse2Human &middot; multilayer</span><span>Article &middot; September 2026</span></div>
+<div class="foot"><span>Mouse2Human &middot; multilayer</span><span>Article &middot; December 2026</span></div>
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
   <button class="lb-prev" id="lbPrev" aria-label="Previous figure">&lsaquo;</button>
@@ -117,6 +120,7 @@ __CONTENT__
 </div>
 <textarea id="bibtex" hidden readonly>__BIBTEX__</textarea>
 <script src="assets/article.js"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>
 """
@@ -907,6 +911,7 @@ def main(argv=None):
     out_dir = Path(args.out)
     figures_dir = out_dir / args.figures_dir
     out_dir.mkdir(parents=True, exist_ok=True)
+    figures_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"[build] reading  {docx_path}")
     zf, blocks, meta = parse_manuscript(docx_path)

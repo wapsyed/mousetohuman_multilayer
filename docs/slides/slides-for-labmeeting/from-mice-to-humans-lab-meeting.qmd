@@ -16,7 +16,7 @@ format:
     incremental: false
     slide-number: c/t
     show-slide-number: all
-    footer: "Mouse2Human · Lab meeting · September 2026 · Genes and Immunity (under review)"
+    footer: "Mouse2Human · Lab meeting · December 2026 · Genes and Immunity (under review)"
 editor:
   markdown:
     wrap: 72
@@ -41,7 +41,7 @@ Wasim Aluísio Prates-Syed · Lira AA · Cortes N · Silva JDQ · Hamaguchi B
 <p class="affil">
 
 Laboratory of Genetics and Molecular Cardiology, InCor —
-FMUSP<br>September 2026
+FMUSP<br>December 2026
 
 </p>
 
@@ -361,16 +361,18 @@ sequence constraint ↔ stability; regulatory plasticity ↔ divergence.
 ::::::: columns
 :::: {.column width="43%"}
 ::: head
-Layers turn near-chance transfer into *useful* prediction
+Layers predict, but *gene identity* explains most of it
 :::
 
 - Mouse rank alone: **R² = 0.001** · mouse direction alone: **ROC-AUC
   0.511** — no transfer.
-- 
-  - evolution, TF, CRE and BTM layers → random forest **R² = 0.234** for
-    human rank and **ROC-AUC = 0.849** for direction.
+- Evolution, TF, CRE and BTM layers → random forest **R² = 0.24** for
+  human rank and **ROC-AUC = 0.85** for direction.
 - Shared vs mouse-only LEGs stay hard: lasso best by a whisker
   (**0.617** predictive / **0.627** explanatory).
+- Gene identity explains much of the signal: **R² = 0.06** when genes are
+  held out, and **0.28** for a control that uses each gene's mean human
+  rank.
 
 <p class="mono">
 
@@ -398,11 +400,13 @@ rank regression, across algorithms and feature layers.
 ::: notes
 Fifth result: the multilayer model. Mouse rank and direction alone do
 not transfer at all — R² = 0.001 and ROC-AUC 0.511. Adding the
-biological layers raises the random forest to R² = 0.234 for human rank
-and 0.849 for directional concordance. Shared-LEG classification stays
-hard; the lasso is only marginally best there (0.617/0.627). Everything
-is evaluated by leave-one-condition-out cross-validation, so every gene
-is scored by a model that never saw its pathogen.
+biological layers raises the random forest to R² = 0.24 for human rank
+and 0.85 for directional concordance. Shared-LEG classification stays
+hard; the lasso is only marginally best there (0.617/0.627). The Round 2
+revision showed the limit: R² falls from 0.24 to 0.06 when genes are held
+out entirely, and a gene-identity control reaches 0.28. Everything is
+evaluated by leave-one-condition-out cross-validation, so every gene is
+scored by a model that never saw its pathogen.
 :::
 
 ## 08 · Take-aways & limitations
@@ -446,6 +450,8 @@ Limitations to keep in mind
 - Single-dose mouse vaccination vs. human prime-boost regimens.
 - Blood-based BTMs and one-to-one Ensembl orthologs — needs testing in
   other tissues and gene sets.
+- Gene identity, not the annotation layers, explains most of the apparent
+  gain once whole genes are held out.
 :::
 ::::
 :::::::

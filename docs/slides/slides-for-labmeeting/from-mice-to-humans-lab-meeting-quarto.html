@@ -6,8 +6,8 @@
 <script src="from-mice-to-humans-lab-meeting_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="from-mice-to-humans-lab-meeting_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="from-mice-to-humans-lab-meeting_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="from-mice-to-humans-lab-meeting_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.38">
+<link href="from-mice-to-humans-lab-meeting_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <title>From mice to humans — lab meeting</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,10 +19,13 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -138,7 +141,7 @@
 </p><p>Wasim Aluísio Prates-Syed · Lira AA · Cortes N · Silva JDQ · Hamaguchi B · Carvalho E · Castillo-Chávez A · Durães-Carvalho R · Cabral-Marques O · Sabino EC · Krieger JE · Hagan T · Cabral-Miranda G</p>
 <p></p>
 <p class="affil">
-</p><p>Laboratory of Genetics and Molecular Cardiology, InCor — FMUSP<br>September 2026</p>
+</p><p>Laboratory of Genetics and Molecular Cardiology, InCor — FMUSP<br>December 2026</p>
 <p></p>
 <div class="fig">
 <p><img data-src="img/01-graphical-abstract.png"></p>
@@ -394,14 +397,13 @@
 <div class="columns">
 <div class="column" style="width:43%;">
 <div class="head">
-<p>Layers turn near-chance transfer into <em>useful</em> prediction</p>
+<p>Layers predict, but <em>gene identity</em> explains most of it</p>
 </div>
 <ul>
 <li>Mouse rank alone: <strong>R² = 0.001</strong> · mouse direction alone: <strong>ROC-AUC 0.511</strong> — no transfer.</li>
-<li><ul>
-<li>evolution, TF, CRE and BTM layers → random forest <strong>R² = 0.234</strong> for human rank and <strong>ROC-AUC = 0.849</strong> for direction.</li>
-</ul></li>
+<li>Evolution, TF, CRE and BTM layers → random forest <strong>R² = 0.24</strong> for human rank and <strong>ROC-AUC = 0.85</strong> for direction.</li>
 <li>Shared vs mouse-only LEGs stay hard: lasso best by a whisker (<strong>0.617</strong> predictive / <strong>0.627</strong> explanatory).</li>
+<li>Gene identity explains much of the signal: <strong>R² = 0.06</strong> when genes are held out, and <strong>0.28</strong> for a control that uses each gene’s mean human rank.</li>
 </ul>
 <p class="mono">
 </p><p>LOCO-CV (4 folds) · nested layers: DGE Baseline → Full + BTM<br> 4 algorithms: linear/logistic · lasso · random forest · neural network</p>
@@ -415,7 +417,7 @@
 </div>
 </div></div>
 <aside class="notes">
-<p>Fifth result: the multilayer model. Mouse rank and direction alone do not transfer at all — R² = 0.001 and ROC-AUC 0.511. Adding the biological layers raises the random forest to R² = 0.234 for human rank and 0.849 for directional concordance. Shared-LEG classification stays hard; the lasso is only marginally best there (0.617/0.627). Everything is evaluated by leave-one-condition-out cross-validation, so every gene is scored by a model that never saw its pathogen.</p>
+<p>Fifth result: the multilayer model. Mouse rank and direction alone do not transfer at all — R² = 0.001 and ROC-AUC 0.511. Adding the biological layers raises the random forest to R² = 0.24 for human rank and 0.85 for directional concordance. Shared-LEG classification stays hard; the lasso is only marginally best there (0.617/0.627). The Round 2 revision showed the limit: R² falls from 0.24 to 0.06 when genes are held out entirely, and a gene-identity control reaches 0.28. Everything is evaluated by leave-one-condition-out cross-validation, so every gene is scored by a model that never saw its pathogen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -456,6 +458,7 @@
 <li>Two inbred strains only (C57BL/6, CB6F1) — strain choice shapes translatability.</li>
 <li>Single-dose mouse vaccination vs.&nbsp;human prime-boost regimens.</li>
 <li>Blood-based BTMs and one-to-one Ensembl orthologs — needs testing in other tissues and gene sets.</li>
+<li>Gene identity, not the annotation layers, explains most of the apparent gain once whole genes are held out.</li>
 </ul>
 </div>
 </div></div>
@@ -528,7 +531,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Mouse2Human · Lab meeting · September 2026 · Genes and Immunity (under review)</p>
+<p>Mouse2Human · Lab meeting · December 2026 · Genes and Immunity (under review)</p>
 </div>
 </div></div>
 
