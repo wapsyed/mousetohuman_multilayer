@@ -306,3 +306,34 @@ img[src*='img.shields.io'] { display: none; }
 
 
 
+
+/* ---- mobile hardening ---------------------------------------------------- */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.4rem 1.4rem 1.2rem;
+    gap: 1.4rem;
+  }
+  .hero-inner { min-width: 0; }
+  .hero h1 { font-size: clamp(2rem, 7vw, 3rem); overflow-wrap: anywhere; }
+  .hero-stage { height: auto; aspect-ratio: 983 / 608; }
+  .hero-marble {
+    position: static; left: auto; top: auto;
+    width: 100%; height: auto; max-width: 100%;
+    object-fit: contain;
+  }
+  .hero-dna { opacity: .25; }
+}
+
+@media (max-width: 700px) {
+  .repo-strip { display: none; }
+  .site-nav .inner { padding: .7rem 1rem; gap: .45rem .9rem; }
+  .site-nav .brand { flex: 1 0 100%; margin-right: 0; }
+  .site-nav a { font-size: .64rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; padding: .8rem 1rem; }
+  .hero-dna { display: none; }
+  .foot { flex-direction: column; }
+}

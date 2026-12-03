@@ -60,6 +60,7 @@
   }
 
   function boot() {
+    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) return;
     var canvas = document.querySelector('canvas[data-dna]');
     if (!canvas) return;
 
