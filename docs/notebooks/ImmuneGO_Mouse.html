@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ImmuneGO_Mouse</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ImmuneGO_Mouse</h1>
+</header>
+<h1 id="mouseimmunego">MouseImmuneGO</h1>
+<h2 id="gene-sets-construction">Gene sets construction</h2>
+<h3
+id="blood-transcription-modules-httpswww.nature.comarticlesni.2789">Blood
+transcription modules <a href="https://www.nature.com/articles/ni.2789"
+class="uri">https://www.nature.com/articles/ni.2789</a></h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import
+btm_annotation_table &lt;- read_excel(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_table.xls&quot;))
+btm_annotation = read.table(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;BTM functional groups V3.txt&quot;), sep=&quot;\t&quot;, header=TRUE) %&gt;% 
+  clean_names() %&gt;% 
+  rename(id = name) %&gt;% 
+  filter(group != &quot;&quot;)
+
+# Annotate and pivot to long
+btm_annotation_table_annotated = btm_annotation_table %&gt;% 
+               inner_join(btm_annotation %&gt;% 
+                            rename(&#x27;Composite name&#x27; = id), 
+                          by = &#x27;Composite name&#x27;) 
+
+btm_annotation_table_long &lt;- btm_annotation_table_annotated %&gt;%
+  separate_rows(`Module member genes`, sep = &quot;,&quot;) %&gt;% 
+  clean_names() %&gt;% 
+  rename(symbol = module_member_genes)
+  
+
+write.csv(btm_annotation_table_long, file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_table_long.csv&quot;))
+
+# Calculate Set size
+btm_annotation_nested &lt;- btm_annotation_table_long %&gt;%
+  group_by(`module_title`) %&gt;% 
+  mutate(SetSize = n())
+
+# Convert gene symbol column to aggregated rows
+btm_annotation_genes &lt;- btm_annotation_nested %&gt;%
+  group_by(`module_title`) %&gt;%
+  summarise(genes_nested = paste(`symbol`, collapse = &quot;, &quot;), .groups = &quot;drop&quot;) %&gt;% 
+  left_join(btm_annotation_nested, by = &quot;module_title&quot;) %&gt;% 
+  filter(genes_nested != &quot;NA&quot;) %&gt;% 
+  rename(process= module_title)
+
+# Salvar
+write.csv(btm_annotation_genes, file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
+
+# Convert to unique values table
+btm_annotation_unique = btm_annotation_genes %&gt;% 
+  dplyr::select(-`symbol`)
+
+btm_annotation_unique = btm_annotation_unique %&gt;% 
+  distinct() %&gt;% 
+  relocate(genes_nested, .after=&quot;SetSize&quot;) %&gt;% 
+  filter(genes_nested != &quot;NA&quot;)
+
+# salvar
+write.csv(btm_annotation_unique, file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_unique.csv&quot;)
+
+# Display
+head(btm_annotation_unique)
+
+btm_annotation_table_long
+btm_annotation_table_long_immune</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>
+
+
+btm_annotation_table_long_immune &lt;- btm_annotation_table %&gt;%
+  separate_rows(`Module member genes`, sep = &quot;,&quot;) %&gt;% 
+  filter(`Module category` == &quot;immune&quot;)
+
+# Salvar
+write.csv(btm_annotation_table_long_immune, file = &quot;btm_annotation_table_long_immune.csv&quot;)
+
+# Display
+head(btm_annotation_table_long_immune)
+
+# Calculate Set size
+btm_annotation_nested &lt;- btm_annotation_table_long %&gt;%
+  # Somar e agrupar
+  group_by(`Module title`) %&gt;%
+  mutate(SetSize = n())
+
+# Convert gene symbol column to aggregated rows
+btm_annotation_nested &lt;- btm_annotation_nested %&gt;%
+  group_by(`Module title`) %&gt;%
+  summarize(Genes = paste(`Module member genes`, collapse = &quot;, &quot;), .groups = &quot;drop&quot;) %&gt;% 
+  left_join(btm_annotation_nested, by = &quot;Module title&quot;) %&gt;% 
+  filter(Genes != &quot;NA&quot;) %&gt;% 
+  relocate(Genes, .after=&quot;SetSize&quot;)
+
+# Salvar
+write.csv(btm_annotation_nested, file = &quot;btm_annotation_genes.csv&quot;)
+
+# Convert to unique values table
+btm_annotation_unique = btm_annotation_nested %&gt;% 
+  dplyr::select(-`Module member genes`)
+
+btm_annotation_unique = btm_annotation_unique %&gt;% 
+  distinct() %&gt;% 
+  relocate(Genes, .after=&quot;SetSize&quot;) %&gt;% 
+  filter(Genes != &quot;NA&quot;)
+
+# salvar
+write.csv(btm_annotation_unique, file = &quot;btm_annotation_unique.csv&quot;)
+
+# Display
+head(btm_annotation_unique)
+
+btm_annotation_table_long_immune</code></pre>
+</div>
+<h3 id="cellmarker">CellMarker</h3>
+<p>Download database from “<a
+href="http://117.50.127.228/CellMarker/CellMarker_download_files/file/Cell_marker_Human.xlsx"
+class="uri">http://117.50.127.228/CellMarker/CellMarker_download_files/file/Cell_marker_Human.xlsx</a>”</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ################### Baixar tabela de marcadores celulares
+
+url &lt;- &quot;http://117.50.127.228/CellMarker/CellMarker_download_files/file/Cell_marker_Human.xlsx&quot; 
+f &lt;- tempfile(fileext = &quot;.xlsx&quot;)
+download.file(url, f)
+cell_marker_data &lt;- readxl::read_excel(f, 1)
+
+# ################### Sub-agrupar células por sistema imunológico
+
+# Filtrar marcadores e células por tecido (Blood)
+cells &lt;- cell_marker_data %&gt;%
+    filter(tissue_class == &quot;Blood&quot;) %&gt;%
+    dplyr::select(cell_name, marker)
+
+# ################### Filtrar células
+# Acessar todos os tipos de células no dataset de Blood
+cellmarker_celltypes &lt;- unique(cells$cell_name)
+
+# Filtrar apenas os tipos que contêm &quot;B cell&quot; e plasmacell
+# 44 outputs
+Bcells_no = cellmarker_celltypes[grep(&quot;B cell&quot;, cellmarker_celltypes)]
+# 5 outputs
+Plasmacells_no = cellmarker_celltypes[grep(&quot;plasma&quot;, cellmarker_celltypes)]
+
+# Filtrar apenas os tipos que contêm &quot;T cell&quot; e seus subtipos &quot;CD4&quot; e &quot;CD8&quot;
+# 93 outputs
+Tcells_no = cellmarker_celltypes[grep(&quot;T cell&quot;, cellmarker_celltypes)]
+# 35 outputs
+TCD4_no = cellmarker_celltypes[grep(&quot;CD4&quot;, cellmarker_celltypes)]
+# 34 outputs
+TCD8_no = cellmarker_celltypes[grep(&quot;CD8&quot;, cellmarker_celltypes)]
+# 7 outputs
+Treg_no = cellmarker_celltypes[grep(&quot;Treg&quot;, cellmarker_celltypes)]
+# 17 outputs
+Thelper_no = cellmarker_celltypes[grep(&quot;helper&quot;, cellmarker_celltypes)]
+
+# Filtrar outros tipos celulares da resposta imune
+# 7 outputs
+Neutrophils_no = cellmarker_celltypes[grep(&quot;neutrophil&quot;, cellmarker_celltypes)]
+# 14 outputs
+Monocyte_no = cellmarker_celltypes[grep(&quot;monocyte&quot;, cellmarker_celltypes)]
+# 25 outputs
+DCells_no = cellmarker_celltypes[grep(&quot;dendritic&quot;, cellmarker_celltypes)]
+# 7 outputs
+Macrophages_no = cellmarker_celltypes[grep(&quot;macrophage&quot;, cellmarker_celltypes)]
+# 11 outputs
+NKcells_no = cellmarker_celltypes[grep(&quot;killer&quot;, cellmarker_celltypes)]
+# 7 outputs
+Neutrophils_no = cellmarker_celltypes[grep(&quot;mastcell&quot;, cellmarker_celltypes)]
+
+# Criar variáveis para cada célula para enriquecimento
+
+# Filtrar apenas as células da resposta imune adaptativa
+Bcells &lt;- filter(cells, str_detect(cell_name, regex(&quot;B cell|plasma cell|plasmablast&quot;, ignore_case = TRUE)))
+TCD4 &lt;- filter(cells, str_detect(cell_name, regex(&quot;CD4&quot;, ignore_case = TRUE)))
+TCD8 &lt;- filter(cells, str_detect(cell_name, regex(&quot;CD8&quot;, ignore_case = TRUE)))
+Treg &lt;- filter(cells, str_detect(cell_name, regex(&quot;Treg&quot;, ignore_case = TRUE)))
+Thelper &lt;- filter(cells, str_detect(cell_name, regex(&quot;helper&quot;, ignore_case = TRUE)))
+
+
+# Filtrar células da resposta imune inata
+Neutrophils &lt;- filter(cells, str_detect(cell_name, regex(&quot;neutrophil&quot;, ignore_case = TRUE)))
+Monocyte &lt;- filter(cells, str_detect(cell_name, regex(&quot;monocyte&quot;, ignore_case = TRUE)))
+DCells &lt;- filter(cells, str_detect(cell_name, regex(&quot;dendritic&quot;, ignore_case = TRUE)))
+Macrophages &lt;- filter(cells, str_detect(cell_name, regex(&quot;macrophage&quot;, ignore_case = TRUE)))
+Mastcells &lt;- filter(cells, str_detect(cell_name, regex(&quot;mast cell&quot;, ignore_case = TRUE)))
+NKcells &lt;- filter(cells, str_detect(cell_name, regex(&quot;killer&quot;, ignore_case = TRUE)))
+Platelets &lt;- filter(cells, str_detect(cell_name, regex(&quot;Platelet&quot;, ignore_case = TRUE)))
+Eosinophil &lt;- filter(cells, str_detect(cell_name, regex(&quot;Eosinophil&quot;, ignore_case = TRUE)))
+Basophil &lt;- filter(cells, str_detect(cell_name, regex(&quot;Basophil&quot;, ignore_case = TRUE)))
+Granulocyte &lt;- filter(cells, str_detect(cell_name, regex(&quot;Granulocyte&quot;, ignore_case = TRUE)))
+
+# Agrupar todos os resultados em Immune cells
+Immune_adap = rbind(Bcells, TCD4, TCD8, Treg, Thelper)
+Immune_adap$Type = &quot;Adaptive&quot;
+
+Immune_innate = rbind(Neutrophils, Monocyte, DCells, Macrophages, Mastcells, NKcells, Platelets, Eosinophil, Basophil, Granulocyte)
+Immune_innate$Type = &quot;Innate&quot;
+
+# Unir tabelas
+Immune_cells = rbind(Immune_adap, Immune_innate) 
+
+# Salvar
+write.csv(Immune_cells, file = &quot;CellMarker_ImmuneCells.csv&quot;)
+
+esquisser(Immune_cells_markersbycells)</code></pre>
+</div>
+<p>Top 20 cells by #markers</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>
+Immune_cells_markersbycells = Immune_cells %&gt;% 
+  group_by(cell_name, Type) %&gt;% 
+  summarise(n_markers = n()) %&gt;% 
+  arrange(desc(n_markers))
+Immune_cells_markersbycells_top = Immune_cells_markersbycells[1:20, ]
+
+ggImmune_cells_cellsbyimmune = ggplot(Immune_cells_markersbycells_top) +
+  aes(x = reorder(cell_name, n_markers), y = n_markers, fill = Type) +
+  scale_fill_manual(values = c(&#x27;Innate&#x27; = &quot;#989898&quot;,
+                               &#x27;Adaptive&#x27; = &quot;#6DF8DF&quot;)) +
+  geom_col() +
+  labs(
+    x = &quot;#Markers&quot;,
+    y = &quot;Cells&quot;,
+    title = &quot;Top 20 cells by #markers&quot;
+  ) +
+  coord_flip() +
+  theme_minimal() +
+  geom_text(aes(label = n_markers, y = n_markers), 
+            position = position_dodge(width = 0.9), 
+            vjust = -0.2, 
+            hjust = -0.2, 
+            size = 3)
+
+ggsave(ggImmune_cells_cellsbyimmune, file= &quot;CellMarker_Top10_cellsbyn_markers.png&quot;, width = 10, height = 5)
+
+print(ggImmune_cells_cellsbyimmune)</code></pre>
+</div>
+<p>Number of Cells by immune system</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>Immune_cells_cellsbyimmune = Immune_cells %&gt;% 
+  group_by(Type, cell_name) %&gt;% 
+  summarise(n_cells = n()) %&gt;% 
+  group_by(Type) %&gt;% 
+  summarise(n_cells = n())
+
+ggImmune_cells_cellsbyimmune = ggplot(Immune_cells_cellsbyimmune) +
+  aes(x = reorder(Type, n_cells), y = n_cells, fill = Type) +
+  geom_col() +
+  scale_fill_manual(values = c(&#x27;Innate&#x27; = &quot;#989898&quot;,
+                               &#x27;Adaptive&#x27; = &quot;#6DF8DF&quot;)) +
+  labs(
+    x = &quot;#Cells&quot;,
+    y = &quot;Immune system&quot;,
+    title = &quot;#Cells by immune system&quot;
+  ) +
+  coord_flip() +
+  theme_minimal() +
+  geom_text(aes(label = n_cells, y = n_cells), 
+            position = position_dodge(width = 0.9), 
+            vjust = -0.2, 
+            hjust = -0.2, 
+            size = 3)
+ggsave(ggImmune_cells_cellsbyimmune, file= &quot;CellMarker_nCellsbyimmunesystem.png&quot;, width = 10, height = 2)
+
+print(ggImmune_cells_cellsbyimmune)</code></pre>
+</div>
+<h3 id="immunego">ImmuneGO</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>organism = &quot;org.Mm.eg.db&quot;
+# install.packages(&quot;GO.db&quot;)
+BiocManager::install(organism, character.only = TRUE)
+library(organism, character.only = TRUE)
+library(clusterProfiler)
+library(GO.db)
+
+# HGNC symbol to Entrez
+x &lt;- org.Mm.egSYMBOL
+mapped_genes &lt;- mappedkeys(x)
+symbols_entrez &lt;- as.data.frame(x[mapped_genes])
+
+# Entrez to GO
+x &lt;- org.Mm.egGO
+mapped_genes &lt;- mappedkeys(x)
+entrez_geneontology &lt;- as.data.frame(x[mapped_genes])
+
+# GO BP ancestors
+go_bp_ancestor = GOBPANCESTOR %&gt;% 
+  as.data.frame()
+colnames(go_bp_ancestor)[1] &lt;- &quot;go_id&quot;
+colnames(go_bp_ancestor)[2] &lt;- &quot;go_ancestor&quot;
+
+# GO ID to terms
+go_bp = AnnotationDbi::select(GO.db, columns=c(&quot;GOID&quot;,&quot;TERM&quot;), keys= &quot;BP&quot;, keytype= &quot;ONTOLOGY&quot;) %&gt;% 
+  clean_names() %&gt;% 
+  dplyr::select(go_id = goid, term)
+
+# GO child and ancestor
+go_bp_ancestor = go_bp_ancestor %&gt;% 
+  inner_join(go_bp %&gt;% rename(go_ancestor = go_id), by = &quot;go_ancestor&quot;) %&gt;% 
+  rename(term_ancestor = term)
+
+# GO ids to terms
+go_bp = AnnotationDbi::select(GO.db, columns=c(&quot;GOID&quot;,&quot;TERM&quot;), keys=&quot;BP&quot;, keytype=&quot;ONTOLOGY&quot;) %&gt;% 
+  clean_names() %&gt;% 
+  rename(go_id = goid) %&gt;% 
+  dplyr::select(-ontology) %&gt;% 
+  right_join(entrez_geneontology, by = &quot;go_id&quot;) %&gt;% 
+  right_join(symbols_entrez, by = &quot;gene_id&quot;) %&gt;% 
+  clean_names() %&gt;% 
+  left_join(go_bp_ancestor, by = &quot;go_id&quot;) %&gt;% 
+  distinct()
+
+# GO immune process
+
+mm_immunego_go.bp = go_bp %&gt;% 
+  filter(term_ancestor == &quot;immune system process&quot;) %&gt;% 
+  rename(go_dataset = term_ancestor,
+         process = term,
+         genes = symbol) %&gt;% 
+  mutate(process = toupper(process),
+         immune_set = &quot;Mouse_ImmuneGO&quot;)</code></pre>
+</div>
+<p>Annotation</p>
+<p>There are 943 processes retrieved, but only 18 are directly annotated
+using Human ImmuneGO. Most general immunological processes are in, like
+innate immune response,immune response, adaptive immune response, and
+others</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Merge annotations with Human ImmuneGO
+
+ImmuneGO_BTM_grouped_genesets_specific = read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;ImmuneGO_BTM_grouped_genesets_specific.csv&quot;))
+
+ImmuneGO_Annotated_GO_specific_original &lt;- read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;ImmuneGO_Annotated_GO_specific_originalGOs.csv&quot;))
+
+# There are 943 processes
+mm_immunego_annotation = mm_immunego_go.bp %&gt;% 
+  select(process, genes, immune_set) %&gt;% 
+  group_by(process) %&gt;% 
+  summarize(set_size = n(),
+            genes,
+            immune_set) %&gt;% 
+  summarize(genes = paste0(genes, collapse = &quot;,&quot;),
+            set_size,
+            genes,
+            immune_set) %&gt;% 
+  distinct() %&gt;% 
+  ungroup()  %&gt;% 
+  left_join(ImmuneGO_Annotated_GO_specific_original %&gt;% 
+              mutate(process_human = str_to_upper(process)) %&gt;% 
+              select(process_go_human = process_go, process_human = process, go_term_human = go_term, immune_system:cells),
+                by = join_by(&quot;process&quot; == &quot;process_go_human&quot;))
+# Save table
+mm_immunego_annotation %&gt;% 
+  saveRDS(here(&quot;VaxGO&quot;, &quot;mm_immunego_annotation.rds&quot;))
+mm_immunego_annotation %&gt;% 
+  write_excel_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;mm_immunego_annotation.csv&quot;))</code></pre>
+</div>
+<h3 id="stats">Stats</h3>
+<p>There are only 18 immune processes matched by name, and 925
+unmatched.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>mm_immunego_annotation = read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;mm_immunego_annotation.csv&quot;))
+
+# How many are not in?
+# 925
+mm_immunego_annotation %&gt;% 
+  filter(is.na(immune_system)) 
+
+# 18 are in
+mm_immunego_annotation %&gt;% 
+  filter(!is.na(immune_system)) %&gt;% 
+  arrange(-set_size)
+mm_immunego_annotation %&gt;% 
+  filter(!is.na(immune_system)) %&gt;% 
+  tabyl(immune_system) %&gt;% 
+  janitor::adorn_pct_formatting()</code></pre>
+</div>
+<p>Annotate by merging genes with the same symbol (using upper case) by
+specific processes There are 2,224 genes not annotated in ImmuneGO
+human</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>mm_immunego_annotation_genes = mm_immunego_annotation %&gt;% 
+  separate_rows(genes, sep = &quot;,&quot;) %&gt;% 
+  mutate(genes_upper = str_to_upper(genes))
+
+ImmuneGO_BTM_grouped_genesets_specific_genes = ImmuneGO_BTM_grouped_genesets_specific %&gt;% 
+              mutate(process = str_to_upper(process)) %&gt;% 
+              filter(immune_set == &quot;ImmuneGO by Modules&quot;) %&gt;% 
+              select(process, genes) %&gt;% 
+  separate_rows(genes, sep = &quot;,&quot;)
+
+BTM_grouped_genesets_specific_genes = ImmuneGO_BTM_grouped_genesets_specific %&gt;% 
+              mutate(process = str_to_upper(process)) %&gt;% 
+              filter(immune_set == &quot;BTM by Modules&quot;) %&gt;% 
+              select(process, genes) %&gt;% 
+  separate_rows(genes, sep = &quot;,&quot;)
+
+# ImmuneGO human
+mm_immunego_annotation_genes_human = mm_immunego_annotation_genes %&gt;% 
+  select(genes = genes_upper) %&gt;% 
+  distinct() %&gt;% 
+  left_join(ImmuneGO_BTM_grouped_genesets_specific_genes,
+            by = &quot;genes&quot;)
+
+# There are 2,224 genes not annotated in ImmuneGO human
+mm_immunego_annotation_genes_human %&gt;% 
+  filter(is.na(process))
+
+# BTM modules
+mm_btm_annotation_genes_human = mm_immunego_annotation_genes %&gt;% 
+  select(genes = genes_upper) %&gt;% 
+  distinct() %&gt;% 
+  left_join(BTM_grouped_genesets_specific_genes,
+            by = &quot;genes&quot;)
+
+
+# There are 2,450 genes not annotated in BTM human
+mm_btm_annotation_genes_human %&gt;% 
+  filter(is.na(process))</code></pre>
+</div>
+<p>By general processes, there are 1,940 genes that were not annotated
+in both BTM and ImmuneGO</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>ImmuneGO_BTM_grouped_genesets &lt;- read_csv(&quot;VaxGO/ImmuneGO_BTM_grouped_genesets.csv&quot;)
+ImmuneGO_BTM_grouped_genes = ImmuneGO_BTM_grouped_genesets %&gt;% 
+  separate_rows(genes) %&gt;% 
+  select(process, genes) %&gt;% distinct()
+
+# ImmuneGO and BTM modules
+mm_ImmuneGO_BTM_annotation_genes_human = mm_immunego_annotation_genes %&gt;% 
+  select(genes = genes_upper) %&gt;% 
+  distinct() %&gt;% 
+  left_join(ImmuneGO_BTM_grouped_genes,
+            by = &quot;genes&quot;)
+
+# There are 1,940 genes not annotated in ImmuneGO+BTM
+mm_ImmuneGO_BTM_annotation_genes_human %&gt;% 
+  filter(is.na(process))</code></pre>
+</div>
+<p>Which are the most gapping processes by genes?</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ImmuneGO and BTM modules
+mm_ImmuneGO_BTM_annotation_genes_human = mm_immunego_annotation_genes %&gt;% 
+  select(genes = genes_upper, 
+         process) %&gt;% 
+  distinct() %&gt;% 
+  left_join(ImmuneGO_BTM_grouped_genes,
+            by = &quot;genes&quot;)
+
+# There are 1,940 genes not annotated in ImmuneGO+BTM
+mm_ImmuneGO_BTM_annotation_genes_human %&gt;% 
+  filter(is.na(process.y)) %&gt;% 
+  tabyl(process.x) %&gt;% 
+  as_data_frame() %&gt;% 
+  arrange(-percent)</code></pre>
+</div>
+<h3 id="manual-annotation">Manual annotation</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>mm_immunego_annotated = mm_immunego_go.bp %&gt;% 
+  group_by(process) %&gt;%
+  summarize(genes = paste0(genes, collapse = &quot;,&quot;)) %&gt;%
+  left_join(ImmuneGO_BTM_grouped_genesets_specific %&gt;% 
+              dplyr::select(-genes) %&gt;% 
+              distinct() %&gt;% 
+              mutate(process = str_to_upper(process)), by = &quot;process&quot;)</code></pre>
+</div>
+<h4 id="approach-1">Approach 1</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>library(readxl)
+ImmuneGO_Mouse_Manual &lt;- read_excel(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;ImmuneGO_Mouse.xlsx&quot;))</code></pre>
+</div>
+<h4 id="approach-2">Approach 2</h4>
+<p>By percentage: The gene sets were merged exclusively by genes that
+were in both gene sets. The percentage was calculated by the frequency
+of each process in human ImmuneGO divided by the mouse set_size</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>mm_immunego_annotation_genes_match = mm_immunego_annotation_genes %&gt;% 
+  select(process_mice = process, genes_mice = genes_upper, set_size) %&gt;% 
+  distinct() %&gt;% 
+  inner_join(ImmuneGO_BTM_grouped_genesets %&gt;%
+            filter(immune_set %in% c(&quot;ImmuneGO&quot;, &quot;ImmuneGO by Modules&quot;)) %&gt;% 
+              separate_rows(genes) %&gt;% 
+              select(process, genes, immune_system:cells,
+                     immune_set,
+                     set_size_human = set_size) %&gt;% 
+              rename(process_human = process, 
+                     genes_human = genes) %&gt;% 
+              mutate(immune_system = if_else(is.na(immune_system), &quot;Manual annotation&quot;, immune_system),
+                     immune_subsystem = if_else(is.na(immune_subsystem), &quot;Manual annotation&quot;, immune_subsystem),
+                     cells = if_else(is.na(cells), &quot;Manual annotation&quot;, cells)),
+            by = join_by(&quot;genes_mice&quot; == &quot;genes_human&quot;)) %&gt;% 
+  distinct() %&gt;% 
+  group_by(process_mice, process_human) %&gt;% 
+  arrange(process_mice, process_human) %&gt;% 
+  summarize(set_size_mice = set_size,
+            set_size_human, 
+            match_human = n(),
+            match_perc = match_human/set_size*100,
+            immune_system,
+            immune_subsystem,
+            cells,
+            immune_set) %&gt;% 
+  distinct() %&gt;% 
+  ungroup() %&gt;% 
+  group_by(process_mice) %&gt;% 
+  arrange(-match_human, -match_perc) %&gt;% 
+  ungroup()
+mm_immunego_annotation_genes_match</code></pre>
+</div>
+<p>Specific processes</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>mm_immunego_annotation_genes_match = mm_immunego_annotation_genes %&gt;% 
+  select(process_mice = process, set_size) %&gt;% 
+  distinct() %&gt;% 
+  inner_join(ImmuneGO_Annotated_GO_specific_original %&gt;%
+              select(process, process_go_human = process_go, genes, immune_system:cells,
+                     immune_set,
+                     set_size_human = set_size) %&gt;% 
+              rename(process_human = process, 
+                     genes_human = genes),
+            by = join_by(&quot;process_mice&quot; == &quot;process_go_human&quot;))</code></pre>
+</div>
+<h3 id="plot">Plot</h3>
+<p>General processes</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=5, fig.width=8
+</p>
+<pre><code># General processes
+mm_immunego_annotation_genes_match_general = mm_immunego_annotation_genes_match %&gt;% 
+  group_by(process_mice) %&gt;% 
+  filter(immune_set == &quot;ImmuneGO&quot;) %&gt;% 
+  slice_max(match_perc) %&gt;% 
+  slice_max(set_size_human) %&gt;% 
+  mutate(immune_system = case_when(process_human == &quot;CELLULAR ADAPTIVE IMMUNE SYSTEM&quot; ~ &quot;Adaptive&quot;,             
+                                    process_human == &quot;INNATE IMMUNE SYSTEM&quot; ~ &quot;Innate&quot;,             
+                                    process_human == &quot;COMPLEMENT&quot; ~ &quot;Complement&quot;,               
+                                    process_human == &quot;LEUKOCYTES&quot; ~ &quot;General&quot;,              
+                                    process_human == &quot;ADAPTIVE IMMUNE SYSTEM&quot; ~ &quot;Adaptive&quot;,             
+                                    process_human == &quot;T CELL&quot; ~ &quot;Adaptive&quot;,             
+                                    process_human == &quot;B CELL&quot; ~ &quot;Adaptive&quot;,             
+                                    process_human == &quot;HUMORAL ADAPTIVE IMMUNE SYSTEM&quot; ~ &quot;Adaptive&quot;,             
+                                    process_human == &quot;IMMUNOGLOBULIN MEDIATED RESPONSE&quot; ~ &quot;Adaptive&quot;,               
+                                    process_human == &quot;ANTIMICROBIAL&quot; ~ &quot;Undefined&quot;,
+                                    process_human == &quot;ARPP&quot; ~ &quot;Innate&quot;,             
+                                    process_human == &quot;NEUTROPHIL&quot; ~ &quot;Innate&quot;,               
+                                    process_human == &quot;ANTIVIRAL &amp; IFN&quot; ~ &quot;Innate&quot;,              
+                                    process_human == &quot;DENDRITIC CELL&quot; ~ &quot;Innate&quot;,               
+                                    process_human == &quot;EOSINOPHIL&quot; ~ &quot;Innate&quot;,               
+                                    process_human == &quot;MAST CELL&quot; ~ &quot;Innate&quot;,                
+                                    process_human == &quot;MONOCYTE&quot; ~ &quot;Innate&quot;,             
+                                    process_human == &quot;INFLAMMATION&quot; ~ &quot;Innate&quot;,             
+                                    process_human == &quot;NK CELL&quot; ~ &quot;Innate&quot;,              
+                                    process_human == &quot;MACROPHAGE&quot; ~ &quot;Innate&quot;,
+                                    T ~ immune_system))
+
+mm_immunego_annotation_genes_match_general_plot = mm_immunego_annotation_genes_match_general %&gt;% 
+ggplot(.) +
+  aes(
+    x = match_human,
+    y = match_perc,
+    size = set_size_mice,
+    label = paste(&quot;human:&quot;, process_human, &quot;, mice:&quot;, process_mice)
+  ) +
+  geom_point(pch = 21, 
+             color = &quot;black&quot;, 
+             fill = NA) +
+  geom_point(pch = 21,
+             aes(fill = immune_system),
+             alpha = 0.3) +
+  # geom_text_repel(aes(label = ifelse(match_human &gt; 40,
+  # paste(&quot;mouse:&quot;, process_mice, &quot;\nto human:&quot;, process_human),
+  # NA)),
+  # na.rm = TRUE,
+  # size = 2,
+  # hjust = 0,
+  # fill = NA) +
+  scale_x_continuous(expand = c(0.01,0.01),
+                     limits = c(0, 200)) +
+  scale_y_continuous(expand = c(0.01,0.01),
+                     limits = c(0, 100)) +
+  theme_minimal() +
+  scale_fill_npg() +
+  # scale_fill_paletteer_d(&quot;ghibli::MarnieLight1&quot;) +
+  theme(
+    legend.position = &quot;right&quot;,
+    plot.caption = element_text(hjust = 0, size = 5),
+    axis.text.x = element_text(size = 10,
+                               color = &quot;black&quot;,
+                               angle = 0),
+    axis.text.y = element_text(size = 10,
+                               color = &quot;black&quot;,
+                               angle = 0),
+    legend.text = element_text(size = 10),
+    legend.title = element_text(size = 12),
+    plot.title = element_text(size = 15),
+    axis.title.y = element_text(color = &quot;black&quot;),
+    panel.border = element_blank(),
+    panel.grid.major.y = element_line(size = 0, 
+                                    linetype = 2,
+                                    color = &quot;gray75&quot;),
+    panel.grid.major.x = element_line(size = 0.25, 
+                                    linetype = 2,
+                                    color = &quot;gray75&quot;),
+    axis.line.x = element_line(size = 0.5,
+                               colour = &quot;black&quot;,
+                               linetype = 1),
+    axis.line.y = element_line(size = 0.5 ,
+                               colour = &quot;black&quot;,
+                               linetype = 1),
+    axis.ticks.x = element_line(size = 0.5, color = &quot;black&quot;),
+    axis.ticks.y = element_line(size = 0.5, color = &quot;black&quot;),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(1, 1, 0, 0, &quot;cm&quot;)
+  ) +
+  labs(x = &quot;Match to human processes&quot;,
+       y = &quot;%Match&quot;,
+       size = &quot;Mouse set size&quot;,
+       fill = &quot;ImmuneGO Human&quot;,
+       title = &quot;Mouse GO match to Human ImmuneGO annotation&quot;,
+       subtitle = &quot;Manual grouped annotation&quot;)
+
+mm_immunego_annotation_genes_match_general_plot</code></pre>
+</div>
+<p>Specific processes</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=5, fig.width=8
+</p>
+<pre><code># General processes
+mm_immunego_annotation_genes_match_specific = mm_immunego_annotation_genes_match %&gt;% 
+  group_by(process_mice) %&gt;% 
+  filter(immune_set == &quot;ImmuneGO by Modules&quot;) %&gt;% 
+  slice_max(match_perc) %&gt;% 
+  slice_max(set_size_human)
+
+
+# Save table
+mm_immunego_annotation_genes_match_specific %&gt;% 
+  write_csv(here(&quot;VaxGO&quot;, &quot;mm_immunego_annotation_genes_match_specific_semimanual.csv&quot;))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=5, fig.width=8
+</p>
+<pre><code>mm_immunego_annotation_genes_match_specific_plot = mm_immunego_annotation_genes_match_specific %&gt;% 
+ggplot(.) +
+  aes(
+    x = match_human,
+    y = match_perc,
+    size = set_size_mice,
+    label = paste(&quot;human:&quot;, process_human, &quot;, mice:&quot;, process_mice)
+  ) +
+  geom_point(pch = 21, 
+             color = &quot;black&quot;, 
+             fill = NA) +
+  geom_point(pch = 21,
+             aes(fill = immune_system),
+             alpha = 0.3) +
+  # geom_text_repel(aes(label = ifelse(match_human &gt; 40,
+  # paste(&quot;mouse:&quot;, process_mice, &quot;\nto human:&quot;, process_human),
+  # NA)),
+  # na.rm = TRUE,
+  # size = 2,
+  # hjust = 0,
+  # fill = NA) +
+  scale_x_continuous(expand = c(0.01,0.01),
+                     limits = c(0, 200)) +
+  scale_y_continuous(expand = c(0.01,0.01),
+                     limits = c(0, 100)) +
+  theme_minimal() +
+  scale_fill_npg() +
+  # scale_fill_paletteer_d(&quot;ghibli::MarnieLight1&quot;) +
+  theme(
+    legend.position = &quot;right&quot;,
+    plot.caption = element_text(hjust = 0, size = 5),
+    axis.text.x = element_text(size = 10,
+                               color = &quot;black&quot;,
+                               angle = 0),
+    axis.text.y = element_text(size = 10,
+                               color = &quot;black&quot;,
+                               angle = 0),
+    legend.text = element_text(size = 10),
+    legend.title = element_text(size = 12),
+    plot.title = element_text(size = 15),
+    axis.title.y = element_text(color = &quot;black&quot;),
+    panel.border = element_blank(),
+    panel.grid.major.y = element_line(size = 0, 
+                                    linetype = 2,
+                                    color = &quot;gray75&quot;),
+    panel.grid.major.x = element_line(size = 0.25, 
+                                    linetype = 2,
+                                    color = &quot;gray75&quot;),
+    axis.line.x = element_line(size = 0.5,
+                               colour = &quot;black&quot;,
+                               linetype = 1),
+    axis.line.y = element_line(size = 0.5 ,
+                               colour = &quot;black&quot;,
+                               linetype = 1),
+    axis.ticks.x = element_line(size = 0.5, color = &quot;black&quot;),
+    axis.ticks.y = element_line(size = 0.5, color = &quot;black&quot;),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(1, 1, 0, 0, &quot;cm&quot;)
+  ) +
+  labs(x = &quot;Match to human processes&quot;,
+       y = &quot;%Match&quot;,
+       size = &quot;Mouse set size&quot;,
+       fill = &quot;ImmuneGO Human&quot;,
+       title = &quot;Mouse GO match to Human ImmuneGO annotation&quot;,
+       subtitle = &quot;Specific processes&quot;)
+
+mm_immunego_annotation_genes_match_specific_plot
+
+mm_immunego_annotation_genes_match_general_plot/mm_immunego_annotation_genes_match_specific_plot +
+  patchwork::plot_layout(guides = &quot;collect&quot;,
+                         axis_titles = &quot;collect&quot;)</code></pre>
+</div>
+<p>Group immune system genes by process and cell</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>ImmuneGO_Annotated_unique = ImmuneGO_Annotated_Genes %&gt;% 
+  filter(go_term != &quot;Manual&quot;)
+
+# Agrupar genes de todos os processos do sistema imune ----
+
+ImmuneGO_Adaptive &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_system == &quot;Adaptive&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;ADAPTIVE IMMUNE SYSTEM&quot;,
+  `Gene set, short` = &quot;Adaptive immune system&quot;,
+  `Immune system` = &quot;Adaptive&quot;,
+  `Immune sub-system` = &quot;General&quot;,
+  `Immune tissue` = &quot;General&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Innate &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_system == &quot;Innate&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;INNATE IMMUNE SYSTEM&quot;,
+  `Gene set, short` = &quot;Innate immune system&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;General&quot;,
+  `Immune tissue` = &quot;General&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Complement &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_system == &quot;Complement&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;COMPLEMENT&quot;,
+  `Gene set, short` = &quot;Complement immune system&quot;,
+  `Immune system` = &quot;Complement&quot;,
+  `Immune sub-system` = &quot;General&quot;,
+  `Immune tissue` = &quot;General&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Inflammation &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_sub_system == &quot;Inflammation&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;INFLAMMATION&quot;,
+  `Gene set, short` = &quot;Inflammation&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Inflammation&quot;,
+  `Immune tissue` = &quot;General&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Interferon &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_sub_system %in% c(&quot;Antiviral&quot;, &quot;Interferon&quot;)) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;ANTIVIRAL &amp; IFN&quot;,
+  `Gene set, short` = &quot;Antiviral and Interferon&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Antiviral and Interferon&quot;,
+  `Immune tissue` = &quot;General&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_ARPP = ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_sub_system %in% c(&quot;PRR&quot;, &quot;APC&quot;)) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;ARPP&quot;,
+  `Gene set, short` = &quot;Antigen receptors, processing and presentation&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;APC&quot;,
+  `Immune tissue` = &quot;APC&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+
+ImmuneGO_Innate_DC &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;Dendritic cell&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;DENDRITIC CELL&quot;,
+  `Gene set, short` = &quot;Dendritic cell&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Cell&quot;,
+  `Immune tissue` = &quot;APC&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Innate_Macrophage &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;Macrophage&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;MACROPHAGE&quot;,
+  `Gene set, short` = &quot;Macrophage&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Cell&quot;,
+  `Immune tissue` = &quot;APC&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Innate_Mastcell &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;Mast cell&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;MAST CELL&quot;,
+  `Gene set, short` = &quot;Mast cell&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Cell&quot;,
+  `Immune tissue` = &quot;Mast cell&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Innate_Neutrophil &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;Neutrophil&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;NEUTROPHIL&quot;,
+  `Gene set, short` = &quot;Neutrophil&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Cell&quot;,
+  `Immune tissue` = &quot;Neutrophil&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Innate_Eosinophil &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;Eosinophil&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;EOSINOPHIL&quot;,
+  `Gene set, short` = &quot;Eosinophil&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Cell&quot;,
+  `Immune tissue` = &quot;Eosinophil&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Innate_NK &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;NK cell&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;NK CELL&quot;,
+  `Gene set, short` = &quot;Natural Killer Cell&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Cell&quot;,
+  `Immune tissue` = &quot;NK cell&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Innate_Monocyte &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;Monocyte&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;MONOCYTE&quot;,
+  `Gene set, short` = &quot;Monocyte&quot;,
+  `Immune system` = &quot;Innate&quot;,
+  `Immune sub-system` = &quot;Cell&quot;,
+  `Immune tissue` = &quot;APC&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Adap_Cellular &lt;- ImmuneGO_Annotated_unique %&gt;% 
+  filter(immune_sub_system == &quot;Cellular&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;CELLULAR ADAPTIVE IMMUNE SYSTEM&quot;,
+  `Gene set, short` = &quot;Cellular adaptive immune system&quot;,
+  `Immune system` = &quot;Adaptive&quot;,
+  `Immune sub-system` = &quot;Cellular&quot;,
+  `Immune tissue` = &quot;Cellular&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+
+ImmuneGO_Adap_Tcell &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;T cell&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;T CELL&quot;,
+  `Gene set, short` = &quot;T cell&quot;,
+  `Immune system` = &quot;Adaptive&quot;,
+  `Immune sub-system` = &quot;Cellular&quot;,
+  `Immune tissue` = &quot;Cellular&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Adap_Thelper &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;T helper&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;T HELPER CELLS&quot;,
+  `Gene set, short` = &quot;T helper cell&quot;,
+  `Immune system` = &quot;Adaptive&quot;,
+  `Immune sub-system` = &quot;Cellular&quot;,
+  `Immune tissue` = &quot;Cellular&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Adap_Humoral &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_sub_system == &quot;Humoral&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;HUMORAL ADAPTIVE IMMUNE SYSTEM&quot;,
+  `Gene set, short` = &quot;Humoral adaptive immune system&quot;,
+  `Immune system` = &quot;Adaptive&quot;,
+  `Immune sub-system` = &quot;Humoral&quot;,
+  `Immune tissue` = &quot;Humoral&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Adap_Bcell &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;B cell&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;B CELL&quot;,
+  `Gene set, short` = &quot;B cell&quot;,
+  `Immune system` = &quot;Adaptive&quot;,
+  `Immune sub-system` = &quot;Humoral&quot;,
+  `Immune tissue` = &quot;B cell&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_Adap_Ig &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;B cell&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;IMMUNOGLOBULIN MEDIATED RESPONSE&quot;,
+  `Gene set, short` = &quot;Ig-mediated response&quot;,
+  `Immune system` = &quot;Adaptive&quot;,
+  `Immune sub-system` = &quot;Humoral&quot;,
+  `Immune tissue` = &quot;B cell&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+ImmuneGO_other &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_system == &quot;General&quot; |
+         immune_tissue == &quot;Leukocyte&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;GENERAL&quot;,
+  `Gene set, short` = &quot;General&quot;,
+  `Immune system` = &quot;General&quot;,
+  `Immune sub-system` = &quot;General&quot;,
+  `Immune tissue` = &quot;General&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+
+ImmuneGO_antimicrobial &lt;- ImmuneGO_Annotated_unique %&gt;%
+  filter(immune_tissue == &quot;Antimicrobial&quot;) %&gt;% 
+  summarize(set_size = n(), 
+            genes = paste(genes, collapse = &quot;,&quot;)) %&gt;% 
+  mutate(process = &quot;ANTIMICROBIAL&quot;,
+  `Gene set, short` = &quot;Antimicrobial immune response&quot;,
+  `Immune system` = &quot;General&quot;,
+  `Immune sub-system` = &quot;General&quot;,
+  `Immune tissue` = &quot;General&quot;,
+  `GO.TERM` = &quot;Manual&quot;) %&gt;% 
+  clean_names()
+
+
+# Unite sets -----
+
+ImmuneGO_Annotated_GO = bind_rows(ImmuneGO_Adaptive, 
+                            ImmuneGO_Innate, 
+                            ImmuneGO_Complement, 
+                            ImmuneGO_Inflammation,
+                            ImmuneGO_Interferon,
+                            ImmuneGO_ARPP,
+                            ImmuneGO_Innate_Macrophage,
+                            ImmuneGO_Innate_Mastcell,
+                            ImmuneGO_Innate_Neutrophil,
+                            ImmuneGO_Innate_Eosinophil,
+                            ImmuneGO_Innate_NK,
+                            ImmuneGO_Innate_Monocyte,
+                            ImmuneGO_Adap_Cellular,
+                            ImmuneGO_Adap_Tcell,
+                            ImmuneGO_Adap_Thelper,
+                            ImmuneGO_Adap_Humoral,
+                            ImmuneGO_Adap_Bcell,
+                            ImmuneGO_Adap_Ig,
+                            ImmuneGO_other,
+                            ImmuneGO_antimicrobial,
+                            ImmuneGO_Innate_DC,
+                            ImmuneGO_Annotated_unique) %&gt;% 
+  dplyr::select(process:go_term, set_size:genes) %&gt;% 
+  distinct()
+
+ImmuneGO_Annotated_Genes = ImmuneGO_Annotated_GO %&gt;% 
+   separate_rows(genes, sep = &quot;,&quot;)
+
+# Separate TCR and BCR repertoire genes
+TCR_BCR_repertoire = ImmuneGO_Annotated_Genes %&gt;% 
+  filter(grepl(&quot;^TR&quot;, genes) &amp; process == &quot;ADAPTIVE IMMUNE SYSTEM&quot; |
+           grepl(&quot;^IG&quot;, genes) &amp; process == &quot;ADAPTIVE IMMUNE SYSTEM&quot; |
+           grepl(&quot;^TR&quot;, genes) &amp; process == &quot;CELLULAR ADAPTIVE IMMUNE SYSTEM&quot; |
+         grepl(&quot;^IG&quot;, genes) &amp; process == &quot;HUMORAL ADAPTIVE IMMUNE SYSTEM&quot;) %&gt;% 
+  mutate(process = if_else(process == &quot;CELLULAR ADAPTIVE IMMUNE SYSTEM&quot;, &quot;TCR REPERTOIRE&quot;, 
+                           &quot;BCR REPERTOIRE&quot;),
+         gene_set_short = if_else(process == &quot;TCR REPERTOIRE&quot;, 
+                                  &quot;TCR REPERTOIRE&quot;, 
+                           &quot;BCR REPERTOIRE&quot;),
+         process = if_else(grepl(&quot;^TR&quot;, genes), &quot;TCR REPERTOIRE&quot;, &quot;BCR REPERTOIRE&quot;),
+         immune_sub_system = if_else(process == &quot;TCR REPERTOIRE&quot;, &quot;Cellular&quot;, &quot;Humoral&quot;),
+         immune_tissue = if_else(process == &quot;TCR REPERTOIRE&quot;, &quot;Cellular&quot;, &quot;Humoral&quot;))
+
+immunego_manual = ImmuneGO_Annotated_Genes %&gt;%
+  filter(go_term == &quot;Manual&quot;) %&gt;% 
+  anti_join(TCR_BCR_repertoire %&gt;% dplyr::select(genes) %&gt;% distinct(), by = &quot;genes&quot;) %&gt;% 
+  bind_rows()
+
+# Verify if all genes are annotated. If there are no left genes, you are good to go
+a = ImmuneGO_Annotated_Genes %&gt;% filter(go_term == &quot;Manual&quot;) %&gt;% dplyr::select(genes) %&gt;% distinct()
+ImmuneGO_Annotated_Genes %&gt;% dplyr::select(process, genes, immune_system) %&gt;% anti_join(a, by = &quot;genes&quot;)
+
+
+# Salvar
+write.csv(ImmuneGO_Annotated_GO, file = paste0(&quot;ImmuneGO_Annotated_GO_&quot;, today(), &quot;.csv&quot;), row.names = F)
+saveRDS(ImmuneGO_Annotated_GO, file = paste0(&quot;ImmuneGO_Annotated_GO_&quot;, today(), &quot;.rds&quot;))
+saveRDS(ImmuneGO_Annotated_Genes, file = paste0(&quot;ImmuneGO_Annotated_Genes_&quot;, today(), &quot;.rds&quot;))
+
+# Display
+view(ImmuneGO_Annotated_GO)
+view(ImmuneGO_Annotated_Genes)</code></pre>
+</div>
+<p>Top 10 gene sets</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Top 10 gene sets
+ImmuneGO_Annotated_unique_top10 = ImmuneGO_Annotated_GO %&gt;% 
+  clean_names() %&gt;% 
+  arrange(desc(set_size)) %&gt;% 
+  slice_head(n = 20) %&gt;% 
+  mutate(immune_system = if_else(gene_set_short == &quot;Adaptive Immune response&quot;, &quot;Adaptive&quot;, immune_system))
+
+# Gráfico de barras
+ImmuneGO_top10_barplot = ggplot(ImmuneGO_Annotated_unique_top10) +
+ aes(x = reorder(gene_set_short, set_size), 
+     weight = set_size, 
+     # Use reorder para reordenar as barras +
+     fill = immune_system) +
+  geom_bar()+
+  scale_fill_manual(
+    values = c(Adaptive = &quot;#6DF8DF&quot;,
+    Complement = &quot;#e9edc9&quot;,
+    General = &quot;#bde0fe&quot;,
+    Innate = &quot;#989898&quot;,
+    Undefined = &quot;#edede9&quot;)) +
+ labs(y = &quot;Set size&quot;, title = &quot;ImmuneGO&quot;, subtitle = &quot;Top 10 GO, by set size&quot;) +
+ coord_flip() +
+ theme_minimal()
+
+# Salvar
+ggsave(ImmuneGO_top10_barplot, file=&quot;ImmuneGO_top10_barplot.png&quot;, width = 10, height = 6)
+
+# Display
+head(ImmuneGO_top10_barplot)</code></pre>
+</div>
+<h3 id="immunego-btm">ImmuneGO + BTM</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>btm_annotation_genes = readRDS(here(&quot;VaxGO gene sets&quot;, &quot;btm_annotation_genes.rds&quot;))
+ImmuneGO_Annotated_Genes = readRDS(here(&quot;VaxGO gene sets&quot;, &quot;ImmuneGO_Annotated_Genes_2024-03-26.rds&quot;))
+ImmuneGO_Annotated_GO = read_csv(here(&quot;VaxGO gene sets&quot;, &quot;ImmuneGO_Annotated_GO_2024_03_26.csv&quot;))
+
+# Unite genes
+immunego_btm_genes = ImmuneGO_Annotated_Genes %&gt;% 
+              dplyr::select(genes) %&gt;% 
+              distinct() %&gt;% 
+              mutate(set = &quot;ImmuneGO&quot;) %&gt;% 
+  bind_rows(btm_annotation_genes %&gt;% 
+              dplyr::select(genes) %&gt;% 
+              distinct() %&gt;% 
+              mutate(set = &quot;BTM&quot;)) %&gt;% 
+  arrange(genes)
+
+immunego_btm_genes_joined = immunego_btm_genes %&gt;% 
+  bind_rows(immunego_btm_genes %&gt;% mutate(set = &quot;BTM and ImmuneGO&quot;)) %&gt;% 
+  distinct()
+
+
+# Unite subsets
+btm_annotation_grouped = btm_annotation_genes %&gt;% 
+  group_by(complete_name) %&gt;% 
+  rename(process = complete_name) %&gt;% 
+  mutate(genes = paste0(genes, collapse = &quot;,&quot;)) %&gt;% 
+  distinct() %&gt;% 
+  mutate(genes = paste0(genes, collapse = &quot;,&quot;),
+            immune_set = &quot;BTM by Modules&quot;) %&gt;% 
+    dplyr::select(process,
+           immune_system:cells,
+           set_size = module_size,
+           genes,
+           immune_set)
+
+ImmuneGO_annotation_modules = ImmuneGO_Annotated_GO %&gt;% 
+  filter(go_term != &quot;Manual&quot;) %&gt;% 
+    dplyr::select(process = gene_set_short, 
+           immune_system:immune_tissue,
+           set_size, genes) %&gt;% 
+    rename(cells = immune_tissue,
+           immune_subsystem = immune_sub_system) %&gt;% 
+    mutate(immune_set = &quot;ImmuneGO by Modules&quot;)
+
+immunego_btm_specific_grouped = btm_annotation_grouped %&gt;% 
+  bind_rows(ImmuneGO_annotation_modules)
+  
+immunego_btm_specific_grouped %&gt;% 
+  write_csv(file = here(&quot;VaxGO gene sets&quot;, &quot;ImmuneGO_BTM_grouped_genesets_specific.csv&quot;))
+
+  
+# By immune system
+btm_immunesystem = btm_annotation_genes %&gt;% 
+  dplyr::select(immune_system, genes) %&gt;% 
+  distinct() %&gt;% 
+  rename(process = immune_system) %&gt;% 
+  group_by(process) %&gt;% 
+  summarize(genes = paste0(genes, collapse = &quot;,&quot;),
+            set_size = n(),
+            process = str_to_upper(process),
+            # id = process,
+            immune_system = process,
+            immune_subsystem = process,
+            cells = process,
+            complete_name = process,
+            annotation_level = &quot;Manual&quot;,
+            immune_set = &quot;BTM by Immune System&quot;) %&gt;% 
+  distinct()
+
+# By immune subsystem
+btm_immunesubsystem = btm_annotation_genes %&gt;% 
+  dplyr::select(immune_subsystem, genes) %&gt;% 
+  distinct() %&gt;% 
+  rename(process = immune_subsystem) %&gt;% 
+  group_by(process) %&gt;% 
+  summarize(genes = paste0(genes, collapse = &quot;,&quot;),
+            process = str_to_upper(process),
+            set_size = n(),
+            # id = process,
+            immune_system = process,
+            immune_subsystem = process,
+            cells = process,
+            complete_name = process,
+            annotation_level = &quot;Manual&quot;,
+            immune_set = &quot;BTM by Immune Sub-System&quot;) %&gt;% 
+  distinct() 
+# By cell
+btm_cells = btm_annotation_genes %&gt;% 
+  dplyr::select(cells, genes) %&gt;%
+  distinct() %&gt;% 
+  rename(process = cells) %&gt;% 
+  group_by(process) %&gt;% 
+  summarize(genes = paste0(genes, collapse = &quot;,&quot;),
+            set_size = n(),
+            process = str_to_upper(process),
+            # id = process,
+            immune_system = process,
+            immune_subsystem = process,
+            cells = process,
+            annotation_level = &quot;Manual&quot;,
+            complete_name = process,
+            immune_set = &quot;BTM by Immune Cell&quot;) %&gt;% 
+  distinct() 
+# Merge
+btm_manual = bind_rows(btm_immunesystem,
+          btm_immunesubsystem,
+          btm_cells) %&gt;% 
+  arrange(complete_name) %&gt;% 
+  dplyr::select(complete_name, everything()) %&gt;% 
+  distinct()
+
+btm_manual_grouped = bind_rows(btm_manual,
+                               btm_annotation_grouped) %&gt;% 
+  distinct()
+
+
+# Merge ImmuneGO and BTM main processes
+immunego_btm_manual_grouped = btm_manual %&gt;% 
+  dplyr::select(process, genes, immune_set, set_size) %&gt;% 
+  mutate(immune_set = &quot;BTM&quot;) %&gt;% 
+  bind_rows(ImmuneGO_Annotated_GO %&gt;% 
+              filter(go_term == &quot;Manual&quot;) %&gt;% 
+              dplyr::select(process, genes, set_size) %&gt;% 
+              mutate(immune_set = &quot;ImmuneGO&quot;)) %&gt;% 
+  arrange(process) %&gt;% 
+  mutate(process = case_when(process == &quot;ADAPTIVE&quot; ~ &quot;ADAPTIVE IMMUNE SYSTEM&quot;,
+                              process == &quot;ALL&quot; ~ &quot;IMMUNE SYSTEM&quot;,
+                              process == &quot;GENERAL&quot; ~ &quot;LEUKOCYTES&quot;,
+                              process == &quot;CELLS&quot; ~ &quot;LEUKOCYTES&quot;,
+                              process == &quot;DCS&quot; ~ &quot;DENDRITIC CELL&quot;,
+                              process == &quot;APP&quot; ~ &quot;ARPP&quot;,
+                              process == &quot;CELLULAR&quot; ~ &quot;CELLULAR ADAPTIVE IMMUNE SYSTEM&quot;,
+                              process == &quot;DCS, MYELOID&quot; ~ &quot;DENDRITIC CELL&quot;,
+                              process == &quot;GENERIC&quot; ~ &quot;LEUKOCYTES&quot;,
+                              process == &quot;HUMORAL&quot; ~ &quot;HUMORAL ADAPTIVE IMMUNE SYSTEM&quot;,
+                              process == &quot;INNATE&quot; ~ &quot;INNATE IMMUNE SYSTEM&quot;,
+                              process == &quot;INTERFERON&quot; ~ &quot;ANTIVIRAL &amp; IFN&quot;,
+                              process == &quot;NK&quot; ~ &quot;NK CELL&quot;,
+                              process == &quot;B CELL, PLASMA CELL&quot; ~ &quot;B CELL&quot;,
+                              process == &quot;PLASMA CELL&quot; ~ &quot;B CELL&quot;,
+                              process == &quot;PRR&quot; ~ &quot;ARPP&quot;,
+                              process == &quot;SIGNALING&quot; ~ &quot;SIGNALING&quot;,
+                              process == &quot;TH2&quot; ~ &quot;T CELL&quot;,
+                              process == &quot;TH1&quot; ~ &quot;T CELL&quot;,
+                              process == &quot;T HELPER CELLS&quot; ~ &quot;T CELL&quot;,
+                              TRUE ~ process
+                              )) %&gt;% 
+  distinct() %&gt;% 
+  bind_rows(
+    immunego_btm_specific_grouped)
+
+immunego_btm_manual_grouped_genes = immunego_btm_manual_grouped %&gt;%
+  separate_rows(genes, sep = &quot;,&quot;) %&gt;% 
+  distinct()
+
+immunego_btm_manual_grouped_genes = immunego_btm_manual_grouped_genes %&gt;% 
+  bind_rows(
+    immunego_btm_manual_grouped_genes %&gt;% 
+      mutate(immune_set = &quot;BTM and ImmuneGO&quot;) %&gt;% 
+      distinct()
+  )
+  
+  
+immunego_btm_manual_grouped %&gt;% 
+  write_csv(file = here(&quot;VaxGO gene sets&quot;, &quot;ImmuneGO_BTM_grouped_genesets.csv&quot;))
+
+immunego_btm_manual_grouped_genes %&gt;% 
+  write_csv(file = here(&quot;VaxGO gene sets&quot;, &quot;ImmuneGO_BTM_grouped_genes.csv&quot;))</code></pre>
+</div>
+<p>Plot relative frequency of genes by main process</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=5, fig.width=7
+</p>
+<pre><code>
+# Get exclusive genes
+immunego_only_genes = immunego_btm_manual_grouped_genes %&gt;% 
+  filter(immune_set == &quot;ImmuneGO&quot;) %&gt;% 
+  dplyr::select(-immune_set, -set_size) %&gt;% 
+  anti_join(immunego_btm_manual_grouped_genes %&gt;% 
+            filter(immune_set == &quot;BTM&quot;),
+            by = &quot;genes&quot;) %&gt;% 
+  mutate(immune_set = &quot;ImmuneGO only&quot;) %&gt;% 
+  distinct()
+
+btm_only_genes = immunego_btm_manual_grouped_genes %&gt;% 
+  filter(immune_set == &quot;BTM&quot;) %&gt;% 
+  dplyr::select(-immune_set, -set_size) %&gt;% 
+  anti_join(immunego_btm_manual_grouped_genes %&gt;% 
+            filter(immune_set == &quot;ImmuneGO&quot;),
+            by = &quot;genes&quot;) %&gt;% 
+  mutate(immune_set = &quot;BTM only&quot;) %&gt;% 
+  distinct()
+
+btm_immune_joined_stats = immunego_only_genes %&gt;% 
+  bind_rows(btm_only_genes) %&gt;% 
+  distinct() %&gt;% 
+  mutate(immune_set = &quot;BTM and ImmuneGO&quot;) %&gt;% 
+  dplyr::select(process, genes, immune_set) %&gt;% 
+  distinct() %&gt;% 
+  group_by(process) %&gt;% 
+  distinct() %&gt;% 
+  mutate(ntotal=n()) %&gt;% 
+  ungroup() %&gt;% 
+  dplyr::select(process, ntotal) %&gt;% 
+  distinct() %&gt;% 
+  inner_join(immunego_only_genes %&gt;% 
+               bind_rows(btm_only_genes), by = &quot;process&quot;) %&gt;% 
+  group_by(process, immune_set) %&gt;% 
+  mutate(n = n(),
+         genes = paste0(genes, collapse = &quot;,&quot;)) %&gt;% 
+  dplyr::select(-genes) %&gt;% 
+  distinct() %&gt;% 
+  ungroup() %&gt;% 
+  mutate(n_perc = (n/ntotal) * 100)
+
+btm_immune_joined_stats_plot = btm_immune_joined_stats %&gt;% 
+  filter(!process %in% c(&quot;LYMPHOCYTE&quot;, 
+                         &quot;IMMUNOGLOBULIN MEDIATED RESPONSE&quot;,
+                         &quot;MYELOID CELL&quot;, 
+                         &quot;SIGNALING&quot;, 
+                         &quot;IMMUNE SYSTEM&quot;)) %&gt;%
+  mutate(process = str_to_title(process),
+         process = fct_relevel(process, 
+                               &quot;Leukocytes&quot;,
+                               &quot;Adaptive Immune System&quot;,
+                               &quot;Innate Immune System&quot;,
+                               &quot;Complement&quot;   ,
+                               &quot;Cellular Adaptive Immune System&quot;,
+                               &quot;Humoral Adaptive Immune System&quot;,
+                               )) %&gt;% 
+ ggplot() +
+  aes(x = n_perc, y = fct_rev(process), fill = immune_set) +
+  geom_bar(stat = &quot;summary&quot;, fun = &quot;sum&quot;, position = &quot;fill&quot;) +
+  scale_fill_manual(values = c(&quot;BTM only&quot; = &quot;#5e60ce&quot;,
+                               &quot;ImmuneGO only&quot; = &quot;#00A087FF&quot;)) +
+  theme_minimal() +
+  theme(legend.position = &quot;right&quot;,
+        strip.text.x = element_text(color = &quot;black&quot;, size = 12), 
+        axis.text.x = element_text(color = &quot;black&quot;, size = 10),
+        axis.text.y = element_text(vjust = 0.5, size = 10, color = &quot;black&quot;),
+        axis.line = element_line(size = 0.5, colour = &quot;black&quot;, linetype=1),
+        axis.ticks = element_line(size = 0.5, color = &quot;black&quot;)) +
+  labs(x = &quot;%Coverage&quot;,
+       y = &quot;&quot;,
+       fill = &quot;Immune set&quot;,
+       subtitle = &quot;Merged data&quot;,
+       title = &quot;ImmuneGO and BTM main processes genes&quot;) +
+  scale_x_continuous(expand = c(0,0)) +
+  geom_text(aes(label = paste0(round(n_perc, 0))), 
+            position = position_fill(vjust = 0.5), 
+            size = 3, 
+            color = &quot;white&quot;,
+            fontface = &quot;bold&quot;) 
+
+btm_immune_joined_stats_plot %&gt;% 
+  ggsave(filename = here(&quot;Figures&quot;, &quot;ImmuneGO_BTM_Joined_Stats_barplot.png&quot;),
+         width = 10,
+         height = 7)
+
+btm_immune_joined_stats_plot</code></pre>
+</div>
+</body>
+</html>

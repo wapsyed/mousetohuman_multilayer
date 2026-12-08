@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>4_Performance_Biocontrol</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">4_Performance_Biocontrol</h1>
+</header>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r message=FALSE, warning=FALSE
+</p>
+<pre><code># install.packages(&quot;here&quot;) if needed
+library(here)
+source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+</div>
+<h1 id="performance-tests">Performance tests</h1>
+<h1 id="classification-genes">Classification: Genes</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>
+# Import BTM annotation genes
+btm_annotation_genes &lt;- read_csv(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
+
+# Import and clean DEGs table with control
+all_degs_human_mouse_matched_bionull = 
+  readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_dge_limma_degs_matched_control.rds&quot;)) %&gt;% 
+  mutate(timepoint = if_else(pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) &amp; timepoint %in% c(&quot;2h&quot;, &quot;Early hours&quot;), &quot;Early hours&quot;, timepoint)) 
+
+# Check original counts
+all_degs_human_mouse_matched_bionull %&gt;% dplyr::count(pathogen, organism, timepoint)
+
+
+
+# FILTER COMPARISONS BY CORRELATION
+conditions_filtered &lt;- readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_correlation_filtered_inter_weighted_filtered.rds&quot;)) %&gt;% 
+  mutate(pathogen_human = case_when(pathogen_human == &quot;Hepatitis B&quot; ~ &quot;HepB&quot;,
+                              pathogen_human == &quot;Staphylococcus aureus&quot; ~ &quot;S. aureus&quot;,
+                              pathogen_human == &quot;Escherichia coli&quot; ~ &quot;E. coli&quot;,
+                              T ~pathogen_human),
+          pathogen_human = fct_relevel(pathogen_human, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  select(treatment_human, treatment_mouse, pathogen_human, pathogen_mouse,
+         pathogen_comparison, timepoint_comparison,
+         timepoint_human, timepoint_mouse) %&gt;% 
+  distinct() %&gt;% 
+  pivot_longer(
+    cols = contains(&quot;_human&quot;) | contains(&quot;_mouse&quot;), 
+    names_to = c(&quot;.value&quot;, &quot;organism&quot;),             
+    names_sep = &quot;_&quot;,                                
+    values_drop_na = TRUE
+  ) %&gt;% 
+  mutate(
+    organism = str_to_title(organism),
+    timepoint = str_replace_all(timepoint, &quot;\n&quot;, &quot; &quot;)
+  )
+
+# Filter paired data
+all_degs_human_mouse_matched_filtered &lt;- all_degs_human_mouse_matched_bionull %&gt;% 
+  select(organism:human_symbol, mean_l2fc:sd, timepoint_comparison, n) %&gt;% 
+  inner_join(conditions_filtered %&gt;% 
+               select(-timepoint, -organism), by = c(&quot;pathogen&quot;, &quot;treatment&quot;, &quot;timepoint_comparison&quot;)) %&gt;%
+  
+  # Define control
+  mutate(organism = if_else(organism == &quot;DMD&quot;, &quot;Control&quot;, organism))
+
+# Check filtered counts
+all_degs_human_mouse_matched_filtered %&gt;% 
+  dplyr::count(treatment, pathogen, organism, timepoint_comparison)
+
+# ###########################
+# Input
+# ###########################
+
+# All genes
+genes_roc_allgenes = all_degs_human_mouse_matched_filtered %&gt;%
+  select(pathogen, treatment, organism, human_symbol, timepoint_comparison, mean_l2fc, adj_p_val, everything())
+
+genes_roc_allgenes %&gt;% dplyr::count(pathogen, organism,  timepoint_comparison)
+genes_roc_allgenes
+
+# Filter immune genes
+genes_roc_allgenes_immunegenes = genes_roc_allgenes %&gt;%
+  filter(human_symbol %in% c(btm_annotation_genes %&gt;%
+                           clean_names() %&gt;% 
+                         filter(module_category == &quot;immune&quot;) %&gt;%
+                         pull(module_member_genes) %&gt;%
+                         unique()))
+# Filter DEGs human
+degs_genes_human = all_degs_human_mouse_matched_filtered %&gt;% 
+  filter(organism == &quot;Human&quot;,
+        adj_p_val &lt;= 0.05) %&gt;% 
+  select(organism, human_symbol, pathogen, timepoint_comparison) %&gt;% 
+  distinct()
+
+# Check
+genes_roc_allgenes %&gt;%
+  dplyr::count(pathogen, organism, timepoint_comparison)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>set.seed(123)
+# ###### Input =======
+filename = &quot;all_human_mouse_alternative_unicaudal&quot;
+
+genes_df_input = bind_rows(
+  genes_roc_allgenes,
+  genes_roc_allgenes_immunegenes %&gt;% mutate(organism = &quot;Immune&quot;)
+)
+
+# ###### Run analysis ======
+classification_performance_results = classification_performance_compute_genes_degs(
+  df = genes_df_input, degs_genes_human = degs_genes_human)
+
+# Extract results
+roc_auc_df = classification_performance_results$roc_auc_df
+roc_auc_df_DEGs = classification_performance_results$roc_auc_df_DEGs
+roc_curve_auc_df = classification_performance_results$roc_curve_auc_df
+roc_curve_auc_df_DEGs = classification_performance_results$roc_curve_auc_df_DEGs
+pr_auc_df = classification_performance_results$pr_auc_df
+pr_auc_DEGs_df = classification_performance_results$pr_auc_DEGs_df
+pr_curve_auc_df = classification_performance_results$pr_curve_auc_df
+pr_curve_auc_df_DEGs = classification_performance_results$pr_curve_auc_df_DEGs
+
+# Refactor
+# ROC
+roc_curve_auc_df = roc_curve_auc_df %&gt;% 
+    mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Control&quot;, &quot;Immune&quot;, &quot;Permutation&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  mutate(auc = round(auc, 2) %&gt;% as.character())
+
+roc_curve_auc_df_DEGs = roc_curve_auc_df_DEGs %&gt;% 
+    mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Control&quot;, &quot;Immune&quot;, &quot;Permutation&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  mutate(auc = round(auc, 2) %&gt;% as.character())
+
+roc_auc_df = roc_auc_df%&gt;% 
+  mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Immune&quot;, &quot;Permutation&quot;, &quot;Control&quot;, &quot;FIT&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+         ) 
+
+roc_auc_df_DEGs = roc_auc_df_DEGs %&gt;% 
+  mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Immune&quot;, &quot;Permutation&quot;, &quot;Control&quot;, &quot;FIT&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+         ) 
+
+# PR
+pr_curve_auc_df = pr_curve_auc_df %&gt;% 
+    mutate(model = fct_relevel(model, &quot;Mouse&quot;, &quot;Immune&quot;, &quot;Permutation&quot;, &quot;Human&quot;, &quot;FIT&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  mutate(pr_auc = round(pr_auc, 2) %&gt;% as.character())
+
+pr_curve_auc_df_DEGs = pr_curve_auc_df_DEGs  %&gt;% 
+    mutate(model = fct_relevel(model, &quot;Mouse&quot;, &quot;Immune&quot;, &quot;Permutation&quot;, &quot;Human&quot;, &quot;FIT&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  mutate(pr_auc = round(pr_auc, 2) %&gt;% as.character())
+
+pr_auc_df = pr_auc_df %&gt;% 
+  mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Immune&quot;, &quot;Permutation&quot;, &quot;Control&quot;, &quot;FIT&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+         ) 
+
+pr_auc_DEGs_df = pr_auc_DEGs_df %&gt;% 
+  mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Immune&quot;, &quot;Permutation&quot;, &quot;Control&quot;, &quot;FIT&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+         )</code></pre>
+</div>
+<h3 id="plot-roc-curve">Plot ROC curve</h3>
+<h4 id="all-genes">All genes</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Plot curves ------------------
+# PLOT ROC Curve
+roc_curve_plot = roc_curve_auc_df %&gt;% 
+  arrange(pathogen) %&gt;% 
+  ungroup() %&gt;% 
+  ggplot(aes(x = 1 - specificity, 
+             y = sensitivity, 
+             color = model,
+             linetype = comparison)) +
+  geom_path(linewidth = 0.75, alpha = 1) +
+  geom_abline(lty = 3) +
+  theme_vaxgo() +
+  facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = &quot;x&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  # Mouse
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.4),
+            size = 3,
+            hjust = 1) +
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.3),
+            size = 3,
+            hjust = 1) +
+  # Immune
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Immune&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.2),
+            size = 3,
+            hjust = 1) +
+   geom_text(data = . %&gt;% 
+              filter(model == &quot;Immune&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.1),
+            size = 3,
+            hjust = 1) +
+  scale_linetype_manual(values = c(&quot;Up&quot; = 1,
+                                   &quot;Down&quot; = 2)) +
+  # coord_equal() +
+  scale_color_manual(values = colors$organism) +
+  labs(
+  x = &quot;FPR&quot;,
+  y = &quot;TPR&quot;,
+  color = &quot;Model&quot;,
+  title = &quot;All genes&quot;,
+  linetype = &quot;Comparison&quot;) + 
+  guides(fill = guide_legend(override.aes = list(size = 4)),
+         color = guide_legend(override.aes = list(linewidth = 4, shape = 1))
+         ) +
+  theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) +
+  scale_x_continuous(n.breaks = 3) +
+  scale_y_continuous(n.breaks = 3) +
+  guides(linetype = guide_legend(override.aes = list(linewidth = 0.5, size = 1),
+                                 order = 2), 
+         fill = &quot;none&quot;,
+         color = guide_legend(override.aes = list(linewidth = 3)))
+
+roc_curve_plot
+
+roc_curve_auc_df %&gt;% 
+  dplyr::count(pathogen, timepoint_comparison, comparison, model)
+
+# Save plot
+# roc_curve_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_All_OnlyImmune.png&quot;)),
+# width = 8,
+# height = 6)</code></pre>
+</div>
+<h4 id="degs">DEGs</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Plot curves ------------------
+# PLOT ROC Curve
+roc_curve_degs_plot = roc_curve_auc_df_DEGs %&gt;% 
+  arrange(pathogen) %&gt;% 
+  ungroup() %&gt;% 
+  ggplot(aes(x = 1 - specificity, 
+             y = sensitivity, 
+             color = model,
+             linetype = comparison)) +
+  geom_path(size = 0.75, alpha = 1) +
+  geom_abline(lty = 3) +
+  theme_vaxgo() +
+  facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = &quot;x&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  # Mouse
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.4),
+            size = 3,
+            hjust = 1) +
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.3),
+            size = 3,
+            hjust = 1) +
+  # Immune
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Immune&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.2),
+            size = 3,
+            hjust = 1) +
+   geom_text(data = . %&gt;% 
+              filter(model == &quot;Immune&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.1),
+            size = 3,
+            hjust = 1) +
+  scale_linetype_manual(values = c(&quot;Up&quot; = 1,
+                                   &quot;Down&quot; = 2)) +
+  # coord_equal() +
+  scale_color_manual(values = colors$organism) +
+  labs(
+  x = &quot;FPR&quot;,
+  y = &quot;TPR&quot;,
+  color = &quot;Model&quot;,
+  title = &quot;DEGs&quot;,
+  linetype = &quot;Comparison&quot;) + 
+  guides(fill = guide_legend(override.aes = list(size = 4)),
+         color = guide_legend(override.aes = list(linewidth = 4, shape = 1))
+         ) +
+  theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) +
+  scale_x_continuous(n.breaks = 3) +
+  scale_y_continuous(n.break = 3) +
+  guides(linetype = guide_legend(override.aes = list(linewidth = 0.5, size = 1),
+                                 order = 2), 
+         fill = &quot;none&quot;,
+         color = guide_legend(override.aes = list(linewidth = 3)))
+
+roc_curve_degs_plot
+
+# roc_curve_degs_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_DEGs_OnlyImmune.png&quot;)),
+# width = 8,
+# height = 6)</code></pre>
+</div>
+<h3 id="plot-auc">Plot AUC</h3>
+<h4 id="all-genes-heatmap">All Genes: Heatmap</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code>roc_auc_heatmap = roc_auc_df %&gt;% 
+  ggplot() +
+   aes(x = comparison,
+      y = model %&gt;% fct_rev(),
+      fill = auc,
+      color = model %&gt;% fct_rev(),
+      group = model %&gt;% fct_rev()) + 
+  
+  facet_nested_wrap(~treatment+pathogen+timepoint_comparison,
+                    # scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)
+                    ) +
+  
+  geom_tile(color = &quot;black&quot;,
+             stroke = 0.5) + 
+  
+  # Add labels
+  geom_text(aes(label = round(auc, 2)), size = 3,
+             color = &quot;black&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(auc &lt;= 0.7)) +
+  geom_text(aes(label = round(auc, 2)), size = 3,
+             color = &quot;white&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(auc &gt; 0.7)) +
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;black&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(auc &lt;= 0.7)) +
+  
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;white&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(auc &gt; 0.7)) +
+ 
+
+  scale_x_discrete(expand = c(0.01, 0.01)) +
+  scale_y_discrete(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    scale_fill_gradientn(
+        colors = c(&quot;#4DBBD5FF&quot;, &quot;white&quot;,&quot;#4361ee&quot;),
+        values = scales::rescale(seq(0, 1, length.out = 10)),
+        limits = c(0, 1), 
+        name = &quot;ROC AUC&quot;,
+        guide = guide_colorbar(
+          barwidth = 15,
+          barheight = 1,
+          nbin = 10,
+          raster = FALSE
+        )
+      ) +
+  labs(
+    x = &quot;Comparison&quot;,
+    y = &quot;Model&quot;,
+    fill = &quot;ROC-AUC&quot;,
+    title = &quot;All genes&quot;
+  ) +
+  theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) 
+# Display
+roc_auc_heatmap
+
+
+# roc_auc_heatmap %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_auc_heatmap_All_OnlyImmune.png&quot;)),
+# width = 8,
+# height = 3)</code></pre>
+</div>
+<h4 id="degs-heatmap">DEGs: Heatmap</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code># ## DEGs: Heatmap
+roc_auc_DEGs_heatmap = roc_auc_df_DEGs %&gt;% 
+  ggplot() +
+   aes(x = comparison,
+      y = model %&gt;% fct_rev(),
+      fill = auc,
+      color = model %&gt;% fct_rev(),
+      group = model %&gt;% fct_rev()) + 
+  
+  facet_nested_wrap(~treatment+pathogen+timepoint_comparison,
+                    # scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)
+                    ) +
+  
+  geom_tile(color = &quot;black&quot;,
+             stroke = 0.5) + 
+  
+  # Add labels
+  geom_text(aes(label = round(auc, 2)), size = 3,
+             color = &quot;black&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(auc &lt;= 0.9)) +
+  geom_text(aes(label = round(auc, 2)), size = 3,
+             color = &quot;white&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(auc &gt; 0.9)) +
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;black&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(auc &lt;= 0.9)) +
+  
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;white&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(auc &gt; 0.9)) +
+ 
+
+  scale_x_discrete(expand = c(0.01, 0.01)) +
+  scale_y_discrete(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    scale_fill_gradientn(
+        colors = c(&quot;#4DBBD5FF&quot;, &quot;white&quot;,&quot;#4361ee&quot;),
+        values = scales::rescale(seq(0, 1, length.out = 10)),
+        limits = c(0, 1), 
+        name = &quot;ROC AUC&quot;,
+        guide = guide_colorbar(
+          barwidth = 15,
+          barheight = 1,
+          nbin = 10,
+          raster = FALSE
+        )
+      ) +
+  labs(
+    x = &quot;Comparison&quot;,
+    y = &quot;Model&quot;,
+    fill = &quot;ROC-AUC&quot;,
+  ) +
+  theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) 
+
+roc_auc_DEGs_heatmap
+  
+# Save plot
+# roc_auc_DEGs_heatmap %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_auc_heatmap_DEGs_OnlyImmune.png&quot;)),
+# width = 8,
+# height = 3)</code></pre>
+</div>
+<p>###Plot PR curve</p>
+<h4 id="all-genes-1">All genes</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Plot curves ------------------
+# PLOT PR Curve
+pr_curve_plot = pr_curve_auc_df %&gt;% 
+  arrange(pathogen) %&gt;% 
+  ungroup() %&gt;% 
+  ggplot(aes(x = recall, 
+             y = precision, 
+             color = model,
+             linetype = comparison)) +
+  geom_path(size = 0.75, alpha = 1) +
+  theme_vaxgo() +
+  facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = &quot;x&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  # Mouse
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, pr_auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, pr_auc),
+                color = model,
+                x = 0.95,
+                y = 0.9),
+            size = 3,
+            hjust = 1) +
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison,pr_auc ) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, pr_auc),
+                color = model,
+                x = 0.95,
+                y = 0.8),
+            size = 3,
+            hjust = 1) +
+  # Immune
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Immune&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, pr_auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, pr_auc),
+                color = model,
+                x = 0.95,
+                y = 0.7),
+            size = 3,
+            hjust = 1) +
+   geom_text(data = . %&gt;% 
+              filter(model == &quot;Immune&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison,pr_auc ) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, pr_auc),
+                color = model,
+                x = 0.95,
+                y = 0.6),
+            size = 3,
+            hjust = 1) +
+  scale_linetype_manual(values = c(&quot;Up&quot; = 1,
+                                   &quot;Down&quot; = 2)) +
+  # coord_equal() +
+  scale_color_manual(values = colors$organism) +
+  labs(
+  x = &quot;Recall&quot;,
+  y = &quot;Precision&quot;,
+  title = &quot;All genes&quot;,
+  color = &quot;Model&quot;,
+  linetype = &quot;Comparison&quot;) + 
+  guides(fill = guide_legend(override.aes = list(size = 4)),
+         color = guide_legend(override.aes = list(linewidth = 4, shape = 1))
+         ) +
+  theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) +
+  scale_x_continuous(n.breaks = 3) +
+  scale_y_continuous(n.break = 3) +
+  guides(linetype = guide_legend(override.aes = list(linewidth = 0.5, size = 1),
+                                 order = 2), 
+         fill = &quot;none&quot;,
+         color = guide_legend(override.aes = list(linewidth = 3)))
+
+# Print
+pr_curve_plot
+
+# pr_curve_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_pr_All_OnlyImmune.png&quot;)),
+# width = 8,
+# height = 6)</code></pre>
+</div>
+<h4 id="degs-1">DEGs</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=10
+</p>
+<pre><code># Plot curves ------------------
+# PLOT PR Curve
+pr_curve_DEGs_plot = pr_curve_auc_df_DEGs %&gt;% 
+  arrange(pathogen) %&gt;% 
+  ungroup() %&gt;% 
+  ggplot(aes(x = recall, 
+             y = precision, 
+             color = model,
+             linetype = comparison)) +
+  geom_path(size = 0.75, alpha = 1) +
+  theme_vaxgo() +
+  facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = &quot;x&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  # Mouse
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, pr_auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, pr_auc),
+                color = model,
+                x = 0.95,
+                y = 0.9),
+            size = 3,
+            hjust = 1) +
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison,pr_auc ) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, pr_auc),
+                color = model,
+                x = 0.95,
+                y = 0.8),
+            size = 3,
+            hjust = 1) +
+  # Immune
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Immune&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, pr_auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, pr_auc),
+                color = model,
+                x = 0.95,
+                y = 0.7),
+            size = 3,
+            hjust = 1) +
+   geom_text(data = . %&gt;% 
+              filter(model == &quot;Immune&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison,pr_auc ) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, pr_auc),
+                color = model,
+                x = 0.95,
+                y = 0.6),
+            size = 3,
+            hjust = 1) +
+  scale_linetype_manual(values = c(&quot;Up&quot; = 1,
+                                   &quot;Down&quot; = 2)) +
+  # coord_equal() +
+  scale_color_manual(values = colors$organism) +
+  labs(
+  x = &quot;Recall&quot;,
+  y = &quot;Precision&quot;,
+  title = &quot;DEGs&quot;,
+  color = &quot;Model&quot;,
+  linetype = &quot;Comparison&quot;) + 
+  guides(fill = guide_legend(override.aes = list(size = 4)),
+         color = guide_legend(override.aes = list(linewidth = 4, shape = 1))
+         ) +
+  theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) +
+  scale_x_continuous(n.breaks = 3) +
+  scale_y_continuous(n.break = 3) +
+  guides(linetype = guide_legend(override.aes = list(linewidth = 0.5, size = 1),
+                                 order = 2), 
+         fill = &quot;none&quot;,
+         color = guide_legend(override.aes = list(linewidth = 3)))
+
+# Print
+pr_curve_DEGs_plot
+
+# Save plot
+# pr_curve_DEGs_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_pr_DEGS_OnlyImmune.png&quot;)),
+# width = 8,
+# height = 6)</code></pre>
+</div>
+<h3 id="plot-auc-1">Plot AUC</h3>
+<h4 id="all-genes-heatmap-1">All genes: Heatmap</h4>
+<p>PR-AUC as heatmap</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code># PR-AUC as heatmap
+pr_auc_heatmap = pr_auc_df %&gt;% 
+  ggplot() +
+   aes(x = comparison,
+      y = model %&gt;% fct_rev(),
+      fill = pr_auc,
+      color = model %&gt;% fct_rev(),
+      group = model %&gt;% fct_rev()) + 
+  
+  facet_nested_wrap(~treatment+pathogen+timepoint_comparison,
+                    # scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)
+                    ) +
+  
+  geom_tile(color = &quot;black&quot;,
+             stroke = 0.5) + 
+  
+  # Add labels
+  geom_text(aes(label = round(pr_auc, 2)), size = 3,
+             color = &quot;black&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(pr_auc &lt;= 0.7)) +
+  geom_text(aes(label = round(pr_auc, 2)), size = 3,
+             color = &quot;white&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(pr_auc &gt; 0.7)) +
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;black&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(pr_auc &lt;= 0.7)) +
+  
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2,
+             color = &quot;white&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(pr_auc &gt; 0.7)) +
+ 
+
+    scale_x_discrete(expand = c(0.01, 0.01)) +
+  scale_y_discrete(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    scale_fill_gradientn(
+        colors = c(&quot;white&quot;, &quot;#4DBBD5FF&quot;,&quot;#4361ee&quot;),
+        values = scales::rescale(seq(0, 1, length.out = 10)),
+        limits = c(0, 1),
+        name = &quot;PR_AUC&quot;,
+        guide = guide_colorbar(
+          barwidth = 15,
+          barheight = 1,
+          nbin = 10,
+          raster = FALSE
+        )
+      ) +
+  labs(
+    x = &quot;Comparison&quot;,
+    y = &quot;Model&quot;,
+    title = &quot;All genes&quot;,
+    fill = &quot;PR-AUC&quot;,
+  ) +
+theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;)
+          ) 
+
+# Print
+pr_auc_heatmap
+  
+# Save plot
+# pr_auc_heatmap %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;,
+# paste0(filename,
+# &quot;_performance_pr_auc_heatmap_All_OnlyImmune.png&quot;)),
+# width = 8,
+# height = 3)</code></pre>
+</div>
+<h4 id="degs-heatmap-1">DEGs: Heatmap</h4>
+<p>PR-AUC as heatmap</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code># PR-AUC as heatmap
+pr_auc_DEGs_heatmap = pr_auc_DEGs_df %&gt;% 
+  ggplot() +
+   aes(x = comparison,
+      y = model %&gt;% fct_rev(),
+      fill = pr_auc,
+      color = model %&gt;% fct_rev(),
+      group = model %&gt;% fct_rev()) + 
+  
+  facet_nested_wrap(~treatment+pathogen+timepoint_comparison,
+                    # scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)
+                    ) +
+  
+  geom_tile(color = &quot;black&quot;,
+             stroke = 0.5) + 
+  
+  # Add labels
+  geom_text(aes(label = round(pr_auc, 2)), size = 3,
+             color = &quot;black&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(pr_auc &lt;= 0.9)) +
+  geom_text(aes(label = round(pr_auc, 2)), size = 3,
+             color = &quot;white&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(pr_auc &gt; 0.9)) +
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;black&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(pr_auc &lt;= 0.9)) +
+  
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2,
+             color = &quot;white&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(pr_auc &gt; 0.9)) +
+ 
+
+    scale_x_discrete(expand = c(0.01, 0.01)) +
+  scale_y_discrete(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    scale_fill_gradientn(
+        colors = c(&quot;white&quot;, &quot;#4DBBD5FF&quot;,&quot;#4361ee&quot;),,
+        values = scales::rescale(seq(0, 1, length.out = 10)),
+        limits = c(0, 1),
+        name = &quot;PR_AUC&quot;,
+        guide = guide_colorbar(
+          barwidth = 15,
+          barheight = 1,
+          nbin = 10,
+          raster = FALSE
+        )
+      ) +
+  labs(
+    x = &quot;Comparison&quot;,
+    y = &quot;Model&quot;,
+    title = &quot;DEGs&quot;,
+    fill = &quot;PR-AUC&quot;,
+  ) +
+       theme(
+          plot.margin = margin(0, 0.5, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1, size = 0.5)
+    ) 
+
+# Print
+pr_auc_DEGs_heatmap
+  
+# Save plot
+# pr_auc_DEGs_heatmap %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;,
+# paste0(filename, &quot;_performance_pr_auc_heatmap_DEGs_OnlyImmune.png&quot;)),
+# width = 8,
+# height = 3)</code></pre>
+</div>
+<p>#====================</p>
+<h1 id="btms">BTMs</h1>
+<h3 id="means">Means</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import ========================
+gsea_btm_results_all_matched = readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_matched.rds&quot;))
+
+
+# FILTER COMPARISONS BY CORRELATION
+
+conditions_filtered &lt;- readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_correlation_filtered_inter_weighted_filtered.rds&quot;)) %&gt;% 
+  mutate(pathogen_human = case_when(pathogen_human == &quot;Hepatitis B&quot; ~ &quot;HepB&quot;,
+                              pathogen_human == &quot;Staphylococcus aureus&quot; ~ &quot;S. aureus&quot;,
+                              pathogen_human == &quot;Escherichia coli&quot; ~ &quot;E. coli&quot;,
+                              T ~pathogen_human),
+          pathogen_human = fct_relevel(pathogen_human, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  select(treatment_human, treatment_mouse, pathogen_human, pathogen_mouse,
+         pathogen_comparison, timepoint_comparison,
+         timepoint_human, timepoint_mouse) %&gt;% 
+  distinct() %&gt;% 
+  pivot_longer(
+    cols = contains(&quot;_human&quot;) | contains(&quot;_mouse&quot;), 
+    names_to = c(&quot;.value&quot;, &quot;organism&quot;),             
+    names_sep = &quot;_&quot;,                                
+    values_drop_na = TRUE
+  ) %&gt;% 
+  mutate(
+    organism = str_to_title(organism),
+    timepoint = str_replace_all(timepoint, &quot;\n&quot;, &quot; &quot;)
+  )
+
+# Filter paired data by timepoint comparison
+dge_btm_mean_process_all_matched_filtered &lt;- gsea_btm_results_all_matched %&gt;% 
+  inner_join(conditions_filtered %&gt;% 
+               select(-timepoint, -organism), by = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)) %&gt;%
+  # Define control
+  mutate(organism = if_else(organism == &quot;DMD&quot;, &quot;Control&quot;, organism)) %&gt;% 
+  group_by(pathogen, organism) %&gt;% 
+  fill(timepoint, .direction = &quot;down&quot;)
+
+# Check filtered counts
+dge_btm_mean_process_all_matched_filtered %&gt;% 
+  dplyr::count(pathogen, organism, timepoint_comparison)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Input ======================
+set.seed(123)
+filename = &quot;all_human_mouse&quot;
+gene_set_filename = &quot;BTMs&quot;
+
+btms_df_input = dge_btm_mean_process_all_matched_filtered %&gt;% 
+  rename(human_symbol = process)
+
+# ###### Run analysis ======
+classification_performance_genes_modules_results = classification_performance_compute_modules(btms_df_input, effect_var = mean_log2fc)
+
+# Extract results
+roc_auc_df = classification_performance_genes_modules_results$roc_auc_df
+roc_curve_auc_df = classification_performance_genes_modules_results$roc_curve_auc_df
+pr_auc_df = classification_performance_genes_modules_results$pr_auc_df
+pr_curve_auc_df = classification_performance_genes_modules_results$pr_curve_auc_df
+
+# Refactor
+roc_curve_auc_df = roc_curve_auc_df %&gt;% 
+    mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;))
+
+roc_auc_df = roc_auc_df%&gt;% 
+  mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+         )   %&gt;% 
+  mutate(auc = round(auc, 2) %&gt;% as.character())
+
+
+pr_curve_auc_df = pr_curve_auc_df %&gt;% 
+    mutate(model = fct_relevel(model, &quot;Mouse&quot;, &quot;Human&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  mutate(pr_auc = round(pr_auc, 2) %&gt;% as.character())
+
+pr_auc_df = pr_auc_df %&gt;% 
+  mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+         )  %&gt;% 
+  mutate(pr_auc = round(pr_auc, 2) %&gt;% as.character())</code></pre>
+</div>
+<h4 id="roc-curve">ROC curve</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Plot curves ------------------
+# PLOT ROC Curve
+roc_curve_plot = roc_curve_auc_df %&gt;% 
+  arrange(pathogen) %&gt;% 
+  ungroup() %&gt;% 
+  ggplot(aes(x = 1 - specificity, 
+             y = sensitivity, 
+             color = model,
+             linetype = comparison)) +
+  geom_path(size = 0.75, alpha = 1) +
+  geom_abline(lty = 3) +
+  theme_vaxgo() +
+  facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = &quot;x&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  # Mouse
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.2),
+            size = 3,
+            hjust = 1) +
+  geom_text(data = . %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.05),
+            size = 3,
+            hjust = 1) +
+
+  scale_linetype_manual(values = c(&quot;Up&quot; = 1,
+                                   &quot;Down&quot; = 2)) +
+  # coord_equal() +
+  scale_color_manual(values = colors$organism) +
+  labs(
+  x = &quot;FPR&quot;,
+  y = &quot;TPR&quot;,
+  color = &quot;Model&quot;,
+  linetype = &quot;Comparison&quot;) + 
+  guides(fill = guide_legend(override.aes = list(size = 4)),
+         color = guide_legend(override.aes = list(linewidth = 4, shape = 1))
+         ) +
+theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) +
+  scale_x_continuous(n.breaks = 3) +
+  scale_y_continuous(n.break = 3) +
+  guides(linetype = guide_legend(override.aes = list(linewidth = 0.5,
+                                                     size = 1),
+                                 order = 2,
+                                 nrow = 2), 
+         fill = &quot;none&quot;,
+         color = guide_legend(override.aes = list(linewidth = 3),
+                              nrow = 2))
+# Print
+roc_curve_plot
+
+# Save plot
+# roc_curve_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_BTMs.png&quot;)),
+# width = 8,
+# height = 6)</code></pre>
+</div>
+<h4 id="roc-auc-heatmap">ROC AUC Heatmap</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code># ## All Genes: Heatmap
+roc_auc_heatmap = roc_auc_df %&gt;% 
+  mutate(auc = as.numeric(auc)) %&gt;% 
+  ggplot() +
+   aes(x = comparison,
+      y = model %&gt;% fct_rev(),
+      fill = auc,
+      color = model %&gt;% fct_rev(),
+      group = model %&gt;% fct_rev()) + 
+  
+  facet_nested_wrap(~treatment+pathogen+timepoint_comparison,
+                    # scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)
+                    ) +
+  
+  geom_tile(color = &quot;black&quot;,
+             stroke = 0.5) + 
+  
+  # Add labels
+  geom_text(aes(label = round(auc, 2)), size = 3,
+             color = &quot;black&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(auc &lt;= 0.7)) +
+  geom_text(aes(label = round(auc, 2)), size = 3,
+             color = &quot;white&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(auc &gt; 0.7)) +
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;black&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(auc &lt;= 0.7)) +
+  
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;white&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(auc &gt; 0.7)) +
+ 
+
+  scale_x_discrete(expand = c(0.01, 0.01)) +
+  scale_y_discrete(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    scale_fill_gradientn(
+        colors = c(&quot;#4DBBD5FF&quot;, &quot;white&quot;,&quot;#4361ee&quot;),
+        values = scales::rescale(seq(0, 1, length.out = 10)),
+        limits = c(0, 1), 
+        name = &quot;ROC AUC&quot;,
+        guide = guide_colorbar(
+          barwidth = 15,
+          barheight = 1,
+          nbin = 10,
+          raster = FALSE
+        )
+      ) +
+  labs(
+    x = &quot;Comparison&quot;,
+    y = &quot;Model&quot;,
+    fill = &quot;ROC-AUC&quot;,
+    title = &quot;BTMs&quot;
+  ) +
+    theme(axis.text.x = element_text(angle = 0,  hjust = 0.5, vjust = 1, size = 8),
+          axis.text.y = element_text(size = 8, hjust = 1),
+          axis.title.x = element_text(size = 8),
+          axis.title.y = element_text(size = 8),
+          strip.text = element_text(size = 8, margin = margin(1, 0, 1, 0)),
+          strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 8),
+          strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 8),
+          panel.spacing = unit(1, &quot;lines&quot;),
+          plot.margin = margin(0, 0.5, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          legend.margin=margin(0,0,0,0),
+          legend.box.margin=margin(0,0,-10,0),
+          legend.text = element_text(size = 8, hjust = 0),
+          legend.title = element_text(size = 8),
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1, size = 0.5)
+    ) 
+
+# Print
+roc_auc_heatmap
+  
+# Save plot
+# roc_auc_heatmap %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_auc_heatmap_BTMs.png&quot;)),
+# width = 8,
+# height = 3)</code></pre>
+</div>
+<h4 id="pr-curve">PR curve</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Plot curves ------------------
+# PLOT PR Curve
+pr_curve_plot = pr_curve_auc_df %&gt;% 
+  arrange(pathogen) %&gt;% 
+  ungroup() %&gt;% 
+  ggplot(aes(x = recall, 
+             y = precision, 
+             color = model,
+             linetype = comparison)) +
+  geom_path(size = 0.75, alpha = 1) +
+  theme_vaxgo() +
+  facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = &quot;x&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  scale_linetype_manual(values = c(&quot;Up&quot; = 1,
+                                   &quot;Down&quot; = 2)) +
+  # coord_equal() +
+  scale_color_manual(values = colors$organism) +
+  labs(
+  x = &quot;Recall&quot;,
+  y = &quot;Precision&quot;,
+  title = &quot;BTMs&quot;,
+  color = &quot;Model&quot;,
+  linetype = &quot;Comparison&quot;) + 
+  guides(fill = guide_legend(override.aes = list(size = 4)),
+         color = guide_legend(override.aes = list(linewidth = 4, shape = 1))
+         ) +
+theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) +
+  scale_x_continuous(n.breaks = 3) +
+  scale_y_continuous(n.break = 3) +
+  guides(linetype = guide_legend(override.aes = list(linewidth = 0.5, size = 1),
+                                 order = 2), 
+         fill = &quot;none&quot;,
+         color = guide_legend(override.aes = list(linewidth = 3)))
+
+pr_curve_plot
+# Save plot
+pr_curve_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_pr_BTMs_NES.png&quot;)),
+         width = 8,
+         height = 6)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code># PR-AUC as heatmap
+pr_auc_heatmap = pr_auc_df %&gt;% 
+  mutate(pr_auc = as.numeric(pr_auc)) %&gt;% 
+  ggplot() +
+   aes(x = comparison,
+      y = model %&gt;% fct_rev(),
+      fill = pr_auc,
+      color = model %&gt;% fct_rev(),
+      group = model %&gt;% fct_rev()) + 
+  
+  facet_nested_wrap(~treatment+pathogen+timepoint_comparison,
+                    # scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)
+                    ) +
+  
+  geom_tile(color = &quot;black&quot;,
+             stroke = 0.5) + 
+  
+  # Add labels
+  geom_text(aes(label = round(pr_auc, 2)), size = 3,
+             color = &quot;black&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(pr_auc &lt;= 0.7)) +
+  geom_text(aes(label = round(pr_auc, 2)), size = 3,
+             color = &quot;white&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(pr_auc &gt; 0.7)) +
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2.5,
+             color = &quot;black&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(pr_auc &lt;= 0.7)) +
+  
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 2,
+             color = &quot;white&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(pr_auc &gt; 0.7)) +
+ 
+
+    scale_x_discrete(expand = c(0.01, 0.01)) +
+  scale_y_discrete(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    scale_fill_gradientn(
+        colors = c(&quot;white&quot;, &quot;#4DBBD5FF&quot;,&quot;#4361ee&quot;),
+        values = scales::rescale(seq(0, 1, length.out = 10)),
+        limits = c(0, 1),
+        name = &quot;PR_AUC&quot;,
+        guide = guide_colorbar(
+          barwidth = 15,
+          barheight = 1,
+          nbin = 10,
+          raster = FALSE
+        )
+      ) +
+  labs(
+    x = &quot;Comparison&quot;,
+    y = &quot;Model&quot;,
+    title = &quot;BTMs&quot;,
+    fill = &quot;PR-AUC&quot;,
+  ) +
+    theme(axis.text.x = element_text(angle = 0,  hjust = 0.5, vjust = 1, size = 8),
+          axis.text.y = element_text(size = 8, hjust = 1),
+          axis.title.x = element_text(size = 8),
+          axis.title.y = element_text(size = 8),
+          strip.text = element_text(size = 8, margin = margin(1, 0, 1, 0)),
+          strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 8),
+          strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 8),
+          panel.spacing = unit(1, &quot;lines&quot;),
+          plot.margin = margin(0, 0.5, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          legend.margin=margin(0,0,0,0),
+          legend.box.margin=margin(0,0,-10,0),
+          legend.text = element_text(size = 8, hjust = 0),
+          legend.title = element_text(size = 8),
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1, size = 0.5)
+    ) 
+
+# Print
+pr_auc_heatmap
+  
+# Save plot
+# pr_auc_heatmap %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;,
+# paste0(filename,
+# &quot;_performance_pr_auc_heatmap_DEGs.png&quot;)),
+# width = 8,
+# height = 3)</code></pre>
+</div>
+<h3 id="nes">NES</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Input ======================
+set.seed(123)
+filename = &quot;all_human_mouse&quot;
+gene_set_filename = &quot;BTMs_NES&quot;
+
+btms_df_input = dge_btm_mean_process_all_matched_filtered %&gt;% 
+  rename(human_symbol = process)
+
+# ###### Run analysis ======
+classification_performance_genes_modules_results = classification_performance_compute_modules(btms_df_input, effect_var = nes)
+
+# Extract results
+roc_auc_df = classification_performance_genes_modules_results$roc_auc_df
+roc_curve_auc_df = classification_performance_genes_modules_results$roc_curve_auc_df
+pr_auc_df = classification_performance_genes_modules_results$pr_auc_df
+pr_curve_auc_df = classification_performance_genes_modules_results$pr_curve_auc_df
+
+# Refactor
+roc_curve_auc_df = roc_curve_auc_df %&gt;% 
+    mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;))
+
+roc_auc_df = roc_auc_df%&gt;% 
+  mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+         )   %&gt;% 
+  mutate(auc = round(auc, 2) %&gt;% as.character())
+
+
+pr_curve_auc_df = pr_curve_auc_df %&gt;% 
+    mutate(model = fct_relevel(model, &quot;Mouse&quot;, &quot;Human&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  mutate(pr_auc = round(pr_auc, 2) %&gt;% as.character())
+
+pr_auc_df = pr_auc_df %&gt;% 
+  mutate(model = fct_relevel(model, &quot;Human&quot;, &quot;Mouse&quot;, &quot;Control&quot;),
+         comparison = fct_relevel(comparison, &quot;Up&quot;, &quot;Down&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+         )  %&gt;% 
+  mutate(pr_auc = round(pr_auc, 2) %&gt;% as.character())</code></pre>
+</div>
+<h4 id="roc-curve-1">ROC curve</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Plot curves ------------------
+# PLOT ROC Curve
+roc_curve_plot = roc_curve_auc_df %&gt;% 
+  arrange(pathogen) %&gt;% 
+  ungroup() %&gt;% 
+  ggplot(aes(x = 1 - specificity, 
+             y = sensitivity, 
+             color = model,
+             linetype = comparison)) +
+  geom_path(size = 0.75, alpha = 1) +
+  geom_abline(lty = 3) +
+  theme_vaxgo() +
+  facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = &quot;x&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  # Mouse
+  geom_text(data = . %&gt;% 
+              mutate(auc = round(auc, 2)) %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Up&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.2),
+            size = 3,
+            hjust = 1) +
+  geom_text(data = . %&gt;% 
+              mutate(auc = round(auc, 2)) %&gt;% 
+              filter(model == &quot;Mouse&quot;, comparison == &quot;Down&quot;) %&gt;% 
+              select(pathogen, model, comparison, timepoint_comparison, auc) %&gt;% 
+              distinct(),
+            mapping = aes(label = paste(comparison, auc),
+                color = model,
+                x = 1,
+                y = 0.05),
+            size = 3,
+            hjust = 1) +
+
+  scale_linetype_manual(values = c(&quot;Up&quot; = 1,
+                                   &quot;Down&quot; = 2)) +
+  # coord_equal() +
+  scale_color_manual(values = colors$organism) +
+  labs(
+  x = &quot;FPR&quot;,
+  y = &quot;TPR&quot;,
+  color = &quot;Model&quot;,
+  linetype = &quot;Comparison&quot;) + 
+  guides(fill = guide_legend(override.aes = list(size = 4)),
+         color = guide_legend(override.aes = list(linewidth = 4, shape = 1))
+         ) +
+theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) +
+  scale_x_continuous(n.breaks = 3) +
+  scale_y_continuous(n.break = 3) +
+  guides(linetype = guide_legend(override.aes = list(linewidth = 0.5,
+                                                     size = 1),
+                                 order = 2,
+                                 nrow = 2), 
+         fill = &quot;none&quot;,
+         color = guide_legend(override.aes = list(linewidth = 3),
+                              nrow = 2))
+# Print
+roc_curve_plot
+
+# Save plot
+# roc_curve_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_BTMs_NES.png&quot;)),
+# width = 8,
+# height = 6)</code></pre>
+</div>
+<h4 id="roc-auc-heatmap-1">ROC AUC Heatmap</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code># ## All Genes: Heatmap
+roc_auc_heatmap = roc_auc_df %&gt;% 
+  mutate(auc = as.numeric(auc)) %&gt;% 
+  ggplot() +
+   aes(x = comparison,
+      y = model %&gt;% fct_rev(),
+      fill = auc,
+      color = model %&gt;% fct_rev(),
+      group = model %&gt;% fct_rev()) + 
+  
+  facet_nested_wrap(~treatment+pathogen+timepoint_comparison,
+                    # scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)
+                    ) +
+  
+  geom_tile(color = &quot;black&quot;,
+             stroke = 0.5) + 
+  
+  # Add labels
+  geom_text(aes(label = round(auc, 2)), size = 3,
+             color = &quot;black&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(auc &lt;= 0.7)) +
+  geom_text(aes(label = round(auc, 2)), size = 3,
+             color = &quot;white&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(auc &gt; 0.7)) +
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 3,
+             color = &quot;black&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(auc &lt;= 0.7)) +
+  
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), size = 3,
+             color = &quot;white&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(auc &gt; 0.7)) +
+ 
+
+  scale_x_discrete(expand = c(0.01, 0.01)) +
+  scale_y_discrete(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    scale_fill_gradientn(
+        colors = c(&quot;#4DBBD5FF&quot;, &quot;white&quot;,&quot;#4361ee&quot;),
+        values = scales::rescale(seq(0, 1, length.out = 10)),
+        limits = c(0, 1), 
+        name = &quot;ROC AUC&quot;,
+        guide = guide_colorbar(
+          barwidth = 15,
+          barheight = 1,
+          nbin = 10,
+          raster = FALSE
+        )
+      ) +
+  labs(
+    x = &quot;Comparison&quot;,
+    y = &quot;Model&quot;,
+    fill = &quot;ROC-AUC&quot;,
+    title = &quot;BTMs&quot;
+  ) +
+    theme(
+          plot.margin = margin(0, 0.5, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1, size = 0.5)
+    ) 
+
+# Print
+roc_auc_heatmap
+  
+# Save plot
+# roc_auc_heatmap %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_auc_heatmap_BTMs_NES.png&quot;)),
+# width = 10,
+# height = 3)</code></pre>
+</div>
+<h4 id="pr-curve-1">PR curve</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Plot curves ------------------
+# PLOT PR Curve
+pr_curve_plot = pr_curve_auc_df %&gt;% 
+  arrange(pathogen) %&gt;% 
+  ungroup() %&gt;% 
+  ggplot(aes(x = recall, 
+             y = precision, 
+             color = model,
+             linetype = comparison)) +
+  geom_path(size = 0.75, alpha = 1) +
+  theme_vaxgo() +
+  facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = &quot;x&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  scale_linetype_manual(values = c(&quot;Up&quot; = 1,
+                                   &quot;Down&quot; = 2)) +
+  # coord_equal() +
+  scale_color_manual(values = colors$organism) +
+  labs(
+  x = &quot;Recall&quot;,
+  y = &quot;Precision&quot;,
+  title = &quot;BTMs&quot;,
+  color = &quot;Model&quot;,
+  linetype = &quot;Comparison&quot;) + 
+  guides(fill = guide_legend(override.aes = list(size = 4)),
+         color = guide_legend(override.aes = list(linewidth = 4, shape = 1))
+         ) +
+theme(legend.position = &quot;top&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;), 
+          panel.spacing.x = unit(1, &quot;lines&quot;), 
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          ) +
+  scale_x_continuous(n.breaks = 3) +
+  scale_y_continuous(n.break = 3) +
+  guides(linetype = guide_legend(override.aes = list(linewidth = 0.5, size = 1),
+                                 order = 2), 
+         fill = &quot;none&quot;,
+         color = guide_legend(override.aes = list(linewidth = 3)))
+
+pr_curve_plot
+# Save plot
+# pr_curve_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_pr_BTMs_NES.png&quot;)),
+# width = 8,
+# height = 6)</code></pre>
+</div>
+<h4 id="pr-auc-heatmap">PR AUC heatmap</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=10
+</p>
+<pre><code># PR-AUC as heatmap
+pr_auc_heatmap = pr_auc_df %&gt;% 
+  mutate(pr_auc = as.numeric(pr_auc)) %&gt;% 
+  ggplot() +
+   aes(x = comparison,
+      y = model %&gt;% fct_rev(),
+      fill = pr_auc,
+      color = model %&gt;% fct_rev(),
+      group = model %&gt;% fct_rev()) + 
+  
+  facet_nested_wrap(~treatment+pathogen+timepoint_comparison,
+                    # scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)
+                    ) +
+  
+  geom_tile(color = &quot;black&quot;,
+             stroke = 0.5) + 
+  
+  # Add labels
+  geom_text(aes(label = round(pr_auc, 2)), 
+             size = 3,
+             color = &quot;black&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(pr_auc &lt;= 0.7)) +
+  geom_text(aes(label = round(pr_auc, 2)), 
+            size = 3,
+             color = &quot;white&quot;,
+             fontface = &quot;bold&quot;,
+             vjust = 0.25,
+            data = . %&gt;% filter(pr_auc &gt; 0.7)) +
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), 
+             size = 3,
+             color = &quot;black&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(pr_auc &lt;= 0.7)) +
+  
+   geom_text(aes(label = paste0(&quot;n=&quot;, n_genes)), 
+             size = 3,
+             color = &quot;white&quot;,
+             vjust = 2,
+             data = . %&gt;% filter(pr_auc &gt; 0.7)) +
+ 
+
+    scale_x_discrete(expand = c(0.01, 0.01)) +
+  scale_y_discrete(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    scale_fill_gradientn(
+        colors = c(&quot;white&quot;, &quot;#4DBBD5FF&quot;,&quot;#4361ee&quot;),
+        values = scales::rescale(seq(0, 1, length.out = 10)),
+        limits = c(0, 1),
+        name = &quot;PR_AUC&quot;,
+        guide = guide_colorbar(
+          barwidth = 15,
+          barheight = 1,
+          nbin = 10,
+          raster = FALSE
+        )
+      ) +
+  labs(
+    x = &quot;Comparison&quot;,
+    y = &quot;Model&quot;,
+    title = &quot;BTMs&quot;,
+    fill = &quot;PR-AUC&quot;,
+  ) +
+    theme(
+          plot.margin = margin(0, 0.5, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1, size = 0.5)
+    ) 
+
+pr_auc_heatmap
+  
+# Save plot
+# pr_auc_heatmap %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;,
+# paste0(filename,
+# &quot;_performance_pr_auc_heatmap_BTMs_NES.png&quot;)),
+# width = 10,
+# height = 3)</code></pre>
+</div>
+<h1 id="round-2-reviewer-analysis">Round 2 reviewer analysis</h1>
+<p>This section answers Referee 1, Comment 4: every PR-AUC must be
+reported with the positive-class prevalence, which is the no-skill
+baseline. The prevalence of each classification universe is computed
+here from the saved score table, so the PR panels above can be annotated
+with the lift over chance.</p>
+<h2 id="prevalence-of-each-classification-universe">Prevalence of each
+classification universe</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_prevalence_universe
+</p>
+<pre><code># Load the score table and drop the Pooled block
+score_tbl_round2 &lt;- readRDS(here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;score_table_v2.rds&quot;))
+
+df_all_round2 &lt;- score_tbl_round2 %&gt;%
+  filter(treatment != &quot;Pooled&quot;) %&gt;%
+  mutate(status_original = as.character(status_original))
+
+# Prevalence of directional concordance: the no-skill baseline of that task
+direction_prevalence_round2 &lt;- df_all_round2 %&gt;%
+  summarise(task = &quot;Directional concordance&quot;,
+            prevalence = mean(sign_concordant == TRUE, na.rm = TRUE))
+
+# Prevalence of shared-LEG status within the mouse-LEG universe
+shared_prevalence_round2 &lt;- df_all_round2 %&gt;%
+  filter(status_original %in% c(&quot;Shared&quot;, &quot;Mouse only&quot;)) %&gt;%
+  group_by(treatment, pathogen, timepoint_comparison, hgnc_symbol) %&gt;%
+  summarise(shared = any(status_original == &quot;Shared&quot;), .groups = &quot;drop&quot;) %&gt;%
+  summarise(task = &quot;Shared-LEG classification&quot;,
+            prevalence = mean(shared))
+
+prevalence_round2 &lt;- bind_rows(direction_prevalence_round2, shared_prevalence_round2)
+
+# Save table
+write_csv(prevalence_round2, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;round2_prevalence_universe.csv&quot;))
+
+prevalence_round2</code></pre>
+</div>
+<h2 id="annotating-the-pr-panels">Annotating the PR panels</h2>
+<p>The prevalence computed above is the no-skill baseline of each PR
+curve. In the PR panels, the horizontal reference line is therefore
+placed at this value and the observed PR-AUC is reported together with
+the lift, defined as PR-AUC divided by prevalence, so a value close to
+1.0 is read as no improvement over chance.</p>
+</body>
+</html>

@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Comparing Human vs Mouse — Functional analysis</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Comparing Human vs Mouse — Functional analysis</h1>
+</header>
+<h1 id="setup">Setup</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r message=FALSE, warning=FALSE
+</p>
+<pre><code># Load core packages for the analysis session
+library(here)
+# Source project-wide functions, themes, and colour palettes
+source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+</div>
+<h1 id="functional-enrichment">Functional enrichment</h1>
+<p>Unified pipeline for all 6 conditions (Fluad, Engerix B, S. aureus,
+E. coli,Burn, Trauma). All conditions are loaded from the pre-merged DGE
+file, then each analysis (BTM means, BTM GSEA, Hallmarks means,
+Hallmarks GSEA) runs once on the combined data and produces a single
+output file.</p>
+<h2 id="import-all-conditions">Import all conditions</h2>
+<p>Load the pre-merged DGE file that already contains all 6 conditions
+with consistent column names and pathogen labels.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import annotation tables for BTMs and Hallmark gene sets
+btm_annotation_genes &lt;- read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
+
+# Load DGE results
+all_degs &lt;- readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_dge_limma_degs.rds&quot;))
+
+# Extract unique condition labels
+annotation_conditions &lt;- all_degs %&gt;%
+  select(condition, timepoint, model = organism) %&gt;%
+  distinct()
+
+# Filter timepoints combinations
+conditions_filtered &lt;- readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_correlation_filtered_inter_weighted_filtered.rds&quot;)) %&gt;% 
+  mutate(pathogen_human = case_when(pathogen_human == &quot;Hepatitis B&quot; ~ &quot;HepB&quot;,
+                              pathogen_human == &quot;Staphylococcus aureus&quot; ~ &quot;S. aureus&quot;,
+                              pathogen_human == &quot;Escherichia coli&quot; ~ &quot;E. coli&quot;,
+                              T ~pathogen_human),
+          pathogen_human = fct_relevel(pathogen_human, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  select(treatment_human, treatment_mouse, pathogen_human, pathogen_mouse,
+         pathogen_comparison, timepoint_comparison,
+         timepoint_human, timepoint_mouse) %&gt;% 
+  distinct() %&gt;% 
+  # Define control
+  select(pathogen = pathogen_human, timepoint_comparison) %&gt;% 
+  distinct()
+
+# â”€â”€ Load BTM (Blood Transcriptional Modules) results
+
+dge_btm_mean_process &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_mean_process.rds&quot;)) 
+
+# Load gene-level BTM membership
+dge_btm_process_genes &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes.rds&quot;))
+
+dge_btm_process_genes_wide = readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes_wide.rds&quot;)) %&gt;% 
+  inner_join(conditions_filtered,
+             by = join_by(pathogen, timepoint_comparison))
+
+# Load pre-computed GSEA results
+gsea_results &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results.rds&quot;))
+
+# Load BTM GSEA + matched results
+dge_btm_gsea_mean_wide &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_gsea_mean_wide.rds&quot;)) %&gt;% 
+  inner_join(conditions_filtered,
+             by = join_by(pathogen, timepoint_comparison))
+
+# Matched GSEA results where human and mouse timepoints have been aligned for direct comparison
+gsea_btm_results_all_matched &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_matched.rds&quot;)) %&gt;% 
+  inner_join(conditions_filtered,
+             by = join_by(pathogen, timepoint_comparison))</code></pre>
+</div>
+<h1 id="section">=========================</h1>
+<h1 id="functional-analysis">Functional analysis</h1>
+<h2 id="condition-wise-analysis">Condition-wise analysis</h2>
+<h3 id="btms">BTMs</h3>
+<p>BTMs correlation, intra- and inter-species Compare means and NES</p>
+<h4 id="module-level-btms">Module-level, BTMs</h4>
+<p>Prepare the wide-format table of BTM mean log2FC and NES values for
+human vs mouse comparison, then compute Pearson correlations between
+organisms under three significance filters: all modules, modules
+significant in mouse only, and modules significant in both. Assemble a
+combined data frame with facet-ready labels for downstream plotting.</p>
+<h5 id="mean-log2-fc">Mean Log2-FC</h5>
+<h6 id="correlation">Correlation</h6>
+<p class="heading" id="condition-vs.-condition">Condition
+vs. Condition</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=5, fig.width=7
+</p>
+<pre><code># Correlation between modules ==================
+
+# Conditions ==============
+# Compute correlation between human and mouse mean log2FC across all modules (no filtering)
+cor_labels =      
+  dge_btm_gsea_mean_wide %&gt;%
+  calculate_weighted_correlation_pearson(
+    x_col = mean_log2fc_Human,
+    y_col = mean_log2fc_Mouse,
+    weight_col = weight_joint_gsea_fdr,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# Compute correlation restricted to modules significant in mouse (p_adjust &lt;= 0.25)
+cor_labels_Mouse &lt;- dge_btm_gsea_mean_wide %&gt;%
+  filter(p_adjust_mean_Mouse &lt;= 0.25) %&gt;%
+  calculate_weighted_correlation_pearson(
+    x_col = mean_log2fc_Human,
+    y_col = mean_log2fc_Mouse,
+    weight_col = weight_joint_gsea_fdr,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  ) 
+
+
+# Compute correlation restricted to modules significant in both human and mouse
+cor_labels_Mouse_Human &lt;- dge_btm_gsea_mean_wide %&gt;%
+  filter(p_adjust_mean_Mouse &lt;= 0.25, p_adjust_mean_Human &lt;= 0.25) %&gt;%
+  calculate_weighted_correlation_pearson(
+    x_col = mean_log2fc_Human,
+    y_col = mean_log2fc_Mouse,
+    weight_col = weight_joint_gsea_fdr,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# Bind to one df
+cor_labels_mean_long = bind_rows(cor_labels %&gt;% mutate(filter = &quot;All&quot;), 
+                                cor_labels_Mouse %&gt;% mutate(filter = &quot;Mouse&quot;), 
+                                cor_labels_Mouse_Human %&gt;% mutate(filter = &quot;Mouse and Human&quot;)) %&gt;% 
+  # Refactor
+  mutate(pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               TRUE ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;))
+
+
+# Conditions vs. Control =======
+# Compute correlation between human and mouse mean log2FC across all modules (no filtering)
+cor_labels_control =      
+  dge_btm_gsea_mean_wide %&gt;%
+  calculate_weighted_correlation_pearson(
+    x_col = mean_log2fc_Human,
+    y_col = mean_log2fc_Control,
+    weight_col = weight_joint_gsea_fdr_ctrl,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# Compute correlation restricted to modules significant in mouse (p_adjust &lt;= 0.25)
+cor_labels_Mouse_control &lt;- dge_btm_gsea_mean_wide %&gt;%
+  filter(p_adjust_mean_Control &lt;= 0.25) %&gt;%
+  calculate_weighted_correlation_pearson(
+    x_col = mean_log2fc_Human,
+    y_col = mean_log2fc_Control,
+    weight_col = weight_joint_gsea_fdr_ctrl,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  ) 
+
+
+# Compute correlation restricted to modules significant in both human and mouse
+cor_labels_Mouse_Human_control &lt;- dge_btm_gsea_mean_wide %&gt;%
+  filter(p_adjust_mean_Control &lt;= 0.25, p_adjust_mean_Human &lt;= 0.25) %&gt;%
+  calculate_weighted_correlation_pearson(
+    x_col = mean_log2fc_Human,
+    y_col = mean_log2fc_Control,
+    weight_col = weight_joint_gsea_fdr_ctrl,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# Bind to one df
+cor_labels_mean_long_control = bind_rows(cor_labels_control %&gt;% mutate(filter = &quot;All&quot;), 
+                                cor_labels_Mouse_control %&gt;% mutate(filter = &quot;Mouse&quot;), 
+                                cor_labels_Mouse_Human_control %&gt;% mutate(filter = &quot;Mouse and Human&quot;)) %&gt;% 
+  # Refactor
+  mutate(pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               TRUE ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;))
+
+
+
+# Join GSEA table with all three correlation summaries
+dge_btm_mean_group_correlation_df &lt;- dge_btm_gsea_mean_wide %&gt;%
+  ungroup() %&gt;%
+  
+  # Reorder module groups and wrap long process names for display
+  mutate(group = fct_relevel(group, c(immune_order)),
+         process = str_wrap(process, width = 15)) %&gt;%
+  drop_na(mean_log2fc_Mouse) %&gt;%
+  # Attach the three sets of correlation labels by (pathogen, timepoint_comparison
+  inner_join(cor_labels, by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  inner_join(cor_labels_Mouse %&gt;% 
+                dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_filter_Mouse&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  inner_join(cor_labels_Mouse_Human %&gt;% 
+                dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_filter_Mouse_Human&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  
+  # Add controls
+  inner_join(cor_labels_control %&gt;% 
+               dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_Control&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  inner_join(cor_labels_Mouse_control %&gt;% 
+                dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_filter_Control&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  inner_join(cor_labels_Mouse_Human_control %&gt;% 
+                dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_filter_Control_Human&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  
+  
+  # Combine the three correlation labels into a single facet annotation
+  mutate(cor_labels_all_filtered = paste0(&quot;All: &quot;, cor_label, &quot;,\nM: &quot;, cor_label_filter_Mouse, &quot;,\nM&amp;H: &quot;, cor_label_filter_Mouse_Human),
+         cor_labels_all_filtered_control = paste0(&quot;All: &quot;, cor_label_Control, &quot;,\nC: &quot;, cor_label_filter_Control, &quot;,\nC&amp;H: &quot;, cor_label_filter_Control_Human),
+         facet_name = paste0(timepoint_comparison, &quot;\n&quot;, cor_labels_all_filtered),
+         facet_name_control = paste0(timepoint_comparison, &quot;\n&quot;, cor_labels_all_filtered_control),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;Hep B&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               TRUE ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;))
+
+# Check
+dge_btm_mean_group_correlation_df %&gt;%
+  dplyr::count(pathogen, timepoint_comparison)
+
+dge_btm_mean_group_correlation_df %&gt;% 
+  glimpse()</code></pre>
+</div>
+<h6 id="heatmap-of-summary-results">Heatmap of summary results</h6>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=14
+</p>
+<pre><code>
+# Merge to one DF
+cor_labels_mean_long_condition_control = bind_rows(cor_labels_mean_long,
+                                                  cor_labels_mean_long_control %&gt;% 
+                                                    mutate(timepoint_comparison = &quot;Control&quot;))
+
+
+# Data preparation
+correlation_long_all_btm_mouse_human_timepoints_summary_heatmap_mean = 
+  cor_labels_mean_long_condition_control %&gt;%
+  mutate(filter = str_replace(filter, &quot;Mouse and Human&quot;, &quot;Mouse\nand\nHuman&quot;),
+         timepoint_comparison = fct_relevel(timepoint_comparison, &quot;Control&quot;)) %&gt;% 
+  # Aesthetics
+  ggplot() +
+  aes(x = timepoint_comparison,
+      y = filter %&gt;% fct_rev(),
+      fill = cor_value) +
+  # Facets
+  facet_nested_wrap(~treatment+pathogen,
+                    scales = &quot;free_x&quot;,
+                    nrow = 1) +
+  # Geoms
+  geom_point(aes(size = n_obs),
+             pch = 21) +
+  geom_text(aes(label = paste0(&quot;r=&quot;,round(cor_value,2), &quot;, RÂ²=&quot;, round(r_squared,2))),
+            color = &quot;black&quot;,
+            vjust = -2.5, fontface = &quot;plain&quot;,
+            size = 3) +
+  geom_text(aes(label = paste0(&quot;n=&quot;, n_obs)),
+            color = &quot;black&quot;,
+            vjust = 0.5, fontface = &quot;plain&quot;,
+            hjust = -0.5,
+            size = 3)+
+  # Scales
+  scale_size_continuous(range = c(2, 10)) +
+    scale_fill_gradientn(
+    colors = c(&quot;#4DBBD5FF&quot;, &quot;white&quot;, &quot;#4361ee&quot;),
+    values = scales::rescale(c(-1, 0, 1)),
+    limits = c(-1, 1),
+    name = &quot;Correlation&quot;,
+    guide = ggplot2::guide_colorbar(
+      barwidth = 10,
+      barheight = 1,
+      nbin = 10,
+      raster = FALSE
+    )
+  ) +
+  # Labels
+  labs(
+    x = &quot;Time&quot;,
+    y = &quot;Filter&quot;,
+    color = &quot;Correlation&quot;,
+    size = &quot;N genes&quot;) +
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0, size = 10),
+        axis.text.y = element_text(size = 10),
+        axis.title.y = element_blank(),
+        strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+        panel.spacing = unit(1, &quot;lines&quot;),
+        plot.margin = margin(0, 0.1, 0, 0.1, unit = &quot;cm&quot;),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.margin = margin(0, 0, 0, 0),
+        legend.box.margin = margin(0, 0, -10, 0),
+        legend.text = element_text(size = 10, hjust = 0.5),
+        legend.title = element_text(size = 10),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)) 
+
+# Render plot
+correlation_long_all_btm_mouse_human_timepoints_summary_heatmap_mean 
+   
+ 
+
+# Save plot
+correlation_long_all_btm_mouse_human_timepoints_summary_heatmap_mean %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;,  &quot;all_human_mouse_mean_btm_correlation_all_timepoints_summary_heatmap_filtered.png&quot;),
+         width = 14,
+         height = 4)</code></pre>
+</div>
+<p class="heading" id="scatter-plot">Scatter plot</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width=14, message=FALSE, warning=FALSE
+</p>
+<pre><code># Data preparation
+dge_btm_mean_group_correlation_df_plot &lt;-
+  bind_rows(
+    # All modules (no filtering)
+    dge_btm_mean_group_correlation_df %&gt;%
+      mutate(filter = &quot;All&quot;),
+    # Modules significant in mouse only (padj &lt;= 0.25 in mouse, &gt; 0.25 in human)
+    dge_btm_mean_group_correlation_df %&gt;%
+      filter(p_adjust_mean_Mouse &lt;= 0.25, p_adjust_mean_Human &gt; 0.25) %&gt;%
+      mutate(filter = &quot;Mouse&quot;),
+    # Modules significant in both organisms
+    dge_btm_mean_group_correlation_df %&gt;%
+      filter(p_adjust_mean_Mouse &lt;= 0.25 &amp; p_adjust_mean_Human &lt;= 0.25) %&gt;%
+      mutate(filter = &quot;Mouse and Human&quot;),
+  )
+
+# Scatterplot
+dge_btm_mean_group_correlation_plot &lt;- dge_btm_mean_group_correlation_df_plot %&gt;%
+  ggplot() +
+  aes(x = mean_log2fc_Mouse,
+      y = mean_log2fc_Human) +
+  facet_nested_wrap(vars(pathogen, facet_name),
+                    scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+
+  # Guide lines
+  geom_abline(alpha = 0.2, linetype = 2) +
+  geom_abline(alpha = 0.2, linetype = 2, slope = -1) +
+  geom_hline(yintercept = 0, alpha = 0.2, linetype = 2) +
+  geom_vline(xintercept = 0, alpha = 0.2, linetype = 2) +
+
+  # Geom layer: all modules shown with blur for background density
+  with_blur(
+    geom_point(aes(fill = group, color = group, shape = filter),
+               data = . %&gt;% filter(filter == &quot;All&quot;),
+               size = 2, alpha = 0.2, stroke = 0.1, sigma = 2)
+  ) +
+
+  # Geom layer: mouse-only significant modules drawn with full opacity
+  geom_point(aes(fill = group, shape = filter, color = group),
+             data = . %&gt;% filter(filter == &quot;Mouse&quot;),
+             size = 2, stroke = 0.1, alpha = 1) +
+
+  # Geom layer: both-significant modules drawn with black outline for emphasis
+  geom_point(aes(fill = group, shape = filter),
+             color = &quot;black&quot;,
+             data = . %&gt;% filter(filter == &quot;Mouse and Human&quot;),
+             size = 2, stroke = 0.1, alpha = 1) +
+
+  # Scales
+  scale_shape_manual(values = c(21, 22, 24)) +
+  scale_fill_manual(values = colors$immune_colors) +
+  scale_color_manual(values = colors$immune_colors) +
+  guides(color = FALSE,
+         fill = guide_legend(byrow = TRUE, nrow = 3,
+                             keywidth = unit(0.3, &quot;cm&quot;),
+                             keyheight = unit(0.3, &quot;cm&quot;),
+                             override.aes = list(size = 3, shape = 21, color = &quot;black&quot;),
+                             default.unit = &quot;cm&quot;),
+         shape = guide_legend(byrow = TRUE, nrow = 3,
+                              keywidth = unit(0.3, &quot;cm&quot;),
+                              keyheight = unit(0.3, &quot;cm&quot;),
+                              override.aes = list(size = 3),
+                              default.unit = &quot;cm&quot;)) +
+
+  # Labels
+  labs(fill = &quot;Group&quot;,
+       shape = &quot;Significance&quot;,
+       y = &quot;Human (Mean Log2FC)&quot;,
+       x = &quot;Mouse (Mean Log2FC)&quot;) +
+
+  # Theme customization
+    theme_vaxgo() +
+  theme(
+        strip.text.x = element_text(hjust = 0),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.text = element_text(hjust = 0),
+        panel.spacing = unit(0, &quot;lines&quot;))
+
+# Render plot
+dge_btm_mean_group_correlation_plot
+
+# Save plot
+dge_btm_mean_group_correlation_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_mean_group_correlation_plot_filtered.png&quot;),
+         width = 14, height = 4)</code></pre>
+</div>
+<p>Conditions vs. Control</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width=14, message=FALSE, warning=FALSE
+</p>
+<pre><code># Data preparation
+dge_btm_mean_group_correlation_df_control_plot &lt;-
+  bind_rows(
+    # All modules (no filtering)
+    dge_btm_mean_group_correlation_df %&gt;%
+      mutate(filter = &quot;All&quot;),
+    # Modules significant in mouse only (padj &lt;= 0.25 in mouse, &gt; 0.25 in human)
+    dge_btm_mean_group_correlation_df %&gt;%
+      filter(p_adjust_mean_Control &lt;= 0.25, p_adjust_mean_Human &gt; 0.25) %&gt;%
+      mutate(filter = &quot;Control&quot;),
+    # Modules significant in both organisms
+    dge_btm_mean_group_correlation_df %&gt;%
+      filter(p_adjust_mean_Control &lt;= 0.25 &amp; p_adjust_mean_Human &lt;= 0.25) %&gt;%
+      mutate(filter = &quot;Control and Human&quot;),
+  )
+
+# Scatterplot
+dge_btm_mean_group_correlation_plot_control &lt;- dge_btm_mean_group_correlation_df_control_plot %&gt;%
+  ggplot() +
+  aes(x = mean_log2fc_Mouse,
+      y = mean_log2fc_Control) +
+  facet_nested_wrap(vars(pathogen, facet_name_control),
+                    scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+
+  # Guide lines
+  geom_abline(alpha = 0.2, linetype = 2) +
+  geom_abline(alpha = 0.2, linetype = 2, slope = -1) +
+  geom_hline(yintercept = 0, alpha = 0.2, linetype = 2) +
+  geom_vline(xintercept = 0, alpha = 0.2, linetype = 2) +
+
+  # Geom layer: all modules shown with blur for background density
+  with_blur(
+    geom_point(aes(fill = group, color = group, shape = filter),
+               data = . %&gt;% filter(filter == &quot;All&quot;),
+               size = 2, alpha = 0.2, stroke = 0.1, sigma = 2)
+  ) +
+
+  # Geom layer: mouse-only significant modules drawn with full opacity
+  geom_point(aes(fill = group, shape = filter, color = group),
+             data = . %&gt;% filter(filter == &quot;Control&quot;),
+             size = 2, stroke = 0.1, alpha = 1) +
+
+  # Geom layer: both-significant modules drawn with black outline for emphasis
+  geom_point(aes(fill = group, shape = filter),
+             color = &quot;black&quot;,
+             data = . %&gt;% filter(filter == &quot;Control and Human&quot;),
+             size = 2, stroke = 0.1, alpha = 1) +
+
+  # Scales
+  scale_shape_manual(values = c(21, 22, 24)) +
+  scale_fill_manual(values = colors$immune_colors) +
+  scale_color_manual(values = colors$immune_colors) +
+  guides(color = FALSE,
+         fill = guide_legend(byrow = TRUE, nrow = 3,
+                             keywidth = unit(0.3, &quot;cm&quot;),
+                             keyheight = unit(0.3, &quot;cm&quot;),
+                             override.aes = list(size = 3, shape = 21, color = &quot;black&quot;),
+                             default.unit = &quot;cm&quot;),
+         shape = guide_legend(byrow = TRUE, nrow = 3,
+                              keywidth = unit(0.3, &quot;cm&quot;),
+                              keyheight = unit(0.3, &quot;cm&quot;),
+                              override.aes = list(size = 3),
+                              default.unit = &quot;cm&quot;)) +
+
+  # Labels
+  labs(fill = &quot;Group&quot;,
+       shape = &quot;Significance&quot;,
+       y = &quot;Human (Mean Log2FC)&quot;,
+       x = &quot;Control (Mean Log2FC)&quot;) +
+
+  # Theme customization
+    theme_vaxgo() +
+  theme(
+        strip.text.x = element_text(hjust = 0),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.text = element_text(hjust = 0),
+        panel.spacing = unit(0, &quot;lines&quot;))
+
+# Render plot
+dge_btm_mean_group_correlation_plot_control
+
+# Save plot
+dge_btm_mean_group_correlation_plot_control %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_mean_group_correlation_plot_filtered_Control.png&quot;),
+         width = 14, height = 4)</code></pre>
+</div>
+<h5 id="plot-nes">Plot NES</h5>
+<p>Compute Pearson correlations between Human and Mouse NES values
+across BTMs, stratified by pathogen and timepoint, for all genes and for
+significance-filtered subsets.</p>
+<p>Condition vs. Condition</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=5, fig.width=7
+</p>
+<pre><code># Correlation for all modules
+cor_labels_nes &lt;- dge_btm_gsea_mean_wide %&gt;%
+  group_by(pathogen, timepoint_comparison) %&gt;% 
+  calculate_correlation_pearson(
+    x_col = nes_Mouse,
+    y_col = nes_Human,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+
+# Correlation for Mouse-significant modules
+cor_labels_nes_Mouse &lt;- dge_btm_gsea_mean_wide %&gt;%
+  filter(p_adjust_Mouse &lt;= 0.25) %&gt;% 
+  calculate_correlation_pearson(
+    x_col = nes_Mouse,
+    y_col = nes_Human,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# Correlation for both Mouse and Human significant modules
+cor_labels_nes_Mouse_Human &lt;- dge_btm_gsea_mean_wide %&gt;%
+  filter(p_adjust_Mouse &lt;= 0.25, p_adjust_Human &lt;= 0.25) %&gt;% 
+  calculate_correlation_pearson(
+    x_col = nes_Mouse,
+    y_col = nes_Human,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# ###### Control
+# Correlation for all modules
+cor_labels_nes_control &lt;- dge_btm_gsea_mean_wide %&gt;%
+  calculate_correlation_pearson(
+    x_col = nes_Control,
+    y_col = nes_Human,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# Correlation for Mouse-significant modules
+cor_labels_nes_control_Control &lt;- dge_btm_gsea_mean_wide %&gt;%
+  filter(p_adjust_Control &lt;= 0.25) %&gt;% 
+  calculate_correlation_pearson(
+    x_col = nes_Control,
+    y_col = nes_Human,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# Correlation for both Mouse and Human significant modules
+cor_labels_nes_control_Control_Human &lt;- dge_btm_gsea_mean_wide %&gt;%
+  filter(p_adjust_Control &lt;= 0.25, p_adjust_Human &lt;= 0.25) %&gt;% 
+  calculate_correlation_pearson(
+    x_col = nes_Control,
+    y_col = nes_Human,
+    group_cols = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+  )
+
+# Bind to one df
+cor_labels_nes_long = bind_rows(
+                                # Mouse
+                                cor_labels_nes %&gt;% mutate(filter = &quot;All&quot;), 
+                                cor_labels_nes_Mouse %&gt;% mutate(filter = &quot;Mouse&quot;), 
+                                cor_labels_nes_Mouse_Human %&gt;% mutate(filter = &quot;Mouse and Human&quot;)
+                                ) %&gt;% 
+  # Refactor
+  mutate(pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               TRUE ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;))
+
+# Bind to one df
+cor_labels_nes_long_control = bind_rows(cor_labels_nes_control %&gt;% mutate(filter = &quot;All&quot;), 
+                                cor_labels_nes_control_Control %&gt;% mutate(filter = &quot;Mouse&quot;), 
+                                cor_labels_nes_control_Control_Human %&gt;% mutate(filter = &quot;Mouse and Human&quot;)) %&gt;% 
+                                                    mutate(timepoint_comparison = &quot;Control&quot;) %&gt;% 
+  # Refactor
+  mutate(pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               TRUE ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;))
+
+
+
+
+
+# Build master correlation data frame with scores and annotations
+dge_btm_nes_group_correlation_df = dge_btm_gsea_mean_wide %&gt;%
+  ungroup() %&gt;%
+  # Reorder module groups and wrap long process names for display
+  mutate(group = fct_relevel(group, c(immune_order)),
+         process = str_wrap(process, width = 15)) %&gt;%
+  drop_na(mean_log2fc_Mouse) %&gt;%
+  
+  # Attach the three sets of correlation labels by (pathogen, timepoint_comparison
+  inner_join(cor_labels_nes, by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  inner_join(cor_labels_nes_Mouse %&gt;% 
+              dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_filter_Mouse&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  inner_join(cor_labels_nes_Mouse_Human %&gt;% 
+              dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_filter_Mouse_Human&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  
+  # Add controls
+  inner_join(cor_labels_nes_control %&gt;% 
+               dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_Control&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  inner_join(cor_labels_nes_control_Control %&gt;% 
+                dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_filter_Control&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  inner_join(cor_labels_nes_control_Control_Human %&gt;% 
+                dplyr::rename_with(
+                .fn = ~ stringr::str_c(.x, &quot;_filter_Control_Human&quot;),
+                .cols = cor_value:cor_label
+              ), by = join_by(pathogen, timepoint_comparison)) %&gt;%
+  
+  
+  # Combine the three correlation labels into a single facet annotation
+  mutate(cor_labels_all_filtered = paste0(&quot;All: &quot;, cor_label, &quot;,\nM: &quot;, cor_label_filter_Mouse, &quot;,\nM&amp;H: &quot;, cor_label_filter_Mouse_Human),
+         facet_name = paste0(timepoint_comparison, &quot;\n&quot;, cor_labels_all_filtered),
+         # Add control
+         cor_labels_all_filtered_control = paste0(&quot;All: &quot;, cor_label_Control, &quot;,\nC: &quot;, cor_label_filter_Control, &quot;,\nC&amp;H: &quot;, cor_label_filter_Control_Human),
+         facet_name_control = paste0(timepoint_comparison, &quot;\n&quot;, cor_labels_all_filtered_control),
+         # Rearrange factors
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               TRUE ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;))
+
+dge_btm_nes_group_correlation_df %&gt;% dplyr::count(pathogen, timepoint_comparison)</code></pre>
+</div>
+<h6 id="heatmap-of-summary-results-1">Heatmap of summary results</h6>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=12
+</p>
+<pre><code>
+# Merge to one DF
+cor_labels_nes_long_condition_control = bind_rows(cor_labels_nes_long,
+                                                  cor_labels_nes_long_control) %&gt;% 
+  filter(treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;))
+
+
+# Data preparation
+correlation_long_all_btm_mouse_human_timepoints_summary_heatmap = cor_labels_nes_long_condition_control %&gt;%
+  mutate(filter = str_replace(filter, &quot;Mouse and Human&quot;, &quot;Mouse\nand\nHuman&quot;),
+         timepoint_comparison = fct_relevel(timepoint_comparison, &quot;Control&quot;)) %&gt;% 
+  # Aesthetics
+  ggplot() +
+  aes(x = timepoint_comparison,
+      y = filter %&gt;% fct_rev(),
+      fill = cor_value) +
+  # Facets
+  facet_nested_wrap(~treatment+pathogen,
+                    scales = &quot;free_x&quot;,
+                    nrow = 1) +
+  # Geoms
+  geom_point(aes(size = n_obs),
+             pch = 21) +
+  geom_text(aes(label = paste0(&quot;r=&quot;,round(cor_value,2), &quot;, RÂ²=&quot;, round(r_squared,2), p_adj_label)),
+            color = &quot;black&quot;,
+            vjust = -2.5, fontface = &quot;plain&quot;,
+            size = 3) +
+  geom_text(aes(label = paste0(&quot;n=&quot;, n_obs)),
+            color = &quot;black&quot;,
+            vjust = 0.5, fontface = &quot;plain&quot;,
+            hjust = -0.5,
+            size = 3)+
+  # Scales
+  scale_size_continuous(range = c(2, 10)) +
+    scale_fill_gradientn(
+    colors = c(&quot;#4DBBD5FF&quot;, &quot;white&quot;, &quot;#4361ee&quot;),
+    values = scales::rescale(c(-1, 0, 1)),
+    limits = c(-1, 1),
+    name = &quot;Correlation&quot;,
+    guide = ggplot2::guide_colorbar(
+      barwidth = 10,
+      barheight = 1,
+      nbin = 10,
+      raster = FALSE
+    )
+  ) +
+  # Labels
+  labs(
+    x = &quot;Time&quot;,
+    y = &quot;Filter&quot;,
+    color = &quot;Correlation&quot;,
+    size = &quot;N genes&quot;) +
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0, size = 10),
+        axis.text.y = element_text(size = 10),
+        axis.title.y = element_blank(),
+        strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+        panel.spacing = unit(1, &quot;lines&quot;),
+        plot.margin = margin(0, 0.1, 0, 0.1, unit = &quot;cm&quot;),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.margin = margin(0, 0, 0, 0),
+        legend.box.margin = margin(0, 0, -10, 0),
+        legend.text = element_text(size = 10, hjust = 0.5),
+        legend.title = element_text(size = 10),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)) 
+
+# Render plot
+correlation_long_all_btm_mouse_human_timepoints_summary_heatmap 
+   
+ 
+
+# Save plot
+correlation_long_all_btm_mouse_human_timepoints_summary_heatmap %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;,  &quot;all_human_mouse_NES_btm_correlation_all_timepoints_summary_heatmap_filtered.png&quot;),
+         width = 10,
+         height = 3)</code></pre>
+</div>
+<h6 id="barplot-of-summary-results">Barplot of summary results</h6>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=6
+</p>
+<pre><code># Data preparation
+correlation_long_all_btm_mouse_human_timepoints_summary_barplot = dge_btm_nes_group_correlation_df %&gt;%
+  # Reshape
+  pivot_longer(cols = c(cor_value, cor_value_filter_Mouse, cor_value_filter_Mouse_Human),
+               names_to = &quot;correlation_filter&quot;,
+               values_to = &quot;correlation&quot;) %&gt;%
+  # Rename
+  mutate(correlation_filter = case_when(correlation_filter == &quot;cor_value&quot; ~ &quot;All&quot;,
+                                        correlation_filter == &quot;cor_value_filter_Mouse&quot; ~ &quot;Mouse&quot;,
+                                        correlation_filter == &quot;cor_value_filter_Mouse_Human&quot; ~ &quot;Mouse and Human&quot;,
+                                        TRUE ~ correlation_filter)) %&gt;%
+  # Aesthetics
+  ggplot() +
+  aes(x = timepoint_comparison,
+      y = correlation,
+      group = correlation_filter,
+      fill = correlation_filter) +
+  # Geoms
+  geom_line(size = 1) +
+  # Geoms
+  geom_col(position = position_dodge(width = 0.8), width = 0.7) +
+  # Facets
+  facet_nested_wrap(~treatment+pathogen,
+                    scales = &quot;free_x&quot;,
+                    nrow = 1) +
+  # Scales
+  # scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0, 0), 
+                     limits = c(0, 1), breaks = seq(0, 1, by = 0.2)) +
+  scale_fill_manual(values = c(&quot;All&quot; = &quot;gray90&quot;,
+                               &quot;Mouse&quot; = &quot;gray50&quot;,
+                               &quot;Mouse and Human&quot; = &quot;#4DBBD5FF&quot;)) +
+  # Labels
+  labs(
+    x = &quot;Time&quot;,
+    y = &quot;Correlation&quot;,
+    color = &quot;Comparison&quot;) +
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0, size = 10),
+        axis.text.y = element_text(size = 10),
+        strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+        panel.spacing = unit(1, &quot;lines&quot;),
+        plot.margin = margin(0, 0.5, 0, 0.5, unit = &quot;cm&quot;),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.margin = margin(0, 0, 0, 0),
+        legend.box.margin = margin(0, 0, -10, 0),
+        legend.text = element_text(size = 10, hjust = 0),
+        legend.title = element_text(size = 10),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)) 
+
+# Render plot
+correlation_long_all_btm_mouse_human_timepoints_summary_barplot
+
+# Save plot
+correlation_long_all_btm_mouse_human_timepoints_summary_barplot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;,  &quot;all_human_mouse_NES_btm_correlation_all_timepoints_summary_barplot_filtered.png&quot;),
+         width = 6,
+         height = 3)</code></pre>
+</div>
+<p class="heading" id="line-plot-of-summary-results">Line plot of
+summary results</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=10
+</p>
+<pre><code>
+# Data preparation
+correlation_long_all_btm_mouse_human_timepoints_summary_lineplot = dge_btm_nes_group_correlation_df %&gt;%
+  # Reshape
+  pivot_longer(cols = c(cor_value, cor_value_filter_Mouse, cor_value_filter_Mouse_Human),
+               names_to = &quot;correlation_filter&quot;,
+               values_to = &quot;correlation&quot;) %&gt;%
+  # Rename
+  mutate(correlation_filter = case_when(correlation_filter == &quot;cor_value&quot; ~ &quot;All&quot;,
+                                        correlation_filter == &quot;cor_value_filter_Mouse&quot; ~ &quot;Mouse&quot;,
+                                        correlation_filter == &quot;cor_value_filter_Mouse_Human&quot; ~ &quot;Mouse and Human&quot;,
+                                        TRUE ~ correlation_filter)) %&gt;%
+  # Aesthetics
+  ggplot() +
+  aes(x = timepoint_comparison,
+      y = correlation,
+      group = correlation_filter,
+      color = correlation_filter,
+      fill = correlation_filter) +
+  # Geoms
+  geom_line(size = 1) +
+  geom_point(pch = 21, fill = &quot;white&quot;, size = 1.5, stroke = 1) +
+  geom_hline(yintercept = 0, linetype = 2, color = &quot;black&quot;) +
+  # Facets
+  facet_nested_wrap(~treatment+pathogen,
+                    scales = &quot;free_x&quot;,
+                    nrow = 1) +
+  # Scales
+  scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0.05, 0.05)) +
+  scale_color_manual(values = c(&quot;All&quot; = &quot;gray90&quot;,
+                                &quot;Mouse&quot; = &quot;gray50&quot;,
+                                &quot;Mouse and Human&quot; = &quot;#4DBBD5FF&quot;)) +
+  scale_fill_manual(values = c(&quot;All&quot; = &quot;gray90&quot;,
+                                &quot;Mouse&quot; = &quot;gray50&quot;,
+                                &quot;Mouse and Human&quot; = &quot;#4DBBD5FF&quot;)) +
+  # Labels
+  labs(
+       x = &quot;Time&quot;,
+       y = &quot;Correlation&quot;,
+       color = &quot;Comparison&quot;) +
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0, size = 10),
+        axis.text.y = element_text(size = 10),
+        strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+        panel.spacing = unit(2, &quot;lines&quot;),
+        plot.margin = margin(0, 0.5, 0, 0.5, unit = &quot;cm&quot;),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.margin = margin(0, 0, 0, 0),
+        legend.box.margin = margin(0, 0, -10, 0),
+        legend.text = element_text(size = 10, hjust = 0),
+        legend.title = element_text(size = 10),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)) +
+  guides(fill = &quot;none&quot;)
+
+# Render plot
+correlation_long_all_btm_mouse_human_timepoints_summary_lineplot
+
+# correlation_long_all_btm_mouse_human_timepoints_summary_lineplot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_NES_btm_correlation_all_timepoints_summary_lineplot.png&quot;)),
+# width = 10,
+# height = 3)</code></pre>
+</div>
+<h6 id="scatter-plot-1">Scatter plot</h6>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width=10
+</p>
+<pre><code>
+# Data preparation: stack filter levels
+dge_btm_nes_group_correlation_plot =
+  bind_rows(
+    # All modules
+    dge_btm_nes_group_correlation_df %&gt;%
+      mutate(filter = &quot;All&quot;),
+    # Only Mouse-significant modules
+    dge_btm_nes_group_correlation_df %&gt;%
+      filter(p_adjust_Mouse &lt;= 0.25, p_adjust_Human &gt; 0.25) %&gt;%
+      mutate(filter = &quot;Mouse&quot;),
+    # Both-significant modules
+    dge_btm_nes_group_correlation_df %&gt;%
+      filter(p_adjust_Mouse &lt;= 0.25 &amp; p_adjust_Human &lt;= 0.25) %&gt;%
+      mutate(filter = &quot;Mouse and Human&quot;),
+  ) %&gt;%
+  # Aesthetics
+  ggplot() +
+  aes(x = nes_Mouse,
+      y = nes_Human,
+      labels = process) +
+  # Facets
+  facet_nested_wrap(vars(pathogen, facet_name),
+                    scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  # Guide lines: diagonal, anti-diagonal, axes
+  geom_abline(alpha = 0.2, linetype = 2) +
+  geom_abline(alpha = 0.2, linetype = 2, slope = -1) +
+  geom_hline(yintercept = 0, alpha = 0.2, linetype = 2) +
+  geom_vline(xintercept = 0, alpha = 0.2, linetype = 2) +
+
+# All points with blur for density visualisation
+  with_blur(
+    geom_point(aes(fill = group,
+                 color = group,
+                 shape = filter),
+                 data = . %&gt;% filter(filter == c(&quot;All&quot;)),
+             size = 1.5,
+             alpha = 0.2,
+    sigma = 2)
+    ) +
+   # Mouse-only significant points
+  geom_point(aes(fill = group,
+                 shape = filter,
+                 color = group),
+             data = . %&gt;% filter(filter == c(&quot;Mouse&quot;)),
+             size = 2,
+             stroke = 0.1,
+             alpha = 1
+             ) +
+  # Both-significant points
+  geom_point(aes(fill = group,
+                 shape = filter),
+             color = &quot;black&quot;,
+             data = . %&gt;% filter(filter == c(&quot;Mouse and Human&quot;)),
+             size = 2,
+             stroke = 0.1,
+             alpha = 1
+             ) +
+  # Scales
+  scale_shape_manual(values = c(21, 22, 24)) +
+  scale_fill_manual(values = colors$immune_colors) +
+  scale_color_manual(values = colors$immune_colors) +
+  # Guides
+  guides(color = FALSE,
+         fill = guide_legend(byrow = TRUE, nrow = 3,
+                           keywidth = unit(0.3, &quot;cm&quot;),
+                           keyheight = unit(0.3, &quot;cm&quot;),
+                           override.aes = list(size = 3, shape = 21, color = &quot;black&quot;),
+                           default.unit = &quot;cm&quot;),
+         shape = guide_legend(byrow = TRUE,
+                              nrow = 3,
+                             keywidth = unit(0.3, &quot;cm&quot;),
+                           keyheight = unit(0.3, &quot;cm&quot;),
+                          override.aes = list(size = 3),
+                           default.unit = &quot;cm&quot;)) +
+  # Labels
+  labs(fill = &quot;Group&quot;,
+       shape = &quot;Significance&quot;,
+       y = &quot;Human (NES)&quot;,
+       x = &quot;Mouse (NES)&quot;) +
+  # Theme
+  theme_vaxgo() +
+  theme(
+        strip.text.x = element_text(hjust = 0),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.text = element_text(hjust = 0),
+        panel.spacing = unit(0, &quot;lines&quot;))
+
+# Render plot
+dge_btm_nes_group_correlation_plot
+
+
+
+# Save plot
+dge_btm_nes_group_correlation_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_nes_group_correlation_plot_filtered.png&quot;),
+         width = 10,
+         height = 4)</code></pre>
+</div>
+<h6 id="conditions-vs.-control">Conditions vs. Control</h6>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width=12
+</p>
+<pre><code>
+# Data preparation: stack filter levels
+dge_btm_nes_group_correlation_control_plot =
+  bind_rows(
+    # All modules
+    dge_btm_nes_group_correlation_df %&gt;%
+      mutate(filter = &quot;All&quot;),
+    # Only Mouse-significant modules
+    dge_btm_nes_group_correlation_df %&gt;%
+      filter(p_adjust_Control &lt;= 0.25, p_adjust_Human &gt; 0.25) %&gt;%
+      mutate(filter = &quot;Control&quot;),
+    # Both-significant modules
+    dge_btm_nes_group_correlation_df %&gt;%
+      filter(p_adjust_Control &lt;= 0.25 &amp; p_adjust_Human &lt;= 0.25) %&gt;%
+      mutate(filter = &quot;Control and Human&quot;),
+  ) %&gt;%
+  filter(treatment != &quot;Vaccination&quot;) %&gt;% 
+  # Aesthetics
+  ggplot() +
+  aes(x = nes_Control,
+      y = nes_Human,
+      labels = process) +
+  # Facets
+  facet_nested_wrap(vars(pathogen, facet_name_control),
+                    scales = &quot;free&quot;,
+                    nrow = 1,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  # Guide lines: diagonal, anti-diagonal, axes
+  geom_abline(alpha = 0.2, linetype = 2) +
+  geom_abline(alpha = 0.2, linetype = 2, slope = -1) +
+  geom_hline(yintercept = 0, alpha = 0.2, linetype = 2) +
+  geom_vline(xintercept = 0, alpha = 0.2, linetype = 2) +
+
+# All points with blur for density visualisation
+  with_blur(
+    geom_point(aes(fill = group,
+                 color = group,
+                 shape = filter),
+                 data = . %&gt;% filter(filter == c(&quot;All&quot;)),
+             size = 1.5,
+             alpha = 0.2,
+    sigma = 2)
+    ) +
+   # Mouse-only significant points
+  geom_point(aes(fill = group,
+                 shape = filter,
+                 color = group),
+             data = . %&gt;% filter(filter == c(&quot;Control&quot;)),
+             size = 2,
+             stroke = 0.1,
+             alpha = 1
+             ) +
+  # Both-significant points
+  geom_point(aes(fill = group,
+                 shape = filter),
+             color = &quot;black&quot;,
+             data = . %&gt;% filter(filter == c(&quot;Control and Human&quot;)),
+             size = 2,
+             stroke = 0.1,
+             alpha = 1
+             ) +
+  # Scales
+  scale_shape_manual(values = c(21, 22, 24)) +
+  scale_fill_manual(values = colors$immune_colors) +
+  scale_color_manual(values = colors$immune_colors) +
+  # Guides
+  guides(color = FALSE,
+         fill = guide_legend(byrow = TRUE, nrow = 3,
+                           keywidth = unit(0.3, &quot;cm&quot;),
+                           keyheight = unit(0.3, &quot;cm&quot;),
+                           override.aes = list(size = 3, shape = 21, color = &quot;black&quot;),
+                           default.unit = &quot;cm&quot;),
+         shape = guide_legend(byrow = TRUE,
+                              nrow = 3,
+                             keywidth = unit(0.3, &quot;cm&quot;),
+                           keyheight = unit(0.3, &quot;cm&quot;),
+                          override.aes = list(size = 3),
+                           default.unit = &quot;cm&quot;)) +
+  # Labels
+  labs(fill = &quot;Group&quot;,
+       shape = &quot;Significance&quot;,
+       y = &quot;Human (NES)&quot;,
+       x = &quot;Control (NES)&quot;) +
+  # Theme
+  theme_vaxgo() +
+  theme(
+        strip.text.x = element_text(hjust = 0),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.text = element_text(hjust = 0),
+        panel.spacing = unit(0, &quot;lines&quot;))
+
+# Render plot
+dge_btm_nes_group_correlation_control_plot
+
+
+
+# Save plot
+dge_btm_nes_group_correlation_control_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_nes_group_correlation_plot_Control_filtered.png&quot;),
+         width = 10,
+         height = 4)</code></pre>
+</div>
+<h6
+id="do-modules-with-higher-activation-in-the-model-show-greater-concordance-in-human">Do
+modules with higher activation in the model show greater concordance in
+Human?</h6>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=10
+</p>
+<pre><code># Precision analysis by Mouse NES quartiles
+
+# Compute precision per quartile
+results_quartiles = dge_btm_nes_group_correlation_df %&gt;%
+  # Retain only all-module filter; exclude pathogens with few timepoints
+  # filter(!pathogen %in% c(&quot;Influenza&quot;, &quot;Hepatitis B&quot;)) %&gt;%
+  # Stratify by pathogen and timepoint
+  group_by(pathogen, timepoint_comparison) %&gt;%
+  # Restrict to positively enriched modules only
+  filter(nes_Mouse &gt; 0,
+         nes_Human &gt; 0) %&gt;%
+  # Divide modules into quartiles by Mouse NES
+  mutate(quartile = ntile(nes_Mouse, 4)) %&gt;%
+  # Compute precision per quartile
+  group_by(pathogen, timepoint_comparison, quartile) %&gt;%
+  summarise(
+    total_in_quartile = n(),
+    true_positives = sum(p_adjust_Human &lt;= 0.05),
+    precision_pct = (true_positives / total_in_quartile) * 100,
+    .groups = &quot;drop&quot;
+  )
+
+# Visualisation: precision ladder plot
+ggplot(results_quartiles) +
+  aes(x = precision_pct, y = as.character(quartile), fill = as.character(quartile)) +
+  # Geoms
+  geom_col(position = position_dodge(width = 0.8), width = 0.7) +
+  # Reference line for random chance (5% = 0.05 alpha)
+  geom_vline(xintercept = 5, linetype = &quot;dashed&quot;, color = &quot;red&quot;) +
+  # Facets
+  facet_wrap(~pathogen, scales = &quot;free_y&quot;, nrow = 1) +
+  # Scales
+  scale_fill_viridis_d(name = &quot;Mouse Quartile&quot;, option = &quot;mako&quot;, direction = -1) +
+  scale_x_continuous(limits = c(0, 100), labels = function(x) paste0(x, &quot;%&quot;)) +
+  # Theme
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;) +
+  # Labels
+  labs(title = &quot;Precision by Mouse NES Quartile&quot;,
+       subtitle = &quot;Higher Quartiles (4) should show higher % of Human validation&quot;,
+       x = &quot;Precision (% of BTMs Significant in Human)&quot;,
+       y = &quot;Timepoint&quot;)</code></pre>
+</div>
+<p>##—————-</p>
+<h3 id="gene-level-btms">Gene-level, BTMs</h3>
+<h4 id="intra-module-correlation">Intra-module correlation</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Define a safe correlation function robust to low n and zero variance
+safe_cor_test &lt;- function(x, y, method) {
+  # Remove non-finite values
+  ok &lt;- is.finite(x) &amp; is.finite(y)
+  x &lt;- x[ok]
+  y &lt;- y[ok]
+  # Require at least 3 observations and non-zero variance
+  if (length(x) &lt; 3 || sd(x) == 0 || sd(y) == 0) {
+    return(list(estimate = NA_real_, p.value = NA_real_))
+  } else {
+    tryCatch({
+      ct &lt;- cor.test(x, y, method = method)
+      return(list(estimate = unname(ct$estimate), p.value = ct$p.value))
+    }, error = function(e) {
+      return(list(estimate = NA_real_, p.value = NA_real_))
+    })
+  }
+}
+
+# Compute per-BTM Spearman correlation
+dge_btm_process_genes_correlation &lt;- dge_btm_process_genes_wide %&gt;%
+  group_by(pathogen, timepoint_comparison, process) %&gt;%
+  
+  # Compute correlation and count genes
+  summarise(
+    n_genes = n(),
+    test_result = list(safe_cor_test(x = mean_l2fc_Mouse, y = mean_l2fc_Human, method = &quot;spearman&quot;)),
+    .groups = &quot;drop&quot;
+  ) %&gt;%
+  
+  # Extract correlation estimate and p-value
+  mutate(
+    cor_value = map_dbl(test_result, ~ .x$estimate %||% NA_real_),
+    p_value   = map_dbl(test_result, ~ .x$p.value %||% NA_real_)
+  ) %&gt;%
+  
+  # Compute R-squared and significance label
+  mutate(
+    r_squared = cor_value^2,
+    p_label = case_when(
+      p_value &lt;= 0.01 ~ &quot;***&quot;,
+      p_value &lt;= 0.05 ~ &quot;**&quot;,
+      p_value &lt;= 0.10 ~ &quot;*&quot;,
+      TRUE            ~ &quot;ns&quot;
+    ),
+    cor_label = sprintf(&quot;r=%.2f, RÂ²=%.2f, %s&quot;, cor_value, r_squared, p_label)
+  ) %&gt;%
+  
+  # Remove nested column and organise
+  select(-test_result) %&gt;%
+  arrange(timepoint_comparison) %&gt;%
+  distinct()
+
+# Clean and rank processes by absolute correlation strength
+correlation_processes_bypathogen_time_df &lt;- dge_btm_process_genes_correlation %&gt;%
+  # Remove missing correlations
+  drop_na(cor_value) %&gt;%
+  # Group by pathogen and timepoint
+  group_by(pathogen, timepoint_comparison) %&gt;%
+  # Rank within each stratum by descending absolute correlation
+  arrange(process, -abs(cor_value)) %&gt;%
+  distinct() %&gt;%
+  # Remove grouping
+  ungroup() %&gt;%
+  # Attach functional group annotation
+  inner_join(
+    btm_annotation_genes %&gt;% select(process, group),
+    by = &quot;process&quot;
+  ) %&gt;%
+  # Deduplicate after join
+  distinct()
+
+# Check
+correlation_processes_bypathogen_time_df %&gt;%
+  dplyr::count(pathogen, timepoint_comparison)
+
+# Save table
+correlation_processes_bypathogen_time_df %&gt;%
+  saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes_correlation.rds&quot;))
+
+# Compute per-gene Spearman correlation across conditions
+# dge_btm_process_genes_correlation_bygene &lt;- dge_btm_process_genes_wide %&gt;%
+# Select relevant columns; exclude Influenza and Hepatitis B
+# select(symbol, pathogen, timepoint_comparison, Mouse = mean_l2fc_Mouse, Human = mean_l2fc_Human) %&gt;%
+# filter(!pathogen %in% c(&quot;Influenza&quot;, &quot;Hepatitis B&quot;)) %&gt;%
+# distinct() %&gt;%
+# Group by gene symbol
+# group_by(symbol) %&gt;%
+# summarise(
+# n_pathogens = n(),
+# test_result = list(safe_cor_test(x = Human, y = Mouse, method = &quot;spearman&quot;)),
+# groups = &quot;drop&quot;
+# ) %&gt;%
+# Extract correlation estimate and p-value
+# mutate(
+# cor_value = map_dbl(test_result, ~ .x$estimate %||% NA_real_),
+# p_value = map_dbl(test_result, ~ .x$p.value %||% NA_real_)
+# ) %&gt;%
+# Compute R-squared and significance label
+# mutate(
+# r_squared = cor_value^2,
+# p_label = case_when(
+# p_value &lt;= 0.01 ~ &quot;***&quot;,
+# p_value &lt;= 0.05 ~ &quot;**&quot;,
+# p_value &lt;= 0.10 ~ &quot;*&quot;,
+# TRUE ~ &quot;ns&quot;
+# ),
+# cor_label = sprintf(&quot;r=%.2f, RÂ²=%.2f, %s&quot;, cor_value, r_squared, p_label)
+# ) %&gt;%
+# Remove nested column and sort by correlation strength
+# select(-test_result) %&gt;%
+# arrange(cor_value) %&gt;%
+# distinct()
+# 
+# Inspect and save per-gene correlation
+# dge_btm_process_genes_correlation_bygene
+# 
+# dge_btm_process_genes_correlation_bygene %&gt;%
+# saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes_correlation_bygene.rds&quot;))</code></pre>
+</div>
+<h6 id="violinplot-distribution-of-correlation-values">Violinplot:
+Distribution of Correlation values</h6>
+<p>Distribution of correlations across timepoints and pathogens with a
+violin-boxplot</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height = 5, fig.width=12
+</p>
+<pre><code># Select extreme processes for labelling
+selected_processes_df = bind_rows(
+    # Top positive correlations
+    correlation_processes_bypathogen_time_df %&gt;%
+      filter(p_value &lt;= 0.05,
+             cor_value &gt; 0) %&gt;%
+      group_by(pathogen, timepoint_comparison) %&gt;%
+      filter(n_genes &gt; 3) %&gt;%
+      arrange(-cor_value, -n_genes) %&gt;%
+      slice_head(n = 2),
+    # Top negative correlations
+    correlation_processes_bypathogen_time_df %&gt;%
+      filter(p_value &lt;= 0.05,
+             cor_value &lt; 0) %&gt;%
+      group_by(pathogen, timepoint_comparison) %&gt;%
+      filter(n_genes &gt; 3) %&gt;%
+      arrange(cor_value, -n_genes) %&gt;%
+      slice_head(n = 2),
+    # Bottom positive correlations
+    correlation_processes_bypathogen_time_df %&gt;%
+      filter(p_value &lt;= 0.05,
+             cor_value &gt; 0) %&gt;%
+      group_by(pathogen, timepoint_comparison) %&gt;%
+      filter(n_genes &gt; 3) %&gt;%
+      arrange(cor_value, -n_genes) %&gt;%
+      slice_head(n = 2),
+    # Bottom negative correlations
+    correlation_processes_bypathogen_time_df %&gt;%
+      filter(p_value &lt;= 0.05,
+             cor_value &lt; 0) %&gt;%
+      group_by(pathogen, timepoint_comparison) %&gt;%
+      filter(n_genes &gt; 3) %&gt;%
+      arrange(cor_value, -n_genes) %&gt;%
+      slice_head(n = 2)
+  )
+
+# Violin-boxplot of correlation distributions
+correlation_processes_bypathogen_time = correlation_processes_bypathogen_time_df %&gt;%
+  # Aesthetics
+  ggplot() +
+  aes(x = timepoint_comparison,
+      y = cor_value,
+      fill = pathogen,
+      color = pathogen) +
+  # Facets
+  facet_nested_wrap(~pathogen, scales = &quot;free_x&quot;, nrow = 1) +
+  # Geoms: background violin for all data
+  geom_violin(color = NA,
+              fill = &quot;black&quot;,
+              alpha = 0.1) +
+  # Violin for significant positive correlations
+  geom_violin(color = NA,
+              data = . %&gt;%
+                filter(p_value &lt;= 0.05),
+              alpha = 0.3) +
+  # Boxplot overlay
+  geom_boxplot(color = &quot;black&quot;,
+               width = 0.1,
+               fill = NA,
+               outliers = FALSE) +
+  # Highlight extreme processes
+  geom_point(data = selected_processes_df,
+             color = &quot;black&quot;,
+             pch = 21,
+             fill = &quot;white&quot;) +
+  # Repel labels for extreme processes
+  geom_text_repel(aes(label = process),
+                  max.overlaps = 10000,
+                  size = 3,
+                  nudge_x = 0.2,
+                  hjust = 0,
+                  color = &quot;black&quot;,
+                  fill = &quot;white&quot;, lineheight = 0.6,
+                  box.padding = unit(0, &quot;cm&quot;),
+                  label.padding = unit(0.1, &quot;cm&quot;),
+                  data = selected_processes_df %&gt;%
+                   mutate(process = str_wrap(process, width = 10))
+  ) +
+  # Median annotation
+  stat_summary(
+    fun = median,
+    geom = &quot;label&quot;,
+    aes(label = after_stat(round(y, 1))),
+    size = 3,
+    hjust = -0.2,
+    color = &quot;black&quot;,
+    fill = &quot;white&quot;
+  ) +
+  # Scales
+  scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0.01, 0.01),
+                     limits = c(-1, 1)) +
+  scale_fill_manual(values = colors$pathogen) +
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 1, size = 10),
+        axis.text.y = element_text(size = 10),
+        strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+        panel.spacing = unit(1.1, &quot;lines&quot;),
+        plot.margin = margin(0.3, 0.3, 0, 0, unit = &quot;cm&quot;),
+        legend.position = &quot;none&quot;) +
+  # Labels
+  labs(x = &quot;Time&quot;,
+       y = &quot;Correlation, Spearman&quot;,
+       color = &quot;&quot;,
+       fill = &quot;&quot;,
+       title = &quot;Correlation of biological processes by gene expression, stratified by pathogen and time.&quot;,
+       subtitle = &quot;Gray distribution: All observed values (unfiltered).\nColored distribution: Significant positive correlations (r &gt; 0, p&lt;=0.05)&quot;)
+
+# Render plot
+correlation_processes_bypathogen_time
+
+# Save plot
+correlation_processes_bypathogen_time %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btm_intramodule_correlation_violinplot_labeled.png&quot;),
+         width = 12,
+         height = 5)</code></pre>
+</div>
+<h6 id="heatmap-distribution-of-correlation-values">Heatmap:
+Distribution of Correlation values</h6>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=20, fig.width=10
+</p>
+<pre><code># Prepare heatmap data
+btm_correlation_process_heatmap_df =
+  correlation_processes_bypathogen_time_df %&gt;%
+
+  mutate(
+    # Reorder processes by mean correlation
+    process = fct_reorder(process, cor_value, .fun = mean),
+    timepoint = as.factor(timepoint_comparison),
+    group = fct_relevel(group, immune_order)
+  ) %&gt;% 
+  # Refactor
+  mutate(pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               TRUE ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;))
+
+# Build heatmap
+btm_correlation_process_heatmap = btm_correlation_process_heatmap_df %&gt;%
+  # Aesthetics
+  ggplot(aes(x = timepoint_comparison, y = process, fill = cor_value)) +
+  # Facets by functional group and pathogen
+  facet_grid(
+    rows = vars(group),
+    cols = vars(pathogen),
+    scales = &quot;free&quot;,
+    space = &quot;free&quot;
+  ) +
+  # Geoms
+  geom_tile(color = &quot;white&quot;, linewidth = 0.2) +
+    geom_text(aes(label = p_label),
+            data = . %&gt;% filter(p_label != &quot;ns&quot;),
+            size = 4, vjust = 0.75) +
+  # Scales
+  scale_fill_gradient2(
+    low = &quot;#06d6a0&quot;,
+    mid = &quot;white&quot;,
+    high = &quot;#669bbc&quot;,
+    midpoint = 0,
+    name = &quot;Correlation&quot;
+  ) +
+  # Labels
+  labs(
+    x = &quot;&quot;,
+    y = &quot;&quot;,
+    title = paste0(&quot;BTM immune â€“ intramodule correlation&quot;)
+  ) +
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+        axis.text.y = element_text(size = 8),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.text = element_text(size = 8),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1))
+
+# Render heatmap
+btm_correlation_process_heatmap</code></pre>
+</div>
+<h4 id="leading-edge-genes-analysis">Leading-edge genes analysis</h4>
+<p>Compare the leading-edge genes (LEGs): classify each gene as shared,
+Human-only, or Mouse-only.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import
+
+
+# Split core enrichment genes into separate rows
+gsea_btm_results_core = gsea_btm_results_all_matched %&gt;%
+  filter(p_adjust &lt;= 0.25) %&gt;%
+  separate_rows(core_enrichment, sep = &quot;/&quot;)
+
+# Join Human and Mouse core enrichment genes
+gsea_btm_results_core_joined =
+  # Extract Human core genes
+  gsea_btm_results_core %&gt;%
+  filter(organism == &quot;Human&quot;) %&gt;%
+  select(pathogen, process, timepoint_comparison,
+         gene = core_enrichment,
+         set_size_human = set_size,
+         p_adjust_human_gsea = p_adjust,
+         nes_human = nes) %&gt;%
+  mutate(human_core = TRUE) %&gt;%
+  
+  # Full join with Mouse core genes
+  full_join(
+    gsea_btm_results_core %&gt;%
+      filter(organism == &quot;Mouse&quot;) %&gt;%
+      select(pathogen, process, timepoint_comparison,
+             gene = core_enrichment,
+             set_size_mouse = set_size,
+             p_adjust_mouse_gsea = p_adjust,
+             nes_mouse = nes) %&gt;%
+      mutate(mouse_core = TRUE),
+    by = c(&quot;pathogen&quot;, &quot;process&quot;, &quot;timepoint_comparison&quot;, &quot;gene&quot;)
+  ) %&gt;% 
+  # Classify each gene&#x27;s conservation status
+  mutate(
+    status = case_when(
+      human_core == TRUE &amp; mouse_core == TRUE ~ &quot;Shared&quot;,
+      human_core == TRUE &amp; is.na(mouse_core) ~ &quot;Human only&quot;,
+      mouse_core == TRUE &amp; is.na(human_core) ~ &quot;Mouse only&quot;,
+      TRUE ~ &quot;Not core&quot;
+    )
+  ) %&gt;%
+  # Arrange and attach functional group
+  arrange(pathogen, timepoint_comparison, process, status) %&gt;%
+  inner_join(btm_annotation_genes %&gt;% 
+               select(process, group),
+             by = &quot;process&quot;) %&gt;%
+  distinct()
+
+# Inspect and save
+gsea_btm_results_core_joined %&gt;%
+  dplyr::count(pathogen, timepoint_comparison, status)
+
+# Save table
+gsea_btm_results_core_joined %&gt;%
+  saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_joined.rds&quot;))</code></pre>
+</div>
+<p>Compute the percentage of leading-edge genes shared between
+organisms, stratified by status, process, pathogen, and timepoint.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height = 12, fig.width=4
+</p>
+<pre><code># Import
+gsea_btm_results_core_joined =
+  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_joined.rds&quot;))
+
+# Filter genes analysed in both species
+matching_genes = dge_btm_process_genes_wide %&gt;%
+  select(pathogen, human_symbol = symbol) %&gt;% 
+  distinct() 
+
+
+# Compute percentage of LEGs per status and stratum
+legs_perc &lt;- gsea_btm_results_core_joined %&gt;%
+  # filter(process == &quot;immune activation - generic cluster&quot;) %&gt;%
+  inner_join(matching_genes, by = join_by(pathogen, gene == human_symbol)) %&gt;% 
+  dplyr::distinct() %&gt;%
+  # Count genes per status within each process stratum
+  dplyr::group_by(pathogen, timepoint_comparison, process, status) %&gt;%
+  dplyr::summarise(n = dplyr::n(), 
+                   .groups = &quot;drop_last&quot;,
+                   group = dplyr::first(group)) %&gt;%
+  # Calculate overall metrics and Mouse-specific denominator
+  dplyr::mutate(
+    # All in the denominator
+    percent       = (n / sum(n)) * 100,
+    ntotal        = sum(n),
+    percent       = round(percent, 0),
+    # Mouse total LEGs in the denominator
+    n_mouse_total = sum(n[status %in% c(&quot;Mouse only&quot;, &quot;Shared&quot;)]),
+    percent_mouse = dplyr::case_when(
+      status %in% c(&quot;Mouse only&quot;, &quot;Shared&quot;) &amp; n_mouse_total &gt; 0 ~ (n / n_mouse_total) * 100,
+      TRUE                                                     ~ NA_real_
+    ),
+    percent_mouse = round(percent_mouse, 0)
+  ) %&gt;%
+  dplyr::ungroup() %&gt;%
+  # Refactor treatment categories and set explicit factor order
+  dplyr::mutate(
+    treatment = dplyr::case_when(
+      pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;)     ~ &quot;Vaccination&quot;,
+      pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;)  ~ &quot;Infection&quot;,
+      pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;)        ~ &quot;Injury&quot;,
+      TRUE                                     ~ pathogen
+    ),
+    treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+  ) %&gt;%
+  dplyr::arrange(timepoint_comparison)
+
+# Save summary table
+legs_perc %&gt;%
+  saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_summary.rds&quot;))
+
+# Report mean and median shared percentage per pathogen
+legs_perc %&gt;%
+  filter(status == &quot;Shared&quot;) %&gt;%
+  # group_by(pathogen) %&gt;%
+  summarise(
+            median_perc = median(percent, na.rm = T),
+            mean_perc = mean(percent, na.rm = T),
+            n = n(),
+            se_perc = sd(percent, na.rm = T),
+            median_perc_mouse = median(percent_mouse, na.rm = T),
+            mean_perc_mouse = mean(percent_mouse, na.rm = T))</code></pre>
+</div>
+<p>Visualise the distribution of shared leading-edge gene percentages
+across processes, pathogens, and timepoints with violin-boxplots,
+annotating extreme processes.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height = 4, fig.width=10
+</p>
+<pre><code># Import
+legs_perc = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_summary.rds&quot;))
+
+# Prepare plot data
+shared_perc_plot_df = legs_perc %&gt;%
+  # Keep only shared status
+  filter(status == &quot;Shared&quot;) %&gt;%
+  mutate(
+    # Classify treatment type
+    treatment = case_when(
+      pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+      pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;) ~ &quot;Infection&quot;,
+      pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+      TRUE ~ pathogen
+    ),
+    treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;),
+    group = fct_relevel(group, c(immune_order))
+  )
+
+# Labels
+top_bottom_shared_modules &lt;- dplyr::bind_rows(
+  # Extract top 5 process modules per pathogen and timepoint
+  shared_perc_plot_df %&gt;%
+    dplyr::group_by(pathogen, timepoint_comparison) %&gt;%
+    dplyr::arrange(-percent_mouse, -ntotal) %&gt;%
+    dplyr::slice_head(n = 2),
+  # Extract bottom 5 process modules per pathogen and timepoint
+  shared_perc_plot_df %&gt;%
+    dplyr::group_by(pathogen, timepoint_comparison) %&gt;%
+    dplyr::arrange(percent_mouse, -ntotal) %&gt;%
+    dplyr::slice_head(n = 2)
+) %&gt;%
+  # Apply text wrapping and assign randomized direction (-1 = left, 1 = right)
+  dplyr::mutate(
+    process = stringr::str_wrap(process, width = 10),
+    side    = sample(c(-1, 1), size = dplyr::n(), replace = TRUE),
+    nudge_x = side * 0.2,
+    hjust   = dplyr::if_else(side == 1, 0, 1)
+  )
+
+
+# Violin-boxplot of shared percentage
+shared_processes_bypathogen_time = shared_perc_plot_df %&gt;%
+  bind_rows(shared_perc_plot_df %&gt;% 
+              mutate(treatment = &quot;Pooled&quot;,
+                     pathogen = &quot;&quot;,
+                     timepoint_comparison = &quot;&quot;) %&gt;% 
+              distinct()) %&gt;% 
+  # Aesthetics
+  ggplot() +
+  aes(x = timepoint_comparison,
+      y = percent_mouse,
+      fill = pathogen,
+      color = pathogen) +
+  # Facets
+  facet_nested_wrap(~treatment + pathogen,
+             scales = &quot;free_x&quot;, nrow = 1) +
+  # Geoms
+  geom_violin(color = NA,
+              alpha = 0.5,
+              fill = &quot;gray90&quot;) +
+  geom_boxplot(
+    color = &quot;black&quot;,
+    width = 0.1,
+    fill = &quot;white&quot;,
+    outliers = FALSE
+  ) +
+  geom_point(
+    mapping = aes(fill = group,
+                  group = group, 
+      label = process),
+    color = &quot;black&quot;,
+    pch = 21,
+    size = 2,
+    position = position_dodge2(width = 0.5)
+  ) +
+  # Median annotation
+  stat_summary(
+    fun = median,
+    geom = &quot;label&quot;,
+    aes(label = after_stat(round(y, 1))),
+    size = 3,
+    hjust = -0.2,
+    color = &quot;black&quot;,
+    fill = &quot;white&quot;
+  ) +
+  # Scales
+  scale_y_continuous(expand = c(0.05, 0.05)) +
+  scale_fill_manual(values = colors$immune_colors) +
+  guides(
+    fill = guide_legend(
+      byrow = TRUE,
+      nrow = 3, 
+      override.aes = list(shape = 22, size = 3)
+    )
+  ) +
+  # Theme
+  theme_vaxgo() +
+  theme(panel.spacing = unit(0.2, &quot;lines&quot;),
+        plot.margin = margin(0.3, 0.3, 0.3, 0.3, unit = &quot;cm&quot;),
+        plot.title = element_text(hjust = 0.5, face = &quot;bold&quot;), plot.title.position = &quot;panel&quot;,
+        legend.position = &quot;top&quot;,
+        legend.key.spacing.y = unit(1, &quot;pt&quot;), 
+        legend.margin = margin(t = 0, b = 10),
+        legend.key.size = unit(2, &quot;pt&quot;),
+        axis.title.x = element_blank(),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)) +
+  # Labels
+  labs(x = &quot;Time&quot;,
+       y = &quot;%Shared LEGs = Shared/Mouse (total)&quot;,
+       color = &quot;&quot;,
+       fill = &quot;BTM Group&quot;,
+       title = &quot;Distribution of %Shared LEGs, modules with p_adj &lt;= 0.25&quot;) 
+
+# Render plot
+shared_processes_bypathogen_time 
+
+# Save plot
+shared_processes_bypathogen_time %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btm_intramodule_shared_violinplot_percentage_labeled_horizontal.png&quot;),
+         width = 10,
+         height = 4)</code></pre>
+</div>
+<h5 id="bubble-plot-of-shared-leg-percentage-across-processes">Bubble
+plot of shared LEG percentage across processes</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=15, fig.width=10
+</p>
+<pre><code># Build shared percentage bubble plot
+shared_perc_plot = shared_perc_plot_df %&gt;%
+  # Align process order with the correlation heatmap
+  mutate(process = fct_relevel(process, btm_correlation_process_heatmap$data %&gt;%
+                                  arrange(process) %&gt;%
+                                  mutate(process = as.character(process)) %&gt;%
+                                  pull(process) %&gt;%
+                                  unique()),
+         group = fct_relevel(group, immune_order),
+         timepoint_comparison = str_replace_all(timepoint_comparison, &quot;-&quot;, &quot;\n&quot;)) %&gt;%
+  # Aesthetics
+  ggplot() +
+  aes(x = timepoint_comparison,
+      y = process,
+      fill = percent_mouse,
+      size = n) +
+  # Facets
+  facet_grid(
+    rows = vars(group),
+    cols = vars(pathogen),
+    scales = &quot;free&quot;,
+    space = &quot;free_y&quot;
+  ) +
+  # Geoms
+  geom_point(pch = 21) +
+  # Scales
+  scale_fill_stepsn(
+    colours = c(&quot;white&quot;, &quot;#06d6a0&quot;, &quot;#669bbc&quot;, &quot;black&quot;),
+    breaks = c(0, 25, 50, 75, 100),
+    limits = c(0, 100),
+    name = &quot;Shared %&quot;
+  ) +
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5),
+        axis.text.y = element_text(size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.text = element_text(size = 10, hjust = 0),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)) +
+  # Labels
+  labs(y = &quot;&quot;, x = &quot;Timepoint&quot;, size = &quot;N genes&quot;)
+
+# Render bubble plot
+shared_perc_plot</code></pre>
+</div>
+<p>Combine the correlation heatmap and the shared-percentage bubble plot
+into a single composite figure.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=20, fig.width=20
+</p>
+<pre><code># Combine heatmap and bubble plot
+btm_correlation_shared_perc_plots = (btm_correlation_process_heatmap + theme(plot.title = element_blank())) | (shared_perc_plot) +
+  plot_layout(axes = &quot;collect&quot;)
+
+# Save and render combined plot
+btm_correlation_shared_perc_plots %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btm_results_correlation_and_leadingedge_shared_perc_heatmap.png&quot;),
+         width = 20,
+         height = 20)
+
+btm_correlation_shared_perc_plots</code></pre>
+</div>
+<h5 id="compare-the-log2fc-and-ranks-of-core-legs">Compare the log2FC
+and ranks of core LEGs</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Compare log2FC and ranks of Leading Edge genes across species
+
+# 1. Define target process
+correlation_processes_bypathogen_time_df = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes_correlation.rds&quot;))
+dge_btm_process_genes_correlation = correlation_processes_bypathogen_time_df
+
+# Unite all data sources into a master data frame by sequential joins
+df_legs &lt;- dge_btm_process_genes_wide %&gt;%
+  
+  # 2. Join with GSEA core enrichment (Leading Edge) genes
+  full_join(
+    gsea_btm_results_core_joined,
+    # filter(process == process_selected)
+    by = join_by(group, process, pathogen, timepoint_comparison, symbol == gene)
+  ) %&gt;% 
+  drop_na(status) %&gt;% 
+  # Drop genes not measured in both organisms
+  drop_na(mean_l2fc_Mouse, mean_l2fc_Human) %&gt;% 
+  
+  # 3. Integrate shared percentage metrics
+  inner_join(
+    legs_perc %&gt;%
+      # filter(status == &quot;Shared&quot;) %&gt;%
+      rename(n_status_perc = percent_mouse),
+    by = join_by(pathogen, group, process, timepoint_comparison, status)
+  ) %&gt;%
+  
+  # 4. Integrate Normalized Enrichment Scores (NES)
+  inner_join(
+    dge_btm_gsea_mean_wide %&gt;%
+      ungroup() %&gt;%
+      # filter(process == process_selected)
+      select(process, group, pathogen, timepoint_comparison, starts_with(&quot;nes_&quot;)),
+    by = join_by(pathogen, group, process, timepoint_comparison)
+  ) %&gt;%
+
+  # 5. Integrate correlation statistics
+  inner_join(
+    dge_btm_process_genes_correlation %&gt;%
+      select(timepoint_comparison, pathogen, process, cor_value, r_squared, p_label, cor_label),
+    by = join_by(pathogen, process, timepoint_comparison)
+  ) %&gt;%
+
+  # 6. Data cleaning and dynamic label generation for faceting
+  mutate(
+    across(starts_with(&quot;nes_&quot;), ~ round(.x, 2)),
+    status = if_else(is.na(status), &quot;Not core&quot;, status),
+    facet_label = sprintf(
+      &quot;%s\nShared = %s%%\nNES Mouse = %.2f\nNES Human = %.2f&quot;,
+      timepoint_comparison, n_status_perc, nes_Mouse, nes_Human
+    )
+  ) %&gt;%
+  arrange(timepoint_comparison) %&gt;%
+  mutate(facet_label = fct_inorder(facet_label)) %&gt;%
+  distinct() %&gt;%
+  
+  # Rank genes by log2FC within each condition group
+  group_by(pathogen, process, group, timepoint_comparison) %&gt;%
+  
+  
+  mutate(Mouse_rank = rank(mean_l2fc_Mouse),
+         Mouse_rank_p = rank(mean_l2fc_Mouse * -log(p_adjust_mouse_gsea)),
+         Human_rank_p = rank(mean_l2fc_Human * -log(p_adjust_human_gsea)),
+         Human_rank = rank(mean_l2fc_Human)
+         ) %&gt;%
+  ungroup()
+
+# Fix facet label to match only Shared LEGs
+df_legs = df_legs %&gt;% 
+  filter(status == &quot;Shared&quot;) %&gt;% 
+  select(facet_label, pathogen, timepoint_comparison, process, group) %&gt;% 
+  distinct() %&gt;% 
+  inner_join(df_legs %&gt;% 
+               select(!facet_label),
+             by = join_by(pathogen, timepoint_comparison, process, group))
+
+# Save table
+df_legs %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_legs.rds&quot;))
+
+# Check distinct pathogen-timepoint combinations
+dge_btm_gsea_mean_wide %&gt;%
+  ungroup() %&gt;%
+  select(pathogen, timepoint_comparison) %&gt;%
+  distinct()
+
+# Reshape rank variables into long format
+df_legs_ranked = df_legs %&gt;%
+  select(symbol:timepoint_comparison, group,
+         status, n_status_perc:facet_label,
+         Mouse_rank:Human_rank) %&gt;%
+  pivot_longer(
+    names_to = &quot;variable&quot;,
+    values_to = &quot;value&quot;,
+    cols = c(&quot;Mouse_rank&quot;, &quot;Human_rank&quot;,
+             &quot;Mouse_rank_p&quot;, &quot;Human_rank_p&quot;
+             )
+  ) %&gt;%
+  mutate(organism = if_else(str_detect(variable, &quot;Mouse&quot;), &quot;M&quot;, &quot;H&quot;)) %&gt;%
+  
+  # Refine labels and categorical grouping (Vaccination, Infection, Injury)
+  mutate(
+    # facet_label = sprintf(
+    # &quot;%s\n%s\nShared = %s%%\nNES M=%.2f, H=%.2f&quot;,
+    # timepoint_comparison, cor_label, n_status_perc, nes_Mouse, nes_Human
+    # ),
+    treatment = case_when(
+      pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+      pathogen %in% c(&quot;S. aureus&quot;, &quot;E. coli&quot;)         ~ &quot;Infection&quot;,
+      pathogen %in% c(&quot;Burn&quot;, &quot;Trauma&quot;)           ~ &quot;Injury&quot;,
+      TRUE                                        ~ pathogen
+    ),
+    treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
+  ) %&gt;%
+  arrange(timepoint_comparison) %&gt;%
+  mutate(facet_label = fct_inorder(facet_label))
+
+df_legs_ranked</code></pre>
+</div>
+<h5 id="shared-legs-barplot">%Shared LEGs: Barplot</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=2.5, fig.width=8
+</p>
+<pre><code># Import
+df_legs = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_legs.rds&quot;))
+legs_perc = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_summary.rds&quot;))
+
+# Define process
+process_selected &lt;- &quot;cell cycle and transcription&quot;
+# process_selected = &quot;immune activation - generic cluster&quot;</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=2.5, fig.width=8
+</p>
+<pre><code># Plot percent of shared Leading Edge genes per condition
+# 1. Prepare data
+legs_perc_barplot = legs_perc %&gt;%
+  
+  # Filter to target process and exclude Vaccination and Trauma
+  filter(process %in% c(process_selected),
+         !treatment == &quot;Vaccination&quot;
+         ) %&gt;%
+  
+  # Data aesthetics
+  ggplot() +
+  aes(x = percent,
+      y = fct_rev(timepoint_comparison),
+      fill = status) +
+  # Facets
+  facet_nested_wrap(~process + treatment + pathogen + timepoint_comparison,
+             scales = &quot;free&quot;,
+             nrow = 1,
+             strip = strip_nested(size = &quot;variable&quot;)) +
+  
+  # Geoms
+  geom_col(position = &quot;fill&quot;) +
+  
+  # Add percentage labels on bars
+  geom_text(aes(label = paste0(percent, &quot;%\n(&quot;, n, &quot;)&quot;)),
+            lineheight = 0.8,
+            position = &quot;fill&quot;,
+            color = &quot;white&quot;,
+            fontface = &quot;bold&quot;,
+            hjust = 1,
+            size = 3) +
+  # Scales and Labels
+  scale_fill_manual(values = colors$comparison) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_discrete(expand = c(0, 0)) +
+  labs(fill = &quot;Core Status&quot;,
+       y = &quot;Timepoint&quot;,
+       x = &quot;Percent&quot;) +
+  
+  # Theme and Legend styling
+  theme_vaxgo() +
+  theme(
+    axis.text = element_text(size = 10),
+    axis.text.y = element_blank(),
+    strip.text = element_text(size = 10, hjust = 0),
+    panel.spacing = unit(1, &quot;cm&quot;),
+    legend.position = &quot;top&quot;, legend.text = element_text(size = 10),
+    legend.margin = margin(0, 0, -10, 0),
+    ggh4x.facet.nestline = element_line(colour = &quot;black&quot;)
+  ) 
+
+legs_perc_barplot
+
+# Save and render barplot
+legs_perc_barplot %&gt;%
+ggsave(filename = here(&quot;Figures&quot;, paste0(&quot;all_human_mouse_gsea_btm_results_leadingedge_core_barplot_selected_process_&quot;,process_selected, &quot;.png&quot;)),
+         width = 8,
+         height = 2.5)</code></pre>
+</div>
+<h5 id="shared-legs-ranks-and-effect-size-scatterplot">Shared LEGs,
+Ranks and Effect size: Scatterplot</h5>
+<p>Horizontal</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3.5, fig.width=8
+</p>
+<pre><code>legs_scatterplot_rank_significance_horizontal = df_legs %&gt;%
+  mutate(facet_label_vertical = paste0(pathogen, &quot;\nHuman NES=&quot;, nes_Human, &quot;,\nMouse NES = &quot;, nes_Mouse, &quot;\n&quot;, paste0(&quot;rho=&quot;, round(cor_value, 2), &quot;, &quot;, p_label))) %&gt;% 
+  arrange(treatment) %&gt;% 
+  mutate(facet_label_vertical= fct_inorder(facet_label_vertical)) %&gt;% 
+  filter(process == process_selected,
+         ) %&gt;%
+  # Data aesthetics
+  ggplot() +
+  aes(x = Mouse_rank_p,
+      y = Human_rank_p) +
+  
+  labs(
+       x = &quot;Mouse Rank&quot;,
+       y = &quot;Human Rank&quot;,
+       fill = &quot;Status&quot;) +
+ 
+  # Facets
+  facet_nested_wrap(process+treatment+facet_label_vertical~.,
+              scales = &quot;free&quot;,
+             nrow = 1,
+             strip = strip_nested(size = &quot;variable&quot;)) +
+
+  # Geoms
+  geom_point(aes(fill = status), pch = 21, size = 2, alpha = 0.3, data = . %&gt;% filter(status != &quot;Shared&quot;)) +
+  geom_point(aes(fill = status), pch = 21, size = 2, data = . %&gt;% filter(status == &quot;Shared&quot;)) +
+  # Scales
+  scale_fill_manual(values = colors$comparison) +
+  scale_x_continuous(transform = &quot;reverse&quot;) +
+  scale_y_continuous(transform = &quot;reverse&quot;) +
+
+  # Theme and Legend styling
+  # Theme
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;, legend.direction = &quot;horizontal&quot;,
+        strip.text.x           = element_text(hjust = 0, margin = margin(5, 0, 5, 0))) 
+
+legs_scatterplot_rank_significance_horizontal
+
+# Render both scatterplots
+legs_scatterplot_rank_significance_horizontal %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, paste0(&quot;all_human_mouse_gsea_btm_results_leadingedge_core_ranks_scatterplot_horizontal_&quot;,process_selected, &quot;.png&quot;)),
+         width = 8, height = 3.5 )</code></pre>
+</div>
+<h5 id="unite-legs-with-dge-for-future-analyses">Unite LEGs with DGE for
+future analyses</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Gene expression
+dge_btm_process_genes_diff_bygene = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune.rds&quot;))
+
+dge_btm_process_genes_diff_bygene_clean = dge_btm_process_genes_diff_bygene %&gt;% 
+  filter(gene_set == &quot;All genes&quot;, comparison == &quot;Human vs. Mouse&quot;) %&gt;% 
+  filter(pathogen_mouse != &quot;DMD&quot;) %&gt;% 
+  select(treatment = treatment_human, pathogen = pathogen_human, timepoint_comparison, hgnc_symbol = human_symbol, mean_log2fc_human, mean_log2fc_mouse, mean_log2fc_diff, se_mouse, p_adj_mouse, p_adj_human) %&gt;% 
+  mutate(inverse_se_mouse = 1/se_mouse,
+         abs_log2fc_diff = abs(mean_log2fc_diff)) %&gt;% 
+  select(-se_mouse, -mean_log2fc_diff) %&gt;% 
+  group_by(treatment, pathogen, timepoint_comparison) %&gt;% 
+  mutate( rank_log2fc_mouse  = percent_rank(mean_log2fc_mouse * -log10(pmax(p_adj_mouse, 1e-300))) * 100,
+          rank_log2fc_human  = percent_rank(mean_log2fc_human * -log10(pmax(p_adj_human, 1e-300))) * 100,
+          abs_rank_log2fc_mouse  = percent_rank(abs(mean_log2fc_mouse) * -log10(pmax(p_adj_mouse, 1e-300))) * 100,
+          abs_rank_log2fc_human  = percent_rank(abs(mean_log2fc_human) * -log10(pmax(p_adj_human, 1e-300))) * 100) %&gt;% 
+  ungroup()
+  
+
+# LEGs
+all_human_mouse_gsea_btm_results_core_joined = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_joined.rds&quot;))
+
+gsea_btm_legs_clean =
+  all_human_mouse_gsea_btm_results_core_joined %&gt;%
+  distinct() %&gt;% 
+  select(pathogen, process, group, timepoint_comparison, hgnc_symbol = gene, p_adjust_mouse_gsea,  nes_human, nes_mouse, status) %&gt;% 
+  distinct() %&gt;% 
+  mutate(status_original = status) %&gt;% 
+  mutate(status = if_else(status == &quot;Shared&quot;, &quot;Shared&quot;, &quot;Not-shared&quot;))
+
+
+# Filter timepoints
+
+selected_timepoints = gsea_btm_legs_clean %&gt;% 
+  select(pathogen, timepoint_comparison) %&gt;% 
+  distinct()
+
+dge_btm_process_genes_diff_bygene_clean_filtered = 
+  bind_rows(
+    
+  # LEGs categorized
+  dge_btm_process_genes_diff_bygene_clean %&gt;% 
+  inner_join(selected_timepoints,
+               by = join_by(pathogen, timepoint_comparison)) %&gt;% 
+  inner_join(
+    gsea_btm_legs_clean %&gt;%
+      select(hgnc_symbol, process, group, pathogen, p_adjust_mouse_gsea, nes_human, nes_mouse, status_original, status, timepoint_comparison) %&gt;% distinct(),
+    by = join_by(hgnc_symbol,  pathogen, timepoint_comparison)
+  ) %&gt;% 
+  mutate(status = if_else(is.na(status), &quot;Not LEG&quot;, status)),
+  
+  # Bind all genes
+  dge_btm_process_genes_diff_bygene_clean %&gt;% 
+    inner_join(selected_timepoints,
+               by = join_by(pathogen, timepoint_comparison)) %&gt;% 
+  left_join(
+    gsea_btm_legs_clean %&gt;%
+      select(hgnc_symbol, process, group, pathogen, p_adjust_mouse_gsea, nes_human, nes_mouse, status_original, status, timepoint_comparison) %&gt;% distinct(),
+    by = join_by(hgnc_symbol, pathogen, timepoint_comparison)
+  ) %&gt;% 
+  mutate(status = &quot;All genes&quot;) 
+  )
+
+dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% dplyr::count(pathogen, timepoint_comparison, process, status, status_original)
+
+# Save table
+dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;dge_btm_process_genes_diff_bygene_clean_filtered.rds&quot;))
+
+
+dge_btm_process_genes_diff_bygene_clean_filtered</code></pre>
+</div>
+<h5
+id="are-legs-shared-and-not-shared-between-species-different-gene-expression">Are
+LEGs shared and not-shared between species different gene
+expression?</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=2.5, fig.width=8
+</p>
+<pre><code>
+dge_btm_process_genes_diff_bygene_clean_filtered =
+  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;dge_btm_process_genes_diff_bygene_clean_filtered.rds&quot;))
+
+# Gene expression
+legs_divergence_plot = dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  filter(treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;),
+         status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;),) %&gt;%
+  bind_rows(dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  filter(treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;),
+         status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;),) %&gt;% 
+    mutate(treatment = &quot;Pooled&quot;,
+           pathogen = &quot;&quot;)) %&gt;% 
+  ggplot() +
+  aes(x = status,
+      y = abs_log2fc_diff,
+      color = status,
+      fill =  status,
+      ) +
+  facet_nested_wrap(~treatment+pathogen,
+                    nrow = 1, axes = &quot;all&quot;, scales = &quot;free&quot;) +
+  geom_violin(width = 1) +
+  geom_boxplot(width = 0.3,
+               alpha = 0,
+               color = &quot;black&quot;,
+               outliers = F) +
+  scale_y_continuous(limits = c(0, 3), expand = c(0.01, 0.01)) +
+    # STATISTICAL TEST LAYER
+  stat_compare_means(
+    comparisons = list(c(&quot;Shared&quot;, &quot;Not-shared&quot;)),
+    method = &quot;wilcox.test&quot;,
+    p.adjust.method = &quot;BH&quot;,
+    label = &quot;p.adj&quot;,
+    label.y.np = &quot;top&quot;, 
+    label.y = 2.2,
+    vjust = 1.5,
+    hide.ns = T, step.increase = 0,
+    size = 2.5, tip.length = 0,
+  ) +
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  labs(x = &quot;N&quot;,
+       y = &quot;|Î”Log2FC|&quot;,
+       fill = &quot;&quot;,
+       color = &quot;&quot;) +
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;,
+        axis.title.x = element_blank(), 
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank()) 
+
+# Print
+legs_divergence_plot
+
+# Save plot
+legs_divergence_plot %&gt;% 
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_legs_divergence_plot.png&quot;),
+         height = 2.5, width = 8)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8, message=FALSE, warning=FALSE
+</p>
+<pre><code>
+# ### Difference in means vs. status
+stat_results &lt;- dge_btm_process_genes_diff_bygene_clean_filtered %&gt;%
+  filter(status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;),
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;%
+  group_by(treatment, pathogen) %&gt;%
+  summarise(
+    n_shared     = sum(status == &quot;Shared&quot; &amp; !is.na(abs_log2fc_diff)),
+    n_not_shared = sum(status == &quot;Not-shared&quot; &amp; !is.na(abs_log2fc_diff)),
+    
+    median_shared     = if (n_shared &gt; 0) median(abs_log2fc_diff[status == &quot;Shared&quot;], na.rm = TRUE) else NA_real_,
+    median_not_shared = if (n_not_shared &gt; 0) median(abs_log2fc_diff[status == &quot;Not-shared&quot;], na.rm = TRUE) else NA_real_,
+    
+    wilcox_p = if (n_shared &gt;= 1 &amp;&amp; n_not_shared &gt;= 1) {
+      wilcox.test(
+        abs_log2fc_diff[status == &quot;Shared&quot;],
+        abs_log2fc_diff[status == &quot;Not-shared&quot;]
+      )$p.value
+    } else {
+      NA_real_
+    },
+    .groups = &quot;drop&quot;
+  ) %&gt;%
+  mutate(
+    fdr_wilcox = p.adjust(wilcox_p, method = &quot;BH&quot;),
+    fdr_wilcox_sci = sprintf(&quot;%.2e&quot;, fdr_wilcox),
+    
+    total_n       = n_shared + n_not_shared,
+    z_score       = abs(qnorm(wilcox_p / 2)),
+    effect_size_r = z_score / sqrt(total_n),
+    
+    label_facet   = sprintf(&quot;padj=%s, r=%.2f&quot;, fdr_wilcox_sci, effect_size_r)
+  )
+
+# Plot
+difflog2fc_distribution_legs_plot = dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  filter(status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;),
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;%
+  inner_join(stat_results, by = c(&quot;treatment&quot;, &quot;pathogen&quot;)) %&gt;% 
+  ggplot() +
+  aes(
+    x     = abs_log2fc_diff,
+    color = status,
+    fill  = status
+  ) +
+  # Facetamento agrupado com o p-ajustado no tÃ­tulo
+  facet_nested_wrap(
+    ~ treatment + pathogen + label_facet,
+    nrow = 1
+  ) +
+  # Duas curvas de densidade (uma para cada status)
+  geom_density(
+    linewidth = 1,
+    data = . %&gt;% filter(status == &quot;Shared&quot;)
+  ) +
+  geom_density(
+    linewidth = 1,
+    data = . %&gt;% filter(status == &quot;Not-shared&quot;)
+  ) +
+  # Boxplot alinhado na base do eixo Y
+  geom_boxplot(
+    aes(y = -0.1),
+    width = 0.2, 
+    outliers = FALSE,
+    color = &quot;black&quot;, show.legend = F
+  ) +
+      scale_y_continuous(expand = c(0.01, 0.01)) +
+    scale_x_continuous(expand = c(0.01, 0.01)) +
+   # Set manual color palette for model types
+  scale_color_manual(values = c(&quot;Not-shared&quot; = &quot;black&quot;, &quot;Shared&quot; = &quot;#4DBBD5FF&quot;)) +
+  scale_fill_manual(values = c(&quot;Not-shared&quot; = NA, &quot;Shared&quot; = &quot;#4DBBD5FF&quot;)) +
+  theme_vaxgo() +
+  theme(
+    legend.position = &quot;top&quot;,
+    panel.spacing   = grid::unit(0.7, &quot;cm&quot;),
+    plot.margin     = ggplot2::margin(0.1, 0.5, 0.1, 0.1, &quot;cm&quot;)
+  ) +
+  labs(
+    x     = &quot;|Î”Log2FC|&quot;,
+    y     = &quot;Density&quot;,
+    fill  = &quot;Status&quot;,
+    color = &quot;Status&quot;
+  )
+
+difflog2fc_distribution_legs_plot
+
+# Save to file
+difflog2fc_distribution_legs_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_LEGs_btms_legs_meanlog2fc.png&quot;),
+         width = 8,
+         height = 3)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=2, fig.width=8
+</p>
+<pre><code># Gene expression
+
+legs_error_plot = dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  filter(treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;),
+         status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;),) %&gt;%
+  bind_rows(dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  filter(treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;),
+         status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;),) %&gt;% 
+    mutate(treatment = &quot;Pooled&quot;,
+           pathogen = &quot;&quot;)) %&gt;% 
+  ggplot() +
+  aes(x = status,
+      y = inverse_se_mouse,
+      color = status,
+      fill =  status,
+      ) +
+  facet_nested_wrap(~treatment+pathogen,
+                    nrow = 1, axes = &quot;all&quot;,
+                    # scales = &quot;free_y&quot;
+                    ) +
+  
+   geom_violin(alpha = 1, 
+              width = 1,
+              color = NA) +
+  
+  # Boxplot centered on each status
+  geom_boxplot(
+    width = 0.3,
+    alpha = 1,
+    outliers = FALSE
+  ) +
+  # scale_y_continuous(expand = c(0.02, 0.02)) +
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison_color) +
+  labs(x = &quot;N&quot;,
+       y = &quot;1/SE (Mouse)&quot;,
+       fill = &quot;&quot;,
+       color = &quot;&quot;) +
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;,
+        axis.title.x = element_blank(), 
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank()) +
+    # STATISTICAL TEST LAYER
+  stat_compare_means(
+    comparisons = list(c(&quot;Shared&quot;, &quot;Not-shared&quot;)),
+    method = &quot;wilcox.test&quot;,
+    p.adjust.method = &quot;BH&quot;,
+    label = &quot;p.adj&quot;,
+    label.y.np = &quot;top&quot;, 
+    vjust = 1.5,
+    hide.ns = T, step.increase = 0,
+    size = 2.5, tip.length = 0,
+  ) 
+
+# Plot
+legs_error_plot
+
+# Save plot
+legs_error_plot %&gt;% 
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_legs_error_plot.png&quot;),
+         height = 2.5, width = 8)</code></pre>
+</div>
+<h5 id="do-legs-interact-with-error-and-divergence">Do LEGS interact
+with Error and divergence?</h5>
+<p>By treatment and pathogen</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=2.5, fig.width=16
+</p>
+<pre><code># Gene expression
+legs_error_divergence_plot = dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  filter(treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;%
+  bind_rows(dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  filter(treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+    mutate(treatment = &quot;Pooled&quot;,
+           pathogen = &quot;&quot;)) %&gt;% 
+  ggplot() +
+  aes(x = inverse_se_mouse,
+      y = abs_log2fc_diff,
+      color = status,
+      fill =  status,
+      ) +
+  facet_nested_wrap(~treatment + pathogen, nrow = 1, scales = &quot;free_x&quot;) +
+
+  # Regression
+  geom_smooth(
+    method = &quot;lm&quot;,
+    data = . %&gt;% filter(status == &quot;All genes&quot;),
+    mapping = aes(color = status, fill = status),
+    se = TRUE
+  ) +
+  
+  # Marginal Boxplot
+  # TOP
+  # geom_violin(
+  # mapping = aes(
+  # x = inverse_se_mouse,
+  # y = 3.5,
+  # ),
+  # outliers = FALSE,
+  # outlier.shape = NA,
+  # alpha = 0.5,
+  # width = 0.75,
+  # color = NA,
+  # show.legend = T
+  # ) +
+  # geom_boxplot(
+  # mapping = aes(
+  # x = inverse_se_mouse,
+  # y = 3.5,
+  # ),
+  # outliers = FALSE,
+  # outlier.shape = NA,
+  # alpha = 0, linewidth = 0.2,
+  # color = &quot;black&quot;,
+  # width = 0.75,
+  # show.legend = FALSE
+  # ) +
+  # RIGHT
+  # geom_violin(
+  # mapping = aes(
+  # x = 18,
+  # y = abs_log2fc_diff,
+  # ),
+  # outliers = FALSE,
+  # outlier.shape = NA,
+  # alpha = 0.5,
+  # width = 4,
+  # color = NA,
+  # show.legend = FALSE
+  # ) +
+  # geom_boxplot(
+  # mapping = aes(
+  # x = 18,
+  # y = abs_log2fc_diff,
+  # ),
+  # outliers = FALSE,
+  # outlier.shape = NA,
+  # alpha = 0,
+  # linewidth = 0.2,
+  # color = &quot;black&quot;,
+  # width = 4,
+  # show.legend = FALSE
+  # ) +
+               # Add correlation stats
+  stat_cor( 
+    data = . %&gt;% filter(status == &quot;All genes&quot;),
+    method = &quot;spearman&quot;,
+    cor.coef.name = &quot;rho&quot;, 
+    label.y = 2,
+    label.x = 1,
+    size = 4, 
+    show.legend = F
+  ) +
+  # scale_y_continuous(limits = c(0, 4)) +
+  # scale_x_continuous(limits = c(0, 20))+
+  
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  labs(
+    x = &quot;1/SE (Mouse)&quot;,
+    y = &quot;|Î”Log2FC|&quot;,
+    fill = &quot;LEG status&quot;
+  ) +
+  theme_vaxgo() +
+  theme(
+    legend.position = &quot;top&quot;,
+    # panel.spacing = grid::unit(0.7, &quot;cm&quot;)
+  ) +
+  guides(
+    color = &quot;none&quot;, 
+    fill = guide_legend(
+      title.position = &quot;left&quot;, 
+      byrow = TRUE, 
+      nrow = 1,
+      override.aes = list(shape = 22, alpha = 1, size = 3, linetype = 0)
+    )
+  )
+
+legs_error_divergence_plot
+
+# Save
+# legs_error_divergence_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_legs_error_divergence_plot_pooled.png&quot;),
+# height = 3, width = 16)</code></pre>
+</div>
+<h5 id="is-divergence-in-log2fc-associated-with-groups-of-processes">Is
+divergence in Log2FC associated with groups of processes?</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=6
+</p>
+<pre><code># ### Is divergence in Log2FC associated with groups of processes?
+dge_btm_process_genes_diff_bygene_process = dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
+  mutate(process = if_else(is.na(process), &quot;Not BTM&quot;, process),
+         group = if_else(is.na(group), &quot;Not BTM&quot;, group))
+
+
+
+# 1. Prepare and filter data
+plot_data &lt;- dge_btm_process_genes_diff_bygene_process %&gt;% 
+  filter(
+    status %in% c(&quot;All genes&quot;),
+    treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)
+  ) %&gt;%
+  mutate(group = fct_relevel(group, c(&quot;Not BTM&quot;, immune_order)) %&gt;% fct_rev()) %&gt;% 
+  select(-process) %&gt;% 
+  distinct()
+
+# 2. Perform Wilcoxon test against &quot;Not BTM&quot; with BH adjustment
+stat_results &lt;- plot_data %&gt;% 
+  rstatix::wilcox_test(
+    abs_log2fc_diff ~ group, 
+    ref.group = &quot;Not BTM&quot;, 
+    p.adjust.method = &quot;BH&quot;
+  ) 
+
+# 3. Generate Plot
+dge_btm_process_genes_diff_bygene_process_pooled_plot &lt;- ggplot(
+  plot_data, 
+  aes(x = group, y = abs_log2fc_diff, color = group, fill = group)
+) +
+  geom_violin(alpha = 1, width = 1, color = NA) +
+  geom_boxplot(width = 0.5, alpha = 0, color = &quot;black&quot;, outliers = FALSE) +
+  
+  # STATISTICAL TEST LAYER
+  stat_pvalue_manual(
+    stat_results,
+    x = &quot;group2&quot;,             
+    y.position = 3.5,           
+    label = &quot;p.adj&quot;,     
+    remove.bracket = TRUE,    
+    coord.flip = TRUE,
+    size = 4, hide.ns = F,
+    color = &quot;black&quot;, hjust = 0
+  ) +
+  
+  coord_flip() +
+  scale_y_continuous(limits = c(0, 4.5), expand = c(0, 0)) +
+  scale_fill_manual(values = colors$immune_colors) +
+  scale_color_manual(values = colors$immune_colors) +
+  labs(
+    x = &quot;&quot;,
+    y = &quot;|Î”Log2FC|&quot;,
+    fill = &quot;&quot;,
+    color = &quot;&quot;
+  ) +
+  theme_vaxgo() +
+  theme(legend.position = &quot;none&quot;)
+
+# Display plot
+dge_btm_process_genes_diff_bygene_process_pooled_plot +
+               # Add correlation stats
+  stat_cor( 
+    data = . %&gt;% filter(status == &quot;All genes&quot;),
+    method = &quot;spearman&quot;,
+    cor.coef.name = &quot;rho&quot;, 
+    mapping = aes(label = paste0(&quot;atop(&quot;, after_stat(r.label), &quot;,&quot;, after_stat(p.label), &quot;)&quot;)),
+    parse = TRUE,      
+    label.y = 0.4,
+    label.x = 1,
+    size = 4, 
+    show.legend = F
+  ) 
+
+# Save plot
+dge_btm_process_genes_diff_bygene_process_pooled_plot %&gt;% 
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_process_genes_diff_bygene_process_pooled.png&quot;),
+         height = 4, width = 6)</code></pre>
+</div>
+<h1 id="round-2-reviewer-analyses">Round 2 reviewer analyses</h1>
+<p>This section answers Referee 1, Comment 1, second part: the
+shared-LEG fraction must be reported on a common denominator, because
+the previous version expressed it relative to total LEGs while the
+revised version expressed it relative to mouse LEGs. Both quantities are
+computed here from the same table, per condition and pooled, with a
+bootstrap interval obtained by resampling BTM modules.</p>
+<h2 id="denominators-of-the-shared-leg-fraction">Denominators of the
+shared-LEG fraction</h2>
+<p>Denominator definitions are stated explicitly: the mouse-LEG
+denominator is Shared + Mouse only, and the total-LEG denominator adds
+Human only. The two fractions therefore answer different questions and
+are reported side by side</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_shared_denominators
+</p>
+<pre><code># Load the leading-edge table and collapse to one count per module and status
+legs_round2 &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;,
+                            &quot;all_human_mouse_gsea_btm_legs.rds&quot;))
+
+modules_round2 &lt;- legs_round2 %&gt;%
+  distinct(treatment, pathogen, timepoint_comparison, process, status, n) %&gt;%
+  group_by(treatment, pathogen, timepoint_comparison, process) %&gt;%
+  summarise(shared = sum(n[status == &quot;Shared&quot;]),
+            mouse_only = sum(n[status == &quot;Mouse only&quot;]),
+            human_only = sum(n[status == &quot;Human only&quot;]),
+            .groups = &quot;drop&quot;)
+
+# Point estimates of the two fractions per condition
+denominators_round2 &lt;- modules_round2 %&gt;%
+  group_by(treatment, pathogen, timepoint_comparison) %&gt;%
+  summarise(shared = sum(shared),
+            mouse_only = sum(mouse_only),
+            human_only = sum(human_only),
+            .groups = &quot;drop&quot;) %&gt;%
+# Mouse-LEG denominator: shared as a proportion of mouse LEGs
+  mutate(frac_mouse_leg = shared / (shared + mouse_only),
+# Total-LEG denominator: shared as a proportion of all LEGs
+         frac_total_leg = shared / (shared + mouse_only + human_only))</code></pre>
+</div>
+<h2 id="bootstrap-interval-over-modules">Bootstrap interval over
+modules</h2>
+<p>200 downsampling iterations described above produce the distribution
+of the DEG estimates. For the shared-LEG fraction, the uncertainty is
+dominated by which modules are represented, so the interval is obtained
+by resampling modules with replacement and recomputing both
+fractions</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_shared_bootstrap
+</p>
+<pre><code># Bootstrap both fractions by resampling modules within each condition
+boot_fractions &lt;- function(d, n_boot = 1000) {
+  map_dfr(1:n_boot, function(i) {
+    s &lt;- d[sample(nrow(d), replace = TRUE), ]
+
+    tibble(
+      frac_mouse_leg = sum(s$shared) / (sum(s$shared) + sum(s$mouse_only)),
+      frac_total_leg = sum(s$shared) / (sum(s$shared) + sum(s$mouse_only) + sum(s$human_only))
+    )
+  })
+}
+
+set.seed(2026)
+
+boot_ci_round2 &lt;- denominators_round2 %&gt;%
+  select(treatment, pathogen, timepoint_comparison) %&gt;%
+  pmap_dfr(function(treatment, pathogen, timepoint_comparison) {
+# Select the modules of this condition and resample them
+    d &lt;- modules_round2 %&gt;%
+      filter(treatment == !!treatment,
+             pathogen == !!pathogen,
+             timepoint_comparison == !!timepoint_comparison)
+    b &lt;- boot_fractions(d)
+
+    tibble(treatment = treatment,
+           pathogen = pathogen,
+           timepoint_comparison = timepoint_comparison,
+           lower_mouse = quantile(b$frac_mouse_leg, 0.025),
+           upper_mouse = quantile(b$frac_mouse_leg, 0.975),
+           lower_total = quantile(b$frac_total_leg, 0.025),
+           upper_total = quantile(b$frac_total_leg, 0.975))
+  })
+
+denominators_round2 &lt;- denominators_round2 %&gt;%
+  left_join(boot_ci_round2,
+            by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;))
+
+# Pooled estimate across the four conditions, with the same bootstrap
+pooled_modules_round2 &lt;- modules_round2 %&gt;%
+  group_by(process) %&gt;%
+  summarise(shared = sum(shared), mouse_only = sum(mouse_only),
+            human_only = sum(human_only), .groups = &quot;drop&quot;)
+
+set.seed(2026)
+pooled_boot_round2 &lt;- boot_fractions(pooled_modules_round2)
+
+pooled_round2 &lt;- pooled_modules_round2 %&gt;%
+  summarise(shared = sum(shared), mouse_only = sum(mouse_only),
+            human_only = sum(human_only)) %&gt;%
+  mutate(frac_mouse_leg = shared / (shared + mouse_only),
+         frac_total_leg = shared / (shared + mouse_only + human_only),
+         lower_mouse = quantile(pooled_boot_round2$frac_mouse_leg, 0.025),
+         upper_mouse = quantile(pooled_boot_round2$frac_mouse_leg, 0.975),
+         lower_total = quantile(pooled_boot_round2$frac_total_leg, 0.025),
+         upper_total = quantile(pooled_boot_round2$frac_total_leg, 0.975))
+
+# Save table
+write_csv(denominators_round2, here(&quot;tables&quot;, &quot;Functional analysis&quot;,
+                                    &quot;round2_shared_leg_denominators.csv&quot;))
+write_csv(pooled_round2, here(&quot;tables&quot;, &quot;Functional analysis&quot;,
+                              &quot;round2_shared_leg_denominators_pooled.csv&quot;))
+
+denominators_round2
+pooled_round2</code></pre>
+</div>
+<h2 id="comparison-of-the-two-versions">Comparison of the two
+versions</h2>
+<p>Previous round reported roughly one third, which is the total-LEG
+denominator; the revised manuscript reported 67.5 to 79 percent, which
+is the mouse-LEG denominator. The table below puts both on the same page
+so that the change of denominator is explicit and the two rounds can be
+compared directly</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_shared_comparison
+</p>
+<pre><code># Side-by-side comparison of the two denominators
+comparison_round2 &lt;- denominators_round2 %&gt;%
+  transmute(condition = paste(treatment, pathogen, timepoint_comparison, sep = &quot; | &quot;),
+            frac_mouse_leg = round(100 * frac_mouse_leg, 1),
+            mouse_interval = sprintf(&quot;%.1f-%.1f&quot;, 100 * lower_mouse, 100 * upper_mouse),
+            frac_total_leg = round(100 * frac_total_leg, 1),
+            total_interval = sprintf(&quot;%.1f-%.1f&quot;, 100 * lower_total, 100 * upper_total))
+
+comparison_round2</code></pre>
+</div>
+<h1
+id="round-2-added-2026-11-17---shared-leg-beforeafter-downsampling">Round
+2 (added 2026-11-17) - shared-LEG before/after downsampling</h1>
+<p>The non-downsampled GSEA and LEG tables are built by
+<code>scripts_notebooks/round2_nosub_leg.R</code>. The authoritative
+comparison is
+<code>scripts_notebooks/round2_shared_leg_compare.R</code>: it restricts
+both tables to the four matched infection/injury conditions, uses pooled
+count ratios (each LEG weighted equally) and the
+<code>core_summary</code> module mean (Shared rows,
+<code>n_mouse_total &gt; 0</code>), and writes
+<code>round2_shared_leg_before_after.csv</code> and
+<code>round2_shared_leg_before_after_pooled.csv</code>.</p>
+<p>Pooled results: 61.7% of mouse LEGs before downsampling versus 63.3%
+after; 42.7% of total LEGs before versus 43.4% after; module mean 65.6%
+before versus 70.4% after.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_shared_before_after, eval=FALSE
+</p>
+<pre><code>source(here(&#x27;scripts_notebooks&#x27;, &#x27;round2_shared_leg_compare.R&#x27;))</code></pre>
+</div>
+</body>
+</html>

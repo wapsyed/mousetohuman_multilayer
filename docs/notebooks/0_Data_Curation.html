@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Data curation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Data curation</h1>
+</header>
+<h1 id="required">Required</h1>
+<p>Load <code>here</code> and source the project-wide library and
+utility script. Packages are installed and checked once inside
+<code>required.R</code>, so nothing is installed here.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r message=FALSE, warning=FALSE
+</p>
+<pre><code># Load the paths helper and source packages, palettes, theme, and helpers --------
+library(here)
+source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+</div>
+<h1 id="data-curation">1. Data curation</h1>
+<h2 id="bioproject">BioProject</h2>
+<p>Barplot showing the number of immunization datasets per genus,
+highlighting Homo and Mus in blue.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=2, message=FALSE, warning=FALSE
+</p>
+<pre><code># Import cleaned data --------
+datacuration_clean &lt;- read_csv(here(&quot;tables&quot;,  &quot;Data curation&quot;, &quot;datacuration_step2.csv&quot;))
+
+# Filter for vaccination-related titles, separate genus, and count by genus --------
+organisms_datacuration &lt;- datacuration_clean %&gt;%
+  filter(!str_detect(str_to_lower(title), &quot;cancer|tumor|autoimmune|drug&quot;)) %&gt;% 
+  filter(str_detect(str_to_lower(title), &quot;vaccin|immuniz&quot;)) %&gt;% 
+  separate(organism, into = c(&quot;genus&quot;, &quot;species&quot;), remove = FALSE) %&gt;% 
+  group_by(genus) %&gt;% 
+  summarise(n_organism = n()) %&gt;% 
+  arrange(-n_organism) %&gt;% 
+  mutate(genus = fct_reorder(genus, -n_organism))
+
+# Build the barplot with highlighted Homo and Mus bars --------
+organisms_datacuration_barplot &lt;- organisms_datacuration %&gt;% 
+  ggplot() +
+  aes(x = n_organism,
+      y = genus %&gt;% fct_reorder(n_organism)) +
+  geom_col(fill = &quot;gray80&quot;) + 
+  geom_col(data = organisms_datacuration %&gt;% filter(genus %in% c(&quot;Homo&quot;, &quot;Mus&quot;)),
+           fill = &quot;#4cc9f0&quot;) + 
+  theme_light()+
+  geom_text(aes(label = n_organism),
+            hjust = -0.2,
+            size = 3) +
+  facet_wrap(~genus, ncol = 1, scales = &quot;free_y&quot;) +
+  scale_x_continuous(expand = c(0.01,0.01),
+                     limits = c(0, 320)) +
+  theme(
+    legend.position = c(0.95,0.5), 
+    axis.text.x = element_blank(),
+    axis.text.y = element_blank(),
+    legend.text = element_text(size = 10),
+    legend.title = element_text(size = 10),
+    plot.title = element_text(size = 10, face = &quot;bold&quot;, margin = margin(0, 0, 1, 2.5)),
+    axis.title.y = element_blank(),
+    axis.title.x = element_blank(),
+    panel.border = element_blank(),
+    panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_blank(),
+    axis.line.x = element_blank(),
+    axis.line.y = element_blank(),
+    axis.ticks.x = element_blank(),
+    axis.ticks.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    strip.background = element_blank(),
+    panel.spacing = unit(0, &quot;cm&quot;),
+    strip.text = element_text(color = &quot;black&quot;, size = 10,face = &quot;italic&quot;, hjust = 0, margin = margin(0, 0, 1, 2)),
+    plot.margin = margin(0.2, 0, 0, 0, &quot;cm&quot;)) +
+    labs(x = &quot;&quot;,
+       y = &quot;&quot;,
+       title = &quot;Number of immunization\ndatasets, by genus&quot;)
+
+# Display
+organisms_datacuration_barplot
+
+# Save the barplot --------
+ggsave(organisms_datacuration_barplot, 
+       filename = here(&quot;Figures&quot;, &quot;organisms_datacuration_barplot.png&quot;),
+         width = 2, height = 6)</code></pre>
+</div>
+<h3 id="bioproject-metadata">BioProject metadata</h3>
+<p>Filter for Mus musculus vaccination datasets and retrieve BioProject
+metadata via Entrez.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Filter for Mus musculus vaccination-related datasets --------
+mice_vaccination_mining &lt;- datacuration_clean %&gt;% 
+  filter(str_detect(organism,&quot;Mus musculus&quot;)) %&gt;% 
+  filter(!str_detect(str_to_lower(title), &quot;cancer|tumor|autoimmune|drug&quot;)) %&gt;% 
+  filter(str_detect(str_to_lower(title), &quot;vaccin|immuniz&quot;))
+
+# Test retrieval for the first BioProject ID --------
+bioprojectid &lt;- mice_vaccination_mining$id[[1]]
+bioproject_meta &lt;- entrez_summary(db = &quot;bioproject&quot;, id = bioprojectid) %&gt;% 
+  as.tibble() %&gt;% 
+  select(project_name,
+         project_description,
+         organism_name,
+         project_id,
+         project_data_type,
+         project_target_material,
+         project_target_capture,
+         organism_name)
+
+# Loop over all BioProject IDs to retrieve metadata --------
+bioproject_ids &lt;- mice_vaccination_mining$id
+bioproject_metadata_df &lt;- map_dfr(bioproject_ids, ~
+  entrez_summary(db = &quot;bioproject&quot;, id = .x) %&gt;%
+    as.list() %&gt;%
+    as_tibble() %&gt;%
+    select(
+      project_name,
+      project_description,
+      organism_name,
+      project_data_type,
+      project_target_material,
+      project_target_capture
+    ) %&gt;%
+    mutate(bioproject_id = .x)
+)
+
+# Remove datasets with cancer/autoimmune/drug descriptions --------
+bioproject_metadata_df &lt;- bioproject_metadata_df %&gt;% 
+  filter(!str_detect(project_description, &quot;cancer|neoantigen|tumor|autoimmune|drug|opioid&quot;))
+
+# Save and reimport the filtered metadata --------
+write_excel_csv2(bioproject_metadata_df, here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_step2.csv&quot;))
+
+bioproject_metadata_df &lt;- read_delim(here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_step2.csv&quot;))</code></pre>
+</div>
+<h2 id="geo">GEO</h2>
+<p>Retrieve metadata from GEO for individual series and annotate
+platform information.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Get metadata for a single GEO series (commented out) --------
+geo_ids &lt;- &quot;GSE120661&quot;
+series &lt;- entrez_search(db = &quot;gds&quot;,
+                        term = paste(geo_ids, &quot;[ACCN] AND gse[ETYP]&quot;, sep = &quot;&quot;))
+series_summary &lt;- entrez_summary(db = &quot;gds&quot;, id = series$ids)
+
+series_summary_df &lt;- data_frame(bioproject = series_summary$bioproject,
+                               uid = series_summary$uid,
+                               gse = series_summary$gse,
+                               gds = series_summary$gds,
+                               title_series = series_summary$title,
+                               summary = series_summary$summary,
+                               gpl = series_summary$gpl,
+                               seriestitle = series_summary$seriestitle,
+                               n_samples = series_summary$n_samples,
+                               platformtitle = series_summary$platformtitle,
+                               platformtaxa = series_summary$platformtaxa,
+                               ptechtype = series_summary$ptechtype) %&gt;%
+  mutate(gpl = paste0(&quot;GPL&quot;, gpl))
+
+# Annotate platform by importing and joining GPL annotation files --------
+platform_human_1_5000 &lt;- read_csv(here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;platform_human_1-5000.csv&quot;))
+platform_human_5000_6821 &lt;- read_csv(here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;platform_human_5000-6821.csv&quot;))
+platform_mouse &lt;- read_csv(here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;platform_mouse.csv&quot;))
+
+gpl_annotation_human_mouse &lt;- platform_mouse %&gt;%
+  bind_rows(platform_human_1_5000,
+            platform_human_5000_6821) %&gt;%
+  clean_names() %&gt;%
+  rename(gpl = accession,
+         title_platform = title)
+
+saveRDS(gpl_annotation_human_mouse, file = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;gpl_annotation_human_mouse.rds&quot;))</code></pre>
+</div>
+<p>Loop over GEO accession IDs to retrieve metadata for multiple
+datasets.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import GPL annotation --------
+gpl_annotation_human_mouse &lt;- 
+  readRDS(file = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;gpl_annotation_human_mouse.rds&quot;))
+
+# Parse GEO IDs from the downloaded result file --------
+geo_ids &lt;- read_delim(here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;gds_result.txt&quot;), delim = &quot;\n&quot;, col_names = FALSE) %&gt;%
+  mutate(X1 = str_c(&quot;GSE&quot;, X1, sep = &quot;&quot;) %&gt;%
+           str_remove(., &quot;200&quot;)) %&gt;% 
+  pull()
+
+text &lt;- readLines(here(&quot;tables&quot;,&quot;Data curation&quot;, &quot;gds_result.txt&quot;))
+text_collapsed &lt;- paste(text, collapse = &quot;\n&quot;)
+gse_ids &lt;- str_extract_all(geo_ids, &quot;GSE\\d+\\b&quot;) %&gt;% unlist() %&gt;% unique()
+
+# Loop over GSE IDs to retrieve metadata via Entrez --------
+geo_metadata_df &lt;- map_dfr(gse_ids, ~ {
+  result &lt;- entrez_search(&quot;gds&quot;, term = paste(.x, &quot;[ACCN] AND gse[ETYP]&quot;, sep = &quot;&quot;))
+
+  if (length(result$ids) == 0) {
+    return(tibble(gse = .x, error = &quot;Not found&quot;))
+  }
+
+  summary &lt;- entrez_summary(db = &quot;gds&quot;, id = result$ids) %&gt;% as.list()
+
+  tibble(field = names(summary), value = summary) %&gt;%
+    pivot_wider(names_from = field, values_from = value) %&gt;%
+    mutate(gse = .x)
+})
+
+# Clean and select relevant metadata columns --------
+datacuration_geo_metadata_df &lt;- geo_metadata_df %&gt;% 
+  drop_na(uid) %&gt;% 
+  rename(title_series = title) %&gt;% 
+  mutate(bioproject_id = str_remove(bioproject, &quot;PRJNA&quot;),
+           gpl = paste0(&quot;GPL&quot;, gpl)) %&gt;% 
+  select(uid, gse_id = accession, 
+         title_series, summary, samples_count,
+         gpl, taxon, entrytype, gdstype, pdat, suppfile, pubmedids, bioproject)
+
+# Save GEO metadata --------
+saveRDS(geo_metadata_df, file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;geo_metadata_df.rds&quot;))</code></pre>
+</div>
+<h2 id="merge-geo-and-bioproject-metadata">Merge GEO and BioProject
+metadata</h2>
+<p>Join the manually curated BioProject annotations with GEO metadata,
+separate multi-entry fields, and clean GPL identifiers.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import the manually curated BioProject annotations and the GEO metadata --------
+datacuration_step4 &lt;- read_excel(here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_step4.xlsx&quot;), 
+    sheet = &quot;BioProject_Step4_HumanAtlas_Yes&quot;)
+
+geo_metadata_df &lt;-
+  readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;geo_metadata_df.rds&quot;)) %&gt;% 
+  select(gse_id, gpl, gdstype, taxon, pdat, suppfile, pubmedids) 
+
+# Join annotations with GEO metadata and arrange columns --------
+datacuration_annotated &lt;- datacuration_step4 %&gt;% 
+   rename(gse_id = gse) %&gt;% 
+  inner_join(geo_metadata_df, by = &quot;gse_id&quot;) %&gt;% 
+  select(
+         title,
+         project_description,
+         gse_id, 
+         keywords,
+         notes,
+         timepoints,
+         time_type,
+         doses,
+         vaccine_type, 
+         pathogen_type,
+         target_pathogen,
+         target_antigen, 
+         adjuvanted, 
+         viral_vector,
+         sample_source, 
+         administration_route, 
+         sequencing,
+         gpl,
+         gdstype,
+         taxon,
+         pdat,
+         suppfile,
+         pubmedids
+         ) %&gt;% 
+  separate_rows(sample_source, sep = &quot;//&quot;) %&gt;% 
+  separate_rows(administration_route, sep = &quot;//&quot;) %&gt;%
+  separate_rows(target_antigen, target_pathogen, sep = &quot;//&quot;) %&gt;% 
+  separate_rows(adjuvanted, sep = &quot;//&quot;) %&gt;%
+  mutate(gpl = str_replace(gpl, &quot;;&quot;, &quot;//&quot;)) %&gt;%
+  separate_rows(gpl, sequencing, sep = &quot;//&quot;) %&gt;%
+  mutate(gpl = ifelse(grepl(&quot;GPL&quot;, gpl), gpl, paste0(&quot;GPL&quot;, gpl))) %&gt;% 
+  mutate(sequencing = case_when(gdstype == &quot;Expression profiling by array&quot; ~ &quot;Microarray&quot;,
+                                gdstype == &quot;Expression profiling by RT-PCR&quot; ~ &quot;RT-PCR&quot;,
+                                TRUE ~ sequencing)) %&gt;% 
+  separate(sample_source, into = c(&quot;main_sample_source&quot;, &quot;specific_sample_source&quot;),
+    sep = &quot; \\(|\\)&quot;, remove = TRUE, extra = &quot;drop&quot;, fill = &quot;right&quot;) %&gt;% 
+  separate(target_antigen, into = c(&quot;target_antigen&quot;, &quot;specific_antigen&quot;),
+    sep = &quot; \\(|\\)&quot;, remove = TRUE, extra = &quot;drop&quot;, fill = &quot;right&quot;) %&gt;% 
+  separate(target_pathogen, into = c(&quot;target_pathogen&quot;, &quot;specific_pathogen&quot;),
+    sep = &quot; \\(|\\)&quot;, remove = TRUE, extra = &quot;drop&quot;, fill = &quot;right&quot;) %&gt;% 
+  distinct() 
+
+# Check for duplicates and view the result --------
+datacuration_annotated %&gt;% 
+  get_dupes()
+  
+datacuration_annotated %&gt;% 
+  View()
+
+# Save annotated dataset and filter blood samples --------
+write_csv(datacuration_annotated, file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated.csv&quot;))
+
+datacuration_blood &lt;- datacuration_annotated %&gt;% 
+  filter(str_detect(main_sample_source, &quot;Blood|PBMCs&quot;))</code></pre>
+</div>
+<h3 id="selected-datasets">Selected datasets</h3>
+<p>Import the annotated dataset and the manually selected datasets, then
+standardize timepoints and adjacency labels.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Reimport the annotated dataset and standardize adjuvanted column --------
+datacuration_annotated &lt;- 
+  read_csv(file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated.csv&quot;)) %&gt;% 
+  mutate(adjuvant = adjuvanted,
+         adjuvanted = if_else(adjuvanted != &quot;No&quot;, &quot;Yes&quot;, adjuvanted))
+
+# Import the selected datasets and separate multi-entry fields --------
+datacuration_selecteddatasets &lt;- read_csv(here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_selected.csv&quot;)) %&gt;% 
+   separate_rows(timepoints, sep = &quot;//&quot;) %&gt;% 
+  separate_rows(strain, sep = &quot;//&quot;)
+
+# Convert timepoints to a common day unit and standardize adjacency --------
+datacuration_selecteddatasets_long &lt;- datacuration_selecteddatasets %&gt;% 
+  select(gse_id, n_samples, timepoints, time_type, vaccine_type, target_pathogen, target_antigen:sequencing, strain) %&gt;% 
+  mutate(timepoints = as.numeric(timepoints),
+         n_samples = as.numeric(n_samples),
+         timepoints = case_when(time_type == &quot;Hour&quot; ~ timepoints/24,
+                                time_type == &quot;Week&quot; ~ timepoints * 7,
+                                TRUE ~ timepoints) %&gt;% round(1),
+         time_type = &quot;Hour&quot;,
+         adjuvant = adjuvanted,
+         adjuvanted = if_else(adjuvanted != &quot;No&quot;, &quot;Yes&quot;, adjuvanted))</code></pre>
+</div>
+<h2 id="visualization">Visualization</h2>
+<h3 id="sunburst">Sunburst</h3>
+<p>Prepare a sunburst dataset with hierarchical metadata columns and
+save for Flourish visualization.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Select hierarchical columns for the sunburst visualization --------
+datacuration_annotated_sunburst &lt;- datacuration_annotated %&gt;% 
+  select(
+         gse_id, 
+         title,
+         pubmedids,
+         pathogen_type, 
+         target_pathogen,
+         target_antigen, 
+         vaccine_type, 
+         adjuvanted,
+         adjuvant,
+         administration_route,
+         main_sample_source, 
+         specific_sample_source,
+         sequencing
+         ) %&gt;% 
+  distinct()
+
+# Save the sunburst dataset --------
+write_csv(datacuration_annotated_sunburst, file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated_sunburst.csv&quot;))</code></pre>
+</div>
+<h3 id="sankey-diagram">Sankey diagram</h3>
+<p>Build each layer of a Sankey diagram from pathogen type through
+sample source, then bind and save.</p>
+<h4 id="all">All</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Layer 1: pathogen_type to target_pathogen --------
+datacuration_annotated_sankey_level1 &lt;- datacuration_annotated %&gt;% 
+  select(source = pathogen_type, target = target_pathogen, gse_id) %&gt;%  
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 0, step_to = 1,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;pathogen_type to target_pathogen&quot;) 
+
+# Layer 2: target_pathogen to target_antigen --------
+datacuration_annotated_sankey_level2 &lt;- datacuration_annotated %&gt;% 
+  select(source = target_pathogen, target = target_antigen, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 1, step_to = 2,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;target_pathogen to target_antigen&quot;) 
+
+# Layer 3: target_antigen to vaccine_type --------
+datacuration_annotated_sankey_level3 &lt;- datacuration_annotated %&gt;% 
+  select(source = target_antigen, target = vaccine_type, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 2, step_to = 3,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;target_antigen to vaccine_type&quot;)
+
+# Layer 4: vaccine_type to adjuvanted --------
+datacuration_annotated_sankey_level4 &lt;- datacuration_annotated %&gt;% 
+  select(source = vaccine_type, target = adjuvanted, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 3, step_to = 4,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;vaccine_type to adjuvanted&quot;) %&gt;% 
+  mutate(source = if_else(is.na(source), &quot;No&quot;, source),
+         target = if_else(is.na(target), &quot;No&quot;, target))
+
+# Layer 5: adjuvanted to administration_route --------
+datacuration_annotated_sankey_level5 &lt;- datacuration_annotated %&gt;% 
+  select(source = adjuvanted, target = administration_route, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 4, step_to = 5,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;adjuvanted to administration_route&quot;) %&gt;% 
+  mutate(source = if_else(is.na(source), &quot;No&quot;, source),
+         target = if_else(is.na(target), &quot;No information&quot;, target))
+
+# Layer 6: administration_route to main_sample_source --------
+datacuration_annotated_sankey_level6 &lt;- datacuration_annotated %&gt;% 
+  select(source = administration_route, target = main_sample_source, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 5, step_to = 6,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;administration_route to main_sample_source&quot;)
+
+# Bind all layers into a single dataframe --------
+datacuration_annotated_sankey &lt;- datacuration_annotated_sankey_level1 %&gt;% 
+  bind_rows(datacuration_annotated_sankey_level2,
+            datacuration_annotated_sankey_level3,
+            datacuration_annotated_sankey_level4,
+            datacuration_annotated_sankey_level5,
+            datacuration_annotated_sankey_level6) %&gt;% 
+  distinct()
+
+
+# Save the Sankey dataset --------
+write_csv(datacuration_annotated_sankey, file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated_sankey_all.csv&quot;))</code></pre>
+</div>
+<h4 id="blood-only">Blood only</h4>
+<p>Filter for blood samples and rebuild the Sankey layers from pathogen
+type through sample source.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Filter for blood samples only --------
+datacuration_annotated_blood &lt;- datacuration_annotated %&gt;% 
+  filter(main_sample_source == &quot;Blood&quot;)
+
+# Layer 1: pathogen_type to target_pathogen --------
+datacuration_annotated_sankey_level1 &lt;- datacuration_annotated_blood %&gt;% 
+  select(source = pathogen_type, target = target_pathogen, gse_id) %&gt;%  
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 0, step_to = 1,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;pathogen_type to target_pathogen&quot;) 
+
+# Layer 2: target_pathogen to target_antigen --------
+datacuration_annotated_sankey_level2 &lt;- datacuration_annotated_blood %&gt;% 
+  select(source = target_pathogen, target = target_antigen, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 1, step_to = 2,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;target_pathogen to target_antigen&quot;) 
+
+# Layer 3: target_antigen to vaccine_type --------
+datacuration_annotated_sankey_level3 &lt;- datacuration_annotated_blood %&gt;% 
+  select(source = target_antigen, target = vaccine_type, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 2, step_to = 3,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;target_antigen to vaccine_type&quot;)
+
+# Layer 4: vaccine_type to adjuvanted --------
+datacuration_annotated_sankey_level4 &lt;- datacuration_annotated_blood %&gt;% 
+  select(source = vaccine_type, target = adjuvanted, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 3, step_to = 4,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;vaccine_type to adjuvanted&quot;) %&gt;% 
+  mutate(source = if_else(is.na(source), &quot;No&quot;, source),
+         target = if_else(is.na(target), &quot;No&quot;, target))
+
+# Layer 5: adjuvanted to administration_route --------
+datacuration_annotated_sankey_level5 &lt;- datacuration_annotated_blood %&gt;% 
+  select(source = adjuvanted, target = administration_route, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 4, step_to = 5,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;adjuvanted to administration_route&quot;) %&gt;% 
+  mutate(source = if_else(is.na(source), &quot;No&quot;, source),
+         target = if_else(is.na(target), &quot;No information&quot;, target))
+
+# Layer 6: administration_route to main_sample_source --------
+datacuration_annotated_sankey_level6 &lt;- datacuration_annotated_blood %&gt;% 
+  select(source = administration_route, target = main_sample_source, gse_id) %&gt;%
+  group_by(source, target) %&gt;% 
+  summarise(value = n(),
+            step_from = 5, step_to = 6,
+            gse_ids = paste0(gse_id, collapse = &quot;;&quot;),
+            layer = &quot;administration_route to main_sample_source&quot;)
+
+# Bind all layers into a single dataframe --------
+datacuration_annotated_sankey &lt;- datacuration_annotated_sankey_level1 %&gt;% 
+  bind_rows(datacuration_annotated_sankey_level2,
+            datacuration_annotated_sankey_level3,
+            datacuration_annotated_sankey_level4,
+            datacuration_annotated_sankey_level5,
+            datacuration_annotated_sankey_level6) %&gt;% 
+  distinct()
+  
+# Save the blood-only Sankey dataset --------
+write_csv(datacuration_annotated_sankey, file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated_sankey_blood.csv&quot;))</code></pre>
+</div>
+<p>Sankey diagram of blood samples, showing flows from pathogen type
+through sequencing method per GSE ID.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=10, fig.width=10
+</p>
+<pre><code># Load ggsankey library --------
+library(ggsankey)
+
+# Prepare long-format Sankey data --------
+sankey_df &lt;- datacuration_annotated_blood %&gt;%
+  make_long(pathogen_type, 
+         target_pathogen,
+         vaccine_type, 
+         target_antigen, 
+         adjuvanted,
+         specific_sample_source,
+         sequencing,  
+         gse_id) %&gt;% 
+  drop_na()
+
+# Build the Sankey ggplot --------
+datacuration_blood_sankey_ggplot &lt;- ggplot(sankey_df, aes(x = x, 
+               next_x = next_x, 
+               node = node, 
+               next_node = next_node,
+               fill = factor(node),
+               label = node
+               )) +
+  geom_alluvial(flow.alpha = 0.6, 
+              space = 1) +
+  geom_alluvial_label(size = 3.5, space = 1, 
+                     color = &quot;black&quot;, 
+                     fill = &quot;white&quot;, 
+                     alpha = 0.5) +
+  scale_fill_viridis_d(drop = FALSE) +
+  theme_alluvial(base_size = 12) +
+  theme(legend.position = &quot;none&quot;)
+
+datacuration_blood_sankey_ggplot</code></pre>
+</div>
+<h3 id="heatmap">Heatmap</h3>
+<h4 id="all-datasets">All datasets</h4>
+<p>Heatmap of all datasets: columns are metadata variables, rows are
+clustered by pathogen type with unique color per category.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=21, fig.width=10
+</p>
+<pre><code># Prepare long-format heatmap data with unique GSE IDs --------
+heatmap_df &lt;- datacuration_annotated %&gt;%
+  select(pathogen_type, target_pathogen, target_antigen, vaccine_type, 
+         adjuvanted, administration_route, main_sample_source, 
+         specific_sample_source, sequencing, gse_id) %&gt;% 
+  group_by(gse_id) %&gt;%
+  mutate(gse_id_unique = paste0(gse_id, &quot;_&quot;, row_number()))  %&gt;%
+  ungroup(gse_id) %&gt;% 
+  select(-gse_id) %&gt;% 
+  pivot_longer(cols = -gse_id_unique, names_to = &quot;variable&quot;, values_to = &quot;value&quot;) %&gt;% 
+  mutate(variable = fct_relevel(variable, c(&quot;pathogen_type&quot;, &quot;target_pathogen&quot;,
+                                            &quot;target_antigen&quot;, &quot;vaccine_type&quot;,
+                                            &quot;adjuvanted&quot;, &quot;administration_route&quot;,
+                                            &quot;main_sample_source&quot;, &quot;specific_sample_source&quot;,
+                                            &quot;sequencing&quot;)))
+
+# Generate random colors for each unique value --------
+colors_all &lt;- c(&quot;#90A4AEFF&quot;, &quot;#4DBBD5FF&quot;, &quot;#4361ee&quot;)
+paleta &lt;- colorRampPalette(colors_all)
+cores_15 &lt;- paleta(100)
+levels_heatmap &lt;- unique(na.omit(heatmap_df$value))
+levels_heatmap &lt;- levels_heatmap[!levels_heatmap %in% c(&quot;NA&quot;, &quot;No&quot;)]
+set.seed(123)
+colors_random &lt;- sample(cores_15, length(levels_heatmap), replace = TRUE)
+palette_final &lt;- c(setNames(colors_random, levels_heatmap))
+
+# Cluster rows by pathogen type using hierarchical clustering --------
+heatmap_wide &lt;- heatmap_df %&gt;%
+  select(gse_id_unique, variable, value) %&gt;%
+  pivot_wider(names_from = variable, values_from = value) %&gt;% 
+  mutate(gse_id_unique = as.character(gse_id_unique))
+
+heatmap_numeric_virus &lt;- heatmap_wide %&gt;%
+  filter(pathogen_type == &quot;Virus&quot;) %&gt;% 
+  mutate(across(-gse_id_unique, ~as.integer(as.factor(.))))
+dist_matrix &lt;- dist(select(heatmap_numeric_virus, -gse_id_unique), method = &quot;euclidean&quot;)
+hc &lt;- hclust(dist_matrix, method = &quot;ward.D2&quot;)
+ordered_gse_virus &lt;- heatmap_numeric_virus$gse_id_unique[hc$order]
+
+heatmap_numeric_bacteria &lt;- heatmap_wide %&gt;%
+  filter(pathogen_type == &quot;Bacteria&quot;) %&gt;% 
+  mutate(across(-gse_id_unique, ~as.integer(as.factor(.))))
+dist_matrix &lt;- dist(select(heatmap_numeric_bacteria, -gse_id_unique), method = &quot;euclidean&quot;)
+hc &lt;- hclust(dist_matrix, method = &quot;ward.D2&quot;)
+ordered_gse_bacteria &lt;- heatmap_numeric_bacteria$gse_id_unique[hc$order]
+
+heatmap_numeric_fungi &lt;- heatmap_wide %&gt;%
+  filter(pathogen_type == &quot;Fungi&quot;) %&gt;% 
+  mutate(across(-gse_id_unique, ~as.integer(as.factor(.))))
+dist_matrix &lt;- dist(select(heatmap_numeric_fungi, -gse_id_unique), method = &quot;euclidean&quot;)
+hc &lt;- hclust(dist_matrix, method = &quot;ward.D2&quot;)
+ordered_gse_fungi &lt;- heatmap_numeric_fungi$gse_id_unique[hc$order]
+
+heatmap_numeric_protozoa &lt;- heatmap_wide %&gt;%
+  filter(pathogen_type == &quot;Protozoa&quot;) %&gt;% 
+  mutate(across(-gse_id_unique, ~as.integer(as.factor(.))))
+dist_matrix &lt;- dist(select(heatmap_numeric_protozoa, -gse_id_unique), method = &quot;euclidean&quot;)
+hc &lt;- hclust(dist_matrix, method = &quot;ward.D2&quot;)
+ordered_gse_protozoa &lt;- heatmap_numeric_protozoa$gse_id_unique[hc$order]
+
+heatmap_df &lt;- heatmap_df %&gt;%
+  mutate(gse_id_unique = fct_relevel(gse_id_unique, c(ordered_gse_virus, ordered_gse_bacteria, ordered_gse_fungi, ordered_gse_protozoa)) %&gt;% fct_rev())
+
+# Build the heatmap with one geom_tile layer per variable --------
+heatmap_plot &lt;- heatmap_df %&gt;% 
+  ggplot(aes(x = variable, y = gse_id_unique, label = value)) +
+  geom_tile(data = ~filter(.x, variable == &quot;pathogen_type&quot;), aes(fill = value)) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;pathogen_type&quot;) +
+  new_scale_fill() +
+  geom_tile(data = ~filter(.x, variable == &quot;target_pathogen&quot;), aes(fill = value)) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;target_pathogen&quot;) +
+  new_scale_fill() +
+  geom_tile(data = ~filter(.x, variable == &quot;target_antigen&quot;), aes(fill = value)) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;target_antigen&quot;) +
+  new_scale_fill() +
+  geom_tile(data = ~filter(.x, variable == &quot;vaccine_type&quot;), aes(fill = value)) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;vaccine_type&quot;) +
+  new_scale_fill() +
+  geom_tile(data = ~filter(.x, variable == &quot;adjuvanted&quot;), aes(fill = value), na.rm = TRUE) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;adjuvanted&quot;) +
+  new_scale_fill() +
+  geom_tile(data = ~filter(.x, variable == &quot;administration_route&quot;), aes(fill = value)) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;administration_route&quot;) +
+  new_scale_fill() +
+  geom_tile(data = ~filter(.x, variable == &quot;main_sample_source&quot;), aes(fill = value)) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;main_sample_source&quot;) +
+  new_scale_fill() +
+  geom_tile(data = ~filter(.x, variable == &quot;specific_sample_source&quot;), aes(fill = value)) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;specific_sample_source&quot;) +
+  new_scale_fill() +
+  geom_tile(data = ~filter(.x, variable == &quot;sequencing&quot;), aes(fill = value)) +
+  scale_fill_manual(values = c(palette_final), na.value = &quot;transparent&quot;, name = &quot;sequencing&quot;) +
+  theme_vaxgo() +
+  geom_text(size = 2, color = &quot;white&quot;, fontface = &quot;bold&quot;) +
+  theme(strip.text = element_blank(), panel.spacing = unit(0, &quot;lines&quot;),
+        legend.position = &quot;none&quot;, axis.text.y = element_text(size = 8),
+        axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1, size = 8))  
+
+heatmap_plot</code></pre>
+</div>
+<h1 id="demographics">2. Demographics</h1>
+<h2 id="all-1">All</h2>
+<p>Import the combined human-mouse metadata, standardize timepoint
+labels and factor levels, and compute sample counts per pathogen and
+organism.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import and standardize the combined human and mouse metadata --------
+all_human_mouse_metadata &lt;- readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;all_human_mouse_metadata.rds&quot;)) %&gt;% 
+  mutate(pathogen = as.factor(pathogen) %&gt;% fct_relevel(&quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         timepoint = if_else(timepoint == &quot;Early hours&quot;, &quot;&lt;Day 1&quot;, timepoint),
+         timepoint = if_else(timepoint == &quot;Day 0&quot;, &quot;0h&quot;, timepoint),
+         timepoint = fct_relevel(timepoint, &quot;0h&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;&lt;Day 1&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;),
+         sex = str_to_title(sex))
+all_human_mouse_metadata
+
+# Count samples by pathogen, organism, and timepoint --------
+demography_samples &lt;- all_human_mouse_metadata %&gt;% 
+  group_by(pathogen, organism, timepoint, time_unit) %&gt;% 
+  summarise(n = n()) %&gt;% 
+  ungroup() %&gt;% 
+  distinct()
+demography_samples</code></pre>
+</div>
+<h3 id="by-organism">By organism</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=5
+</p>
+<pre><code>
+# Build the multi-pathogen demographic dot plot --------
+demography_samples_plot &lt;- demography_samples %&gt;%
+  ggplot() +
+  aes(x = timepoint, y = organism) +
+  facet_wrap(~pathogen, ncol = 1) +
+  geom_point(aes(size = n, fill = organism), pch = 21) +
+  scale_size_binned(range = c(2, 5)) +
+  scale_fill_manual(values = c(&quot;Human&quot; = &quot;#90A4AEFF&quot;, &quot;Mouse&quot; = &quot;#4DBBD5FF&quot;)) +
+  theme_vaxgo() +
+  theme(legend.position = &quot;right&quot;, axis.title.x = element_text(size = 10),
+        legend.title = element_text(size = 10), axis.text.x = element_text(angle = 0),
+        panel.grid.major.y = element_line(size = 1, linetype = 1, color = &quot;black&quot;),
+        axis.line.x = element_line(size = 0.5, colour = &quot;black&quot;, linetype = 1),
+        axis.line.y = element_line(size = 0, colour = &quot;black&quot;, linetype = 1),
+        axis.ticks.x = element_line(size = 1, color = &quot;black&quot;),
+        axis.ticks.y = element_line(size = 1, color = &quot;black&quot;),
+        plot.margin = margin(0, 0, 0, 0, unit = &quot;cm&quot;)) +
+  labs(x = &quot;Time&quot;, y = &quot;&quot;, size = &quot;Samples&quot;, fill = &quot;Organism&quot;) +
+  geom_text(aes(label = n), size = 3, hjust = 0.5, vjust = -1,
+            data = filter(demography_samples, organism == &quot;Human&quot;)) +
+  geom_text(aes(label = n), size = 3, hjust = 0.5, vjust = -0.8,
+            data = filter(demography_samples, organism == &quot;Mouse&quot;)) +
+  theme(legend.position = &quot;none&quot;, axis.text.y = element_text(vjust = 0.5),
+        axis.line.y = element_blank(), panel.spacing.y = unit(0, &quot;cm&quot;),
+        panel.background = element_rect(fill = &quot;transparent&quot;, color = NA),
+        plot.background = element_rect(fill = &quot;transparent&quot;, color = NA))
+
+demography_samples_plot
+
+# Save the all-pathogens demography plot --------
+ggsave(demography_samples_plot, filename = here(&quot;Figures&quot;, &quot;all_human_mouse_demography.png&quot;),
+         width = 5, height = 6)</code></pre>
+</div>
+</body>
+</html>

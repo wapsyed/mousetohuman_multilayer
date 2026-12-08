@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FIT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">FIT</h1>
+</header>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r setup, include=FALSE
+</p>
+<pre><code>knitr::opts_chunk$set(echo = TRUE, eval=FALSE, cache = TRUE)</code></pre>
+</div>
+<h1 id="explore-fit-datasets">Explore FIT datasets</h1>
+<h2 id="import-required-codes">Import required codes</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># install.packages(&quot;here&quot;)
+library(here)
+source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+</div>
+<h2 id="found-in-translation">Found in translation</h2>
+<p>Ref: Normand, R., Du, W., Briller, M. et al. Found In Translation: a
+machine learning model for mouse-to-human inference. Nat Methods 15,
+1067–1073 (2018). https://doi.org/10.1038/s41592-018-0214-9 Github:
+https://github.com/shenorrLabTRDF/FIT.mouse2man</p>
+<ul>
+<li>Standard (ST): which include human and mouse datasets that were
+conducted in separate experiments;</li>
+<li>Reference (RF), in which the human and mouse datasets were directly
+contrasted in a publication authored by researchers who had generated at
+least one of the datasets.</li>
+<li>CSP IDs can be enumarated by different comparisons with different
+mice strains, for example A/J and CD1 mice, and timpoints (not clearly
+stated).</li>
+</ul>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Install model package
+# library(devtools)
+library(FIT.mouse2man)
+
+# Import files
+pca_rotations = FIT.mouse2man::pca_rotations
+best_models = FIT.mouse2man::best_models
+slopes_per_gene_V2.0 = FIT.mouse2man::slopes_per_gene_V2.0
+
+# Gene lookup table
+HS_MM_Symbol_Entrez = FIT.mouse2man::HS_MM_Symbol_Entrez %&gt;% 
+  rename(human_symbol = HGNC_symbol,
+         mouse_symbol =MGI.symbol,
+         HS.Entrez = Human.Entrez,
+         MM.Entrez = Mouse.Ortholog) %&gt;% 
+  mutate(HS.Entrez = as.character(HS.Entrez),
+         MM.Entrez = as.character(MM.Entrez))
+
+# Training data
+AllData_V2.0 = FIT.mouse2man::AllData_V2.0 %&gt;% 
+  mutate(csp_id_short = str_remove(CSP_ID, &quot;Microarrays_RF_&quot;),
+         csp_id_short = str_remove(csp_id_short, &quot;Microarrays_ST_&quot;),
+         csp_id_short = str_remove(csp_id_short, &quot;RNAseq_ST_&quot;),
+         csp_id_short = str_remove(csp_id_short, &quot;RNAseq_RF_&quot;)) %&gt;% 
+  inner_join(HS_MM_Symbol_Entrez, 
+             by = join_by(&quot;HS.Entrez&quot;, &quot;MM.Entrez&quot;)) %&gt;% 
+  separate(csp_id_short, into = c(&quot;del&quot;, &quot;csp_id_index&quot;)) %&gt;% 
+  select(-del)
+  
+# Check
+AllData_V2.0$csp_id_index %&gt;% unique()</code></pre>
+</div>
+<h2 id="filter-datasets">Filter datasets</h2>
+<p>Get metadata for datasets on Supplementary Files of FIT paper and
+filter datasets with blood-derived samples</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Get metadata for datasets on Supplementary Files of FIT paper and filter datasets with blood-derived samples
+# Import
+fit_training_datasets_metadata &lt;- read_excel(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;FIT_metadata_supplementary.xlsx&quot;))
+
+# Clean grouped header
+fit_training_datasets_metadata_newcols = fit_training_datasets_metadata %&gt;% 
+  slice_head(n = 2) %&gt;% 
+  t() %&gt;% 
+  as.data.frame() %&gt;% 
+  
+  # Fill sub columns
+  rownames_to_column(&quot;V0&quot;) %&gt;% 
+  
+  mutate(V1 = if_else(is.na(V1), V0, V1),
+         V0 = ifelse(str_detect(V0, &quot;^\\.\\.\\.\\d+$&quot;), NA, V0),
+         V1 = ifelse(str_detect(V1, &quot;^\\.\\.\\.\\d+$&quot;), NA, V1)) %&gt;% 
+  
+  # Fill columns
+  fill(V0, .direction = &quot;down&quot;) %&gt;% 
+  fill(V1, .direction = &quot;down&quot;) %&gt;% 
+  
+  # Fill columns manually
+  mutate(V2 = if_else(V0 == V1, V0, V2),
+         V3 = if_else(V0 == V1, V0, NA),
+         V3 = if_else(is.na(V2), paste0(V0,&quot;_&quot;, V1), V2),
+         V2 = if_else(is.na(V2), V3, V2),
+         V3 = if_else(V2 == &quot;Disease&quot; &amp; V0 != &quot;Disease&quot;, 
+                      paste0(V0, &quot;_&quot;, V1, &quot;_&quot;, V2), 
+                      V3),
+         V3 = if_else(V2 == &quot;Control&quot; &amp; V0 != &quot;Control&quot;, 
+                      paste0(V0, &quot;_&quot;, V1, &quot;_&quot;, V2), 
+                      V3),
+         # Clean table further
+         V3 = str_remove(V3, &quot; Data&quot;),
+         V3 = make_clean_names(V3)) %&gt;% 
+  select(V3)
+
+# Set new names
+fit_training_datasets_metadata_clean = fit_training_datasets_metadata %&gt;% 
+  filter(!row_number() %in% c(1:2)) %&gt;% 
+  setNames(fit_training_datasets_metadata_newcols %&gt;% pull()) %&gt;% 
+    clean_names() %&gt;%
+  fill(disease, .direction = &quot;down&quot;)
+
+fit_training_datasets_metadata_clean %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;fit_training_datasets_metadata_clean.rds&quot;))
+  
+# Get datasets with blood-derived samples only, in both organisms
+fit_training_datasets_blood = fit_training_datasets_metadata_clean %&gt;% 
+  filter(str_detect(human_tissue_control, &quot;Blood&quot;),
+         str_detect(mouse_tissue_disease, &quot;Blood&quot;))
+
+AllData_V2.0_blood = AllData_V2.0 %&gt;% 
+  filter(CSP_ID %in% c(fit_training_datasets_blood$comparison_id %&gt;% unique())) 
+
+AllData_V2.0_blood %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;FIT&quot;, &quot;AllData_FIT_training_blood.rds&quot;))</code></pre>
+</div>
+<p>##Import</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import data
+fit_training_datasets_metadata_clean = readRDS(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;fit_training_datasets_metadata_clean.rds&quot;))
+
+fit_training_datasets_metadata_clean = fit_training_datasets_metadata_clean %&gt;% 
+  mutate(
+  # Shorten tissue names
+  human_tissue_disease_short = case_when(
+    human_tissue_disease %in% c(&quot;Lung&quot;, &quot;Lung epithelium&quot;) ~ &quot;Lung&quot;,
+    human_tissue_disease == &quot;Mammary Epithelium&quot; ~ &quot;Mammary&quot;,
+    human_tissue_disease %in% c(&quot;Blood&quot;, &quot;White Blood Cells&quot;) ~ &quot;Blood&quot;,
+    human_tissue_disease %in% c(&quot;Peripheral Blood Monocytes&quot;, &quot;Monocytes&quot;) ~ &quot;Monocytes&quot;,
+    human_tissue_disease == &quot;Peripheral Blood Mononuclear Cell&quot; ~ &quot;PBMC&quot;,
+    human_tissue_disease %in% c(&quot;Neuron&quot;) ~ &quot;Neuron&quot;,
+    human_tissue_disease %in% c(&quot;Brain&quot;, &quot;Cerebrum&quot;) ~ &quot;Brain&quot;,
+    human_tissue_disease == &quot;Cerebral Cortex&quot; ~ &quot;Cortex&quot;,
+    human_tissue_disease == &quot;Cerebellum&quot; ~ &quot;Cerebellum&quot;,
+    human_tissue_disease == &quot;Caudate Nucleus&quot; ~ &quot;Caudate&quot;,
+    human_tissue_disease == &quot;Renal Tubule&quot; ~ &quot;Kidney&quot;,
+    human_tissue_disease == &quot;Ovary&quot; ~ &quot;Ovary&quot;,
+    human_tissue_disease == &quot;Colon&quot; ~ &quot;Colon&quot;,
+    human_tissue_disease == &quot;Skin&quot; ~ &quot;Skin&quot;,
+    human_tissue_disease == &quot;Heart&quot; ~ &quot;Heart&quot;,
+    human_tissue_disease %in% c(&quot;MUSCLE, QUADRICEPS FEMORIS&quot;, &quot;Quadriceps&quot;) ~ &quot;Quadriceps&quot;,
+    human_tissue_disease %in% c(&quot;Tibialis&quot;, &quot;Calf&quot;, &quot;skeletal muscle&quot;) ~ &quot;Muscle&quot;,
+    human_tissue_disease == &quot;Fibroblast Culture&quot; ~ &quot;Fibroblast&quot;,
+    human_tissue_disease == &quot;Nasal Epithelial Cells&quot; ~ &quot;Nasal Epith.&quot;,
+    human_tissue_disease == &quot;Biopsy Sample&quot; ~ &quot;Biopsy&quot;,
+    human_tissue_disease == &quot;Glioblastoma Cell Line&quot; ~ &quot;Glioblastoma&quot;,
+    human_tissue_disease %in% c(&quot;Human Cell Line&quot;, &quot;LNCaP cells&quot;, &quot;lymphoblast&quot;) ~ &quot;Cell line&quot;,
+    human_tissue_disease == &quot;T-cell&quot; ~ &quot;T cell&quot;,
+    TRUE ~ human_tissue_disease
+  ),
+  # Group by organ
+  human_organ = case_when(
+  human_tissue_disease %in% c(
+    &quot;Lung&quot;,
+    &quot;Lung epithelium&quot;
+  ) ~ &quot;Lung&quot;,
+
+  human_tissue_disease %in% c(
+    &quot;Brain&quot;,
+    &quot;Cerebrum&quot;,
+    &quot;Cerebral Cortex&quot;,
+    &quot;Cerebellum&quot;,
+    &quot;Caudate Nucleus&quot;,
+    &quot;Neuron&quot;
+  ) ~ &quot;Brain&quot;,
+
+  human_tissue_disease %in% c(
+    &quot;Blood&quot;,
+    &quot;White Blood Cells&quot;,
+    &quot;Peripheral Blood Monocytes&quot;,
+    &quot;Monocytes&quot;,
+    &quot;Peripheral Blood Mononuclear Cell&quot;,
+    &quot;T-cell&quot;
+  ) ~ &quot;Blood/Immune&quot;,
+
+  human_tissue_disease == &quot;Renal Tubule&quot; ~ &quot;Kidney&quot;,
+
+  human_tissue_disease == &quot;Mammary Epithelium&quot; ~ &quot;Mammary&quot;,
+
+  human_tissue_disease == &quot;Ovary&quot; ~ &quot;Ovary&quot;,
+
+  human_tissue_disease == &quot;Colon&quot; ~ &quot;Colon&quot;,
+
+  human_tissue_disease == &quot;Skin&quot; ~ &quot;Skin&quot;,
+
+  human_tissue_disease == &quot;Heart&quot; ~ &quot;Heart&quot;,
+
+  human_tissue_disease %in% c(
+    &quot;MUSCLE, QUADRICEPS FEMORIS&quot;,
+    &quot;Quadriceps&quot;,
+    &quot;Tibialis&quot;,
+    &quot;Calf&quot;,
+    &quot;skeletal muscle&quot;
+  ) ~ &quot;Muscle&quot;,
+
+  human_tissue_disease == &quot;Nasal Epithelial Cells&quot; ~ &quot;Nasal&quot;,
+
+  human_tissue_disease %in% c(
+    &quot;Fibroblast Culture&quot;,
+    &quot;Biopsy Sample&quot;
+  ) ~ &quot;Other tissue&quot;,
+
+  human_tissue_disease %in% c(
+    &quot;Glioblastoma Cell Line&quot;,
+    &quot;Human Cell Line&quot;,
+    &quot;LNCaP cells&quot;,
+    &quot;lymphoblast&quot;
+  ) ~ &quot;Cell line&quot;,
+
+  TRUE ~ &quot;Other&quot;
+),
+  mouse_tissue_short = case_when(
+    mouse_tissue_disease == &quot;Lung&quot; ~ &quot;Lung&quot;,
+    mouse_tissue_disease == &quot;Embryonic Tissue&quot; ~ &quot;Embryo&quot;,
+    mouse_tissue_disease %in% c(&quot;Blood&quot;, &quot;White Blood Cells&quot;) ~ &quot;Blood&quot;,
+    mouse_tissue_disease == &quot;Brain&quot; ~ &quot;Brain&quot;,
+    mouse_tissue_disease == &quot;Corpus Striatum&quot; ~ &quot;Striatum&quot;,
+    mouse_tissue_disease == &quot;BRAIN, HIPPOCAMPUS&quot; ~ &quot;Hippocampus&quot;,
+    mouse_tissue_disease == &quot;Cerebral Cortex&quot; ~ &quot;Cortex&quot;,
+    mouse_tissue_disease == &quot;Brain Olig2+ Cells&quot; ~ &quot;Olig2+ cells&quot;,
+    mouse_tissue_disease %in% c(&quot;Kidney&quot;, &quot;immortal kidney epithelium&quot;) ~ &quot;Kidney&quot;,
+    mouse_tissue_disease == &quot;Liver&quot; ~ &quot;Liver&quot;,
+    mouse_tissue_disease == &quot;Ovary&quot; ~ &quot;Ovary&quot;,
+    mouse_tissue_disease == &quot;Colon&quot; ~ &quot;Colon&quot;,
+    mouse_tissue_disease == &quot;Skin&quot; ~ &quot;Skin&quot;,
+    mouse_tissue_disease == &quot;Spleen&quot; ~ &quot;Spleen&quot;,
+    mouse_tissue_disease == &quot;Heart&quot; ~ &quot;Heart&quot;,
+    mouse_tissue_disease == &quot;Diaphragm&quot; ~ &quot;Diaphragm&quot;,
+    mouse_tissue_disease %in% c(&quot;MUSCLE, QUADRICEPS FEMORIS&quot;, &quot;skeletal muscle&quot;, &quot;Calf&quot;) ~ &quot;Muscle&quot;,
+    mouse_tissue_disease == &quot;Peritoneal Macrophage&quot; ~ &quot;Macrophage&quot;,
+    mouse_tissue_disease == &quot;Bone Marrow Sca+Lin- Cells&quot; ~ &quot;HSC prog.&quot;,
+    mouse_tissue_disease == &quot;Hematopoietic Stem Cell&quot; ~ &quot;HSC&quot;,
+    mouse_tissue_disease == &quot;CD4+ T cells&quot; ~ &quot;CD4 T&quot;,
+    mouse_tissue_disease %in% c(&quot;Peritoneal Cavity B Cells&quot;, &quot;Splenic B Cells&quot;) ~ &quot;B cell&quot;,
+    mouse_tissue_disease == &quot;Organoid&quot; ~ &quot;Organoid&quot;,
+    TRUE ~ mouse_tissue_disease
+  ),
+  # Group by organ
+  mouse_organ = case_when(
+    mouse_tissue_disease == &quot;Lung&quot; ~ &quot;Lung&quot;,
+    mouse_tissue_disease == &quot;Embryonic Tissue&quot; ~ &quot;Embryo&quot;,
+    mouse_tissue_disease %in% c(
+      &quot;Brain&quot;,
+      &quot;Corpus Striatum&quot;,
+      &quot;Cerebral Cortex&quot;,
+      &quot;BRAIN, HIPPOCAMPUS&quot;,
+      &quot;Brain Olig2+ Cells&quot;
+    ) ~ &quot;Brain&quot;,
+    mouse_tissue_disease %in% c(
+      &quot;Blood&quot;,
+      &quot;White Blood Cells&quot;,
+      &quot;Bone Marrow Sca+Lin- Cells&quot;,
+      &quot;Hematopoietic Stem Cell&quot;,
+      &quot;Peritoneal Macrophage&quot;,
+      &quot;Peritoneal Cavity B Cells&quot;,
+      &quot;Splenic B Cells&quot;,
+      &quot;CD4+ T cells&quot;
+    ) ~ &quot;Blood/Immune&quot;,
+    mouse_tissue_disease %in% c(
+      &quot;Kidney&quot;,
+      &quot;immortal kidney epithelium&quot;
+    ) ~ &quot;Kidney&quot;,
+    mouse_tissue_disease == &quot;Liver&quot; ~ &quot;Liver&quot;,
+    mouse_tissue_disease == &quot;Spleen&quot; ~ &quot;Spleen&quot;,
+    mouse_tissue_disease == &quot;Ovary&quot; ~ &quot;Ovary&quot;,
+    mouse_tissue_disease == &quot;Colon&quot; ~ &quot;Colon&quot;,
+    mouse_tissue_disease == &quot;Skin&quot; ~ &quot;Skin&quot;,
+    mouse_tissue_disease == &quot;Heart&quot; ~ &quot;Heart&quot;,
+    mouse_tissue_disease == &quot;Diaphragm&quot; ~ &quot;Diaphragm&quot;,
+    mouse_tissue_disease %in% c(
+      &quot;MUSCLE, QUADRICEPS FEMORIS&quot;,
+      &quot;skeletal muscle&quot;,
+      &quot;Calf&quot;
+    ) ~ &quot;Muscle&quot;,
+    mouse_tissue_disease == &quot;Organoid&quot; ~ &quot;Organoid&quot;,
+    TRUE ~ &quot;Other&quot;
+  ),
+ # Group diseases
+disease_group = case_when(
+  disease %in% c(
+    &quot;Cancer&quot;,
+    &quot;Adenocarcinoma&quot;,
+    &quot;Ovarian Cancer&quot;,
+    &quot;Prostate Cancer&quot;,
+    &quot;Brain Tumor&quot;,
+    &quot;Alveolar Soft Part Sarcoma (ASPS)&quot;,
+    &quot;Mucosa-Associated Lymphoid Tissue Lymphoma (MALT lymphoma)&quot;
+  ) ~ &quot;Cancer&quot;,
+
+  disease %in% c(
+    &quot;E.coli Infection&quot;,
+    &quot;Influenza&quot;,
+    &quot;Leptospiral Infection&quot;,
+    &quot;Staphylococcal Infection (Staph Infection)&quot;,
+    &quot;Sepsis&quot;
+  ) ~ &quot;Infectious&quot;,
+
+  disease %in% c(
+    &quot;Lupus&quot;,
+    &quot;Rheumatoid Arthritis (RA)&quot;,
+    &quot;Atopic Dermatitis&quot;,
+    &quot;Inflammatory Bowel Diseases (IBD)&quot;
+  ) ~ &quot;Autoimmune/Inflammatory&quot;,
+
+  disease %in% c(
+    &quot;Autism&quot;,
+    &quot;Epilepsy-Autism&quot;,
+    &quot;Down Syndrome&quot;,
+    &quot;Huntington&quot;
+  ) ~ &quot;Neurological&quot;,
+
+  disease %in% c(
+    &quot;Duchenne Muscular Dystrophy (DMD)&quot;,
+    &quot;Myotonic Dystrophy&quot;
+  ) ~ &quot;Muscular Dystrophy&quot;,
+
+  disease %in% c(
+    &quot;Cystic Fibrosis&quot;,
+    &quot;Pulmonary Fibrosis&quot;
+  ) ~ &quot;Pulmonary Disease&quot;,
+
+  disease %in% c(
+    &quot;Alpha-1 Antitrypsin Deficiancy&quot;,
+    &quot;Gaucher&#x27;s Disease (Gaucher)&quot;
+  ) ~ &quot;Genetic / Metabolic&quot;,
+
+  disease %in% c(
+    &quot;Burns&quot;,
+    &quot;Injury&quot;
+  ) ~ &quot;Injury / Trauma&quot;,
+
+  TRUE ~ &quot;Other&quot;
+),
+disease_short = case_when(
+  disease == &quot;Adenocarcinoma&quot; ~ &quot;Adenoca.&quot;,
+  disease == &quot;Cancer&quot; ~ &quot;Cancer&quot;,
+  disease == &quot;Ovarian Cancer&quot; ~ &quot;Ov. cancer&quot;,
+  disease == &quot;Prostate Cancer&quot; ~ &quot;Pros. cancer&quot;,
+  disease == &quot;Brain Tumor&quot; ~ &quot;Brain tumor&quot;,
+  disease == &quot;Alveolar Soft Part Sarcoma (ASPS)&quot; ~ &quot;ASPS&quot;,
+  disease == &quot;Mucosa-Associated Lymphoid Tissue Lymphoma (MALT lymphoma)&quot; ~ &quot;MALT lymphoma&quot;,
+
+  disease == &quot;E.coli Infection&quot; ~ &quot;E. coli inf.&quot;,
+  disease == &quot;Influenza&quot; ~ &quot;Influenza&quot;,
+  disease == &quot;Leptospiral Infection&quot; ~ &quot;Leptospiral inf.&quot;,
+  disease == &quot;Staphylococcal Infection (Staph Infection)&quot; ~ &quot;Staph. inf.&quot;,
+  disease == &quot;Sepsis&quot; ~ &quot;Sepsis&quot;,
+
+  disease == &quot;Lupus&quot; ~ &quot;Lupus&quot;,
+  disease == &quot;Rheumatoid Arthritis (RA)&quot; ~ &quot;RA&quot;,
+  disease == &quot;Atopic Dermatitis&quot; ~ &quot;Atopic derm.&quot;,
+  disease == &quot;Inflammatory Bowel Diseases (IBD)&quot; ~ &quot;IBD&quot;,
+
+  disease == &quot;Autism&quot; ~ &quot;Autism&quot;,
+  disease == &quot;Epilepsy-Autism&quot; ~ &quot;Epilepsy-Autism&quot;,
+  disease == &quot;Down Syndrome&quot; ~ &quot;Down syn.&quot;,
+  disease == &quot;Huntington&quot; ~ &quot;Huntington&quot;,
+
+  disease == &quot;Duchenne Muscular Dystrophy (DMD)&quot; ~ &quot;DMD&quot;,
+  disease == &quot;Myotonic Dystrophy&quot; ~ &quot;Myotonic dyst.&quot;,
+
+  disease == &quot;Cystic Fibrosis&quot; ~ &quot;Cystic Fibrosis&quot;,
+  disease == &quot;Pulmonary Fibrosis&quot; ~ &quot;Pulm. fibrosis&quot;,
+
+  disease == &quot;Alpha-1 Antitrypsin Deficiancy&quot; ~ &quot;A1AT def.&quot;,
+  disease == &quot;Gaucher&#x27;s Disease (Gaucher)&quot; ~ &quot;Gaucher&quot;,
+
+  disease == &quot;Burns&quot; ~ &quot;Burns&quot;,
+  disease == &quot;Injury&quot; ~ &quot;Injury&quot;,
+
+  TRUE ~ disease
+)
+  )
+
+fit_training_datasets_metadata_clean
+
+# Import
+AllData_V2.0_blood = readRDS(here(&quot;tables&quot;, &quot;FIT&quot;, &quot;AllData_FIT_training_blood.rds&quot;))
+ImmuneGO_BTM_grouped_genes = read_csv(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;ImmuneGO_BTM_grouped_genes.csv&quot;))
+
+
+AllData_V2.0_manual = AllData_V2.0 %&gt;% 
+  select(CSP_ID:qval.MM) %&gt;% 
+  inner_join(fit_training_datasets_metadata_clean %&gt;% 
+               rename(CSP_ID = comparison_id),
+             by = &quot;CSP_ID&quot;) %&gt;% 
+  clean_names() 
+
+# Save table
+# AllData_V2.0_manual %&gt;%
+# saveRDS(here(&quot;tables&quot;, &quot;FIT&quot;, &quot;fit_training_datasets_expression.rds&quot;))</code></pre>
+</div>
+<h2 id="plot-distributions">Plot distributions</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=12, fig.width=20
+</p>
+<pre><code>AllData_V2.0_distributions_plot = AllData_V2.0_manual %&gt;% 
+  clean_names() %&gt;% 
+  pivot_longer(cols = c(fc_hs:qval_mm),
+               names_to = &quot;metric&quot;,
+               values_to = &quot;value&quot;) %&gt;% 
+  mutate(organism = if_else(str_detect(metric, &quot;mm&quot;),&quot;Mouse&quot;, &quot;Human&quot;)) %&gt;% 
+  filter(metric %in% c(&quot;fc_hs&quot;, &quot;fc_mm&quot;)) %&gt;% 
+  mutate(metric = if_else(str_detect(metric, &quot;fc&quot;), &quot;fc&quot;, metric)) %&gt;% 
+  ggplot() +
+  aes(x = value, fill = organism) +
+  geom_histogram( position = position_identity(), alpha = 0.5, bins = 50) +
+  # Facet
+  facet_nested_wrap(vars(disease_group, disease_short, paste0(mouse_organ, &quot;, &quot;, human_organ)),
+                    scales = &quot;free_y&quot;,
+                    # axes = &quot;all&quot;,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  scale_y_continuous(expand = c(0.01, 0.01), n.breaks = 3) +
+  scale_x_continuous(limits = c(-2, 2)) +
+  scale_fill_manual(values = c(colors$organism))+
+  scale_color_manual(values = c(colors$organism)) +
+  geom_vline(linetype = 2, xintercept = 0) + 
+    theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0),
+        legend.position = &quot;top&quot;,
+        strip.text.x = element_text(color = &quot;black&quot;, size = 10),
+        strip.text.y = element_text(color = &quot;black&quot;, angle = 0, hjust = 0), 
+        panel.spacing.y = unit(0, &quot;lines&quot;),
+        strip.background.y = element_rect(fill = NA, color = NA),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)) +
+  labs(fill = &quot;Organism&quot;,
+       color = &quot;Organism&quot;,
+       x = &quot;Log2-fold change&quot;,
+       y = &quot;Frequency&quot;,
+       title = &quot;All samples&quot;)
+
+AllData_V2.0_distributions_plot
+
+
+# Save plot
+# AllData_V2.0_distributions_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, &quot;FIT_Trainingdata_distributions_all.png&quot;),
+# width = 20,
+# height = 12)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=10
+</p>
+<pre><code>AllData_V2.0_blood_distributions_plot = AllData_V2.0_manual %&gt;% 
+  clean_names() %&gt;% 
+  pivot_longer(cols = c(fc_hs:qval_mm),
+               names_to = &quot;metric&quot;,
+               values_to = &quot;value&quot;) %&gt;% 
+  mutate(organism = if_else(str_detect(metric, &quot;mm&quot;),&quot;Mouse&quot;, &quot;Human&quot;)) %&gt;% 
+  filter(metric %in% c(&quot;fc_hs&quot;, &quot;fc_mm&quot;)) %&gt;% 
+  mutate(metric = if_else(str_detect(metric, &quot;fc&quot;), &quot;fc&quot;, metric)) %&gt;% 
+  ggplot() +
+  aes(x = value, fill = organism) +
+  geom_histogram( position = position_identity(), alpha = 0.5, bins = 50) +
+  facet_wrap(~disease, 
+             scale = &quot;free_y&quot;, axes = &quot;all&quot;,
+             ncol = 1
+             # strip.position=&quot;right&quot;
+             ) +
+  scale_y_continuous(expand = c(0.01, 0.01), n.breaks = 3) +
+  scale_x_continuous(limits = c(-2, 2)) +
+    scale_fill_manual(
+  values = c(
+    Mouse = &quot;#546E7AFF&quot;,
+    Human = &quot;#4DBBD5FF&quot;))+
+    scale_color_manual(
+  values = c(
+    Mouse = &quot;#546E7AFF&quot;,
+    Human = &quot;#4DBBD5FF&quot;))+
+    theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0),
+        legend.position = &quot;top&quot;,
+        strip.text.x = element_text(color = &quot;black&quot;, size = 10),
+        strip.text.y = element_text(color = &quot;black&quot;, angle = 0, hjust = 0), 
+        panel.spacing.y = unit(0.8, &quot;lines&quot;),
+        plot.margin = margin(0.5, 1, 0.2, 1, &quot;cm&quot;),
+        strip.background.y = element_rect(fill = NA, color = NA)) +
+  labs(fill = &quot;Organism&quot;,
+       color = &quot;Organism&quot;,
+       x = &quot;Log2-fold change&quot;,
+       y = &quot;Frequency&quot;,
+       title = &quot;Blood samples&quot;)
+
+
+# Plot all
+AllData_V2.0_distributions_all = AllData_V2.0_distributions_plot + AllData_V2.0_blood_distributions_plot +
+  plot_layout(widths = c(1, 0.15),
+              guides = &quot;collect&quot;,
+              axes = &quot;collect&quot;) +
+  plot_annotation(theme = theme(legend.position = &quot;top&quot;))
+
+AllData_V2.0_distributions_all
+
+# Save plot
+# AllData_V2.0_distributions_all %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, &quot;FIT_Trainingdata_distributions_all.png&quot;),
+# width = 10,
+# height = 10)</code></pre>
+</div>
+<p>##Correlation plots</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=12, fig.width=10
+</p>
+<pre><code># Calculate the correlation
+
+AllData_V2.0_manual_correlation = AllData_V2.0_manual %&gt;%
+  clean_names() %&gt;%
+  # filter(qval_hs &lt;= 0.05 | qval_mm &lt;= 0.05) %&gt;%
+  # filter(str_detect(human_tissue_control, &quot;Blood&quot;),
+  # str_detect(mouse_tissue_disease, &quot;Blood&quot;)) %&gt;%
+  mutate(
+    csp_id_index = parse_number(csp_id)
+  ) 
+
+cor_data &lt;- AllData_V2.0_manual_correlation %&gt;% 
+  group_by(disease, csp_id_index) %&gt;%
+  dplyr::summarise(
+    test = list(
+      cor.test(
+        fc_mm,
+        fc_hs,
+        method = &quot;spearman&quot;,
+        use = &quot;pairwise.complete.obs&quot;
+      )
+    ),
+    label_pos_x = max(fc_mm, na.rm = TRUE),
+    label_pos_y = max(fc_hs, na.rm = TRUE),
+    .groups = &quot;drop&quot;
+  ) %&gt;%
+  mutate(
+    cor_value = map_dbl(test, ~ .x$estimate),
+    p_value   = map_dbl(test, ~ .x$p.value),
+    p_sig = case_when(
+      p_value &lt; 0.001 ~ &quot;***&quot;,
+      p_value &lt; 0.01  ~ &quot;**&quot;,
+      p_value &lt; 0.05  ~ &quot;*&quot;,
+      TRUE ~ &quot;ns&quot;
+    ),
+    label_all = paste0(&quot;r = &quot;, round(cor_value, 2),p_sig)
+  )  %&gt;%
+  select(-test)
+
+
+cor_data_degs &lt;- AllData_V2.0_manual_correlation %&gt;% 
+  filter(qval_hs &lt;= 0.05 &amp; qval_mm &lt;= 0.05) %&gt;% 
+  drop_na(fc_mm, fc_hs) %&gt;% 
+  group_by(disease, csp_id_index) %&gt;%
+  filter(n() &gt;= 3) %&gt;%      
+  dplyr::summarise(
+    test = list(
+      cor.test(
+        fc_mm,
+        fc_hs,
+        method = &quot;spearman&quot;,
+        use = &quot;pairwise.complete.obs&quot;
+      )
+    ),
+    label_pos_x = max(fc_mm, na.rm = TRUE),
+    label_pos_y = max(fc_hs, na.rm = TRUE),
+    .groups = &quot;drop&quot;
+  ) %&gt;%
+  mutate(
+    cor_value = purrr::map_dbl(test, ~ as.numeric(.x$estimate)),
+    p_value   = purrr::map_dbl(test, ~ .x$p.value),
+    p_sig = case_when(
+      p_value &lt; 0.001 ~ &quot;***&quot;,
+      p_value &lt; 0.01  ~ &quot;**&quot;,
+      p_value &lt; 0.05  ~ &quot;*&quot;,
+      TRUE ~ &quot;ns&quot;
+    ),
+    label_degs = paste0(&quot;r = &quot;, round(cor_value, 2), &quot; &quot;, p_sig)
+  ) %&gt;%
+  select(-test)
+
+
+
+cor_data
+cor_data_degs
+
+AllData_V2.0_manual_cor = AllData_V2.0_manual_correlation %&gt;% 
+  full_join(cor_data %&gt;% select(disease, csp_id_index, label_all),
+             by = join_by(&quot;disease&quot;, &quot;csp_id_index&quot;)) %&gt;% 
+  full_join(cor_data_degs %&gt;% select(disease, csp_id_index, label_degs),
+             by = join_by(&quot;disease&quot;, &quot;csp_id_index&quot;))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=10, fig.width=16
+</p>
+<pre><code># Log2FC scatterplot
+blood_l2fc_scatterplot = AllData_V2.0_manual_cor %&gt;%
+  filter(human_tissue_disease == &quot;Blood&quot; &amp; mouse_tissue_disease == &quot;Blood&quot;) %&gt;% 
+  filter(qval_hs &lt;= 0.05 | qval_mm &lt;= 0.05) %&gt;%
+  mutate(
+    csp_id_index = parse_number(csp_id),
+    comparison = paste(&quot;Comparison&quot;, csp_id_index)
+  ) %&gt;%
+
+  # Plot
+  ggplot() +
+  aes(x = fc_mm,
+      y = fc_hs) +
+  
+  facet_nested_wrap(~disease+paste(&quot;Comparison&quot;, csp_id_index, &quot;\n All: &quot;, label_all, &quot;\n DEGs: &quot;, label_degs), 
+                    scales = &quot;free&quot;, nest_line = T,
+                    nrow = 4,
+                    strip = strip_nested(size = &quot;variable&quot;)) +
+  
+  # All DEGs
+  geom_point(color = &quot;gray90&quot;) +
+  
+  # DEGs in both organisms
+  geom_point(color = &quot;#4DBBD5FF&quot;,
+             fill = &quot;#4DBBD5FF&quot;,
+             alpha = 1.5,
+             size = 1,
+             pch = 21,
+             
+             # Get only shared DEGs
+             data = AllData_V2.0_manual_cor %&gt;%
+  filter(human_tissue_disease == &quot;Blood&quot; &amp; mouse_tissue_disease == &quot;Blood&quot;) %&gt;% 
+               filter(qval_hs &lt;= 0.05 &amp; qval_mm &lt;= 0.05)
+             ) +
+  
+  # Add linear models
+  stat_smooth(method = &quot;lm&quot;, geom = &quot;line&quot;, color = &quot;black&quot;, alpha = 0.5, se = F, size = 1) +
+  
+  # Add lines
+  geom_abline(alpha = 0.2, linetype = 2) +
+  geom_hline(yintercept = 0, alpha = 1, linetype = 2) +
+  geom_vline(xintercept = 0, alpha = 1, linetype = 2) +
+  
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =8),
+        axis.text.y = element_text(size = 8),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5),
+        legend.position = &quot;none&quot;,
+        panel.spacing.y = unit(0, &quot;lines&quot;),
+        legend.direction = &quot;horizontal&quot;) +
+  labs(x = &quot;Mouse L2FC&quot;,
+       y = &quot;Human L2FC&quot;,
+       title= &quot;Correlation plot, Log2-Fold Change&quot;)
+
+blood_l2fc_scatterplot
+
+# Save plot
+blood_l2fc_scatterplot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;FIT_TrainingData_blood_l2fc_scatterplot.png&quot;),
+         height = 10,
+         width = 16)</code></pre>
+</div>
+<h3 id="annotate-genes">Annotate genes</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=8
+</p>
+<pre><code>
+# Plot correlation-----
+# cov_genes_FIT_training = AllData_V2.0 %&gt;%
+# clean_names() %&gt;%
+# select(hs_entrez, mean_human = fc_hs, mean_mouse = fc_mm) %&gt;%
+# inner_join(HS_MM_Symbol_Entrez %&gt;%
+# clean_names() %&gt;%
+# select(human_symbol = hgnc_symbol,
+# hs_entrez = human_entrez) %&gt;%
+# mutate(hs_entrez = as.character(hs_entrez)),
+# by = &quot;hs_entrez&quot;) %&gt;%
+# arrange(human_symbol) %&gt;%
+# group_by(human_symbol) %&gt;%
+# summarize(sd_human = sd(mean_human),
+# cov = cov(mean_human, mean_mouse),
+# mean_human_time = mean(mean_human),
+# mean_mouse_time = mean(mean_mouse)) %&gt;%
+# arrange(-cov)
+# 
+# cov_genes_FIT_training %&gt;% filter(abs(cov) &gt; 0.001) #15891 genes from 6,373 (92.9%)
+# cov_genes_FIT_training %&gt;% filter(abs(cov) &gt; 0.01) #11320 genes from 6,373 (50.3%)
+# cov_genes_FIT_training %&gt;% filter(abs(cov) &gt; 0.1) #1151 genes
+# cov_genes_FIT_training %&gt;% filter(abs(cov) &gt; 0.2) #356 genes
+# cov_genes_FIT_training %&gt;% filter(abs(cov) &gt; 0.3) #186 genes
+# 
+# 
+# genes_vary_human_all_FIT = cov_genes_FIT_training %&gt;%
+# filter(abs(mean_human_time) &gt;= 0.1,
+# abs(mean_mouse_time) &lt;= 0.1) %&gt;%
+# arrange(-abs(cov))
+# 
+# genes_vary_mouse_all_FIT = cov_genes_FIT_training %&gt;%
+# filter(abs(mean_mouse_time) &gt;= 0.1,
+# abs(mean_human_time) &lt;= 0.1) %&gt;%
+# arrange(-abs(cov))
+# 
+# genes_vary_human_mouse_all_FIT = cov_genes_FIT_training %&gt;%
+# filter(abs(mean_human_time) &gt;= 0.1,
+# abs(mean_mouse_time) &gt;= 0.1) %&gt;%
+# arrange(-abs(cov))
+# 
+# genes_not_vary_human_mouse_all_FIT = cov_genes_FIT_training %&gt;%
+# filter(abs(mean_human_time) &lt;= 0.1,
+# abs(mean_mouse_time) &lt;= 0.1) %&gt;%
+# arrange(-abs(cov))
+# 
+# cov_genes_FIT_training %&gt;% filter(abs(mean_human_time) &gt; 0.1) #3,962
+# cov_genes_FIT_training %&gt;% filter(abs(mean_human_time) &gt; 0.2) #2191
+# 
+# cov_genes_FIT_training %&gt;% filter(abs(mean_mouse_time) &gt; 0.1) #3363
+# cov_genes_FIT_training %&gt;% filter(abs(mean_mouse_time) &gt; 0.2) #1631
+# 
+# cov_genes_FIT_training %&gt;% filter(abs(mean_mouse_time) &lt; 0.1) #3,010
+# cov_genes_FIT_training %&gt;% filter(abs(mean_mouse_time) &lt; 0.2) #4742
+# 
+# 
+# 
+# genes_vary_human_all_FIT #5,787
+# genes_vary_mouse_all_FIT #1,807
+# genes_not_vary_human_mouse_all_FIT #6,476
+# genes_vary_human_mouse_all_FIT #2,355
+
+# Plot
+# genes_vary_human = cov_genes_FIT_training %&gt;%
+# ggplot() +
+# aes(x = mean_human_time,
+# y = mean_mouse_time) +
+# geom_point(color = &quot;#3182bd&quot;, fill = NA, pch = 21) +
+# scale_x_continuous(limits = c(-1.5, 1.5)) +
+# scale_y_continuous(limits = c(-1.5, 1.5)) +
+# gghighlight(abs(mean_human_time) &gt;= 0.1,
+# abs(mean_mouse_time) &lt;= 0.1,
+# use_direct_label = FALSE,
+# unhighlighted_params = list(alpha = 0.2, fill = NA)) +
+# geom_label_repel(aes(label = human_symbol), max.overlaps = 20, force_pull = 4, size = 3,
+# data = cov_genes_FIT_training %&gt;%
+# filter(abs(mean_human_time) &gt; 0.1,
+# abs(mean_mouse_time) &lt;= 0.1) %&gt;%
+# arrange(-abs(cov)) %&gt;%
+# slice_head(n = 10)) +
+# theme_vaxgo() +
+# labs(title = &quot;Which genes vary only in human?&quot;,
+# subtitle = &quot;Top 10 genes with highest covariance. Mean cutoff &gt; 0.1.&quot;)
+# 
+# genes_vary_mouse = cov_genes_FIT_training %&gt;%
+# ggplot() +
+# aes(x = mean_human_time,
+# y = mean_mouse_time) +
+# geom_point(color = &quot;#90A4AEFF&quot;, fill = NA, pch = 21) +
+# scale_x_continuous(limits = c(-1.5, 1.5)) +
+# scale_y_continuous(limits = c(-1.5, 1.5)) +
+# gghighlight(abs(mean_mouse_time) &gt;= 0.1,
+# abs(mean_human_time) &lt;= 0.1,
+# use_direct_label = FALSE,
+# unhighlighted_params = list(alpha = 0.2, fill = NA)) +
+# geom_label_repel(aes(label = human_symbol), max.overlaps = 20, force_pull = 4, size = 3,
+# data = cov_genes_FIT_training %&gt;%
+# filter(abs(mean_mouse_time) &gt;= 0.1,
+# abs(mean_human_time) &lt;= 0.1) %&gt;%
+# arrange(-abs(cov)) %&gt;%
+# slice_head(n = 10)) +
+# 
+# theme_vaxgo() +
+# labs(title = &quot;Which genes vary only in mouse?&quot;,
+# subtitle = &quot;Top 10 genes with highest covariance. Mean cutoff &gt; 0.1&quot;)
+# 
+# 
+# genes_vary_mouse_human = cov_genes_FIT_training %&gt;%
+# ggplot() +
+# aes(x = mean_human_time,
+# y = mean_mouse_time) +
+# geom_point(color = &quot;black&quot;, fill = NA, pch = 21) +
+# scale_x_continuous(limits = c(-1.5, 1.5)) +
+# scale_y_continuous(limits = c(-1.5, 1.5)) +
+# gghighlight(abs(mean_human_time) &gt;= 0.1,
+# abs(mean_mouse_time) &gt;= 0.1,
+# unhighlighted_params = list(alpha = 0.2, fill = NA)) +
+# geom_label_repel(aes(label = human_symbol), max.overlaps = 20, force_pull = 4, size = 3,
+# data = cov_genes_FIT_training %&gt;%
+# filter(abs(mean_human_time) &gt;= 0.1,
+# abs(mean_mouse_time) &gt;= 0.1) %&gt;%
+# arrange(-abs(cov)) %&gt;%
+# slice_head(n = 10)) +
+# theme_vaxgo() +
+# labs(title = &quot;Which genes vary in both human and mouse?&quot;,
+# subtitle = &quot;Top 10 genes with highest covariance. Mean cutoff &gt; 0.1&quot;)
+# 
+# genes_notvary_mouse_human = cov_genes_FIT_training %&gt;%
+# ggplot() +
+# aes(x = mean_human_time,
+# y = mean_mouse_time) +
+# geom_point(color = &quot;black&quot;, fill = NA, pch = 21) +
+# scale_x_continuous(limits = c(-1.5, 1.5)) +
+# scale_y_continuous(limits = c(-1.5, 1.5)) +
+# gghighlight(abs(mean_human_time) &lt;= 0.1,
+# abs(mean_mouse_time) &lt;= 0.1,
+# unhighlighted_params = list(alpha = 0.2, fill = NA)) +
+# geom_label_repel(aes(label = human_symbol),
+# color = &quot;red&quot;,
+# max.overlaps = 20, force_pull = 4, size = 3,
+# data = cov_genes_FIT_training %&gt;%
+# filter(abs(mean_human_time) &lt;= 0.1,
+# abs(mean_mouse_time) &lt;= 0.1) %&gt;%
+# arrange(-abs(cov)) %&gt;%
+# slice_head(n = 10)) +
+# theme_vaxgo() +
+# labs(title = &quot;Which genes do not vary in both human and mouse?&quot;,
+# subtitle = &quot;Top 10 genes with highest covariance. Mean cutoff &lt; 0.1&quot;)
+#   
+# 
+# Plot all
+# genes_vary_mouse + genes_vary_human + genes_vary_mouse_human + genes_notvary_mouse_human +
+# plot_layout(guides = &quot;collect&quot;, axes = &quot;collect&quot;, axis_titles = &quot;collect&quot;,
+# ncol = 2)</code></pre>
+</div>
+<p>#=================== # Predict with FIT Ref: Normand, R., Du, W.,
+Briller, M. et al. Found In Translation: a machine learning model for
+mouse-to-human inference. Nat Methods 15, 1067–1073 (2018).
+https://doi.org/10.1038/s41592-018-0214-9 Github:
+https://github.com/shenorrLabTRDF/FIT.mouse2man</p>
+<p>Load the FIT.mouse2man orthology mapping package from GitHub.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># (Install orthology package if needed)
+# library(devtools)
+# devtools::install_github(&#x27;shenorrLabTRDF/FIT.mouse2man&#x27;)
+library(FIT.mouse2man)
+# Import files
+pca_rotations = FIT.mouse2man::pca_rotations
+best_models = FIT.mouse2man::best_models
+HS_MM_Symbol_Entrez = FIT.mouse2man::HS_MM_Symbol_Entrez
+MM_Entrez_symbol_desc = FIT.mouse2man::MM_Entrez_symbol_desc
+Psoriasis_classifier_neg = FIT.mouse2man::Psoriasis_classifier_neg
+slopes_per_gene_V2.0 = FIT.mouse2man::slopes_per_gene_V2.0
+StaphInfection_classifier_pos = FIT.mouse2man::StaphInfection_classifier_pos
+# Training data
+AllData_V2.0 = FIT.mouse2man::AllData_V2.0</code></pre>
+</div>
+<p>Obs.: Make sure that datasets from FIT package were retrieved</p>
+<h2 id="fluad">Fluad</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import
+all_degs_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_dge_limma_degs.rds&quot;)) 
+
+mouse_fluad_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_exprs_hgnc_symbol.rds&quot;))
+# # Loop for every time point -----
+all_degs_fit2 = all_degs_mouse %&gt;% 
+  select(symbol, EffectSize = mean, condition) %&gt;%
+  inner_join(mouse_fluad_log2_hgnc_symbol %&gt;% 
+               select(symbol = human_symbol, MM.Entrez = mouse_entrez),
+             by = &quot;symbol&quot;) %&gt;% 
+  mutate(row = MM.Entrez)
+
+# Generate csv for every condition
+all_conditions &lt;- unique(all_degs_fit2$condition)
+purrr::walk(all_conditions, function(cond) {
+  
+  delete_dupes &lt;- all_degs_fit2 %&gt;%
+    filter(condition == cond) %&gt;%
+    get_dupes(row) %&gt;%
+    pull(row)
+  
+  filtered_df &lt;- all_degs_fit2 %&gt;%
+    filter(condition == cond, !row %in% delete_dupes) %&gt;%
+    select(-condition) %&gt;% 
+    column_to_rownames(&quot;row&quot;) %&gt;% 
+    select(MM.Entrez, EffectSize)
+  
+  file_name &lt;- paste0(cond, &quot;_FIT_mouse.csv&quot;)
+  file_path &lt;- here(&quot;tables&quot;, file_name)
+  
+# Save metadata to CSV
+  write_csv(filtered_df, file_path)
+})
+
+# FIT loop
+fit_results_combined &lt;- map2_dfr(all_conditions, all_conditions, function(cond, cond_name) {
+  
+  file_path &lt;- here(&quot;tables&quot;, paste0(cond, &quot;_FIT_mouse.csv&quot;))
+  
+  fit_output &lt;- FIT.mouse2man::FIT(MouseFile = file_path, DataType = &quot;rnaseq&quot;)
+
+  fit_output_tbl &lt;- as_tibble(fit_output) %&gt;%
+    mutate(condition = cond_name)
+  
+  return(fit_output_tbl)
+})
+
+# Print
+fit_results_combined
+
+# Save table
+fit_results_combined %&gt;% saveRDS(here(&quot;tables&quot;, &quot;FIT&quot;, &quot;influenza_mouse_fit_prediction_alltimes.rds&quot;))
+
+# Load data
+fit_results_combined = readRDS(here(&quot;tables&quot;, &quot;FIT&quot;, &quot;influenza_mouse_fit_prediction_alltimes.rds&quot;))
+
+# Pivot longer
+fit_example_results = fit_results_combined %&gt;% 
+  clean_names() %&gt;%  
+  pivot_longer(cols = c(mouse_effect_size, fit_prediction),
+               names_to = &quot;measure&quot;, 
+               values_to = &quot;value&quot;) %&gt;% 
+  arrange(mouse_symbol) %&gt;% 
+  mutate(pathogen = &quot;Influenza&quot;,
+         treatment = &quot;Fluad&quot;,
+         timepoint = str_remove(condition, &quot;Fluad_&quot;) %&gt;% str_remove(&quot;_PBMC&quot;)) %&gt;% 
+  select(pathogen,treatment,  timepoint, everything())
+
+# Save table
+fit_example_results %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;influenza_mouse_fit_prediction_results.rds&quot;))
+
+# Visualize distribution
+fit_example_results %&gt;% 
+  ggplot() +
+  aes(x = value,
+      fill = timepoint,
+      color = timepoint) +
+  facet_wrap(~measure, ncol = 1) +
+  geom_histogram() +
+  theme_vaxgo()</code></pre>
+</div>
+<h2 id="engerix-b">Engerix B</h2>
+<p>Load the Engerix B mouse dataset from saved RDS files.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+all_degs_human_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_mouse_dge_limma_degs.rds&quot;)) 
+all_degs_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_dge_limma_degs.rds&quot;)) 
+mouse_engerixb_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_mouse_log2fc_sample_clean_long.rds&quot;))
+annot = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;probe_annot_hepatitisb_engerixb_mouse.rds&quot;))
+
+# Input
+input2FIT = mouse_engerixb_log2_hgnc_symbol %&gt;% 
+  ungroup() %&gt;% 
+  inner_join(annot %&gt;% select(probe_id = agilent_sureprint_g3_ge_8x60k, 
+                              MM.Entrez = entrezgene_id),
+             by = &quot;probe_id&quot;) %&gt;% 
+  select(participant_id, timepoint, MM.Entrez, EffectSize = log2fc) %&gt;% 
+  group_by(timepoint, MM.Entrez) %&gt;% 
+  summarise(mean_log2fc = mean(EffectSize, na.rm = T)) %&gt;% 
+  drop_na() %&gt;% 
+  mutate(row = MM.Entrez,
+         pathogen = &quot;Hepatitis B&quot;,
+         condition = paste0(pathogen, &quot;_D&quot;, timepoint)) %&gt;% 
+  select(row, condition, EffectSize = mean_log2fc, MM.Entrez) %&gt;% 
+  ungroup()
+
+# # Loop for every time point -----
+# Generate csv for every condition
+all_conditions &lt;- unique(input2FIT$condition)
+purrr::walk(all_conditions, function(cond) {
+  
+  delete_dupes &lt;- input2FIT %&gt;%
+    filter(condition == cond) %&gt;%
+    get_dupes(row) %&gt;%
+    pull(row)
+  
+  filtered_df &lt;- input2FIT %&gt;%
+    filter(condition == cond, !row %in% delete_dupes) %&gt;%
+    select(-condition) %&gt;% 
+    column_to_rownames(&quot;row&quot;) %&gt;% 
+    select(MM.Entrez, EffectSize)
+  
+  file_name &lt;- paste0(cond, &quot;_FIT_mouse.csv&quot;)
+  file_path &lt;- here(&quot;tables&quot;, file_name)
+  
+# Save metadata to CSV
+  write_csv(filtered_df, file_path)
+})
+
+# FIT loop
+fit_results_combined &lt;- map2_dfr(all_conditions, all_conditions, function(cond, cond_name) {
+  
+  file_path &lt;- here(&quot;tables&quot;, paste0(cond, &quot;_FIT_mouse.csv&quot;))
+  
+  fit_output &lt;- FIT.mouse2man::FIT(MouseFile = file_path, DataType = &quot;rnaseq&quot;)
+
+  fit_output_tbl &lt;- as_tibble(fit_output) %&gt;%
+    mutate(condition = cond_name)
+  
+  return(fit_output_tbl)
+})
+
+# Print
+fit_results_combined
+
+# Save table
+fit_results_combined %&gt;% saveRDS(here(&quot;tables&quot;, &quot;hepatitisb_mouse_fit_prediction_alltimes.rds&quot;))
+
+# Pivot longer
+fit_engerixb_results = fit_results_combined %&gt;% 
+  clean_names() %&gt;%  
+  pivot_longer(cols = c(mouse_effect_size, fit_prediction),
+               names_to = &quot;measure&quot;, 
+               values_to = &quot;value&quot;) %&gt;% 
+  mutate(pathogen = &quot;Hepatitis B&quot;,
+         vaccine = &quot;Engerix B&quot;, 
+         treatment = vaccine,
+         timepoint = str_remove(condition, &quot;Hepatitis B_D&quot;)) %&gt;% 
+  select(pathogen,treatment,  timepoint, everything()) %&gt;% 
+  arrange(mouse_symbol) %&gt;% 
+  select(pathogen, timepoint, everything())
+
+# Save table
+fit_engerixb_results %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;hepatitisb_fit_prediction_results_alltimes.rds&quot;))
+
+# Visualize distribution
+fit_engerixb_results %&gt;% 
+  ggplot() +
+  aes(x = value,
+      fill = timepoint,
+      color = timepoint) +
+  facet_wrap(~measure, ncol = 1) +
+  geom_histogram() +
+  theme_vaxgo()</code></pre>
+</div>
+<h2 id="s-aureus">S aureus</h2>
+<p>Calculate mean log2 fold-change values for each gene across
+samples.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Get log2fc mean
+all_degs_human_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_mouse_dge_limma_degs.rds&quot;)) 
+
+mouse_saureus_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_mouse_samples_log2fc.rds&quot;))
+annot = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;probe_annot_saureus_infection_mouse.rds&quot;))
+
+input2FIT = mouse_saureus_log2_hgnc_symbol %&gt;% 
+  ungroup() %&gt;% 
+    filter(timepoint == 12) %&gt;% 
+  inner_join(annot %&gt;% select(probe_id = affy_mouse430_2, MM.Entrez = entrezgene_id),
+             by = &quot;probe_id&quot;) %&gt;% 
+  select(participant_id, MM.Entrez, EffectSize = log2fc) %&gt;% 
+  group_by(MM.Entrez) %&gt;% 
+  summarise(mean_log2fc = mean(EffectSize, na.rm = T)) %&gt;% 
+  drop_na()
+  
+
+# Save table
+input2FIT %&gt;% 
+  write_csv(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;saureus_mouse_fit_prediction_input_12h.csv&quot;))
+
+# Run FIT
+FIT_day12_results = FIT.mouse2man::FIT(MouseFile = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;saureus_mouse_fit_prediction_input_12h.csv&quot;), DataType = &quot;rnaseq&quot;)
+
+# Pivot longer
+fit_saureus_results = FIT_day12_results %&gt;% 
+  clean_names() %&gt;%  
+  pivot_longer(cols = c(mouse_effect_size, fit_prediction),
+               names_to = &quot;measure&quot;, 
+               values_to = &quot;value&quot;) %&gt;% 
+  mutate(pathogen = &quot;Staphylococcus aureus&quot;,
+         timepoint = &quot;12&quot;) %&gt;% 
+  arrange(mouse_symbol) %&gt;% 
+  select(pathogen, timepoint, everything())
+
+# Save table
+fit_saureus_results %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;saureus_mouse_fit_prediction_results_12h.rds&quot;))
+
+# Visualize distribution
+fit_saureus_results %&gt;% 
+  ggplot() +
+  aes(x = value,
+      fill = timepoint,
+      color = timepoint) +
+  facet_wrap(~measure, ncol = 1) +
+  geom_histogram() +
+  theme_vaxgo()</code></pre>
+</div>
+<h2 id="e.-coli">E. coli</h2>
+<p>Calculate mean log2 fold-change values for each gene across
+samples.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Get log2fc mean
+all_degs_human_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_human_mouse_dge_limma_degs.rds&quot;)) 
+
+mouse_ecoli_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_human_mouse_samples_log2fc.rds&quot;))
+
+annot = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;probe_annot_ecoli_infection_mouse.rds&quot;))
+
+input2FIT = mouse_ecoli_log2_hgnc_symbol %&gt;% 
+  ungroup() %&gt;% 
+    filter(timepoint == 12) %&gt;% 
+  inner_join(annot %&gt;% select(probe_id = affy_mouse430_2,
+                              MM.Entrez = entrezgene_id),
+             by = &quot;probe_id&quot;) %&gt;% 
+  select(participant_id = subject_id, MM.Entrez, EffectSize = log2fc) %&gt;% 
+  group_by(MM.Entrez) %&gt;% 
+  summarise(mean_log2fc = mean(EffectSize, na.rm = T)) %&gt;% 
+  drop_na()
+  
+
+# Save table
+input2FIT %&gt;% 
+  write_csv(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;ecoli_mouse_fit_prediction_input_12h.csv&quot;))
+
+# Run FIT
+FIT_day12_results = FIT.mouse2man::FIT(MouseFile = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;ecoli_mouse_fit_prediction_input_12h.csv&quot;), DataType = &quot;rnaseq&quot;)
+
+# Pivot longer
+fit_ecoli_results = FIT_day12_results %&gt;% 
+  clean_names() %&gt;%  
+  pivot_longer(cols = c(mouse_effect_size, fit_prediction),
+               names_to = &quot;measure&quot;, 
+               values_to = &quot;value&quot;) %&gt;% 
+  mutate(pathogen = &quot;Escherichia coli&quot;,
+         timepoint = &quot;12&quot;) %&gt;% 
+  arrange(mouse_symbol) %&gt;% 
+  select(pathogen, timepoint, everything())
+
+# Save table
+fit_ecoli_results %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;ecoli_mouse_fit_prediction_results_12h.rds&quot;))
+
+# Visualize distribution
+fit_ecoli_results %&gt;% 
+  ggplot() +
+  aes(x = value,
+      fill = timepoint,
+      color = timepoint) +
+  facet_wrap(~measure, ncol = 1) +
+  geom_histogram() +
+  theme_vaxgo()</code></pre>
+</div>
+</body>
+</html>

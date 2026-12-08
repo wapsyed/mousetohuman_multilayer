@@ -1,5 +1,5 @@
 ---
-title: "Comparing Human vs Mouse â€” Functional analysis"
+title: "Comparing Human vs Mouse — Functional analysis"
 author: Wasim AluÃ­sio Prates-Syed
 output: html_document
 editor_options: 

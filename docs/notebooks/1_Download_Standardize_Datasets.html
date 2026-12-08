@@ -1,0 +1,3201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>2_Download_Standardize_Datasets</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">2_Download_Standardize_Datasets</h1>
+</header>
+<h1 id="required">Required</h1>
+<p>Load the <code>here</code> package and source the project-wide
+library and utility script.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load the `here` package and source the project-wide library and utility script
+library(here)
+source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+</div>
+<h1 id="preprocessing">Preprocessing</h1>
+<p>#===================</p>
+<h1 id="fluad-vaccine">1. Fluad, Vaccine</h1>
+<h2 id="mouse">Mouse</h2>
+<p>Download dataset</p>
+<p>Download the Fluad/MF59 mouse dataset (GSE120661) from GEO. Extract
+metadata from the ExpressionSet, save it as a CSV, then extract and save
+the raw expression matrix.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Download the GEO ExpressionSet
+filename = &quot;GSE120661&quot;
+eset &lt;- getGEO(filename = here::here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE120661_series_matrix.txt.gz&quot;))
+
+# Clean and save metadata
+influenza_hepatitisb_mouse_metadata = eset %&gt;% 
+  pData() %&gt;% 
+# Reorder columns
+  dplyr::select( 
+    geo_sample = &quot;geo_accession&quot;, 
+    subject_id = &quot;title&quot;,
+    sex = &quot;gender:ch1&quot;, 
+    treatment = &quot;treatment:ch1&quot;, 
+    tissue = &quot;tissue:ch1&quot;,
+    timepoint = &quot;timepoint:ch1&quot;,
+    animal_replicate = &quot;animal replicate:ch1&quot;,
+    strain = &quot;strain/background:ch1&quot;) %&gt;% 
+  mutate(treatment = fct_relevel(treatment, &quot;saline&quot;),
+         timepoint = fct_relevel(timepoint, &quot;0&quot;),
+         condition = paste(treatment, timepoint, tissue, sep = &quot;_&quot;))
+
+# Save table
+saveRDS(influenza_hepatitisb_mouse_metadata, file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_metadata.rds&quot;))
+
+# Extract and save expression matrix
+eset &lt;- exprs(eset)
+
+# Save table
+eset %&gt;% 
+  as.data.frame() %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_exprs.rds&quot;))</code></pre>
+</div>
+<p>Inspect the distribution of expression values for one representative
+sample (GSM3407136) to confirm the data are on the log2 scale.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Load the expression matrix
+influenza_hepatitisb_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_exprs.rds&quot;))
+
+
+# Pivot to long format
+GSE120661_exprs_distribution = influenza_hepatitisb_mouse_exprs %&gt;% 
+  rownames_to_column(&quot;probes&quot;) %&gt;% 
+  pivot_longer(cols = -probes,
+               names_to = &quot;sample_id&quot;,
+               values_to = &quot;value&quot;) 
+
+# Plot expression histogram for the first sample
+GSE120661_exprs_distribution %&gt;% 
+  filter(sample_id == &quot;GSM3407136&quot;) %&gt;% 
+  ggplot() +
+  aes(x = value) +
+  geom_histogram()</code></pre>
+</div>
+<p>Import</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load metadata and expression
+influenza_hepatitisb_mouse_metadata = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_metadata.rds&quot;))
+influenza_hepatitisb_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_exprs.rds&quot;))
+
+# Check probe count
+influenza_hepatitisb_mouse_exprs %&gt;% rownames() %&gt;% length()
+
+# Filter to Fluad PBMC samples, recode timepoint (hours to days)
+mouse_fluad_metadata = influenza_hepatitisb_mouse_metadata %&gt;% 
+  filter(treatment == &quot;Fluad&quot;,
+         tissue == &quot;PBMC&quot;) %&gt;% 
+  mutate(timepoint = as.character(timepoint) %&gt;% as.numeric(),
+         timepoint = (timepoint / 24) %&gt;% round(1),
+         participant_id = paste0(&quot;TriFLU-MF59_BL&quot;, animal_replicate)) %&gt;% 
+  filter(timepoint %in% c(0, 1, 3, 7))
+
+# Save table
+mouse_fluad_metadata %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_metadata.rds&quot;))
+
+# Subset expression matrix to selected samples
+influenza_hepatitisb_mouse_exprs = influenza_hepatitisb_mouse_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  select(c(mouse_fluad_metadata$geo_sample)) %&gt;% 
+  as.matrix()
+
+# Save table
+influenza_hepatitisb_mouse_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_exprs.rds&quot;))</code></pre>
+</div>
+<p>Annotate genes</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Set up Ensembl BioMart for mouse
+ensembl_mart &lt;- biomaRt::useEnsembl(
+  biomart = &quot;genes&quot;,
+  # humano: &quot;hsapiens_gene_ensembl&quot;
+  dataset = &quot;mmusculus_gene_ensembl&quot;,
+  # se www cair, tenta useast/asia sozinho
+  mirror  = &quot;www&quot;
+)
+
+# Get probe IDs from the expression matrix
+gene_id &lt;- influenza_hepatitisb_mouse_exprs %&gt;% rownames()
+
+# List available attributes
+listAttributes(ensembl_mart)
+
+# Retrieve annotations for all probes
+annot &lt;- getBM(
+  attributes = c(&quot;agilent_sureprint_g3_ge_8x60k&quot;, 
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;mgi_symbol&quot;,
+                 &quot;description&quot;),
+  filters = &quot;agilent_sureprint_g3_ge_8x60k&quot;,
+  values = gene_id,
+  mart = ensembl_mart)
+
+# Load mouse-to-human orthology lookup table
+library(FIT.mouse2man)
+HS_MM_Symbol_Entrez = FIT.mouse2man::HS_MM_Symbol_Entrez %&gt;% 
+  clean_names() %&gt;% 
+  rename(mouse_entrez = mouse_ortholog)
+
+# Summarise expression per probe, collapse to one row per gene
+# 20,845 probes
+mouse_fluad_log2summary = influenza_hepatitisb_mouse_exprs %&gt;%
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(probe) %&gt;% 
+# Compute per-probe summary statistics
+  summarise(mean = mean(expression,na.rm = TRUE),
+            median = median(expression, na.rm = T)) %&gt;%  
+  # Join BioMart annotation to expression data
+inner_join(annot %&gt;% 
+              rename(probe = agilent_sureprint_g3_ge_8x60k), 
+            # 24.009 rows
+            by = &quot;probe&quot;) %&gt;%
+  group_by(ensembl_gene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_gene_id) %&gt;% 
+  distinct() %&gt;% 
+  group_by(entrezgene_id) %&gt;% 
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  rename(mouse_entrez = entrezgene_id) %&gt;% 
+  # Join human orthologs
+  inner_join(HS_MM_Symbol_Entrez, by = c(&quot;mouse_entrez&quot;, &quot;mgi_symbol&quot;)) %&gt;% 
+  group_by(hgnc_symbol) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 14.396
+  slice_max(median, n = 1)  %&gt;%
+  ungroup()
+
+# Remove HGNC symbols that map to multiple MGI symbols
+hgnc_symbol_dupes = mouse_fluad_log2summary %&gt;% 
+  get_dupes(hgnc_symbol)
+
+mouse_fluad_log2summary = mouse_fluad_log2summary %&gt;% 
+# Remove genes with ambiguous human symbol mappings
+  filter(!hgnc_symbol %in% c(hgnc_symbol_dupes$hgnc_symbol %&gt;% unique())) 
+
+# Build filtered expression matrix with human gene symbols
+mouse_fluad_log2_filtered_probes = influenza_hepatitisb_mouse_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+# Join expression data with annotation by probe ID
+  # 214,396
+  inner_join(mouse_fluad_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol = hgnc_symbol,
+         human_entrez,
+         mouse_entrez,
+         c(mouse_fluad_metadata$geo_sample))
+
+mouse_fluad_log2_filtered_probes %&gt;% dim()
+
+mouse_fluad_log2_hgnc_symbol = mouse_fluad_log2_filtered_probes 
+
+# Identify duplicated gene symbols
+mouse_fluad_log2_hgnc_symbol %&gt;% get_dupes(human_symbol)
+
+# Save table
+mouse_fluad_log2_hgnc_symbol %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_exprs_hgnc_symbol.rds&quot;))</code></pre>
+</div>
+<p>Create expression set</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load annotation and metadata
+mouse_fluad_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_exprs_hgnc_symbol.rds&quot;))
+mouse_fluad_metadata = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_metadata.rds&quot;)) 
+
+# Pivot to long, add metadata, compute log2 fold-change vs day 0
+mouse_fluad_log2fc_filtered_sample_long = mouse_fluad_log2_hgnc_symbol %&gt;%
+  pivot_longer(cols = -human_symbol,
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;log2&quot;) %&gt;% 
+# Attach sample metadata
+  inner_join(mouse_fluad_metadata %&gt;% 
+               select(geo_sample, participant_id, timepoint),
+             by = &quot;geo_sample&quot;) %&gt;% 
+  select(participant_id, human_symbol,  timepoint, value = log2) %&gt;%
+# Remove duplicate rows
+    distinct() %&gt;% 
+  # Reshape to wide format with one column per timepoint
+  pivot_wider(names_from = timepoint, values_from = value, names_prefix = &quot;day_&quot;) %&gt;%
+# Reshape columns from wide to long using a common prefix pattern
+  pivot_longer(cols = starts_with(&quot;day_&quot;),
+               names_to = &quot;timepoint&quot;,
+               names_prefix = &quot;day_&quot;,
+               values_to = &quot;value&quot;) %&gt;%
+  group_by(participant_id, human_symbol) %&gt;% 
+# Extract baseline (day 0) expression value for each participant × gene pair
+  mutate(day0 = value[timepoint == &quot;0&quot;]) %&gt;%
+  ungroup() %&gt;%
+  # Compute log2 fold-change relative to baseline
+mutate(log2fc = value - day0) %&gt;%
+  filter(timepoint != &quot;0&quot;)
+
+# Save table
+mouse_fluad_log2fc_filtered_sample_long %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_log2fc_sample_clean_long.rds&quot;))
+
+# Pivot to wide format (participants as columns)
+mouse_fluad_log2fc_filtered_sample_wide = mouse_fluad_log2fc_filtered_sample_long %&gt;% 
+  select(-c(value:day0)) %&gt;% 
+  pivot_wider(names_from = &quot;participant_id&quot;,
+              values_from = &quot;log2fc&quot;)</code></pre>
+</div>
+<h2 id="human">Human</h2>
+<p>Download dataset</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Download GSE124689 from GEO
+GSE124689 &lt;- getGEO(&quot;GSE124689&quot;, GSEMatrix = TRUE) 
+
+# Extract ExpressionSet
+eset &lt;- GSE124689[[1]]
+
+# Expression matrix
+influenza_human_exprs &lt;- eset %&gt;% exprs()
+
+# Metadata
+influenza_human_metadata = eset %&gt;% pData()
+
+# Save table
+influenza_human_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_human_exprs.rds&quot;))</code></pre>
+</div>
+<p>Import data</p>
+<p>Load the raw expression matrix and the curated metadata, then filter
+to Fluad-treated PBMC samples only.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Load expression matrix
+influenza_human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_human_exprs.rds&quot;))
+
+# Load curated pheno data
+flu_expFC &lt;- readRDS(here(&quot;tables&quot;, &quot;FIT&quot;, &quot;Flu_Human_expFC.rds&quot;))
+flu_metadata = flu_expFC$cur_phenoData
+flu_metadata %&gt;% filter(exposure_material_reported == &quot;FLUADD&quot;)
+
+# Filter to Fluad PBMC samples
+human_samples_pbmc_fluad = flu_metadata %&gt;% 
+  filter(exposure_material_reported == &quot;FLUADD&quot;)</code></pre>
+</div>
+<p>Annotate features</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Load platform annotation
+probes_annotation &lt;- read.delim(here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GPL21272-58809.txt&quot;), skip = 19, header = TRUE, sep = &quot;\t&quot;, quote = &quot;&quot;) %&gt;% 
+  select(gene_id = ID, entrez_id = ENTREZ_GENE_ID, ensembl_id = ENSEMBL_ID, gene_symbol = GENE_SYMBOL) %&gt;% 
+  mutate(gene_id = as.character(gene_id))
+
+# Join expression with annotation
+influenza_human_counts &lt;- influenza_human_exprs %&gt;%
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;gene_id&quot;) %&gt;% 
+  inner_join(probes_annotation, by = &quot;gene_id&quot;) %&gt;% 
+  select(gene_id, entrez_id, ensembl_id, gene_symbol, c(human_samples_pbmc_fluad$biosample_accession)) %&gt;% 
+  mutate(entrez_id = as.character(entrez_id)) 
+
+# Collapse multiple probes per Entrez ID (keep highest median)
+influenza_human_counts_genes_selected = influenza_human_counts %&gt;% 
+  pivot_longer(cols = -c(gene_id, entrez_id, ensembl_id, gene_symbol),
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(entrez_id, gene_id) %&gt;% 
+  drop_na(entrez_id) %&gt;% 
+  summarise(median = median(expression),
+            median = round(median, 10)) %&gt;% 
+  slice_max(median, n = 1) %&gt;% 
+  ungroup()
+
+# Merge back with full data
+influenza_human_counts_raw = influenza_human_counts %&gt;% 
+  inner_join(influenza_human_counts_genes_selected %&gt;% 
+               select(gene_id, entrez_id),
+             by = join_by(&quot;gene_id&quot;, &quot;entrez_id&quot;))
+
+# Remove duplicate Entrez IDs by random sampling
+dupes_entrez = influenza_human_counts_genes_selected %&gt;% 
+  get_dupes(entrez_id) %&gt;% 
+  group_by(entrez_id) %&gt;% 
+  slice_sample(n = 1)
+
+# Build Entrez-ID-based expression matrix
+influenza_human_not_normalized = influenza_human_counts_raw %&gt;%
+  select(-gene_symbol) %&gt;% 
+  filter(!gene_id %in% c(dupes_entrez$gene_id)) %&gt;% 
+  distinct() %&gt;% 
+  select(c(entrez_id, human_samples_pbmc_fluad$uid)) %&gt;% 
+  column_to_rownames(&quot;entrez_id&quot;) 
+
+# Save table
+human_fluadd_not_normalized %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_GSE124689_exprs.rds&quot;))
+
+# Repeat collapse by gene symbol
+influenza_human_counts_genes_selected_symbol = influenza_human_counts %&gt;% 
+  pivot_longer(cols = -c(gene_id, entrez_id, ensembl_id, gene_symbol),
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(gene_symbol, gene_id) %&gt;% 
+  filter(gene_symbol != &quot;&quot;) %&gt;% 
+  drop_na(gene_symbol) %&gt;% 
+  summarise(median = median(expression),
+            median = round(median, 10)) %&gt;% 
+  slice_max(median, n = 1) %&gt;% 
+  ungroup()
+
+influenza_human_counts_raw_symbol = influenza_human_counts %&gt;% 
+  inner_join(influenza_human_counts_genes_selected_symbol %&gt;% 
+               select(gene_id, gene_symbol),
+             by = join_by(&quot;gene_id&quot;, &quot;gene_symbol&quot;))
+
+# Remove duplicate gene symbols
+dupes_symbols = influenza_human_counts_genes_selected_symbol %&gt;% 
+  get_dupes(gene_symbol) %&gt;% 
+  group_by(gene_symbol) %&gt;% 
+  slice_sample(n = 1)
+
+# Build symbol-based expression matrix
+human_fluadd_not_normalized_symbol = influenza_human_counts_raw_symbol %&gt;%
+  filter(!gene_symbol %in% c(dupes_symbols$gene_symbol)) %&gt;% 
+  distinct() %&gt;% 
+  select(c(gene_symbol, human_samples_pbmc_fluad$uid)) %&gt;% 
+  column_to_rownames(&quot;gene_symbol&quot;)
+
+# Save symbol-to-Entrez lookup
+human_fluadd_symbol_entrez = influenza_human_counts_raw_symbol %&gt;%
+  filter(!gene_symbol %in% c(dupes_symbols$gene_symbol)) %&gt;% 
+  distinct() %&gt;% 
+  select(symbol = gene_symbol, entrez_id)
+
+# Save table
+human_fluadd_not_normalized_symbol %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_GSE124689_exprs_not_normalized.rds&quot;))
+
+# Inspect results
+human_fluadd_not_normalized_symbol %&gt;% 
+  rownames_to_column(&quot;human_symbol&quot;) %&gt;% 
+  pivot_longer(columns_to = &quot;geo_sample&quot;,
+               values_to = &quot;log2fc&quot;)
+
+human_fluadd_not_normalized_symbol</code></pre>
+</div>
+<p>Clean metadata</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Clean and restructure metadata
+flu_metadata_clean = flu_metadata %&gt;% 
+  arrange(uid) %&gt;% 
+  separate(participant_id, into = c(&quot;del&quot;, &quot;participant_id&quot;)) %&gt;% 
+  select(-del) %&gt;% 
+  select(sample_id = uid, participant_id, timepoint = study_time_collected, age = age_imputed, sex = gender, race, vaccine = exposure_material_reported, sample_type = cell_type, array = featureSetName2, type = vaccine_type, adjuvant) %&gt;% 
+  mutate(age = as.numeric(age),
+         sex = as.factor(sex), 
+         race = as.factor(race),
+         condition = paste(vaccine, &quot;Day&quot;, timepoint)) %&gt;%
+  filter(sample_id %in% c(influenza_human_counts %&gt;% colnames())) %&gt;% 
+  arrange(sample_id) %&gt;% 
+# Select all columns: ensures clean column order with key identifier first
+  select(condition, everything()) 
+
+# Save table
+saveRDS(flu_metadata_clean, file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_human_metadata_clean.rds&quot;))</code></pre>
+</div>
+<p>Unite and normalize with human</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Filter out duplicated MGI symbols
+filter_out_mgi = influenza_hepatitisb_mouse_exprs_annotations %&gt;% 
+  select(mgi_symbol) %&gt;% 
+  get_dupes()
+
+# Clean mouse symbol table
+influenza_hepatitisb_mouse_exprs_symbol = influenza_hepatitisb_mouse_exprs_annotations %&gt;% 
+  # 21,856 rows
+  select(-probe, -entrezgene_id) %&gt;%
+  # 21,666 rows
+  distinct() %&gt;%
+  # 21,557 rows
+  filter(mgi_symbol != c(filter_out_mgi$mgi_symbol)) %&gt;%
+  mutate(mgi_symbol = str_to_upper(mgi_symbol)) %&gt;% 
+  rename(symbol = mgi_symbol)
+
+# Join human and mouse matrices by symbol, quantile normalize
+human_mouse_fluad_matrix = GSE124689_expression_not_normalized_log2_raw_symbol %&gt;% 
+  rownames_to_column(&quot;symbol&quot;) %&gt;% 
+  inner_join(influenza_hepatitisb_mouse_exprs_symbol, 
+             by = &quot;symbol&quot;)  %&gt;% 
+  column_to_rownames(&quot;symbol&quot;) %&gt;% 
+  select(human_mouse_fluad_metadata %&gt;% 
+           pull(sample_id)) %&gt;% 
+  as.matrix() %&gt;% 
+  normalizeBetweenArrays(method = &quot;quantile&quot;)
+
+human_mouse_fluad_df = human_mouse_fluad_matrix %&gt;% 
+  as.data.frame()
+
+# Create joint ExpressionSet
+eset_human_mouse &lt;- ExpressionSet(
+  assayData = human_mouse_fluad_matrix,
+  phenoData = AnnotatedDataFrame(human_mouse_fluad_metadata %&gt;% 
+                                   filter(sample_id %in% c(human_mouse_fluad_matrix %&gt;% colnames())) %&gt;% 
+                                   column_to_rownames(&quot;sample_id&quot;))
+)
+
+# Save table
+eset_human_mouse %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_mouse_eset.rds&quot;))</code></pre>
+</div>
+<p>#================== # 2. Engerix B, Vaccine</p>
+<h2 id="mouse-1">Mouse</h2>
+<p>Prepare data</p>
+<p>Filter the GSE120661 dataset to Engerix B-treated PBMC mouse samples,
+recode timepoints from hours to days, save metadata and expression
+matrix.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load expression and metadata
+influenza_hepatitisb_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_exprs.rds&quot;)) %&gt;% 
+  as.data.frame()
+influenza_hepatitisb_mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_metadata.rds&quot;))
+
+# Filter to Engerix B PBMC samples, recode timepoint (hours to days)
+mouse_engerixb_metadata = influenza_hepatitisb_mouse_metadata %&gt;% 
+  filter(treatment == &quot;Engerix B&quot;,
+         tissue == &quot;PBMC&quot;) %&gt;% 
+  mutate(timepoint = (timepoint / 24) %&gt;% round(1),
+         participant_id = paste0(&quot;ENG_BL_&quot;, animal_replicate)) %&gt;% 
+  filter(timepoint %in% c(0, 1, 3, 7))
+
+# Save table
+mouse_engerixb_metadata %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_metadata.rds&quot;))
+
+# Subset expression matrix
+mouse_engerixb_log2 = influenza_hepatitisb_mouse_exprs %&gt;% 
+  select(mouse_engerixb_metadata %&gt;% pull(geo_sample))</code></pre>
+</div>
+<p>Annotate genes Map probe IDs to gene symbols using BioMart and
+orthology lookup.</p>
+<p>Map Agilent probe IDs to human gene symbols using BioMart and
+FIT.mouse2man orthology lookup, then save the annotated expression
+matrix.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Set up Ensembl BioMart for mouse
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+ensembl_mart &lt;- useDataset(&quot;mmusculus_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs
+gene_id &lt;- mouse_engerixb_log2 %&gt;% rownames()
+
+# List available attributes
+listAttributes(ensembl_mart)
+
+# Retrieve annotations
+annot &lt;- getBM(
+  # Agilent microarray data
+  attributes = c(&quot;agilent_sureprint_g3_ge_8x60k&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;mgi_symbol&quot;,
+                 &quot;description&quot;),
+  filters = &quot;agilent_sureprint_g3_ge_8x60k&quot;,
+  values = gene_id,
+  mart = ensembl_mart)
+
+# Save table
+annot %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;probe_annot_hepatitisb_engerixb_mouse.rds&quot;))
+
+# Load mouse-to-human orthology lookup table
+library(FIT.mouse2man)
+HS_MM_Symbol_Entrez = FIT.mouse2man::HS_MM_Symbol_Entrez %&gt;% 
+  clean_names() %&gt;% 
+  rename(mouse_entrez = mouse_ortholog)
+
+# Summarise expression per probe, collapse to one row per gene
+# 20,845 probes
+mouse_engerixb_log2summary = mouse_engerixb_log2 %&gt;%
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(probe) %&gt;% 
+  summarise(mean = mean(expression,na.rm = TRUE),
+            median = median(expression, na.rm = T)) %&gt;%  
+  inner_join(annot %&gt;% 
+              rename(probe = agilent_sureprint_g3_ge_8x60k), 
+            # 24.009 rows
+            by = &quot;probe&quot;) %&gt;%
+  group_by(ensembl_gene_id) %&gt;% 
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_gene_id) %&gt;% 
+  distinct() %&gt;% 
+  group_by(entrezgene_id) %&gt;% 
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  rename(mouse_entrez = entrezgene_id) %&gt;% 
+  inner_join(HS_MM_Symbol_Entrez, by = c(&quot;mouse_entrez&quot;, &quot;mgi_symbol&quot;)) %&gt;% 
+  group_by(hgnc_symbol) %&gt;% 
+  # 14.396
+  slice_max(median, n = 1)  %&gt;%
+  ungroup()
+
+# Remove HGNC symbols that map to multiple MGI symbols
+hgnc_symbol_dupes = mouse_engerixb_log2summary %&gt;% 
+  get_dupes(hgnc_symbol)
+
+mouse_engerixb_log2summary = mouse_engerixb_log2summary %&gt;% 
+  filter(!hgnc_symbol %in% c(hgnc_symbol_dupes$hgnc_symbol %&gt;% unique())) 
+
+# Build filtered expression matrix with human gene symbols
+mouse_engerixb_log2_filtered_probes = mouse_engerixb_log2 %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  # 214,396
+  inner_join(mouse_engerixb_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(probe, mouse_entrez, human_symbol = hgnc_symbol, c(mouse_engerixb_metadata %&gt;% pull(geo_sample)))
+
+mouse_engerixb_log2_filtered %&gt;% dim()
+mouse_engerixb_log2_hgnc_symbol = mouse_engerixb_log2_filtered_probes %&gt;% 
+  select(probe_id = probe, human_symbol, c(mouse_engerixb_metadata$geo_sample)) %&gt;% 
+  column_to_rownames(&quot;human_symbol&quot;)
+
+# Save table
+mouse_engerixb_log2_hgnc_symbol %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_exprs.rds&quot;))</code></pre>
+</div>
+<p>Create expression set</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+mouse_engerixb_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_exprs.rds&quot;))
+mouse_engerixb_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_metadata.rds&quot;))
+
+# Create ExpressionSet
+eset_mouse_engerixb &lt;- ExpressionSet(
+  assayData = mouse_engerixb_log2_hgnc_symbol %&gt;% 
+    as.matrix(),
+  phenoData = AnnotatedDataFrame(mouse_engerixb_metadata %&gt;% 
+                                   column_to_rownames(&quot;geo_sample&quot;)))
+
+# Save table
+eset_mouse_engerixb %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_mouse_eset.rds&quot;))</code></pre>
+</div>
+<p>Compute log2 fold-change relative to day 0 for each gene and
+participant, save in long and wide formats.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Compute log2FC
+mouse_engerixb_log2fc_filtered_sample_long = mouse_engerixb_log2_hgnc_symbol %&gt;%
+  rownames_to_column(&quot;human_symbol&quot;) %&gt;% 
+  pivot_longer(cols = -c(human_symbol, probe_id),
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;log2&quot;) %&gt;% 
+  inner_join(mouse_engerixb_metadata %&gt;% 
+               select(geo_sample, participant_id, timepoint),
+             by = &quot;geo_sample&quot;) %&gt;% 
+  select(human_symbol,probe_id, participant_id, timepoint, log2) %&gt;% 
+  distinct() %&gt;% 
+  select(participant_id,probe_id, human_symbol, timepoint, value = log2) %&gt;%
+  pivot_wider(names_from = timepoint, values_from = value, names_prefix = &quot;day_&quot;) %&gt;%
+  pivot_longer(cols = starts_with(&quot;day_&quot;),
+               names_to = &quot;timepoint&quot;,
+               names_prefix = &quot;day_&quot;,
+               values_to = &quot;value&quot;) %&gt;%
+  group_by(participant_id, human_symbol) %&gt;% 
+  mutate(day0 = value[timepoint == &quot;0&quot;]) %&gt;%
+  ungroup() %&gt;%
+mutate(log2fc = value - day0) %&gt;%
+  filter(timepoint != &quot;0&quot;)
+
+# Save table
+mouse_engerixb_log2fc_filtered_sample_long %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_mouse_log2fc_sample_clean_long.rds&quot;))
+
+# Pivot to wide
+mouse_engerixb_log2fc_filtered_sample_wide = mouse_engerixb_log2fc_filtered_sample_long %&gt;% 
+  select(-c(value:day0)) %&gt;% 
+  pivot_wider(names_from = &quot;participant_id&quot;,
+              values_from = &quot;log2fc&quot;)</code></pre>
+</div>
+<h2 id="human-1">Human</h2>
+<p>Download directly from GEO. The data is too large. Prepare data</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># EngerixB: GSE124533 -----
+filename = &quot;GSE124533&quot;
+GSE124533 &lt;- getGEO(filename = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE124533_series_matrix.txt.gz&quot;), GSEMatrix = F)
+
+# Metadata ------
+hepatitisb_human_metadata = GSE124533@phenoData %&gt;% 
+  pData() %&gt;% 
+  dplyr::select( 
+    geo_sample = &quot;geo_accession&quot;, 
+    participant_id = &quot;participant:ch1&quot;,
+    sex = &quot;gender:ch1&quot;,
+    treatment = &quot;treatment:ch1&quot;,
+    ethnicity = &quot;ethnicity:ch1&quot;,
+    race = &quot;race:ch1&quot;,
+    age = &quot;age:ch1&quot;,
+    timepoint = &quot;day:ch1&quot;) %&gt;% 
+  mutate(condition = treatment,
+         organism = &quot;Human&quot;,
+         time_unit = &quot;Day&quot;)
+# Save table
+hepatitisb_human_metadata %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
+
+# Load data
+hepatitisb_human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
+
+
+# Filter metadata
+hepatitisb_human_metadata_filtered = hepatitisb_human_metadata %&gt;%
+  filter(treatment %in% c(&quot;ENGERIXB1&quot;),
+         timepoint %in% c(&quot;0&quot;, &quot;1&quot; , &quot;3&quot;, &quot;7&quot;))
+
+# Save table
+hepatitisb_human_metadata_filtered %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
+
+
+# Counts matrix
+hepatitisb_human_exprs = GSE124533@assayData[[&quot;exprs&quot;]] %&gt;% as.data.frame()
+
+hepatitisb_human_exprs_engerixb = GSE124533_exprs %&gt;% 
+  select(c(hepatitisb_human_metadata_filtered$geo_sample))
+# Save table
+hepatitisb_human_exprs_engerixb %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs.rds&quot;))</code></pre>
+</div>
+<p>Import Load the required data objects from disk.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+human_exprs_engerixb = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs.rds&quot;))
+human_engerixb_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
+
+# ######### Filter and annotate probes -----
+probes_annotation &lt;- read.delim(here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GPL21272-58809.txt&quot;), skip = 19, header = TRUE, sep = &quot;\t&quot;, quote = &quot;&quot;) %&gt;% 
+  select(gene_id = ID, entrez_id = ENTREZ_GENE_ID, ensembl_id = ENSEMBL_ID, gene_symbol = GENE_SYMBOL) %&gt;% 
+  mutate(gene_id = as.character(gene_id))
+
+
+# Get annotations for each probe
+human_engerix_log2summary = human_exprs_engerixb %&gt;% 
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(probe) %&gt;% 
+  summarise(mean = mean(expression,na.rm = TRUE),
+            median = median(expression, na.rm = T)) %&gt;%  
+  inner_join(probes_annotation %&gt;% 
+              rename(probe = gene_id,
+                     entrezgene_id = entrez_id,
+                     human_symbol = gene_symbol), 
+            by = &quot;probe&quot;) %&gt;% 
+  group_by(ensembl_id) %&gt;% 
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_id) %&gt;% 
+  distinct() %&gt;% 
+  group_by(entrezgene_id) %&gt;% 
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup() 
+
+# Filter out genes with multiple hgnc_symbols
+hgnc_symbol_dupes = human_engerix_log2summary %&gt;% 
+  get_dupes(human_symbol)
+
+human_engerix_log2summary = human_engerix_log2summary %&gt;% 
+  filter(!human_symbol %in% c(hgnc_symbol_dupes$human_symbol %&gt;% unique())) 
+
+# Build filtered expression matrix with human symbols
+human_engerix_log2_filtered_probes = human_exprs_engerixb %&gt;% 
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  # 214,396
+  inner_join(human_engerix_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol,
+         c(human_engerixb_metadata$geo_sample))
+# 14395
+human_engerix_log2_filtered_probes %&gt;% dim()
+
+human_engerix_log2_hgnc_symbol = human_engerix_log2_filtered_probes 
+
+human_engerix_log2_hgnc_symbol %&gt;% 
+  get_dupes(human_symbol)
+
+# Save table
+human_engerix_log2_hgnc_symbol %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs_hgnc_symbol.rds&quot;))</code></pre>
+</div>
+<p>Load the Engerix B human dataset from saved RDS files.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>
+# Load data
+human_engerix_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs_hgnc_symbol.rds&quot;))
+human_metadata_filtered = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
+
+# Get value from time 0 and calculate Log2FC
+human_engerixb_log2fc_filtered_sample_long = human_engerix_log2_hgnc_symbol %&gt;%
+  ungroup() %&gt;% 
+# Reshape expression data from wide (columns = samples) to long (rows = probe × sample) format for tidyverse workflows
+  pivot_longer(cols = -(human_symbol),
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;log2&quot;) %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(human_metadata_filtered %&gt;% 
+               select(geo_sample, participant_id, timepoint),
+             by = &quot;geo_sample&quot;) %&gt;% 
+  select(human_symbol, participant_id, timepoint, log2) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() %&gt;% 
+  select(participant_id, human_symbol, timepoint, value = log2) 
+
+# Get over duplicated symbols
+# overduplicated = human_engerixb_log2fc_filtered_sample_long %&gt;%
+# select(human_symbol) %&gt;%
+# group_by(human_symbol) %&gt;%
+# dplyr::count() %&gt;%
+# arrange(-n)
+
+# Calculate log2fc
+human_engerixb_log2fc_filtered_sample_long = human_engerixb_log2fc_filtered_sample_long %&gt;%
+  # filter(!human_symbol %in% c(overduplicated %&gt;%
+  # ungroup() %&gt;%
+  # filter(n &gt; median(n)) %&gt;%
+  # pull(human_symbol))) %&gt;%
+  # Reshape to wide format with one column per timepoint
+  pivot_wider(names_from = timepoint, values_from = value, names_prefix = &quot;day_&quot;) %&gt;% 
+# Reshape columns from wide to long using a common prefix pattern: separates metric type from timepoint via names_pattern
+  pivot_longer(cols = starts_with(&quot;day_&quot;),
+               names_to = &quot;timepoint&quot;,
+               names_prefix = &quot;day_&quot;,
+               values_to = &quot;value&quot;) %&gt;%
+  group_by(participant_id, human_symbol) %&gt;% 
+# Extract baseline (day 0) expression value for each participant × gene pair: reference for fold-change calculation
+  mutate(day0 = value[timepoint == &quot;0&quot;]) %&gt;%
+  ungroup() %&gt;%
+  # Compute log2 fold-change relative to baseline
+mutate(log2fc = value - day0) %&gt;%
+# Remove baseline rows: only post-vaccination/infection timepoints are relevant for differential expression analysis
+  filter(timepoint != &quot;0&quot;)
+
+
+# Annotate sample and pivot longer
+human_engerixb_log2fc_filtered_sample_long_annotated = human_engerixb_log2fc_filtered_sample_long %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(human_engerixb_metadata %&gt;% 
+               select(sample_id = geo_sample,
+                      participant_id, timepoint), by = join_by(&quot;participant_id&quot;, &quot;timepoint&quot;))
+
+# Save table
+human_engerixb_log2fc_filtered_sample_long_annotated %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_log2fc_sample_clean_long.rds&quot;))
+
+# Play notification sound: alerts that a long-running chunk has finished execution
+beep()
+
+# Pivot wider
+human_engerixb_log2fc_filtered_sample_wide = human_engerixb_log2fc_filtered_sample_long %&gt;% 
+  select(-c(value:day0)) %&gt;% 
+# Widen data: reshape so that each timepoint becomes a separate column (required format for t-test input)
+  pivot_wider(names_from = &quot;participant_id&quot;,
+              values_from = &quot;log2fc&quot;)</code></pre>
+</div>
+<p>Create expression set Build an ExpressionSet with the expression
+matrix and phenotype data. Build an ExpressionSet with the expression
+matrix and phenotype data.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+human_engerix_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs_hgnc_symbol.rds&quot;))
+human_metadata_filtered = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
+
+human_metadata_filtered = human_metadata_filtered %&gt;% 
+  mutate(age = str_remove(age, &quot;y&quot;) %&gt;% as.numeric() %&gt;% scale(),
+         timepoint = as.factor(timepoint),
+         sex = as.factor(sex),
+         race = as.factor(race))
+
+# Create Expression Set
+eset_human &lt;- ExpressionSet(
+  assayData = human_engerix_log2_hgnc_symbol %&gt;% 
+# Move identifier column to row names: required format for ExpressionSet and Limma (matrix must have rownames)
+    column_to_rownames(&quot;human_symbol&quot;) %&gt;% 
+    as.matrix(),
+# Convert metadata to AnnotatedDataFrame: formal phenotype data structure required by ExpressionSet
+  phenoData = AnnotatedDataFrame(human_metadata_filtered))
+
+# Save table
+eset_human %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_eset.rds&quot;))</code></pre>
+</div>
+<p>#================== # 3. S. aureus, Infection ## Mouse</p>
+<p>Retrieve Exprs and Metadata from GEO</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># S aureus: GSE19668 -----
+filename = &quot;saureus_GSE19668&quot;
+# Download GEO ExpressionSet using GEOquery package: retrieves both expression data and phenotype metadata
+GSE19668 &lt;- getGEO(&quot;GSE19668&quot;, GSEMatrix = TRUE) 
+# Unlist the GEO download result: extract the ExpressionSet object from the list wrapper
+eset &lt;- GSE19668[[1]]
+
+# Metadata ------
+GSE19668_metadata = eset %&gt;% 
+  pData() %&gt;% 
+# Reorder columns: place comparison/condition column first for readability
+  dplyr::select( 
+    geo_sample = &quot;geo_accession&quot;, 
+    subject_id = &quot;title&quot;,
+    # sex = &quot;gender:ch1&quot;,
+    treatment = &quot;infection:ch1&quot;, 
+    # tissue = &quot;tissue:ch1&quot;,
+    timepoint = &quot;time point:ch1&quot;,
+    # animal_replicate = &quot;animal replicate:ch1&quot;,
+    strain = &quot;strain:ch1&quot;) %&gt;% 
+# Relevel treatment factor: set saline/control as the reference level for proper contrast encoding
+  mutate(treatment = fct_relevel(treatment, &quot;none&quot;),
+         timepoint = fct_relevel(timepoint, &quot;0&quot;),
+         condition = paste(treatment, strain, timepoint, sep = &quot;_&quot;))
+
+# Save table
+GSE19668_metadata %&gt;% saveRDS(file = here(&quot;tables&quot;, paste0(filename, &quot;_metadata.rds&quot;)))
+
+
+# Get counts matrix ------
+GSE_exprs &lt;- eset %&gt;% exprs()
+
+# Save as RDS
+GSE_exprs %&gt;% as.data.frame() %&gt;% saveRDS(here(&quot;tables&quot;, paste0(filename, &quot;_exprs.rds&quot;)))</code></pre>
+</div>
+<p>Clean metadata Clean and restructure the metadata table. Clean and
+restructure the metadata table.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+GSE19668_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_GSE19668_metadata.rds&quot;))
+
+GSE19668_metadata %&gt;% 
+  select(strain)
+
+# Filter metadata
+GSE19668_metadata_filtered = GSE19668_metadata %&gt;%
+  filter(strain == &quot;C57BL/6J&quot;) %&gt;% 
+  separate(subject_id, into = c(&quot;tissue&quot;, &quot;strain1&quot;, &quot;timepoint1&quot;, &quot;participant_id&quot;), sep = &quot; &quot;) %&gt;% 
+  select(!c(tissue:timepoint1)) %&gt;% 
+  arrange(participant_id, timepoint) %&gt;% 
+  separate(timepoint, into = c(&quot;timepoint_number&quot;, &quot;time_unit&quot;)) %&gt;% 
+  mutate(time_unit = &quot;hours&quot;,
+         timepoint = timepoint_number %&gt;% as.numeric(),
+         organism = &quot;Mouse&quot;) %&gt;% 
+  arrange(timepoint) %&gt;% 
+  select(-timepoint_number) %&gt;% 
+# Select all columns: ensures clean column order with key identifier first
+  select(geo_sample, participant_id, condition, timepoint, time_unit, everything())
+
+# Save table
+GSE19668_metadata_filtered %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_metadata_filtered.rds&quot;))</code></pre>
+</div>
+<p>Annotate dataset Load the S. aureus mouse dataset from saved RDS
+files.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+saureus_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_GSE19668_exprs.rds&quot;))
+saureus_mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_metadata_filtered.rds&quot;))
+
+# Inputs
+filename = &quot;saureus_mouse&quot;
+mouse_exprs = saureus_mouse_exprs 
+mouse_metadata = saureus_mouse_metadata</code></pre>
+</div>
+<p>Annotate gene symbols and map probes to human orthologs via
+BioMart.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Annotate genes ------
+# Mouse -----
+# Annotate data and calculate log2fc
+mouse_exprs_metadata  = mouse_exprs %&gt;% 
+  select(c(mouse_metadata$geo_sample)) %&gt;%
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  pivot_longer(cols = c(mouse_metadata$geo_sample),
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;value_raw&quot;) %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(mouse_metadata, 
+             by = &quot;geo_sample&quot;) 
+
+
+# Get value from day 0 and calculate Log2FC
+mouse_exprs_log2fc_sample = mouse_exprs_metadata %&gt;% 
+  filter(timepoint == 0) %&gt;% 
+  select(probe_id, participant_id, day0_value_raw = value_raw) %&gt;% 
+  # Filter batch
+  inner_join(mouse_exprs_metadata %&gt;% 
+# Remove baseline rows: only post-vaccination/infection timepoints are relevant for differential expression analysis
+               filter(timepoint != &quot;0&quot;),
+             by = join_by(&quot;probe_id&quot;, &quot;participant_id&quot;)) %&gt;% 
+  # Compute log2 fold-change relative to baseline
+mutate(log2fc = value_raw - day0_value_raw) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() 
+
+# Check duplicates
+mouse_exprs_log2fc_sample %&gt;% 
+  filter(participant_id == &quot;rep1&quot;,
+         probe_id == &quot;1415670_at&quot;)
+
+
+mouse_exprs_log2fc_sample %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_mouse_log2fc_sample_clean_long.rds&quot;))</code></pre>
+</div>
+<p>Annotate probes with gene symbols by querying the Ensembl BioMart
+database.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ######### Filter and annotate probes -----
+# Configure Ensembl BioMart
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+# Select the mouse genome (mmusculus_gene_ensembl) as the annotation dataset in BioMart
+ensembl_mart &lt;- useDataset(&quot;mmusculus_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs from expression matrix
+gene_id &lt;- mouse_exprs %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  pull(probe_id) %&gt;% unique()
+
+# listAttributes(ensembl_mart)
+# Annotate data
+annot &lt;- getBM(
+  attributes = c(&quot;affy_mouse430_2&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;mgi_symbol&quot;,
+                 &quot;description&quot;),
+  # Probes
+  filters = &quot;affy_mouse430_2&quot;,
+  values = gene_id,
+  mart = ensembl_mart)
+
+annot %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;probe_annot_saureus_infection_mouse.rds&quot;))
+
+# Load mouse-to-human orthology lookup
+# (Install orthology package if needed)
+# library(devtools)
+# devtools::install_github(&#x27;shenorrLabTRDF/FIT.mouse2man&#x27;)
+library(FIT.mouse2man)
+HS_MM_Symbol_Entrez = FIT.mouse2man::HS_MM_Symbol_Entrez %&gt;% 
+# Standardise column names to snake_case using janitor::clean_names for consistent tidyverse syntax
+  clean_names() %&gt;% 
+  rename(mouse_entrez = mouse_ortholog)
+
+# Get annotations for each probe
+# # Filter probes with highest median expression
+# 20,845 probes
+mouse_log2summary = mouse_exprs %&gt;%
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+# Reshape expression data from wide (columns = samples) to long (rows = probe × sample) format for tidyverse workflows
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+# Group by probe ID to collapse multiple probe-to-gene mappings later
+  group_by(probe) %&gt;% 
+# Compute per-probe summary statistics (mean, median) across all samples to select the most representative probe
+  summarise(mean = mean(expression,na.rm = TRUE),
+            median = median(expression, na.rm = T)) %&gt;%  
+# Join BioMart gene annotation to expression data by probe ID: adds gene symbol, Entrez ID, and description
+  inner_join(annot %&gt;% 
+              rename(probe = affy_mouse430_2), 
+            # 24.009 rows
+            by = &quot;probe&quot;) %&gt;%
+  # Collapse to one row per Ensembl ID
+  group_by(ensembl_gene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_gene_id) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() %&gt;% 
+  
+  # Collapse to one row per Entrez ID
+  group_by(entrezgene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  rename(mouse_entrez = entrezgene_id) %&gt;% 
+  
+  # Join human orthologs, collapse to one row per HGNC symbol
+  inner_join(HS_MM_Symbol_Entrez, by = c(&quot;mouse_entrez&quot;, &quot;mgi_symbol&quot;)) %&gt;% 
+# Group by human gene symbol: after orthology mapping, collapse mouse genes that map to the same human gene
+  group_by(hgnc_symbol) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 14.396
+  slice_max(median, n = 1)  %&gt;%
+  ungroup()
+
+# Remove HGNC symbols with multiple MGI mappings
+hgnc_symbol_dupes = mouse_log2summary %&gt;% 
+  # filter ensembl id with multiple mgi_symbols
+  get_dupes(hgnc_symbol)
+
+# Filter out probes with multiple mgi and hgnc symbols
+probe_dupes = mouse_log2summary %&gt;% get_dupes(probe)
+
+mouse_log2summary = mouse_log2summary %&gt;% 
+  select(probe, hgnc_symbol) %&gt;% 
+# Remove genes with ambiguous human symbol mappings: retains only one-to-one mouse-to-human orthologs
+  filter(!hgnc_symbol %in% c(hgnc_symbol_dupes$hgnc_symbol %&gt;% unique()),
+         !probe %in% c(probe_dupes$probe %&gt;% unique())) 
+
+# Build filtered expression matrix with human symbols
+
+# Join expression with annotation, keep only mapped probes
+mouse_log2_filtered_probes = mouse_exprs %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+# Join expression data with annotation by probe ID: adds gene symbols to raw probe-level measurements
+  # 214,396
+  inner_join(mouse_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol = hgnc_symbol,
+         probe,
+         c(mouse_metadata %&gt;% 
+             pull(geo_sample)))
+# Check
+mouse_log2_filtered_probes %&gt;% dim()
+mouse_log2_hgnc_symbol = mouse_log2_filtered_probes 
+# Identify duplicated gene symbols: marks genes that map to multiple Entrez IDs or probes for removal
+mouse_log2_hgnc_symbol %&gt;% get_dupes(probe)
+
+# Save table
+mouse_log2_hgnc_symbol %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_exprs_hgnc_symbol.rds&quot;))</code></pre>
+</div>
+<p>Pivot data and create expression set</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+mouse_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_exprs_hgnc_symbol.rds&quot;))
+mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_metadata_filtered.rds&quot;))
+
+# Pivot to long and wide format, and annotate
+mouse_log2_samples_log2fc_long = mouse_log2_hgnc_symbol %&gt;% 
+  # Reshape expression data from wide to long format
+  pivot_longer(cols = -c(human_symbol, probe),
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;log2fc&quot;) %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(mouse_metadata,
+             by = &quot;geo_sample&quot;)
+
+
+mouse_log2_samples_log2fc_wide = mouse_log2_samples_log2fc_long %&gt;% 
+  select(human_symbol, probe, participant_id, timepoint, log2fc) %&gt;%
+# Widen data: reshape so that each timepoint becomes a separate column (required format for t-test input)
+  pivot_wider(names_from = &quot;participant_id&quot;,
+              values_from = &quot;log2fc&quot;) %&gt;% 
+  mutate(timepoint = as.character(timepoint) %&gt;% fct_reorder(timepoint %&gt;% as.numeric()))
+
+
+# Create Expression Set
+# Create ExpressionSet from expression matrix and phenotype data
+eset_mouse &lt;- ExpressionSet(
+  assayData = mouse_log2_hgnc_symbol %&gt;% 
+    select(-probe) %&gt;% 
+# Move identifier column to row names: required format for ExpressionSet and Limma (matrix must have rownames)
+    column_to_rownames(&quot;human_symbol&quot;) %&gt;% 
+    as.matrix(),
+# Convert metadata to AnnotatedDataFrame: formal phenotype data structure required by ExpressionSet
+  phenoData = AnnotatedDataFrame(mouse_metadata))
+
+# Save table
+eset_mouse %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_mouse_eset.rds&quot;))</code></pre>
+</div>
+<h2 id="human-2">Human</h2>
+<p>Prepare the S. aureus human dataset: download, import, and
+annotate.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># S. aureus: GSE33341 -----
+filename = &quot;GSE33341&quot;
+GSE &lt;- getGEO(&quot;GSE33341&quot;, GSEMatrix = TRUE) 
+# matrix #1 the mouse annotated
+eset &lt;- GSE[[2]]
+
+# Metadata ------
+GSE_metadata = eset %&gt;% 
+  pData() %&gt;% 
+# Reorder columns: place comparison/condition column first for readability
+  dplyr::select( 
+    geo_sample = &quot;geo_accession&quot;, 
+    participant_id = &quot;title&quot;,
+    sex = &quot;host gender:ch1&quot;,
+    condition = &quot;source_name_ch1&quot;,
+    pathogen = &quot;pathogen:ch1&quot;,
+    description = &quot;source_name_ch1&quot;, 
+    ethnicity = &quot;ethnicity:ch1&quot;,
+    tissue_infection = &quot;anatomic site of infection:ch1&quot;,
+    batch_experimental = &quot;experimental batch:ch1&quot;,
+    age = &quot;host age (yr):ch1&quot;) %&gt;% 
+  mutate(condition = pathogen,
+         organism = &quot;Human&quot;,
+         timepoint = 1,
+         time_unit = &quot;Day&quot;,
+         tissue = &quot;Blood&quot;,
+         participant_id = str_extract(participant_id, &quot;\\[.*?\\]&quot;) %&gt;% 
+           str_remove(&quot;\\[&quot;) %&gt;% 
+           str_remove(&quot;\\]&quot;),
+         condition = case_when(description == &quot;blood patient with E. coli bacteremia prior antibiotic treatment (Emergency Department)&quot; ~ &quot;E. coli prior antibiotic&quot;,
+                               description == &quot;blood patient with S. aureus bacteremia prior antibiotic treatment (Emergency Department)&quot; ~ &quot;S aureus prior antibiotic&quot;,
+                               description == &quot;blood human NOT infected&quot; ~ &quot;No infection&quot;,
+                               T ~ description),
+         pathogen = if_else(pathogen == &quot;-&quot;, &quot;Healthy&quot;, pathogen))
+# Save table
+GSE_metadata %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_metadata.rds&quot;))
+
+# Filter metadata
+GSE_metadata_filtered = GSE_metadata %&gt;%
+  filter(pathogen %in% c(&quot;Staphylococcus aureus&quot;, &quot;Healthy&quot;)) %&gt;% 
+# Select all columns: ensures clean column order with key identifier first
+  select(geo_sample, participant_id, condition, timepoint, everything()) %&gt;% 
+  mutate(ethnicity = str_to_title(ethnicity)) %&gt;% 
+  filter(batch_experimental != &quot;2739&quot;,
+         ethnicity != &quot;Unknown&quot;,
+         age != &quot;unknown&quot;)
+
+GSE_metadata_filtered %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_metadata.rds&quot;))
+
+
+
+# Expression data----
+# Extract raw expression matrix from the ExpressionSet: probes in rows, samples in columns
+GSE_exprs &lt;- exprs(eset) %&gt;% as.data.frame()
+
+# Save table
+GSE_exprs %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs.rds&quot;))</code></pre>
+</div>
+<p>Prepare data Load and filter data for the current condition. Filter
+and prepare expression data for the current condition.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+saureus_human_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs.rds&quot;))
+saureus_human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_metadata.rds&quot;))
+# Inputs
+filename = &quot;saureus_human&quot;
+human_exprs = saureus_human_exprs 
+human_metadata = saureus_human_metadata</code></pre>
+</div>
+<p>Annotate gene symbols and map probes to human orthologs via
+BioMart.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Annotate genes ------
+# Human -----
+# Annotate data and calculate log2fc
+human_exprs_metadata  = human_exprs %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+# Reshape expression data from wide (columns = samples) to long (rows = probe × sample) format for tidyverse workflows
+  pivot_longer(cols = -probe_id,
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;value_raw&quot;) %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(human_metadata, 
+             by = &quot;geo_sample&quot;) 
+
+# Get value from healthy and calculate Log2FC
+human_exprs_log2fc_sample = human_exprs_metadata %&gt;% 
+  filter(pathogen == &quot;Healthy&quot;) %&gt;% 
+  select(probe_id, value_raw_ref = value_raw) %&gt;% 
+# Group by probe ID to collapse multiple probe-to-gene mappings later
+  group_by(probe_id) %&gt;% 
+  summarise(value_raw_ref = mean(value_raw_ref)) %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(human_exprs_metadata %&gt;% 
+               filter(pathogen != &quot;Healthy&quot;),
+             by = join_by(&quot;probe_id&quot;)) %&gt;% 
+  filter(condition != &quot;No infection&quot;) %&gt;% 
+  # Compute log2 fold-change relative to baseline
+mutate(log2fc = value_raw - value_raw_ref) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() 
+
+# Check duplicates
+human_exprs_log2fc_sample %&gt;% 
+  filter(participant_id == &quot;CSD4620.CEL&quot;,
+         probe_id == &quot;1007_s_at&quot;)
+
+human_exprs_log2fc_sample %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_log2fc_sample_clean_long.rds&quot;))</code></pre>
+</div>
+<p>Annotate probes with gene symbols by querying the Ensembl BioMart
+database.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ######### Filter and annotate probes -----
+# Configure Ensembl BioMart
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+# listDatasets(ensembl_mart)
+ensembl_mart &lt;- useDataset(&quot;hsapiens_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs from expression matrix
+gene_id &lt;- human_exprs_log2fc_sample$probe_id %&gt;% unique()
+
+# Annotate data
+annot &lt;- getBM(
+  attributes = c(&quot;affy_hg_u133a_2&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;hgnc_symbol&quot;,
+                 &quot;description&quot;),
+  filters = &quot;affy_hg_u133a_2&quot;,
+  values = gene_id,
+  mart = ensembl_mart) %&gt;% 
+  # Standardize
+  rename(probe = affy_hg_u133a_2,
+                     entrezgene_id = entrezgene_id,
+                     human_symbol = hgnc_symbol,
+                     ensembl_id = ensembl_gene_id)
+
+# Filter genes with highest median expression
+human_log2summary = human_exprs %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+# Reshape expression data from wide (columns = samples) to long (rows = probe × sample) format for tidyverse workflows
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+# Group by probe ID to collapse multiple probe-to-gene mappings later
+  group_by(probe) %&gt;% 
+# Compute per-probe summary statistics (mean, median) across all samples to select the most representative probe
+  summarise(mean = mean(expression,na.rm = TRUE),
+            median = median(expression, na.rm = T)) %&gt;%  
+# Join BioMart gene annotation to expression data by probe ID: adds gene symbol, Entrez ID, and description
+  inner_join(annot, 
+            by = &quot;probe&quot;) %&gt;% 
+  # Collapse to one row per Ensembl ID
+  group_by(ensembl_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_id) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() %&gt;% 
+  
+  # Collapse to one row per Entrez ID
+  group_by(entrezgene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup()  
+
+
+# Filter out genes with multiple hgnc_symbols
+hgnc_symbol_dupes = human_log2summary %&gt;% 
+  # filter ensembl id with multiple hgnc_symbols
+  get_dupes(human_symbol)
+
+human_log2summary = human_log2summary %&gt;% 
+  filter(!human_symbol %in% c(hgnc_symbol_dupes$human_symbol %&gt;% unique())) 
+
+# Build filtered expression matrix with human symbols
+
+# Join expression with annotation, keep only mapped probes
+human_log2_filtered_probes = human_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+# Join expression data with annotation by probe ID: adds gene symbols to raw probe-level measurements
+  # 214,396
+  inner_join(human_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol, probe,
+         c(human_metadata$geo_sample))
+# 14395
+human_log2_filtered_probes %&gt;% dim()
+
+human_log2_filtered_probes = human_log2_filtered_probes 
+
+human_log2_filtered_probes %&gt;% 
+# Identify duplicated gene symbols: marks genes that map to multiple Entrez IDs or probes for removal
+  get_dupes(human_symbol)
+
+# Save table
+human_log2_filtered_probes %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs_hgnc_symbol.rds&quot;))</code></pre>
+</div>
+<p>Load the S. aureus human dataset from saved RDS files.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+human_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs_hgnc_symbol.rds&quot;))
+human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_metadata.rds&quot;))
+
+# Pivot to long and wide format, and annotate
+human_log2_samples_log2fc_long = human_log2_hgnc_symbol %&gt;% 
+  # Reshape expression data from wide to long format
+  pivot_longer(cols = -c(human_symbol, probe),
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;log2fc&quot;) %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(human_metadata,
+             by = &quot;geo_sample&quot;)
+
+
+human_log2_samples_log2fc_wide = human_log2_samples_log2fc_long %&gt;% 
+  select(human_symbol, probe, participant_id, timepoint, log2fc) %&gt;%
+# Widen data: reshape so that each timepoint becomes a separate column (required format for t-test input)
+  pivot_wider(names_from = &quot;participant_id&quot;,
+              values_from = &quot;log2fc&quot;) %&gt;% 
+  mutate(timepoint = as.character(timepoint) %&gt;% fct_reorder(timepoint %&gt;% as.numeric()))
+
+
+# Create Expression Set
+human_metadata_eset = human_metadata %&gt;% 
+  mutate(age = as.numeric(age) %&gt;% scale(),
+         timepoint = as.factor(timepoint),
+         sex = as.factor(sex),
+         pathogen = fct_relevel(pathogen, &quot;Healthy&quot;),
+         batch_experimental = as.factor(batch_experimental),
+         ethnicity = as.factor(ethnicity)) 
+
+# Create ExpressionSet from expression matrix and phenotype data
+eset_human &lt;- ExpressionSet(
+  assayData = human_log2_hgnc_symbol %&gt;% 
+    select(-probe) %&gt;% 
+# Move identifier column to row names: required format for ExpressionSet and Limma (matrix must have rownames)
+    column_to_rownames(&quot;human_symbol&quot;) %&gt;% 
+    select(c(human_metadata_eset$geo_sample)) %&gt;% 
+    as.matrix(),
+# Convert metadata to AnnotatedDataFrame: formal phenotype data structure required by ExpressionSet
+  phenoData = AnnotatedDataFrame(human_metadata_eset))
+
+# Save table
+eset_human %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_eset.rds&quot;))</code></pre>
+</div>
+<p>#================== # 4. E. coli, infection</p>
+<h3 id="human-and-mouse-same-dataset">Human and Mouse, same dataset</h3>
+<p>E. coli: GSE33341 —–.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># E. coli: GSE33341 -----
+filename = &quot;GSE33341&quot;
+# Download GEO ExpressionSet using GEOquery package: retrieves both expression data and phenotype metadata
+GSE33341 &lt;- getGEO(&quot;GSE33341&quot;, GSEMatrix = TRUE) 
+eset_mouse &lt;- GSE33341[[1]]
+eset_human &lt;- GSE33341[[2]]
+
+# Metadata ------
+# Mouse
+ecoli_mouse_metadata = eset_mouse %&gt;% 
+  pData() %&gt;% 
+# Reorder columns: place comparison/condition column first for readability
+  dplyr::select( 
+    geo_sample = &quot;geo_accession&quot;, 
+    # Host
+    subject_title = &quot;title&quot;,
+    subject_num = &quot;replicate number:ch1&quot;,
+    batch = &quot;experimental batch:ch1&quot;,
+    host_strain = &quot;host strain:ch1&quot;,
+    organism = &quot;organism_ch1&quot;,
+    age = &quot;host age (yr):ch1&quot;,
+    sex = &quot;host gender:ch1&quot;, 
+    # Pathogen
+    pathogen = &quot;pathogen:ch1&quot;,
+    status = &quot;infection status:ch1&quot;,
+    site_infection = &quot;anatomic site of infection:ch1&quot;,
+    route_infection = &quot;inoculum route:ch1&quot;,
+    dosage = &quot;pathogen   dosage cfu/g:ch1&quot;,
+    timepoint = &quot;time after infection (h):ch1&quot;,
+    bac_strain = &quot;bacterial strain:ch1&quot;
+    ) %&gt;% 
+  filter(pathogen %in% c(&quot;Escherichia  coli&quot;, &quot;-&quot;)) %&gt;%
+  mutate(pathogen = if_else(pathogen == &quot;Escherichia  coli&quot;, &quot;escherichia coli&quot;, &quot;none&quot;),
+         subject_id = paste0(&quot;Mouse_&quot;, host_strain, &quot;_Animal&quot;, subject_num, &quot;_Batch&quot;, batch),
+         status = str_replace(status, &quot;-&quot;, &quot;Healthy&quot;),
+         condition = paste(&quot;Mouse&quot;, host_strain, timepoint, sep = &quot;_&quot;),
+         comparison = paste0(&quot;Mouse_&quot;, host_strain, &quot;_Batch&quot;, batch)) %&gt;% 
+# Select all columns: ensures clean column order with key identifier first
+  select(geo_sample, comparison, condition, subject_id, everything())
+
+
+# Human
+ecoli_human_metadata = eset_human %&gt;% 
+  pData() %&gt;% 
+  filter(`pathogen:ch1` %in% c(&quot;Escherichia coli&quot;, &quot;-&quot;)) %&gt;%
+# Reorder columns: place comparison/condition column first for readability
+  dplyr::select( 
+    geo_sample = &quot;geo_accession&quot;, 
+    # Host
+    subject_title = &quot;title&quot;,
+    # subject_num = &quot;replicate number:ch1&quot;,
+    batch = &quot;experimental batch:ch1&quot;,
+    # host_strain = &quot;host strain:ch1&quot;,
+    organism = &quot;organism_ch1&quot;,
+    age = &quot;host age (yr):ch1&quot;,
+    sex = &quot;host gender:ch1&quot;, 
+    ethnicity = &quot;ethnicity:ch1&quot;,
+    # Pathogen
+    pathogen = &quot;pathogen:ch1&quot;,
+    # status = &quot;infection status:ch1&quot;,
+    site_infection = &quot;anatomic site of infection:ch1&quot;
+    # route_infection = &quot;inoculum route:ch1&quot;,
+    # dosage = &quot;pathogen dosage cfu/g:ch1&quot;,
+    # timepoint = &quot;time after infection (h):ch1&quot;,
+    # bac_strain = &quot;bacterial strain:ch1&quot;
+    ) %&gt;% 
+  mutate(site_infection = str_to_lower(site_infection),
+         organism = &quot;Human&quot;,
+         pathogen = if_else(pathogen == &quot;-&quot;, &quot;Healthy&quot;, pathogen),
+         status = if_else(pathogen == &quot;Healthy&quot;, pathogen, &quot;infected&quot;),
+         timepoint = &quot;0&quot;,
+         subject_id = if_else(pathogen == &quot;Escherichia coli&quot;, 
+                              paste0(&quot;Ecoli_human_&quot;, site_infection,&quot;_&quot;,geo_sample), 
+                              paste0(&quot;Healthy_human_&quot;, geo_sample)),
+         site_infection = if_else(site_infection == &quot;-&quot;, &quot;none&quot;, site_infection),
+         condition = subject_id) %&gt;% 
+# Select all columns: ensures clean column order with key identifier first
+  select(geo_sample, condition, subject_id, everything()) %&gt;% 
+  mutate(timepoint = if_else(pathogen == &quot;Escherichia coli&quot;, &quot;24&quot;, timepoint))
+
+ecoli_human_metadata
+
+# Unite metadata
+ecoli_mouse_human_metadata = ecoli_human_metadata %&gt;% 
+  bind_rows(ecoli_mouse_metadata)
+
+ecoli_mouse_human_metadata %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_mouse_metadata.rds&quot;))</code></pre>
+</div>
+<p>Load the E. coli mouse dataset from saved RDS files.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+ecoli_mouse_human_metadata =
+# Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
+  readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_mouse_metadata.rds&quot;))
+
+
+ecoli_mouse_human_metadata %&gt;% 
+  select(strain, treatment, tissue) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct()
+
+# Get expression data -----
+# Mouse
+# Extract raw expression matrix from the ExpressionSet: probes in rows, samples in columns
+mouse_exprs &lt;- exprs(eset_mouse) %&gt;% 
+  as.data.frame() %&gt;% 
+  select(GSE33341_ecoli_mouse_human_metadata %&gt;% 
+           filter(organism == &quot;Mus musculus&quot;) %&gt;% 
+           pull(geo_sample)) %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) 
+
+mouse_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs.rds&quot;))
+
+# Human
+# Extract raw expression matrix from the ExpressionSet: probes in rows, samples in columns
+human_exprs &lt;- exprs(eset_human) %&gt;% 
+  as.data.frame() %&gt;% 
+  select(GSE33341_ecoli_mouse_human_metadata %&gt;% 
+           filter(organism == &quot;Human&quot;) %&gt;% 
+           pull(geo_sample)) %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;)
+
+human_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs.rds&quot;))</code></pre>
+</div>
+<h4 id="mouse-2">Mouse</h4>
+<p>Annotate genes</p>
+<p>This procedure was done using only one batch (8)</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+ecoli_human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs.rds&quot;))
+ecoli_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs.rds&quot;))
+ecoli_mouse_human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_mouse_metadata.rds&quot;))
+
+# Annotate genes ------
+# Mouse -----
+# Annotate data and calculate log2fc
+mouse_expression_metadata  = ecoli_mouse_exprs %&gt;% 
+  pivot_longer(cols = 2:125,
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;value_raw&quot;) %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(ecoli_mouse_human_metadata, 
+             by = &quot;geo_sample&quot;) 
+
+mouse_metadata =  ecoli_mouse_human_metadata %&gt;% 
+               filter(host_strain == &quot;C57BL/6J&quot;,
+                      batch == &quot;8&quot;)
+
+mouse_metadata %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_metadata.rds&quot;))
+
+# Get value from day 0 and calculate Log2FC
+log2fc_sample = mouse_expression_metadata %&gt;% 
+  # Filter batch
+  filter(organism == &quot;Mus musculus&quot;,
+         status == &quot;Healthy&quot;,
+         host_strain == &quot;C57BL/6J&quot;,
+         batch == &quot;8&quot;) %&gt;% 
+  select(probe_id, batch, subject_num, day0_value_raw = value_raw) %&gt;% 
+  # Get the mean expression value for healthy
+  group_by(probe_id, batch) %&gt;% 
+  summarise(n = n(),
+            # Mean of healthy
+            day0_value_raw = sum(day0_value_raw)/n,
+            batch) %&gt;% 
+  select(probe_id, day0_value_raw) %&gt;% 
+  # Filter batch
+  inner_join(mouse_expression_metadata %&gt;% 
+               filter(timepoint != &quot;0&quot;,
+                      host_strain == &quot;C57BL/6J&quot;,
+                      batch == &quot;8&quot;),
+             by = join_by(&quot;probe_id&quot;, &quot;batch&quot;)) %&gt;% 
+  # Compute log2 fold-change relative to baseline
+mutate(log2fc = value_raw - day0_value_raw) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() 
+
+# Check duplicates
+log2fc_sample %&gt;% 
+  filter(subject_id == &quot;Mouse_C57BL/6J_Animal1_Batch8&quot;,
+         probe_id == &quot;1415670_at&quot;)
+
+
+# Save table
+log2fc_sample %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_mouse_log2fc_sample_clean_long.rds&quot;))</code></pre>
+</div>
+<p>Annotate probes with gene symbols by querying the Ensembl BioMart
+database.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ######### Filter and annotate probes -----
+# Configure Ensembl BioMart
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+# Select the mouse genome (mmusculus_gene_ensembl) as the annotation dataset in BioMart
+ensembl_mart &lt;- useDataset(&quot;mmusculus_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs from expression matrix
+gene_id &lt;- log2fc_sample$probe_id %&gt;% unique()
+# listAttributes(ensembl_mart)
+# Annotate data
+annot &lt;- getBM(
+  attributes = c(&quot;affy_mouse430_2&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;mgi_symbol&quot;,
+                 &quot;description&quot;),
+  filters = &quot;affy_mouse430_2&quot;,
+  values = gene_id,
+  mart = ensembl_mart)
+
+annot %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;probe_annot_ecoli_infection_mouse.rds&quot;))
+
+# Load mouse-to-human orthology lookup
+# (Install orthology package if needed)
+# library(devtools)
+# devtools::install_github(&#x27;shenorrLabTRDF/FIT.mouse2man&#x27;)
+library(FIT.mouse2man)
+HS_MM_Symbol_Entrez = FIT.mouse2man::HS_MM_Symbol_Entrez %&gt;% 
+# Standardise column names to snake_case using janitor::clean_names for consistent tidyverse syntax
+  clean_names() %&gt;% 
+  rename(mouse_entrez = mouse_ortholog)
+
+# Get annotations for each probe
+# # Filter probes with highest median expression
+# 20,845 probes
+mouse_log2summary = ecoli_mouse_exprs %&gt;%
+  as.data.frame() %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+# Reshape expression data from wide (columns = samples) to long (rows = probe × sample) format for tidyverse workflows
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+# Group by probe ID to collapse multiple probe-to-gene mappings later
+  group_by(probe) %&gt;% 
+# Compute per-probe summary statistics (mean, median) across all samples to select the most representative probe
+  summarise(mean = mean(expression,na.rm = TRUE),
+            median = median(expression, na.rm = T)) %&gt;%  
+# Join BioMart gene annotation to expression data by probe ID: adds gene symbol, Entrez ID, and description
+  inner_join(annot %&gt;% 
+              rename(probe = affy_mouse430_2), 
+            # 24.009 rows
+            by = &quot;probe&quot;) %&gt;%
+  # Collapse to one row per Ensembl ID
+  group_by(ensembl_gene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_gene_id) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() %&gt;% 
+  
+  # Collapse to one row per Entrez ID
+  group_by(entrezgene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  rename(mouse_entrez = entrezgene_id) %&gt;% 
+  
+  # Join human orthologs, collapse to one row per HGNC symbol
+  inner_join(HS_MM_Symbol_Entrez, by = c(&quot;mouse_entrez&quot;, &quot;mgi_symbol&quot;)) %&gt;% 
+# Group by human gene symbol: after orthology mapping, collapse mouse genes that map to the same human gene
+  group_by(hgnc_symbol) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 14.396
+  slice_max(median, n = 1)  %&gt;%
+  ungroup()
+
+# Remove HGNC symbols with multiple MGI mappings
+hgnc_symbol_dupes = mouse_log2summary %&gt;% 
+  # filter ensembl id with multiple mgi_symbols
+  get_dupes(hgnc_symbol)
+
+mouse_log2summary = mouse_log2summary %&gt;% 
+  select(probe, hgnc_symbol) %&gt;% 
+# Remove genes with ambiguous human symbol mappings: retains only one-to-one mouse-to-human orthologs
+  filter(!hgnc_symbol %in% c(hgnc_symbol_dupes$hgnc_symbol %&gt;% unique())) 
+
+# Build filtered expression matrix with human symbols
+
+# Join expression with annotation, keep only mapped probes
+mouse_log2_filtered_probes = ecoli_mouse_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+# Join expression data with annotation by probe ID: adds gene symbols to raw probe-level measurements
+  # 214,396
+  inner_join(mouse_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol = hgnc_symbol, 
+         probe,
+         c(mouse_metadata %&gt;% 
+             pull(geo_sample)))
+# 14395
+mouse_log2_filtered_probes %&gt;% dim()
+
+mouse_log2_hgnc_symbol = mouse_log2_filtered_probes 
+
+mouse_log2_hgnc_symbol %&gt;% 
+# Identify duplicated gene symbols: marks genes that map to multiple Entrez IDs or probes for removal
+  get_dupes(human_symbol)
+
+# Save table
+mouse_log2_hgnc_symbol %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs_hgnc_symbol_long.rds&quot;))</code></pre>
+</div>
+<p>Import Load the required data objects from disk. Load the required
+data objects from disk.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load data
+mouse_counts_log2_summary_annotated_genes = 
+# Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
+  readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs_hgnc_symbol_long.rds&quot;))
+
+# Pivot wider
+log2fc_sample_wide = mouse_counts_log2_summary_annotated_probes %&gt;% 
+  select(probe = probe_id, entrezgene_id, batch:human_symbol) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() %&gt;% 
+  select(human_symbol, subject_id, timepoint, log2fc) %&gt;%
+  group_by(human_symbol, timepoint) %&gt;% 
+# Widen data: reshape so that each timepoint becomes a separate column (required format for t-test input)
+  pivot_wider(names_from = subject_id,
+              values_from = log2fc) %&gt;% 
+  ungroup()  %&gt;% 
+  mutate(timepoint = fct_reorder(timepoint, timepoint %&gt;% as.numeric()))
+  
+# Print
+log2fc_sample_wide</code></pre>
+</div>
+<h4 id="human-3">Human</h4>
+<p>There are batches</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>
+ecoli_human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs.rds&quot;))
+ecoli_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs.rds&quot;))
+ecoli_mouse_human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_mouse_metadata.rds&quot;))
+
+
+# Annotate genes ------
+# Mouse -----
+# Annotate data and calculate log2fc
+human_expression_metadata  = ecoli_human_exprs %&gt;% 
+  pivot_longer(cols = 2:63,
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;value_raw&quot;) %&gt;% 
+# Attach sample metadata (participant ID, timepoint, condition) to expression values by GEO sample ID
+  inner_join(ecoli_mouse_human_metadata, 
+             by = &quot;geo_sample&quot;) 
+
+human_expression_metadata %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs_metadata.rds&quot;))
+
+
+human_expression_metadata =
+# Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
+  readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs_metadata.rds&quot;))
+
+human_metadata =  human_expression_metadata %&gt;% 
+  filter(organism == &quot;Human&quot;) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  select(-value_raw, - probe_id) %&gt;% distinct()
+
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+human_metadata %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_metadata.rds&quot;))
+
+# Get value from day 0 and calculate Log2FC
+human_log2fc_sample = human_expression_metadata %&gt;% 
+  # Filter batch
+  filter(organism == &quot;Human&quot;,
+         status == &quot;Healthy&quot;) %&gt;% 
+  select(probe_id, participant_id = subject_id, status, day0_value_raw = value_raw) %&gt;% 
+# Group by probe ID to collapse multiple probe-to-gene mappings later
+  group_by(probe_id, status) %&gt;% 
+  summarise(n = n(),
+            # Mean of healthy
+            day0_value_raw = sum(day0_value_raw)/n) %&gt;% 
+  select(probe_id, day0_value_raw) %&gt;% 
+  # Join by probe id to infected participants
+  inner_join(human_expression_metadata %&gt;% 
+               # 1 lung, 19 urinary tract),
+               filter(site_infection == &quot;urinary tract&quot;),
+             by = join_by(&quot;probe_id&quot;)) %&gt;% 
+  # Compute log2 fold-change relative to baseline
+mutate(log2fc = value_raw - day0_value_raw) %&gt;% 
+  select(probe_id:subject_id, batch:status, log2fc)
+
+# Check duplicates
+human_log2fc_sample %&gt;% 
+  filter(subject_id == &quot;Ecoli_human_urinary tract_GSM824707&quot;,
+         # OK
+         probe_id == &quot;1007_s_at&quot;)
+
+human_log2fc_sample %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_human_log2fc_sample_clean_long.rds&quot;))</code></pre>
+</div>
+<p>Annotate probes with gene symbols by querying the Ensembl BioMart
+database.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ######### Filter and annotate probes -----
+# Configure Ensembl BioMart
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+ensembl_mart &lt;- useDataset(&quot;hsapiens_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs from expression matrix
+gene_id &lt;- human_log2fc_sample$probe_id %&gt;% unique()
+# listAttributes(ensembl_mart)%&gt;% View()
+# Annotate data
+# [HG-U133A_2] Affymetrix Human Genome U133A 2.0 Array
+annot &lt;- getBM(
+  attributes = c(&quot;affy_hg_u133a_2&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;hgnc_symbol&quot;,
+                 &quot;description&quot;),
+  filters = &quot;affy_hg_u133a_2&quot;,
+  values = gene_id,
+  mart = ensembl_mart)
+
+# Get annotations for each probe
+# # Filter probes with highest median expression
+# Get annotations for each probe
+# # Filter probes with highest median expression
+human_ecoli_log2summary = human_exprs %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+# Reshape expression data from wide (columns = samples) to long (rows = probe × sample) format for tidyverse workflows
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+# Group by probe ID to collapse multiple probe-to-gene mappings later
+  group_by(probe) %&gt;% 
+# Compute per-probe summary statistics (mean, median) across all samples to select the most representative probe
+  summarise(mean = mean(expression,na.rm = TRUE),
+            median = median(expression, na.rm = T)) %&gt;%  
+# Join BioMart gene annotation to expression data by probe ID: adds gene symbol, Entrez ID, and description
+  inner_join(annot %&gt;% 
+              rename(probe = affy_hg_u133a_2), 
+            by = &quot;probe&quot;) %&gt;% 
+  # Collapse to one row per Ensembl ID
+  group_by(ensembl_gene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_gene_id) %&gt;% 
+# Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
+  distinct() %&gt;% 
+  
+  # Collapse to one row per Entrez ID
+  group_by(entrezgene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  rename(human_symbol = hgnc_symbol) %&gt;% 
+  filter(human_symbol != &quot;&quot;) %&gt;%
+# Group by Entrez gene ID: collapse multiple Ensembl IDs per Entrez ID after orthology mapping
+  group_by(entrezgene_id) %&gt;%
+# Randomly select one representative entry from each group of duplicates (last resort for ambiguous mappings)
+  # one line per entrezgene_id
+  slice_sample(n = 1) %&gt;%
+  ungroup() %&gt;%
+  # remove dup probes
+  distinct(probe, .keep_all = TRUE)
+
+human_ecoli_log2summary %&gt;% 
+# Identify duplicated gene symbols: marks genes that map to multiple Entrez IDs or probes for removal
+  get_dupes(probe)
+
+
+
+# Join expression with annotation, keep only mapped probes
+human_ecoli_log2_filtered_probes = human_exprs %&gt;%
+  rename(probe = probe_id) %&gt;% 
+# Join expression data with annotation by probe ID: adds gene symbols to raw probe-level measurements
+  # 214,396
+  inner_join(human_ecoli_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol, probe,
+         c(human_metadata$geo_sample))
+# 14395
+human_ecoli_log2_filtered_probes %&gt;% dim()
+
+human_ecoli_log2_filtered_symbol = human_ecoli_log2_filtered_probes 
+
+human_ecoli_log2_filtered_symbol %&gt;% 
+# Identify duplicated gene symbols: marks genes that map to multiple Entrez IDs or probes for removal
+  get_dupes(human_symbol)
+
+# Save table
+human_ecoli_log2_filtered_symbol %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs_hgnc_symbol.rds&quot;))</code></pre>
+</div>
+<p>#====================</p>
+<p>#5. Burn and Trauma, Injuries</p>
+<p>##Download datasets</p>
+<h3 id="human-4">Human</h3>
+<h4 id="trauma-human-gse36809">Trauma, Human (GSE36809)</h4>
+<p>Clinical metadata were curated and standardized to ensure consistency
+across the dataset. The time elapsed since injury, originally recorded
+in hours, was converted to days and rounded to one decimal place</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Download datasets
+filename = &quot;trauma_human&quot;
+GSE_matrix &lt;- getGEO(filename = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE36809_series_matrix.txt.gz&quot;), 
+                     GSEMatrix = T)
+
+# Get Expression Set
+eset &lt;- GSE_matrix
+
+# Get metadata -------
+GSE_metadata = eset %&gt;% Biobase::pData()
+
+# Select, clean, and standardize attributes
+GSE_metadata_annotated = GSE_metadata %&gt;% 
+  select(geo_sample = &quot;geo_accession&quot;,
+         sample_id = &quot;source_name_ch1&quot;,
+         description = title,
+         tissue = `tissue:ch1`,
+         sex = `Sex:ch1`,
+         age = &quot;age:ch1&quot;,
+         timepoint = `hours_since_injury:ch1`,
+         platform_id
+         ) %&gt;% 
+  separate(sample_id, sep = &quot;, &quot;, into = c(&quot;subject_id&quot;, &quot;delete&quot;)) %&gt;% 
+  select(-delete) %&gt;% 
+    mutate(timepoint = if_else(timepoint == &quot;N/A&quot;, &quot;0&quot;, timepoint),
+         timepoint = (as.numeric(timepoint)/24) %&gt;% round(x = ., digits = 1),
+         subject_id = str_remove(subject_id, &quot;Subject &quot;),
+         geo = &quot;GSE36809&quot;,
+         organism = &quot;Human&quot;,
+         treatment = if_else(subject_id != &quot;Control&quot;, &quot;Trauma&quot;, &quot;Control&quot;)) %&gt;% 
+  filter(!description %in% c(&quot;Please notice that this sample with low RNA quality.&quot;, 
+                            &quot;Sample from patients with incomplete time points.&quot;)) %&gt;% 
+  mutate(
+    
+    # Binned timepoints
+    timepoints_new = case_when(
+      timepoint &lt; 1            ~ &quot;Early_Hours&quot;,
+      timepoint &gt;= 1 &amp; timepoint &lt; 2  ~ &quot;Day_1&quot;,
+      timepoint &gt;= 2 &amp; timepoint &lt; 5  ~ &quot;Day_3&quot;,
+      timepoint &gt;= 5 &amp; timepoint &lt; 10 ~ &quot;Day_7&quot;,
+      timepoint &gt;= 10 &amp; timepoint &lt; 18 ~ &quot;Day_14&quot;,
+      timepoint &gt;= 18 &amp; timepoint &lt; 25 ~ &quot;Day_21&quot;,
+      timepoint &gt;= 25          ~ &quot;Day_28&quot;,
+      TRUE                         ~ &quot;Other&quot;
+    ),
+    
+    # Explicit bins
+    timepoints_bin = case_when(
+      timepoint &lt; 1            ~ &quot;&lt;Day_1&quot;,
+      timepoint &gt;= 1 &amp; timepoint &lt; 2  ~ &quot;Day_1_&gt;=1 to &lt;2&quot;,
+      timepoint &gt;= 2 &amp; timepoint &lt; 5  ~ &quot;Day_3_&gt;=2 to &lt;5&quot;,
+      timepoint &gt;= 5 &amp; timepoint &lt; 10 ~ &quot;Day_7_&gt;=5 to &lt;10&quot;,
+      timepoint &gt;= 10 &amp; timepoint &lt; 18 ~ &quot;Day_14_&gt;=10 to &lt;18&quot;,
+      timepoint &gt;= 18 &amp; timepoint &lt; 25 ~ &quot;Day_21_&gt;=18 to &lt;25&quot;,
+      timepoint &gt;= 25          ~ &quot;Day_28_&gt;25&quot;,
+      TRUE                         ~ &quot;Other&quot;
+    ),
+    
+    timepoints_new = factor(timepoints_new, levels = c(&quot;Early_Hours&quot;, &quot;Day_1&quot;, &quot;Day_3&quot;, &quot;Day_7&quot;, &quot;Day_14&quot;, &quot;Day_21&quot;, &quot;Day_28&quot;))
+  )
+
+
+
+GSE_metadata_annotated %&gt;% 
+  group_by(subject_id)%&gt;%
+  arrange(subject_id, timepoint) %&gt;%
+  View()
+
+GSE_metadata_annotated %&gt;% 
+  filter(subject_id != &quot;Control&quot;) %&gt;% 
+  group_by(subject_id)%&gt;%
+  summarise(n_timepoints = n()) %&gt;% 
+  arrange(subject_id, n_timepoints) %&gt;% 
+  # -10 participants
+  filter(n_timepoints &gt; 1)
+
+
+GSE_metadata_annotated %&gt;% 
+  group_by(timepoints_new, treatment)%&gt;%
+  summarise(n_sample = n()) %&gt;% 
+  arrange(timepoints_new) %&gt;% 
+# Create ggplot object: maps data to aesthetic (x = expression value)
+  ggplot() +
+  aes(x = timepoints_new,
+      size = n_sample,
+      y = treatment,
+      color = treatment) +
+# Add scatter plot points: each point represents a sample in PCA/MDS space
+  geom_point()
+
+GSE_metadata_annotated_filtered = GSE_metadata_annotated %&gt;% 
+  filter(timepoints_new %in% c(&quot;Early_Hours&quot;, &quot;Day_1&quot;, &quot;Day_3&quot;, &quot;Day_7&quot;))
+
+
+# Save metadata
+saveRDS(GSE_metadata_annotated_filtered, file = here(&quot;tables&quot;, &quot;processed_data&quot;, paste0(filename, &quot;_metadata.rds&quot;)))
+
+# Get counts matrix ------
+GSE_exprs &lt;- eset %&gt;% exprs()
+
+# Save as RDS
+GSE_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  select(GSE_metadata_annotated_filtered$geo_sample) %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, paste0(filename, &quot;_exprs.rds&quot;)))</code></pre>
+</div>
+<h4 id="burn-human-gse37069">Burn, Human (GSE37069)</h4>
+<p>Download the raw dataset from GEO using GEOquery.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Download datasets
+filename = &quot;burn_human&quot;
+GSE_matrix &lt;- getGEO(filename = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE37069_series_matrix.txt.gz&quot;), 
+                     GSEMatrix = T)
+
+# Get Expression Set
+eset &lt;- GSE_matrix
+
+# Get metadata -------
+GSE_metadata = eset %&gt;% Biobase::pData()
+
+# Select, clean, and standardize attributes
+GSE_metadata_annotated = GSE_metadata %&gt;% 
+  select(geo_sample = &quot;geo_accession&quot;,
+         treatment = &quot;source_name_ch1&quot;,
+         organism = organism_ch1,
+         age = `age:ch1`,
+         tissue = `tissue:ch1`,
+         sex = `Sex:ch1`,
+         timepoint = `hours_since_injury:ch1`,
+         platform_id,
+         ) %&gt;% 
+  separate(treatment, sep = &quot;, &quot;, into = c(&quot;subject_id&quot;, &quot;delete&quot;)) %&gt;% 
+  select(-delete) %&gt;% 
+    mutate(subject_id = str_remove(subject_id, &quot;Subject &quot;),
+           timepoint = if_else(timepoint == &quot;N/A&quot;, &quot;0&quot;, timepoint),
+         timepoint = (as.numeric(timepoint)/24) %&gt;% round(x = ., digits = 1),
+         geo = &quot;GSE37069&quot;,
+         treatment = if_else(subject_id != &quot;Control&quot;, &quot;Burn&quot;, &quot;Control&quot;)) %&gt;% 
+  mutate(
+    
+    # Binned timepoints
+    timepoints_new = case_when(
+      timepoint &lt; 1            ~ &quot;Early_Hours&quot;,
+      timepoint &gt;= 1 &amp; timepoint &lt; 2  ~ &quot;Day_1&quot;,
+      timepoint &gt;= 2 &amp; timepoint &lt; 5  ~ &quot;Day_3&quot;,
+      timepoint &gt;= 5 &amp; timepoint &lt; 10 ~ &quot;Day_7&quot;,
+      timepoint &gt;= 10 &amp; timepoint &lt; 18 ~ &quot;Day_14&quot;,
+      timepoint &gt;= 18 &amp; timepoint &lt; 25 ~ &quot;Day_21&quot;,
+      timepoint &gt;= 25          ~ &quot;Day_28&quot;,
+      TRUE                         ~ &quot;Other&quot;
+    ),
+    
+    # Explicit bins
+    timepoints_bin = case_when(
+      timepoint &lt; 1            ~ &quot;&lt;Day_1&quot;,
+      timepoint &gt;= 1 &amp; timepoint &lt; 2  ~ &quot;Day_1_&gt;=1 to &lt;2&quot;,
+      timepoint &gt;= 2 &amp; timepoint &lt; 5  ~ &quot;Day_3_&gt;=2 to &lt;5&quot;,
+      timepoint &gt;= 5 &amp; timepoint &lt; 10 ~ &quot;Day_7_&gt;=5 to &lt;10&quot;,
+      timepoint &gt;= 10 &amp; timepoint &lt; 18 ~ &quot;Day_14_&gt;=10 to &lt;18&quot;,
+      timepoint &gt;= 18 &amp; timepoint &lt; 25 ~ &quot;Day_21_&gt;=18 to &lt;25&quot;,
+      timepoint &gt;= 25          ~ &quot;Day_28_&gt;25&quot;,
+      TRUE                         ~ &quot;Other&quot;
+    ),
+    
+    timepoints_new = factor(timepoints_new, levels = c(&quot;Early_Hours&quot;, &quot;Day_1&quot;, &quot;Day_3&quot;, &quot;Day_7&quot;, &quot;Day_14&quot;, &quot;Day_21&quot;, &quot;Day_28&quot;))
+  )
+
+
+GSE_metadata_annotated %&gt;% 
+  group_by(timepoints_new, treatment)%&gt;%
+  summarise(n_sample = n()) %&gt;% 
+  arrange(timepoints_new) %&gt;% 
+  ggplot() +
+  aes(x = timepoints_new,
+      size = n_sample,
+      y = treatment,
+      color = treatment) +
+  geom_point()
+
+GSE_metadata_annotated %&gt;%
+  group_by(timepoint, treatment)%&gt;%
+  summarise(n_sample = n()) %&gt;%
+  arrange(timepoint) %&gt;%
+  ggplot() +
+  aes(x = timepoint,
+      color = treatment) +
+  geom_histogram()
+
+GSE_metadata_annotated_filtered = GSE_metadata_annotated %&gt;% 
+  filter(timepoints_new %in% c(&quot;Early_Hours&quot;, &quot;Day_1&quot;, &quot;Day_3&quot;, &quot;Day_7&quot;))
+  
+
+# Save metadata
+write_csv(GSE_metadata_annotated_filtered, file = here(&quot;tables&quot;,  &quot;processed_data&quot;, paste0(filename, &quot;_metadata.csv&quot;)))
+
+# Get counts matrix ------
+GSE_exprs &lt;- eset %&gt;% exprs()
+
+# Save as RDS
+GSE_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  select(GSE_metadata_annotated_filtered$geo_sample) %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, paste0(filename, &quot;_exprs.rds&quot;)))</code></pre>
+</div>
+<h3 id="mouse-3">Mouse</h3>
+<h4 id="trauma-and-burn-mouse-gse7404">Trauma and Burn, Mouse
+(GSE7404)</h4>
+<p>Download the raw dataset from GEO using GEOquery.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Download datasets
+filename = &quot;trauma_burn_mouse&quot;
+GSE_matrix &lt;- getGEO(filename = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE7404_series_matrix.txt.gz&quot;), 
+                     GSEMatrix = T)
+
+# Get Expression Set
+eset &lt;- GSE_matrix
+
+# Get metadata
+GSE_metadata = eset %&gt;% Biobase::pData()
+
+# Select, clean, and standardize attributes
+GSE_metadata_annotated = GSE_metadata %&gt;% 
+  select(geo_sample = &quot;geo_accession&quot;,
+         sample_id = &quot;source_name_ch1&quot;,
+         participant_description = title,
+         characteristics = characteristics_ch1,
+         timepoint = `time:ch1`,
+         genetic = `genetic background:ch1`,
+         tissue = `source_name_ch1`,
+         organism = organism_ch1,
+         description = description,
+         # sex = `Sex:ch1`,
+         platform_id
+         ) %&gt;% 
+# Filter to PBMC samples only
+  filter(tissue == &quot;mouse leukocytes&quot;) %&gt;% 
+  fill(genetic, .direction = &quot;up&quot;) %&gt;% 
+  mutate(treatment = case_when(str_detect(description, &quot;burn&quot;) ~ &quot;Burn&quot;, 
+                               str_detect(description, &quot;trauma&quot;) ~ &quot;Trauma&quot;, 
+                               str_detect(description, &quot;LPS&quot;) ~ &quot;LPS&quot;,
+                               T~description),
+         treatment = if_else(str_detect(participant_description, &quot;Sham&quot;), paste0(treatment, &quot;_&quot;, &quot;Control&quot;), treatment),
+         tissue = str_remove(tissue, &quot;mouse &quot;), 
+         sex = &quot;male&quot;,
+         geo = &quot;GSE7404&quot;) %&gt;% 
+  extract(
+    col = participant_description, 
+    into = c(&quot;timepoint&quot;, &quot;participant_id&quot;), 
+    regex = &quot;(\\d+\\s?(?:day|Day|hr))\\s+(rep\\s?\\d+)&quot;, 
+    remove = T 
+  ) %&gt;% 
+  mutate(timepoint = str_replace(timepoint, &quot;hr&quot;, &quot;Hour&quot;) %&gt;% str_replace(&quot;day&quot;, &quot;Day&quot;),
+         timepoint = fct_reorder(timepoint, parse_number(timepoint))) %&gt;% 
+  select(geo_sample, participant_id, timepoint, sex, 
+         strain = genetic, tissue, organism, treatment, platform_id) 
+
+
+GSE_metadata_annotated %&gt;% 
+  group_by(timepoint, treatment)%&gt;%
+  summarise(n_sample = n()) %&gt;% 
+  arrange(timepoint) %&gt;% 
+  ggplot() +
+  aes(x = timepoint,
+      size = n_sample,
+      y = treatment,
+      color = treatment) +
+  geom_point()
+  
+
+# Save metadata
+write_csv(GSE_metadata_annotated, file = here(&quot;tables&quot;, &quot;processed_data&quot;, paste0(filename, &quot;_metadata.csv&quot;)))
+
+# Get counts matrix
+GSE_exprs &lt;- eset %&gt;% exprs()
+
+# Save as RDS
+GSE_exprs %&gt;% as.data.frame() %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, paste0(filename, &quot;_exprs.rds&quot;)))</code></pre>
+</div>
+<h2 id="annotate-genes">Annotate genes</h2>
+<h4 id="mouse-4">Mouse</h4>
+<h5 id="trauma-and-burn">Trauma and Burn</h5>
+<p>Import previously saved analysis results for combined processing.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import datasets
+mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_exprs.rds&quot;)) %&gt;% 
+  as.matrix() %&gt;%
+  { log2(. + 1) } %&gt;% 
+  as.data.frame()
+mouse_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_metadata.csv&quot;)) %&gt;% 
+  mutate(status = if_else(str_detect(treatment, &quot;_Control&quot;), &quot;Control&quot;, &quot;Treated&quot;),
+         treatment = str_remove(treatment, &quot;_Control&quot;))
+
+# Inputs
+filename = &quot;trauma_burn_mouse&quot;
+
+# Annotate genes ------
+mouse_exprs_metadata  = mouse_exprs %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  pivot_longer(cols = 2:145,
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;value_raw&quot;) %&gt;% 
+# Attach sample metadata
+  inner_join(mouse_metadata, 
+             by = &quot;geo_sample&quot;) 
+
+# Get value from day 0 and calculate Log2FC (non-paired)
+mouse_exprs_log2fc_sample = mouse_exprs_metadata %&gt;% 
+  filter(status == &quot;Control&quot;) %&gt;% 
+  select(probe_id, treatment, timepoint, subject_num = participant_id, value_raw_ref = value_raw) %&gt;% 
+  distinct() %&gt;% 
+  group_by(timepoint, treatment, probe_id) %&gt;% 
+  summarise(value_raw_ref = mean(value_raw_ref)) %&gt;% 
+  ungroup() %&gt;% 
+  inner_join(mouse_exprs_metadata %&gt;% 
+               filter(status != &quot;Control&quot;),
+             by = join_by(&quot;probe_id&quot;, &quot;treatment&quot;, &quot;timepoint&quot;)) %&gt;% 
+mutate(log2fc = value_raw - value_raw_ref) %&gt;% 
+  distinct() 
+
+# Check duplicates
+mouse_exprs_log2fc_sample %&gt;% 
+  filter(participant_id == &quot;rep 1&quot;,
+         treatment == &quot;Burn&quot;,
+         probe_id == &quot;1415670_at&quot;)</code></pre>
+</div>
+<p>Annotate probes with gene symbols by querying the Ensembl BioMart
+database.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ######### Filter and annotate probes -----
+# Configure Ensembl BioMart
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+ensembl_mart &lt;- useDataset(&quot;mmusculus_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs from expression matrix
+gene_id &lt;- rownames(mouse_exprs) %&gt;% unique()
+
+# listAttributes(ensembl_mart) %&gt;% View()
+# Annotate data
+annot &lt;- getBM(
+  attributes = c(&quot;affy_mouse430_2&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;mgi_symbol&quot;,
+                 &quot;description&quot;),
+  # Probes
+  filters = &quot;affy_mouse430_2&quot;,
+  values = gene_id,
+  mart = ensembl_mart)
+
+# Load mouse-to-human orthology lookup
+library(FIT.mouse2man)
+HS_MM_Symbol_Entrez = FIT.mouse2man::HS_MM_Symbol_Entrez %&gt;% 
+  clean_names() %&gt;% 
+  rename(mouse_entrez = mouse_ortholog)
+
+# Get annotations for each probe
+# # Filter probes with highest median expression
+# 20,845 probes
+mouse_log2summary = mouse_exprs %&gt;%
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(probe) %&gt;% 
+  summarise(median = median(expression, na.rm = T)) %&gt;%  
+  inner_join(annot %&gt;% 
+              rename(probe = affy_mouse430_2), 
+            # 24.009 rows
+            by = &quot;probe&quot;) %&gt;%
+  group_by(ensembl_gene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_gene_id) %&gt;% 
+  distinct() %&gt;% 
+  group_by(entrezgene_id) %&gt;% 
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  rename(mouse_entrez = entrezgene_id) %&gt;% 
+
+  # Join human orthologs, collapse to one row per HGNC symbol
+  inner_join(HS_MM_Symbol_Entrez, by = c(&quot;mouse_entrez&quot;, &quot;mgi_symbol&quot;)) %&gt;% 
+  group_by(hgnc_symbol) %&gt;% 
+  # Keep Entrez with highest median expression per gene
+  # 14.396
+  slice_max(median, n = 1)  %&gt;%
+  ungroup()
+
+# Remove HGNC symbols with multiple MGI mappings
+hgnc_symbol_dupes = mouse_log2summary %&gt;% 
+  get_dupes(hgnc_symbol)
+
+mouse_log2summary = mouse_log2summary %&gt;% 
+  select(probe, hgnc_symbol) %&gt;% 
+  filter(!hgnc_symbol %in% c(hgnc_symbol_dupes$hgnc_symbol %&gt;% unique())) 
+
+# Build filtered expression matrix with human symbols
+
+# Join expression with annotation, keep only mapped probes
+mouse_log2_filtered_probes = mouse_exprs %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  as.data.frame() %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+  # 214,396
+  inner_join(mouse_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol = hgnc_symbol,
+         probe,
+         c(mouse_metadata %&gt;% 
+             pull(geo_sample)))
+# Check
+mouse_log2_filtered_probes %&gt;% dim()
+mouse_log2_hgnc_symbol = mouse_log2_filtered_probes 
+mouse_log2_hgnc_symbol %&gt;% get_dupes(human_symbol)
+
+# Save table
+mouse_log2_hgnc_symbol %&gt;% saveRDS(file = here(&quot;tables&quot;, paste0(filename, &quot;_exprs_hgnc_symbol.rds&quot;)))
+
+mouse_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, paste0(filename, &quot;_exprs_hgnc_symbol.rds&quot;)))
+
+mouse_exprs_log2fc_sample = mouse_exprs_log2fc_sample %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+  inner_join(mouse_log2_hgnc_symbol %&gt;% 
+               select(human_symbol, probe),
+             by = join_by(probe))
+# Save table
+mouse_exprs_log2fc_sample %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;trauma_burn_mouse_log2fc_sample_clean_long.rds&quot;))</code></pre>
+</div>
+<h4 id="human-5">Human</h4>
+<h5 id="trauma">Trauma</h5>
+<p>Import previously saved analysis results for combined processing.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import datasets
+human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_exprs.rds&quot;))
+human_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_metadata.csv&quot;))
+
+# Inputs
+filename = &quot;trauma_human&quot;
+
+# Annotate genes ------
+# Annotate data and calculate log2fc
+human_exprs_metadata  = human_exprs %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  pivot_longer(cols = 2:681,
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;value_raw&quot;) %&gt;% 
+  inner_join(human_metadata, 
+             by = &quot;geo_sample&quot;)
+
+# Get value from day 0 and calculate Log2FC (non-paired)
+human_exprs_log2fc_sample = human_exprs_metadata %&gt;% 
+  filter(treatment == &quot;Control&quot;) %&gt;% 
+  select(probe_id, treatment, value_raw_ref = value_raw) %&gt;% 
+  distinct() %&gt;% 
+  group_by(probe_id) %&gt;% 
+  summarise(value_raw_ref = mean(value_raw_ref)) %&gt;% 
+  ungroup() %&gt;% 
+  inner_join(human_exprs_metadata %&gt;% 
+               filter(treatment != &quot;Control&quot;),
+             by = join_by(&quot;probe_id&quot;)) %&gt;% 
+  # Compute log2 fold-change relative to baseline
+mutate(log2fc = value_raw - value_raw_ref) %&gt;% 
+  distinct() 
+
+human_trauma_log2fc_sample = human_exprs_log2fc_sample
+
+# Check for duplicates
+human_exprs_log2fc_sample %&gt;% 
+  filter(description == &quot;Blood, subject 15429976, hours since injury 5.8&quot;,
+         probe_id == &quot;1007_s_at&quot;)</code></pre>
+</div>
+<p>Annotate probes with gene symbols by querying the Ensembl BioMart
+database.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ######### Filter and annotate probes -----
+# Configure Ensembl BioMart
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+ensembl_mart &lt;- useDataset(&quot;hsapiens_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs from expression matrix
+gene_id &lt;- rownames(human_exprs) %&gt;% unique()
+
+# listAttributes(ensembl_mart) %&gt;% View()
+# Annotate data
+annot &lt;- getBM(
+  attributes = c(&quot;affy_hg_u133_plus_2&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;hgnc_symbol&quot;,
+                 &quot;description&quot;),
+  # Probes
+  filters = &quot;affy_hg_u133_plus_2&quot;,
+  values = gene_id,
+  # Standardize
+  mart = ensembl_mart) %&gt;%
+  rename(probe = affy_hg_u133_plus_2,
+                     entrezgene_id = entrezgene_id,
+                     human_symbol = hgnc_symbol,
+                     ensembl_id = ensembl_gene_id)
+
+# Filter genes with highest median expression
+human_log2summary = human_exprs %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(probe) %&gt;% 
+  summarise(median = median(expression, na.rm = T)) %&gt;%  
+  inner_join(annot, 
+            by = &quot;probe&quot;) %&gt;% 
+  
+  group_by(ensembl_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_id) %&gt;% 
+  distinct() %&gt;% 
+  # Collapse to one row per Entrez ID
+  group_by(entrezgene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup()  
+
+
+# Filter out genes with multiple hgnc_symbols
+hgnc_symbol_dupes = human_log2summary %&gt;% 
+  get_dupes(human_symbol)
+
+human_log2summary = human_log2summary %&gt;% 
+  filter(!human_symbol %in% c(hgnc_symbol_dupes$human_symbol %&gt;% unique())) 
+
+# Join expression with annotation, keep only mapped probes
+human_log2_filtered_probes = human_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  # 214,396
+  inner_join(human_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol, probe,
+         c(human_metadata$geo_sample)) %&gt;% 
+  drop_na()
+# 18124
+human_log2_filtered_probes %&gt;% dim()
+
+human_log2_filtered_probes = human_log2_filtered_probes 
+
+human_log2_filtered_probes %&gt;% 
+  get_dupes(human_symbol)
+
+# Save table
+human_log2_filtered_probes %&gt;% 
+# Save table
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_exprs_hgnc_symbol.rds&quot;))
+
+# Annotate probes from log2fc table
+human_exprs_log2fc_sample = human_trauma_log2fc_sample %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+  inner_join(human_log2_filtered_probes %&gt;% 
+               select(probe,
+                      human_symbol),
+             by = &quot;probe&quot;)
+
+human_exprs_log2fc_sample %&gt;% head()
+
+human_exprs_log2fc_sample %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;trauma_human_log2fc_sample_clean_long.rds&quot;))</code></pre>
+</div>
+<h5 id="burn">Burn</h5>
+<p>Import previously saved analysis results for combined processing.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import datasets
+# Log2 values
+human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;burn_human_exprs.rds&quot;))
+human_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;burn_human_metadata.csv&quot;))
+
+# Inputs
+filename = &quot;burn_human&quot;
+
+# Annotate genes ------
+# Mouse -----
+# Annotate data and calculate log2fc
+human_exprs_metadata  = human_exprs %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  pivot_longer(cols = 2:329,
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;value_raw&quot;) %&gt;% 
+  inner_join(human_metadata, 
+             by = &quot;geo_sample&quot;)
+
+# Get value from day 0 and calculate Log2FC (non-paired)
+human_exprs_log2fc_sample = human_exprs_metadata %&gt;% 
+  filter(treatment == &quot;Control&quot;) %&gt;% 
+  select(probe_id, treatment, value_raw_ref = value_raw) %&gt;% 
+  distinct() %&gt;% 
+  group_by(probe_id) %&gt;% 
+  summarise(value_raw_ref = mean(value_raw_ref)) %&gt;% 
+  ungroup() %&gt;% 
+  inner_join(human_exprs_metadata %&gt;% 
+               filter(treatment != &quot;Control&quot;),
+             by = join_by(&quot;probe_id&quot;)) %&gt;% 
+  # Compute log2 fold-change relative to baseline
+mutate(log2fc = value_raw - value_raw_ref) %&gt;% 
+  distinct() 
+
+# Save table
+human_burn_log2fc_sample = human_exprs_log2fc_sample
+
+# Check for duplicates
+human_exprs_log2fc_sample %&gt;% 
+  filter(subject_id == &quot;11710452&quot;,
+         probe_id == &quot;1007_s_at&quot;)
+
+# ######### Filter and annotate probes -----
+# Configure Ensembl BioMart
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+ensembl_mart &lt;- useDataset(&quot;hsapiens_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs from expression matrix
+gene_id &lt;- rownames(human_exprs) %&gt;% unique()
+
+# listAttributes(ensembl_mart) %&gt;% View()
+# Annotate data
+annot &lt;- getBM(
+  attributes = c(&quot;affy_hg_u133_plus_2&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;hgnc_symbol&quot;,
+                 &quot;description&quot;),
+  # Probes
+  filters = &quot;affy_hg_u133_plus_2&quot;,
+  values = gene_id,
+  # Standardize
+  mart = ensembl_mart) %&gt;%
+  rename(probe = affy_hg_u133_plus_2,
+                     entrezgene_id = entrezgene_id,
+                     human_symbol = hgnc_symbol,
+                     ensembl_id = ensembl_gene_id)
+
+# Filter genes with highest median expression
+human_log2summary = human_exprs %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(probe) %&gt;% 
+  summarise(median = median(expression, na.rm = T)) %&gt;%  
+  inner_join(annot, 
+            by = &quot;probe&quot;) %&gt;% 
+  group_by(ensembl_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_id) %&gt;% 
+  distinct() %&gt;% 
+  # Collapse to one row per Entrez ID
+  group_by(entrezgene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup()  
+
+
+# Filter out genes with multiple hgnc_symbols
+hgnc_symbol_dupes = human_log2summary %&gt;% 
+  get_dupes(human_symbol)
+
+human_log2summary = human_log2summary %&gt;% 
+  filter(!human_symbol %in% c(hgnc_symbol_dupes$human_symbol %&gt;% unique())) 
+
+# Join expression with annotation, keep only mapped probes
+human_log2_filtered_probes = human_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  # 214,396
+  inner_join(human_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol, probe,
+         c(human_metadata$geo_sample))
+# 18196
+human_log2_filtered_probes %&gt;% dim()
+
+human_log2_filtered_probes = human_log2_filtered_probes 
+
+human_log2_filtered_probes %&gt;% 
+  get_dupes(human_symbol)
+
+# Save table
+human_log2_filtered_probes %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;burn_human_exprs_hgnc_symbol.rds&quot;))
+
+
+# Annotate probes with log2fc
+human_exprs_log2fc_sample = human_exprs_log2fc_sample %&gt;% 
+  rename(probe = probe_id) %&gt;% 
+  inner_join(human_log2_filtered_probes %&gt;% 
+               select(probe,
+                      human_symbol),
+             by = &quot;probe&quot;)
+
+human_exprs_log2fc_sample %&gt;% 
+saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;burn_human_log2fc_sample_clean_long.rds&quot;))</code></pre>
+</div>
+<h1 id="section">===================</h1>
+<h1 id="duchenne">6. Duchenne</h1>
+<h2 id="mouse-5">Mouse</h2>
+<p>Download dataset</p>
+<p>Download the Duchenne mouse dataset (GSE1025) from GEO. Extract
+metadata from the ExpressionSet, save it as a CSV, then extract and save
+the raw expression matrix.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Download the GEO ExpressionSet
+filename = &quot;GSE1025&quot;
+GSE1025 &lt;- getGEO(&quot;GSE1025&quot;, GSEMatrix = TRUE) 
+eset &lt;- GSE1025[[1]]
+
+# Clean and save metadata
+duchenne_metadata = eset %&gt;% 
+  pData() %&gt;% 
+  dplyr::select( 
+    geo_sample = &quot;geo_accession&quot;, 
+    subject_id = &quot;title&quot;,
+    tissue = &quot;source_name_ch1&quot;,
+    platform_id,
+    participant_id = subject_id
+    ) %&gt;% 
+        mutate(
+          tissue = &quot;Muscle&quot;,
+          temp_col = str_to_lower(subject_id),
+          treatment = case_when(
+            str_detect(subject_id, &quot;control|Control&quot;) ~ &quot;Control&quot;,
+            str_detect(subject_id, &quot;mdx&quot;) ~ &quot;DMD&quot;,
+            T ~ NA
+          )
+        ) %&gt;%
+          extract(
+            col = temp_col,
+            into = c(&quot;timepoint&quot;, &quot;group&quot;, &quot;replicate&quot;),
+            regex = &quot;leg (\\d+) day ([a-z]+) rep (\\d+)&quot;,
+            convert = TRUE
+          ) %&gt;%
+          mutate(
+            treatment = fct_relevel(treatment, &quot;Control&quot;),
+            condition = paste(treatment, timepoint, sep = &quot;_&quot;)
+          ) %&gt;% 
+  select(!(group))
+
+# Save table
+saveRDS(duchenne_metadata, file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_metadata.rds&quot;))
+
+# Extract and save expression matrix
+eset &lt;- exprs(eset)
+
+# Save table
+eset %&gt;% 
+  as.data.frame() %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;))</code></pre>
+</div>
+<p>Inspect the distribution of expression values for one representative
+sample (GSM3407136) to confirm the data are on the log2 scale.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
+TRUE
+</p>
+<pre><code># Load the expression matrix
+duchenne_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;))
+duchenne_counts_not_normalized_log2 = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;))
+
+# Pivot to long format
+duchenne_exprs_distribution = duchenne_exprs %&gt;% 
+  rownames_to_column(&quot;probes&quot;) %&gt;% 
+  pivot_longer(cols = -probes,
+               names_to = &quot;sample_id&quot;,
+               values_to = &quot;value&quot;) 
+
+# Plot expression histogram for the first sample
+duchenne_exprs_distribution %&gt;% 
+  mutate(value_log = log2(value)) %&gt;% 
+  filter(sample_id == &quot;GSM15862&quot;) %&gt;% 
+  ggplot() +
+  aes(x = value_log) +
+  geom_histogram()</code></pre>
+</div>
+<p>Import Load the required data objects from disk.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Load metadata and expression
+duchenne_metadata = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_metadata.rds&quot;))
+duchenne_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;)) %&gt;% 
+  as.matrix() %&gt;%
+  { log2(. + 1) } %&gt;% 
+  as.data.frame()
+
+# Check probe count
+duchenne_exprs %&gt;% rownames() %&gt;% length()
+duchenne_exprs %&gt;% dim()
+
+# Subset expression matrix to selected samples
+duchenne_exprs = duchenne_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  select(c(duchenne_metadata$geo_sample)) %&gt;% 
+  as.matrix()
+
+# Inputs
+filename = &quot;duchenne_mouse&quot;
+
+# Annotate genes ------
+mouse_exprs_metadata  = duchenne_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe_id&quot;) %&gt;% 
+  pivot_longer(cols = 2:37,
+               names_to = &quot;geo_sample&quot;,
+               values_to = &quot;value_raw&quot;) %&gt;% 
+  inner_join(duchenne_metadata, 
+             by = &quot;geo_sample&quot;) 
+
+# Get value from day 0 and calculate Log2FC (non-paired)
+mouse_exprs_log2fc_sample = mouse_exprs_metadata %&gt;% 
+  filter(treatment == &quot;Control&quot;) %&gt;% 
+  select(probe_id, treatment, timepoint, subject_num = participant_id, value_raw_ref = value_raw) %&gt;% 
+  distinct() %&gt;% 
+  group_by(timepoint, treatment, probe_id) %&gt;% 
+  summarise(value_raw_ref = mean(value_raw_ref)) %&gt;% 
+  ungroup() %&gt;% 
+  inner_join(mouse_exprs_metadata %&gt;% 
+               filter(treatment != &quot;Control&quot;) %&gt;% 
+               select(-treatment),
+             by = join_by(&quot;probe_id&quot;, &quot;timepoint&quot;)) %&gt;% 
+  # Compute log2 fold-change relative to baseline
+ mutate(log2fc = value_raw - value_raw_ref) %&gt;% 
+  distinct() 
+
+# Check duplicates
+mouse_exprs_log2fc_sample %&gt;% 
+  filter(participant_id == &quot;Leg 7 Day mdx rep 1&quot;,
+         probe_id == &quot;100001_at&quot;)
+
+
+mouse_exprs_log2fc_sample
+
+# Save table
+duchenne_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+# Save R object to disk in native RDS format: preserves data types and structure for fast loading
+  saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;))</code></pre>
+</div>
+<p>Annotate genes</p>
+<p>Map Agilent probe IDs to human gene symbols using Ensembl BioMart and
+the FIT.mouse2man orthology lookup table.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Set up Ensembl BioMart for mouse
+ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
+ensembl_mart &lt;- useDataset(&quot;mmusculus_gene_ensembl&quot;, mart = ensembl_mart)
+
+# Get probe IDs from the expression matrix
+gene_id &lt;- duchenne_exprs %&gt;% rownames()
+
+# List available attributes
+listAttributes(ensembl_mart)
+
+# Affymetrix Murine Genome U74A Version 2 Array
+
+# Retrieve annotations for all probes
+annot &lt;- getBM(
+  # Agilent microarray data (design ID 028005, retrieved from GEO)
+  attributes = c(&quot;affy_mg_u74av2&quot;,
+                 &quot;ensembl_gene_id&quot;,
+                 &quot;entrezgene_id&quot;,
+                 &quot;mgi_symbol&quot;,
+                 &quot;description&quot;),
+  filters = &quot;affy_mg_u74av2&quot;,
+  values = gene_id,
+  mart = ensembl_mart)
+
+# Load mouse-to-human orthology lookup table
+library(FIT.mouse2man)
+
+HS_MM_Symbol_Entrez = FIT.mouse2man::HS_MM_Symbol_Entrez %&gt;% 
+  clean_names() %&gt;% 
+  rename(mouse_entrez = mouse_ortholog)
+
+# Summarise expression per probe, collapse to one row per gene
+# 20,845 probes
+mouse_log2summary = duchenne_exprs %&gt;%
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+  pivot_longer(cols = -probe,
+               names_to = &quot;sample&quot;,
+               values_to = &quot;expression&quot;) %&gt;% 
+  group_by(probe) %&gt;% 
+# Compute per-probe summary statistics
+  summarise(mean = mean(expression,na.rm = TRUE),
+            median = median(expression, na.rm = T)) %&gt;%  
+  inner_join(annot %&gt;% 
+              rename(probe = affy_mg_u74av2), 
+            # 24.009 rows
+            by = &quot;probe&quot;) %&gt;%
+  group_by(ensembl_gene_id) %&gt;% 
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  select(-ensembl_gene_id) %&gt;% 
+# Remove duplicate rows
+  distinct() %&gt;% 
+  
+  # Collapse multiple Ensembl IDs per Entrez ID
+  group_by(entrezgene_id) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 21.863 probes/entrez_ids
+  slice_max(median, n = 1) %&gt;%
+  ungroup() %&gt;% 
+  rename(mouse_entrez = entrezgene_id) %&gt;% 
+  
+  # Join human orthologs, collapse to one row per HGNC symbol
+  inner_join(HS_MM_Symbol_Entrez, by = c(&quot;mouse_entrez&quot;, &quot;mgi_symbol&quot;)) %&gt;% 
+  group_by(hgnc_symbol) %&gt;% 
+  # Keep probe with highest median expression per gene
+  # 14.396
+  slice_max(median, n = 1)  %&gt;%
+  ungroup()
+
+# Remove HGNC symbols that map to multiple MGI symbols
+hgnc_symbol_dupes = mouse_log2summary %&gt;% 
+  get_dupes(hgnc_symbol)
+
+mouse_log2summary = mouse_log2summary %&gt;% 
+  filter(!hgnc_symbol %in% c(hgnc_symbol_dupes$hgnc_symbol %&gt;% unique())) 
+
+# Build filtered expression matrix with human gene symbols
+mouse_log2_filtered_probes = duchenne_exprs %&gt;% 
+  as.data.frame() %&gt;% 
+  rownames_to_column(&quot;probe&quot;) %&gt;% 
+# Join expression data with annotation by probe ID
+  # 214,396
+  inner_join(mouse_log2summary, by = &quot;probe&quot;) %&gt;%
+  select(human_symbol = hgnc_symbol,
+         probe_id = probe,
+         human_entrez,
+         mouse_entrez,
+         c(duchenne_metadata$geo_sample))
+
+# 14395mouse_log2_filtered_probes
+mouse_log2_filtered_probes %&gt;% dim()
+
+mouse_log2_hgnc_symbol = mouse_log2_filtered_probes 
+
+# Identify duplicated gene symbols
+mouse_log2_hgnc_symbol %&gt;% get_dupes(human_symbol)
+
+mouse_exprs_log2fc_sample = mouse_exprs_log2fc_sample %&gt;% 
+  inner_join(mouse_log2_hgnc_symbol %&gt;% 
+               select(human_symbol, probe_id),
+             by = join_by(probe_id))
+
+mouse_exprs_log2fc_sample %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;duchenne_mouse_log2fc_sample_clean_long.rds&quot;))
+
+# Save table
+mouse_log2_hgnc_symbol %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs_hgnc_symbol.rds&quot;))</code></pre>
+</div>
+</body>
+</html>

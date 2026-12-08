@@ -1,0 +1,3494 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>NotUsed_Code</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">NotUsed_Code</h1>
+</header>
+<p>#Glassplot</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>library(ggplot2)
+library(ggfx)
+library(dplyr)
+library(MASS)
+# Para salvar
+library(here)
+
+# ---------------------------------------------------------
+# 1. GERAR DADOS
+# ---------------------------------------------------------
+set.seed(101)
+n_genes &lt;- 1000
+
+# Correlação alvo (r = 0.9)
+target_r &lt;- 0.9
+sigma_matrix &lt;- matrix(c(1, target_r, target_r, 1), nrow = 2)
+
+dados_brutos &lt;- mvrnorm(n = n_genes, mu = c(0, 0), Sigma = sigma_matrix)
+
+df_log2fc &lt;- data.frame(
+  human_logfc = dados_brutos[, 1] * 2.5, 
+  mouse_logfc = dados_brutos[, 2] * 2.5 
+) %&gt;%
+  mutate(
+    # --- LÓGICA DE RANKING (Para as CAMADAS do Blur) ---
+    distancia = abs(human_logfc) + abs(mouse_logfc),
+    fake_pval = 1 / (distancia + runif(n(), 0, 2)), 
+    # 1 a 1000
+    pval_rank = rank(fake_pval),
+    
+    # --- LÓGICA DE COR (Para o FILL/COLOR) ---
+    # Aqui criamos grupos que NÃO dependem do ranking
+    # Simula vias biológicas diferentes misturadas nos dados
+    pathway_group = sample(c(&quot;Inflammation&quot;, &quot;Cell Cycle&quot;), 
+                           n(), replace = TRUE)
+  )
+
+# Calcular R² para o texto
+r_squared &lt;- round(cor(df_log2fc$human_logfc, df_log2fc$mouse_logfc)^2, 2)
+label_text &lt;- paste0(&quot;R² ≈ &quot;, r_squared)
+
+# ---------------------------------------------------------
+# 2. DEFINIÇÃO DE CORES
+# ---------------------------------------------------------
+# Cores para os grupos (e não para o rank)
+my_colors &lt;- c(
+  &quot;Inflammation&quot; = &quot;#607d8b&quot;, # Vermelho
+  &quot;Cell Cycle&quot;   = &quot;#455a64&quot;  # Azul
+)
+
+# ---------------------------------------------------------
+# 3. PLOT COM GGFX
+# ---------------------------------------------------------
+glass_plot &lt;- ggplot(df_log2fc, aes(x = human_logfc, y = mouse_logfc)) +
+  
+  # Guias de fundo
+  geom_hline(yintercept = 0, linetype = &quot;dashed&quot;, color = &quot;grey80&quot;) +
+  geom_vline(xintercept = 0, linetype = &quot;dashed&quot;, color = &quot;grey80&quot;) +
+  
+  # --- CAMADA 1: BACKGROUND (Todos os 1000 pontos) ---
+  # Blur forte. Usamos shape 16 (sem borda) para um desfoque mais suave
+  with_blur(
+    geom_point(
+      data = . %&gt;% filter(pval_rank &gt; 500),
+      # Colore pelo grupo
+      aes(color = pathway_group),
+      size = 3,
+      alpha = 0.5,
+      shape = 16
+    ),
+    # Blur alto
+    sigma = 5
+  ) +
+  
+  # --- CAMADA 2: MIDGROUND (Top 500 Rank) ---
+  # Blur médio. Filtrado pelo Rank, mas colorido pelo Grupo
+  with_blur(
+    geom_point(
+      data = . %&gt;% filter(pval_rank &lt;= 500),
+      aes(color = pathway_group),
+      size = 3,
+      alpha = 0.8,
+      shape = 16
+    ),
+    # Blur médio
+    sigma = 2
+  ) +
+  
+  # --- CAMADA 3: FOREGROUND (Top 100 Rank - Foco) ---
+  # Nítido. Usamos shape 21 para ter borda preta e preenchimento (fill) colorido
+  with_shadow(
+    geom_point(
+    data = . %&gt;% filter(pval_rank &lt;= 300),
+    aes(fill = pathway_group,
+        # Note que aqui usamos FILL, não color
+        color = pathway_group),
+    size = 3,
+    # color = &quot;black&quot;,
+    # Círculo preenchido
+    shape = 21,
+    # Espessura da borda preta
+    stroke = 0.2,
+    alpha = 1
+  ),
+  x_offset = 2,
+  y_offset = 2,
+  sigma = 3
+  ) +
+  
+  geom_smooth(method = &quot;lm&quot;, se = FALSE, color = &quot;#c59d45&quot;, size = 1.5) +
+  
+  # --- TEMA E ESCALAS ---
+  # Para as camadas 1 e 2 (blur)
+  scale_color_manual(values = my_colors) +
+  # Para a camada 3 (foco)
+  scale_fill_manual(values = my_colors) +
+  coord_cartesian(xlim = c(-7, 7), ylim = c(-7, 7)) +
+  theme_classic() +
+  labs(
+    x = &quot;Human Log2FC&quot;, 
+    y = &quot;Mouse Log2FC&quot;, 
+    fill = &quot;Pathway&quot;, 
+    color = &quot;Pathway&quot;
+  ) +
+  theme(
+    axis.line = element_line(color = &quot;black&quot;, linewidth = 1),
+    axis.text = element_text(size = 12, color = &quot;black&quot;),
+    axis.title = element_text(size = 14, color = &quot;black&quot;),
+    legend.position = &quot;top&quot;
+  )
+
+# Exibir o plot
+print(glass_plot)
+
+# Salvar
+ggsave(filename = here(&quot;Figures&quot;, &quot;glassplot_test.png&quot;), plot = glass_plot, width = 6, height = 6)</code></pre>
+</div>
+<h3 id="correlation-genes-samples">2.2. Correlation: Genes, samples</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import
+btm_annotation_genes = read_csv(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
+all_human_mouse_metadata = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;all_human_mouse_metadata.rds&quot;))
+
+
+# Filter conditions with too many human samples to reduce computation time
+set.seed(420)
+all_human_mouse_metadata_filtered =
+    all_human_mouse_metadata %&gt;% 
+   filter(!(pathogen %in% c(&quot;Trauma&quot;, &quot;Influenza&quot;, &quot;Burn&quot;) &amp; organism == &quot;Human&quot;)) %&gt;% 
+  
+   bind_rows(
+     # Sample trauma patients
+     all_human_mouse_metadata %&gt;%
+      filter(pathogen == &quot;Trauma&quot;, treatment == &quot;Trauma&quot;, organism == &quot;Human&quot;) %&gt;% 
+      group_by(timepoint) %&gt;% 
+      slice_sample(n = 30, replace = F),
+     # Sample Burn patients
+     all_human_mouse_metadata %&gt;%
+      filter(pathogen == &quot;Burn&quot;, treatment == &quot;Burn&quot;, organism == &quot;Human&quot;) %&gt;% 
+      group_by(timepoint) %&gt;% 
+      slice_sample(n = 30, replace = F),
+     # Sample Fluad patients
+     all_human_mouse_metadata %&gt;% 
+       filter(participant_id %in% c(all_human_mouse_metadata %&gt;%
+                                      filter(pathogen == &quot;Influenza&quot;, organism == &quot;Human&quot;) %&gt;% 
+                                      pull(participant_id) %&gt;% 
+                                      unique() %&gt;% 
+                                      sample(size = 30, replace = FALSE)))
+  )
+
+# Import samples and annotate with metadata
+log2fc_samples = readRDS(here(&quot;tables&quot;, &quot;all_human_mouse_samples_log2fc.rds&quot;)) 
+
+log2fc_samples_annotated = log2fc_samples %&gt;% 
+  inner_join(all_human_mouse_metadata_filtered, 
+             by = join_by(&quot;geo_sample&quot;))   
+
+# Check
+log2fc_samples_annotated %&gt;% 
+  select(pathogen, organism, timepoint, participant_id) %&gt;% 
+  distinct() %&gt;% 
+  dplyr::count(pathogen, organism, timepoint) 
+
+
+# DEGs
+all_degs_human_mouse = 
+  readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_dge_limma_degs_matched.rds&quot;))
+
+all_degs_human_mouse %&gt;% 
+  dplyr::count(pathogen, organism, timepoint)
+
+
+# Get DEGs from different organisms
+mouse_degs = all_degs_human_mouse %&gt;%
+  group_by(pathogen, timepoint) %&gt;%
+  filter(adj_p_val &lt;= 0.05, organism == &quot;Mouse&quot;) %&gt;%
+  select(pathogen, human_symbol, timepoint) %&gt;% 
+  ungroup()
+
+human_degs = all_degs_human_mouse %&gt;%
+  group_by(pathogen, timepoint) %&gt;%
+  filter(adj_p_val &lt;= 0.05, organism == &quot;Human&quot;) %&gt;%
+  select(pathogen, human_symbol, timepoint) %&gt;% 
+  ungroup()
+
+# Get shared DEGs
+human_mouse = mouse_degs %&gt;%
+  full_join(human_degs %&gt;%
+               ungroup() %&gt;%
+               distinct(),
+             by = join_by(&quot;human_symbol&quot;, &quot;timepoint&quot;, &quot;pathogen&quot;)) %&gt;% 
+  distinct()
+
+human_mouse %&gt;% 
+  dplyr::count(pathogen, timepoint)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Input
+# filename = &quot;all_human_mouse&quot;
+# human_mouse_log2fc_samples = log2fc_samples_annotated
+
+# Input
+filename = &quot;all_human_mouse_DEGs&quot;
+
+human_mouse_log2fc_samples =
+  log2fc_samples_annotated %&gt;%
+  inner_join(human_mouse %&gt;%
+               mutate(timepoint = as.character(timepoint)),
+             by = join_by(timepoint, human_symbol, pathogen))</code></pre>
+</div>
+<p>By pathogen, all vs all.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>library(tidyverse)
+library(Hmisc)
+library(here)
+library(janitor)
+
+# 1. Define Inputs and Gene Subsets -----------------------------------------
+# We create a list to automate the loop over both sets
+gene_sets_list &lt;- list(
+  &quot;AllGenes&quot; = human_mouse_log2fc_samples,
+  &quot;Immune&quot;   = human_mouse_log2fc_samples %&gt;% 
+                 filter(human_symbol %in% (btm_annotation_genes %&gt;% 
+                                          filter(module_category == &quot;immune&quot;) %&gt;% 
+                                          pull(symbol) %&gt;% unique()))
+)
+
+
+# 2. Main Processing Loop ----------------------------------------------------
+# map_dfr iterates through &quot;AllGenes&quot; and &quot;Immune&quot;, stacking the results
+final_correlations &lt;- map_dfr(names(gene_sets_list), function(set_name) {
+  
+  message(paste(&quot;Processing gene set:&quot;, set_name))
+  current_data &lt;- gene_sets_list[[set_name]]
+  
+  # Data Preparation: Long format to Wide Matrix
+  genes_samples_long &lt;- current_data %&gt;%
+    select(pathogen, organism, human_symbol, participant_id, timepoint, log2fc) %&gt;%
+    distinct() %&gt;%
+    mutate(condition = paste0(pathogen, &quot;_&quot;, participant_id, &quot;_&quot;, timepoint))
+
+  samples_annotation &lt;- genes_samples_long %&gt;%
+    select(pathogen, organism, participant_id, timepoint, condition) %&gt;%
+    distinct() 
+
+  genes_samples_wide &lt;- genes_samples_long %&gt;%
+    select(human_symbol, condition, log2fc) %&gt;% 
+    distinct() %&gt;%
+    pivot_wider(names_from = &quot;condition&quot;, values_from = &quot;log2fc&quot;, values_fn = mean) %&gt;%
+    column_to_rownames(&quot;human_symbol&quot;)
+
+  # 3. Pathogen-Specific Correlation Calculation -----------------------------
+  pathogen_list &lt;- unique(samples_annotation$pathogen)
+  
+  map_dfr(pathogen_list, function(path) {
+    
+    pathogen_samples &lt;- samples_annotation %&gt;% 
+      filter(pathogen == path) %&gt;% 
+      pull(condition) 
+    
+    # Subset matrix and drop NAs
+    matrix_subset &lt;- genes_samples_wide %&gt;%
+      select(all_of(intersect(pathogen_samples, colnames(.)))) %&gt;%
+      # drop_na() %&gt;%
+      as.matrix()
+    
+    if(nrow(matrix_subset) &lt;= 4 | ncol(matrix_subset) &lt; 2) {
+      warning(paste(&quot;Skipping pathogen:&quot;, path, &quot;- only&quot;, nrow(matrix_subset), &quot;shared genes found.&quot;))
+      return(NULL)
+    }
+    
+    # Calculate Spearman Correlation
+    cor_obj &lt;- rcorr(matrix_subset, type = &quot;spearman&quot;)
+    
+    # Tidy extraction of Rho and P-values
+    r_long &lt;- as.data.frame(cor_obj$r) %&gt;%
+      rownames_to_column(&quot;condition1&quot;) %&gt;%
+      pivot_longer(-condition1, names_to = &quot;condition2&quot;, values_to = &quot;rho&quot;)
+    
+    p_long &lt;- as.data.frame(cor_obj$P) %&gt;%
+      rownames_to_column(&quot;condition1&quot;) %&gt;%
+      pivot_longer(-condition1, names_to = &quot;condition2&quot;, values_to = &quot;p_val&quot;)
+    
+    # Join with Metadata and Filter Duplicates
+    r_long %&gt;%
+      left_join(p_long, by = c(&quot;condition1&quot;, &quot;condition2&quot;)) %&gt;%
+      filter(condition1 &lt; condition2) %&gt;%
+      left_join(samples_annotation %&gt;% select(condition, organism1 = organism, timepoint1 = timepoint), 
+                by = c(&quot;condition1&quot; = &quot;condition&quot;)) %&gt;%
+      left_join(samples_annotation %&gt;% select(condition, organism2 = organism, timepoint2 = timepoint), 
+                by = c(&quot;condition2&quot; = &quot;condition&quot;)) %&gt;%
+      mutate(pathogen = path, gene_set = set_name)
+  })
+})
+
+# 4. Statistical Summary per Comparison and Timepoint -----------------------
+correlation_summary &lt;- final_correlations %&gt;% 
+  # Keep Human as reference for cross-species comparisons
+  filter(!(organism1 == &quot;Mouse&quot; &amp; organism2 == &quot;Human&quot;)) %&gt;% 
+  mutate(comparison = paste0(organism1, &quot; vs. &quot;, organism2),
+         timepoint_comparison = paste0(timepoint1, &quot;-&quot;, timepoint2)) %&gt;% 
+  group_by(gene_set, pathogen, comparison, timepoint1, timepoint2) %&gt;% 
+  summarise(
+    mean_rho = mean(rho, na.rm = TRUE),
+    sd_rho   = sd(rho, na.rm = TRUE),
+    n        = n(),
+    se       = sd_rho / sqrt(n),
+    ci_low   = mean_rho - (qt(0.975, df = n - 1) * se),
+    ci_high  = mean_rho + (qt(0.975, df = n - 1) * se),
+    .groups = &quot;drop&quot;
+  )
+
+# 5. Final Filtering (Matched Timepoints and 24h Reference) -----------------
+correlation_summary_filtered &lt;- bind_rows(
+  # Matched timepoints (e.g., 2h vs 2h)
+  correlation_summary %&gt;% 
+    filter(!(pathogen %in% c(&quot;Staphylococcus aureus&quot;, &quot;Escherichia coli&quot;) &amp; comparison == &quot;Human vs. Mouse&quot;),
+           timepoint1 == timepoint2),
+  
+  # 24h reference for acute infections
+  correlation_summary %&gt;% 
+    filter(pathogen %in% c(&quot;Staphylococcus aureus&quot;, &quot;Escherichia coli&quot;),
+           comparison == &quot;Human vs. Mouse&quot;,
+           timepoint1 == &quot;24h&quot;)
+) %&gt;%
+  mutate(timepoint_label = if_else(pathogen %in% c(&quot;Staphylococcus aureus&quot;, &quot;Escherichia coli&quot;), 
+                                   timepoint2, timepoint1),
+         timepoint_label = as.character(timepoint_label),
+         timepoint_label = str_replace(timepoint_label,&quot;Early hours&quot;, &quot;Early\nhours&quot;),
+         timepoint = fct_relevel(timepoint_label, c(&quot;Early\nhours&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;)),
+          pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;Hepatitis B&quot;, &quot;Staphylococcus aureus&quot;, &quot;Escherichia coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         gene_set = str_replace(gene_set, &quot;AllGenes&quot;, &quot;All genes&quot;)) 
+
+correlation_summary_filtered
+# Save Output
+saveRDS(correlation_summary_filtered, file = here(&quot;tables&quot;, paste0(filename, &quot;_gene_sets_correlation_summary.rds&quot;)))</code></pre>
+</div>
+<p>Horizontal</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=16
+</p>
+<pre><code># Import
+correlation_summary_filtered_DEGs = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_DEGs_gene_sets_correlation_summary.rds&quot;)) %&gt;% 
+  mutate(filter = &quot;DEGs&quot;)
+correlation_summary_filtered_all = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gene_sets_correlation_summary.rds&quot;)) %&gt;% 
+  mutate(filter = &quot;No filter&quot;)
+
+correlation_summaries =  
+  bind_rows(correlation_summary_filtered_DEGs,
+            correlation_summary_filtered_all) %&gt;% 
+  mutate(timepoint = str_replace(timepoint, &quot;Day &quot;, &quot;Day\n&quot;),
+         timepoint = as.character(timepoint),
+         timepoint = fct_relevel(timepoint, c(&quot;Early\nhours&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day\n1&quot;, &quot;Day\n3&quot;, &quot;Day\n7&quot;)),
+         filter = fct_relevel(filter, c(&quot;No filter&quot;, &quot;DEGs&quot;)),
+         pathogen = as.character(pathogen),
+         pathogen = str_replace(pathogen, &quot;Staphylococcus aureus&quot;, &quot;S. aureus&quot;) %&gt;% 
+           str_replace(&quot;Escherichia coli&quot;, &quot;E. coli&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;Hepatitis B&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;))
+
+# Plot
+correlation_long_all_mouse_human_timepoints_summary_plot = correlation_summaries %&gt;% 
+  ggplot() +
+  aes(x = timepoint,
+      y = mean_rho,
+      group = interaction(comparison, gene_set), 
+      color = comparison,
+      fill = comparison) +
+  
+  facet_nested_wrap(~filter + pathogen, scales = &quot;free_x&quot;, nrow = 1) +
+  geom_line(aes(linetype = gene_set,
+                alpha = gene_set),
+            linewidth = 0.5) +
+    geom_errorbar(aes(ymin = ci_low, 
+                    ymax = ci_high,
+                    alpha = gene_set), 
+                width = 0.2,
+                size = 1,
+                linetype = &quot;solid&quot;) + 
+   geom_point(aes(alpha = gene_set,
+                  fill = comparison),
+             size = 2, 
+             pch = 21,
+             color = &quot;black&quot;,
+             stroke = 0.5) + 
+
+  scale_alpha_manual(values = c(&quot;Immune&quot; = 1, &quot;All genes&quot; = 0.5)) +
+
+  scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0.01, 0.01),
+                     limits = c(-0.1, 1)
+                     ) +
+  theme_vaxgo() +
+  scale_color_manual(values = colors$comparison_versus) +
+  scale_fill_manual(values = colors$comparison_versus) +
+  labs(
+    # title = gene_set_name,
+       x = &quot;Time&quot;,
+       y = &quot;Correlation&quot;,
+       shape = &quot;Type&quot;,
+       linetype = &quot;Gene category (Line)&quot;,
+       alpha = &quot;Gene category (Opacity)&quot;,
+       color = &quot;Comparison&quot;) +
+  geom_hline(yintercept = 0, linetype = 2, color = &quot;black&quot;) +
+    theme_vaxgo() +
+    theme(axis.text.x = element_text(angle = 0,  hjust = 0.5, vjust = 1, size = 8),
+          axis.text.y = element_text(size = 8),
+          strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+          strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+          panel.spacing = unit(1.1, &quot;lines&quot;),
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          legend.margin=margin(0,0,0,0),
+          legend.box.margin=margin(0,0,-10,0),
+          legend.text = element_text(size = 10, hjust = 0),
+          legend.title = element_text(size = 10),
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)
+    ) +
+  guides(fill = &quot;none&quot;,
+         linetype = guide_legend(order = 1, linewidth = 5), 
+        alpha = guide_legend(order = 2, linewidth = 3),
+        color = guide_legend(override.aes = list(linewidth = 3)))
+
+correlation_long_all_mouse_human_timepoints_summary_plot
+
+correlation_long_all_mouse_human_timepoints_summary_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, paste0(&quot;all_human_mouse_all_DEGs_correlation_timepoints_summary_plot_horizontal.png&quot;)),
+         width = 16,
+         height = 3)</code></pre>
+</div>
+<p>Vertical</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=10
+</p>
+<pre><code># Import
+correlation_summary_filtered_DEGs = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_DEGs_gene_sets_correlation_summary.rds&quot;)) %&gt;% 
+  mutate(filter = &quot;DEGs&quot;)
+correlation_summary_filtered_all = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gene_sets_correlation_summary.rds&quot;)) %&gt;% 
+  mutate(filter = &quot;No filter&quot;)
+
+correlation_summaries =  
+  bind_rows(correlation_summary_filtered_DEGs,
+            correlation_summary_filtered_all) %&gt;% 
+  mutate(timepoint = str_replace(timepoint, &quot;Day &quot;, &quot;Day\n&quot;),
+         timepoint = as.character(timepoint),
+         timepoint = fct_relevel(timepoint, c(&quot;Early\nhours&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day\n1&quot;, &quot;Day\n3&quot;, &quot;Day\n7&quot;)),
+         filter = fct_relevel(filter, c(&quot;No filter&quot;, &quot;DEGs&quot;)),
+         pathogen = as.character(pathogen),
+         pathogen = str_replace(pathogen, &quot;Staphylococcus aureus&quot;, &quot;S. aureus&quot;) %&gt;% 
+           str_replace(&quot;Escherichia coli&quot;, &quot;E. coli&quot;),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;Hepatitis B&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;))
+
+# Plot
+correlation_long_all_mouse_human_timepoints_summary_plot = correlation_summaries %&gt;% 
+  ggplot() +
+  aes(x = timepoint,
+      y = mean_rho,
+      group = interaction(comparison, gene_set), 
+      color = comparison,
+      fill = comparison) +
+  
+  facet_nested_wrap(~filter + pathogen, scales = &quot;free_x&quot;, nrow = 2) +
+  geom_line(aes(linetype = gene_set,
+                alpha = gene_set),
+            linewidth = 0.5) +
+    geom_errorbar(aes(ymin = ci_low, 
+                    ymax = ci_high,
+                    alpha = gene_set), 
+                width = 0.2,
+                size = 1,
+                linetype = &quot;solid&quot;) + 
+   geom_point(aes(alpha = gene_set,
+                  fill = comparison),
+             size = 2, 
+             pch = 21,
+             color = &quot;black&quot;,
+             stroke = 0.5) + 
+
+  scale_alpha_manual(values = c(&quot;Immune&quot; = 1, &quot;All genes&quot; = 0.5)) +
+
+  scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0.01, 0.01),
+                     limits = c(-0.1, 1)
+                     ) +
+  theme_vaxgo() +
+  scale_color_manual(values = colors$comparison_versus) +
+  scale_fill_manual(values = colors$comparison_versus) +
+  labs(
+    # title = gene_set_name,
+       x = &quot;Time&quot;,
+       y = &quot;Correlation&quot;,
+       shape = &quot;Type&quot;,
+       linetype = &quot;Gene category (Line)&quot;,
+       alpha = &quot;Gene category (Opacity)&quot;,
+       color = &quot;Comparison&quot;) +
+  geom_hline(yintercept = 0, linetype = 2, color = &quot;black&quot;) +
+    theme_vaxgo() +
+    theme(axis.text.x = element_text(angle = 0,  hjust = 0.5, vjust = 1, size = 8),
+          axis.text.y = element_text(size = 8),
+          strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+          strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+          panel.spacing = unit(1.1, &quot;lines&quot;),
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          panel.spacing.y = unit(0, &quot;lines&quot;),
+          legend.margin=margin(0,0,0,0),
+          legend.box.margin=margin(0,0,-10,0),
+          legend.text = element_text(size = 10, hjust = 0),
+          legend.spacing.y = unit(0, &quot;cm&quot;),
+          legend.title = element_text(size = 10),
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)
+    ) +
+  guides(fill = &quot;none&quot;,
+         linetype = guide_legend(order = 1, linewidth = 5, nrow = 2, byrow = TRUE), 
+        alpha = guide_legend(order = 2, linewidth = 3, nrow = 2, byrow = TRUE,),
+        color = guide_legend(override.aes = list(linewidth = 3), nrow = 3, byrow = TRUE,))
+
+correlation_long_all_mouse_human_timepoints_summary_plot
+
+correlation_long_all_mouse_human_timepoints_summary_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, paste0(&quot;all_human_mouse_all_DEGs_correlation_timepoints_summary_plot_vertical.png&quot;)),
+         width = 10,
+         height = 6)</code></pre>
+</div>
+<h3 id="correlation-rrho-means">2.3. Correlation: RRHO, means</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># 1. Identify all unique pathogen and timepoint combinations
+combinations &lt;- human_mouse_log2fc_avg_wide %&gt;%
+  distinct(pathogen, timepoint_comparison)
+
+# 2. Initialize a list to store results from each iteration
+all_rrho_results &lt;- list()
+
+for(i in 1:nrow(combinations)) {
+  
+  curr_pathogen &lt;- combinations$pathogen[i]
+  curr_timepoint &lt;- combinations$timepoint_comparison[i]
+  
+  # A. Filter and Prepare Differential Expression (DDE) Scores
+  rrho_input_data &lt;- human_mouse_log2fc_avg_wide %&gt;% 
+    filter(pathogen == curr_pathogen, timepoint_comparison == curr_timepoint) %&gt;%
+    filter(!is.na(p_adj_human), !is.na(p_adj_mouse), 
+           !is.na(mean_log2fc_human), !is.na(mean_log2fc_mouse)) %&gt;%
+    mutate(
+      # Handle p-values of 0 to avoid infinite logs
+      p_adj_human = ifelse(p_adj_human == 0, .Machine$double.xmin, p_adj_human),
+      p_adj_mouse = ifelse(p_adj_mouse == 0, .Machine$double.xmin, p_adj_mouse),
+      # Calculate DDE score: -log10(p-value) * sign of Fold Change
+      score_human = -log10(p_adj_human) * sign(mean_log2fc_human),
+      score_mouse = -log10(p_adj_mouse) * sign(mean_log2fc_mouse)
+    )
+
+  # Skip if the gene list is too small (RRHO2 requires a minimum set)
+  if(nrow(rrho_input_data) &lt; 100) next 
+
+  # B. Prepare Sorted Gene Lists for RRHO2
+  # Sorting from highest to lowest DDE score is mandatory for RRHO analysis
+  gene_list1 &lt;- rrho_input_data %&gt;% 
+    arrange(desc(score_human)) %&gt;%
+    select(Genes = human_symbol, DDE = score_human) %&gt;% 
+    as.data.frame()
+    
+  gene_list2 &lt;- rrho_input_data %&gt;% 
+    arrange(desc(score_mouse)) %&gt;%
+    select(Genes = human_symbol, DDE = score_mouse) %&gt;% 
+    as.data.frame()
+
+  # Identify the Biological Split Point (where DDE score crosses zero)
+  # marks the boundary between Up-regulated and Down-regulated genes
+  split_h_val &lt;- sum(gene_list1$DDE &gt; 0)
+  split_m_val &lt;- sum(gene_list2$DDE &gt; 0)
+
+  # C. Execute RRHO2
+  # Using &#x27;try&#x27; to skip iterations that might encounter mathematical errors
+  rrho_obj &lt;- try(RRHO2_initialize(gene_list2, gene_list1, 
+                                   labels = c(&quot;Mouse&quot;, &quot;Human&quot;), 
+                                   boundary = 0.01,
+                                   log10.ind = TRUE, 
+                                   method = &quot;hyper&quot;), silent = TRUE)
+  
+  if(inherits(rrho_obj, &quot;try-error&quot;)) next
+
+  # Transform the hypermat (matrix) into a long format dataframe for ggplot2
+  temp_df &lt;- as.data.frame(rrho_obj$hypermat) %&gt;%
+    mutate(Mouse_Rank = row_number()) %&gt;%
+    pivot_longer(cols = -Mouse_Rank, names_to = &quot;Human_Rank&quot;, values_to = &quot;LogP&quot;) %&gt;%
+    mutate(
+      Human_Rank = as.numeric(gsub(&quot;V&quot;, &quot;&quot;, Human_Rank)),
+      pathogen = curr_pathogen,       
+      timepoint = curr_timepoint,
+      # Store the split points to draw exact quadrant boundaries later
+      split_h = split_h_val,
+      split_m = split_m_val
+    )
+
+  all_rrho_results[[i]] &lt;- temp_df
+}
+
+# Combine all results into a single final dataframe
+final_rrho_df &lt;- bind_rows(all_rrho_results)
+
+# Save the processed data for visualization
+final_rrho_df %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;all_human_mouse_rrho_df.rds&quot;))</code></pre>
+</div>
+<p>Extract RRHO2 results and gene lists by quadrant</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>library(dplyr)
+library(tidyr)
+# Ensure the library is loaded
+library(RRHO2)
+
+# 1. Identify all unique pathogen and timepoint combinations
+combinations &lt;- human_mouse_log2fc_avg_wide %&gt;%
+  distinct(pathogen, timepoint_comparison)
+
+# 2. Initialize lists to store results
+plot_data_list &lt;- list()
+# New list for the extracted genes
+gene_extraction_list &lt;- list()
+raw_objects_list &lt;- list()
+
+# --- MAIN LOOP ---
+for(i in 1:nrow(combinations)) {
+  
+  curr_pathogen &lt;- combinations$pathogen[i]
+  curr_timepoint &lt;- combinations$timepoint_comparison[i]
+  # Create a unique name for each comparison
+  iter_name &lt;- paste(curr_pathogen, curr_timepoint, sep = &quot;_&quot;)
+  
+  # --- A. Prepare Data ---
+  rrho_input_data &lt;- human_mouse_log2fc_avg_wide %&gt;% 
+    filter(pathogen == curr_pathogen, timepoint_comparison == curr_timepoint) %&gt;%
+    filter(!is.na(p_adj_human), !is.na(p_adj_mouse), 
+           !is.na(mean_log2fc_human), !is.na(mean_log2fc_mouse)) %&gt;%
+    mutate(
+      p_adj_human = ifelse(p_adj_human == 0, .Machine$double.xmin, p_adj_human),
+      p_adj_mouse = ifelse(p_adj_mouse == 0, .Machine$double.xmin, p_adj_mouse),
+      score_human = -log10(p_adj_human) * sign(mean_log2fc_human),
+      score_mouse = -log10(p_adj_mouse) * sign(mean_log2fc_mouse)
+    )
+
+  if(nrow(rrho_input_data) &lt; 100) next 
+
+  gene_list_human &lt;- rrho_input_data %&gt;% 
+    arrange(desc(score_human)) %&gt;%
+    select(Genes = human_symbol, DDE = score_human) %&gt;% as.data.frame()
+    
+  gene_list_mouse &lt;- rrho_input_data %&gt;% 
+    arrange(desc(score_mouse)) %&gt;%
+    select(Genes = human_symbol, DDE = score_mouse) %&gt;% as.data.frame()
+
+  split_human &lt;- sum(gene_list_human$DDE &gt; 0)
+  split_mouse &lt;- sum(gene_list_mouse$DDE &gt; 0)
+
+  # --- B. Execute RRHO2 ---
+  rrho_obj &lt;- try(RRHO2_initialize(gene_list_mouse, gene_list_human, 
+                                   labels = c(&quot;Mouse&quot;, &quot;Human&quot;), 
+                                   boundary = 0.01, log10.ind = TRUE, method = &quot;hyper&quot;), 
+                  silent = TRUE)
+  
+  if(inherits(rrho_obj, &quot;try-error&quot;)) next
+
+  # Store the raw object
+  raw_objects_list[[iter_name]] &lt;- rrho_obj
+
+  # --- C. Save Plot Data ---
+  temp_df &lt;- as.data.frame(rrho_obj$hypermat) %&gt;%
+    mutate(Mouse_Rank = row_number()) %&gt;%
+    pivot_longer(cols = -Mouse_Rank, names_to = &quot;Human_Rank&quot;, values_to = &quot;LogP&quot;) %&gt;%
+    mutate(
+      Human_Rank = as.numeric(gsub(&quot;V&quot;, &quot;&quot;, Human_Rank)),
+      pathogen = curr_pathogen,        
+      timepoint = curr_timepoint,
+      split_h = split_human,
+      split_m = split_mouse
+    )
+  plot_data_list[[iter_name]] &lt;- temp_df
+}
+
+# --- 3. CONSOLIDATE INTO final_results ---
+final_results &lt;- list(
+  plot_data = bind_rows(plot_data_list),
+  objects = raw_objects_list
+)
+
+
+# Extract gene lists
+# 1. Define the quadrants we want to extract
+quadrants &lt;- c(&quot;uu&quot;, &quot;dd&quot;, &quot;ud&quot;, &quot;du&quot;)
+
+# 2. Use map_dfr to iterate through each comparison and quadrant
+all_extracted_genes &lt;- imap_dfr(final_results$objects, function(obj, condition_name) {
+  
+  # For each object (comparison), iterate through the 4 quadrants
+  map_dfr(quadrants, function(q) {
+    
+    # Construct the internal names used by RRHO2 (e.g., genelist_uu and gene_list1_uu)
+    genelist_slot &lt;- paste0(&quot;genelist_&quot;, q)
+    gene_item_slot &lt;- paste0(&quot;gene_list1_&quot;, q)
+    
+    # Extract the list of genes
+    genes &lt;- obj[[genelist_slot]][[gene_item_slot]]
+    
+    # Only create a dataframe if there are genes in that quadrant
+    if (!is.null(genes) &amp;&amp; length(genes) &gt; 0) {
+      data.frame(
+        genes = as.character(genes),
+        condition = condition_name,
+        comparison = genelist_slot,
+        stringsAsFactors = FALSE
+      )
+    } else {
+      NULL
+    }
+  })
+}) %&gt;% 
+  separate(condition, into = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;), sep = &quot;_&quot;) %&gt;% 
+  separate(comparison, into = c(&quot;del&quot;, &quot;direction&quot;), sep = &quot;_&quot;) %&gt;%
+  select(-del) %&gt;% 
+  mutate(direction = case_when(direction == &quot;uu&quot; ~ &quot;Up-Up&quot;,
+                               direction == &quot;ud&quot; ~ &quot;Up-Down&quot;,
+                               direction == &quot;dd&quot; ~ &quot;Down-Down&quot;,
+                               direction == &quot;du&quot; ~ &quot;Down-Up&quot;,
+                               T~direction))
+
+
+final_results_final = list(
+  plotdata = final_results$plot_data, 
+  rrho2_obj = final_results$objects, 
+     genes = all_extracted_genes)
+
+
+final_results_final %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;all_human_mouse_rrho_df.rds&quot;))</code></pre>
+</div>
+<h4 id="plot-rrho-heatmap">Plot RRHO Heatmap</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=12
+</p>
+<pre><code>library(tidyverse)
+library(ggh4x)
+
+final_rrho_list = readRDS(file = here(&quot;tables&quot;, &quot;all_human_mouse_rrho_df.rds&quot;))
+
+final_rrho_df_plot = final_results_final$plotdata
+
+final_rrho_df_plot &lt;- final_rrho_df %&gt;%
+  mutate(pathogen = as.character(pathogen),
+    pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;Hepatitis B&quot;, &quot;Staphylococcus aureus&quot;, &quot;Escherichia coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;%
+    # Reorder timepoints
+  separate(timepoint, into = c(&quot;timepoint_mouse&quot;, &quot;timepoint_human&quot;), remove = F) %&gt;% 
+  mutate(timepoint_mouse = fct_relevel(timepoint_mouse, c(&quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;))) %&gt;% 
+  arrange(timepoint_mouse) %&gt;%
+  mutate(timepoint = fct_inorder(timepoint)) %&gt;% 
+  mutate(
+    LogP_Final = ifelse(LogP &gt; 50, 50, LogP)
+  )
+    
+
+# --- Step 2: Generate the Visualization ---
+rrho_plot &lt;- ggplot() +
+    geom_raster(data = final_rrho_df_plot, 
+              aes(x = Human_Rank, y = Mouse_Rank, fill = LogP_Final),
+              interpolate = T) +
+  
+  # C. Faceting: Using ggh4x for nested labels
+  facet_nested_wrap(~pathogen + timepoint,
+                    scales = &quot;free&quot;, 
+                    nrow = 4) +
+  
+  # D. Scale Adjustments
+  scale_x_reverse(expand = c(0,0)) + 
+  scale_y_reverse(expand = c(0,0)) +
+
+ scale_fill_gradientn(
+    colors = c(&quot;white&quot;, &quot;#4361ee&quot;, &quot;#46eec6&quot;),
+    values = c(0, 0.2, 1, 1.3), 
+    limits = c(0, 50),
+    name = &quot;-log10(p-value)&quot;,
+    breaks = c(0, 25, 50),
+    labels = c(&quot;0&quot;, &quot;25&quot;, &quot;≥50&quot;),
+    na.value = &quot;black&quot;
+  ) +
+  # F. Labels and Styling
+  labs(
+    title = &quot;Comparative RRHO2 Analysis&quot;,
+    x = &quot;Human Gene Rank (Up-to-Down)&quot;,
+    y = &quot;Mouse Gene Rank (Up-to-Down)&quot;
+  ) +
+  theme_vaxgo() + 
+  theme(aspect.ratio = 1,
+        axis.text = element_blank(),
+        axis.ticks = element_blank(),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.key.width = unit(0.5, &quot;cm&quot;),
+        legend.key.height = unit(0.2, &quot;cm&quot;), 
+        legend.text = element_text(size = 10, 
+                                   # hjust = 1, vjust = 1,
+                                   angle = 0),
+        legend.title = element_text(size = 10),
+        legend.margin=margin(0,0,0,0),
+        legend.box.margin=margin(0,0,-10,0),
+        plot.margin = margin(0, 0, 0, 0, unit = &quot;cm&quot;),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1))
+
+# Display and Save
+print(rrho_plot)
+
+ggsave(rrho_plot, 
+       filename = here(&quot;Figures&quot;, &quot;all_human_mouse_rrho_heatmap.png&quot;),
+       width = 12, height = 8)</code></pre>
+</div>
+<h4 id="plot-raw-ranks">Plot raw ranks</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=12
+</p>
+<pre><code># Prepare data
+rank_data &lt;- human_mouse_log2fc_avg_wide %&gt;%
+  filter(!is.na(mean_log2fc_human) | !is.na(mean_log2fc_mouse),
+         !is.na(p_adj_human), !is.na(p_adj_mouse)) %&gt;%
+  group_by(pathogen, timepoint_comparison) %&gt;%
+  mutate(
+    score_human = -log10(p_adj_human) * sign(mean_log2fc_human),
+    score_mouse = -log10(p_adj_mouse) * sign(mean_log2fc_mouse),
+    Human_Rank_Val = rank(score_human),
+    Mouse_Rank_Val = rank(score_mouse),
+  ) %&gt;%
+  ungroup() %&gt;% 
+  mutate(pathogen = as.character(pathogen),
+    pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;Hepatitis B&quot;, &quot;Staphylococcus aureus&quot;, &quot;Escherichia coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;))
+
+# Calcular os limites por grupo
+thresholds &lt;- rank_data %&gt;%
+  group_by(pathogen, timepoint_comparison) %&gt;%
+  summarise(
+    # Encontra o maior rank entre os genes com log2fc negativo
+    v_line = max(Human_Rank_Val[mean_log2fc_human &lt; 0], na.rm = TRUE),
+    h_line = max(Mouse_Rank_Val[mean_log2fc_mouse &lt; 0], na.rm = TRUE),
+    .groups = &quot;drop&quot;
+  )
+
+# 2. Plotar como Heatmap de Densidade (Raster)
+rank_density_heatmap = rank_data %&gt;% 
+  ggplot() + 
+  aes(x = Human_Rank_Val, y = Mouse_Rank_Val) +
+  facet_nested_wrap(~pathogen + timepoint_comparison,
+                    scales = &quot;free&quot;, 
+                    nrow = 4,
+                    strip = strip_nested(size = &quot;variable&quot;), 
+                    axes = &quot;all&quot;) +
+ stat_density_2d(aes(fill = after_stat(density / sum(density))), 
+                  geom = &quot;raster&quot;, 
+                  contour = F, 
+                  n = 50) +    
+  scale_fill_gradientn(
+  colors = c(&quot;white&quot;, &quot;#4361ee&quot;, &quot;#4DBBD5FF&quot;, &quot;#46eec6&quot;),
+  na.value = &quot;white&quot;, 
+  labels = scales::label_percent(), 
+  name = &quot;Density (%)&quot;,
+  guide = guide_colorbar(
+    barwidth = 1, 
+    barheight = 8, 
+    title.position = &quot;top&quot;, 
+    title.hjust = 0.5,
+    ticks.colour = &quot;black&quot;,
+    frame.colour = &quot;black&quot;
+  )
+) +
+  scale_x_reverse(expand = c(0,0)) +
+  scale_y_reverse(expand = c(0,0)) +
+  # Divide by threshold
+  geom_vline(data = thresholds, aes(xintercept = v_line), 
+             linetype = &quot;solid&quot;, color = &quot;white&quot;, alpha = 1, linewidth = 2) +
+  geom_hline(data = thresholds, aes(yintercept = h_line), 
+             linetype = &quot;solid&quot;, color = &quot;white&quot;, alpha = 1, linewidth = 2) +
+  labs(
+    title = &quot;Rank-Rank Density Heatmap&quot;,
+    subtitle = &quot;Normalized density per condition&quot;,
+    x = &quot;Human Gene Rank&quot;,
+    y = &quot;Mouse Gene Rank&quot;
+  ) +
+  theme_vaxgo() + 
+  theme(aspect.ratio = 1,
+        axis.text.x = element_text(angle = 90, hjust = 0.5, vjust = 0.5, size =10),
+        axis.text.y = element_text(size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5),
+        legend.position = &quot;right&quot;,
+        legend.direction = &quot;vertical&quot;,
+        legend.key.width = unit(1, &quot;cm&quot;),
+        legend.text = element_text(size = 8, 
+                                   # hjust = 1, vjust = 1,
+                                   angle = 0),
+        legend.title = element_text(size = 8),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1))
+
+
+rank_density_heatmap
+
+
+rank_density_heatmap %&gt;% 
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_allgenes_rankrank_heatmap.png&quot;),
+         width = 12,
+         height = 8)</code></pre>
+</div>
+<h4 id="gene-list-analysis">Gene list analysis</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=10, fig.width=10
+</p>
+<pre><code>final_rrho_list = readRDS(file = here(&quot;tables&quot;, &quot;all_human_mouse_rrho_df.rds&quot;))
+
+gene_list_df = final_rrho_list$genes %&gt;% 
+  dplyr::count(pathogen, timepoint_comparison, direction) %&gt;% 
+  separate(timepoint_comparison, into = c(&quot;timepoint_mouse&quot;, &quot;timepoint_human&quot;), remove = F, sep = &quot;-&quot;) %&gt;% 
+  mutate(timepoint_mouse = fct_relevel(timepoint_mouse, c(&quot;Early&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;)),
+         timepoint_human = fct_relevel(timepoint_mouse, c(&quot;Early&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;))) %&gt;% 
+  arrange(timepoint_mouse) %&gt;%
+  mutate(timepoint_comparison = fct_inorder(timepoint_comparison),
+         direction = fct_relevel(direction, &quot;Up-Up&quot;, &quot;Up-Down&quot;, &quot;Down-Down&quot;, &quot;Down-Up&quot;)) %&gt;% 
+  # Calculate percentage
+  inner_join(
+    human_mouse_log2fc_avg_wide  %&gt;% 
+      select(pathogen, timepoint_comparison) %&gt;%
+      dplyr::count(pathogen, timepoint_comparison) %&gt;%
+      rename(n_total = n),
+    by = join_by(pathogen, timepoint_comparison)
+  ) %&gt;% 
+  mutate(pct = ((n/n_total)*100) %&gt;% round(0)) %&gt;% 
+  mutate(pathogen = as.character(pathogen),
+         pathogen = case_when(pathogen == &quot;Staphylococcus aureus&quot; ~ &quot;S. aureus&quot;,
+                             pathogen == &quot;Escherichia coli&quot; ~ &quot;E. coli&quot;, 
+                             T~pathogen),
+    pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;Hepatitis B&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;))</code></pre>
+</div>
+<h5 id="line-plot">Line plot</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=12
+</p>
+<pre><code>gene_list_lineplot = gene_list_df %&gt;% 
+  ggplot() +
+  aes(x = timepoint_mouse, y = pct) +
+  labs(x = &quot;Timepoint Mouse&quot;,
+         y = &quot;Shared genes (%)&quot;,
+         fill = &quot;Direction&quot;,
+         color = &quot;Direction&quot;,
+        linetype = &quot;Direction&quot;) +
+  scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0.01, 0.01),
+                     limits = c(0, 100)
+                     ) +
+  facet_grid(~pathogen, space = &quot;free_x&quot;, scales = &quot;free_x&quot;, axes = &quot;all&quot;, axis.labels = &quot;margins&quot;) +
+  geom_line(aes(color = direction, 
+                group = direction,
+                linetype = direction),
+            size = 1) +
+  geom_point(aes(fill = direction),
+             alpha = 1,
+             color = &quot;black&quot;,
+             stroke = 0.5,
+             pch = 21,
+             size = 3) +
+  geom_text(aes(label = n), color = &quot;black&quot;, size = 2, vjust = -0.8) +
+  
+  scale_color_manual(values = colors$direction) +
+  scale_fill_manual(values = colors$direction) +
+  scale_linetype_manual(values = c(&quot;Up-Up&quot; = 1, 
+                                &quot;Up-Down&quot; = 2, 
+                                &quot;Down-Down&quot; = 1, 
+                                &quot;Down-Up&quot; = 2)) +
+  
+    theme_vaxgo() + 
+  theme(# axis.text.x = element_text(angle = 90, hjust = 0.5, vjust = 0.5, size =10),
+        axis.text.y = element_text(size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.key.width = unit(1, &quot;cm&quot;),
+        legend.key.height = unit(1, &quot;cm&quot;), 
+        legend.text = element_text(size = 10, 
+                                   # hjust = 1, vjust = 1,
+                                   angle = 0),
+        legend.title = element_text(size = 10),
+        legend.margin=margin(0,0,0,0),
+          legend.box.margin=margin(0,0,-10,0),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1))  +
+
+  guides(fill = &quot;none&quot;,
+         linetype = guide_legend(override.aes = list(linewidth = 1)),
+         color = guide_legend(override.aes = list(size = 0)))
+
+gene_list_lineplot %&gt;% 
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_rrho_lineplot.png&quot;),
+         width = 12,
+         height = 3)
+
+gene_list_lineplot</code></pre>
+</div>
+<h5 id="heatmap">Heatmap</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=10, fig.width=10
+</p>
+<pre><code>gene_list_df_heatmap = final_rrho_list$genes %&gt;% 
+  separate(timepoint_comparison, into = c(&quot;timepoint_mouse&quot;, &quot;timepoint_human&quot;), remove = F, sep = &quot;-&quot;) %&gt;% 
+  mutate(timepoint_mouse = fct_relevel(timepoint_mouse, c(&quot;Early&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;)),
+         timepoint_human = fct_relevel(timepoint_mouse, c(&quot;Early&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;))) %&gt;% 
+  arrange(timepoint_mouse) %&gt;%
+  mutate(timepoint_comparison = fct_inorder(timepoint_comparison),
+         direction = fct_relevel(direction, &quot;Up-Up&quot;, &quot;Up-Down&quot;, &quot;Down-Down&quot;, &quot;Down-Up&quot;)) %&gt;% 
+  mutate(pathogen = case_when(pathogen == &quot;Staphylococcus aureus&quot; ~ &quot;S. aureus&quot;,
+                             pathogen == &quot;Escherichia coli&quot; ~ &quot;E. coli&quot;, 
+                             pathogen == &quot;Hepatitis B&quot; ~  &quot;HepB&quot;,
+                             T~pathogen),
+    pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
+  mutate(timepoint_direction = paste0(direction, &quot; (&quot;, timepoint_mouse,&quot;)&quot;)) %&gt;% 
+  arrange(timepoint_mouse, direction ) %&gt;% 
+  mutate(timepoint_direction = fct_inorder(timepoint_direction))
+
+
+# Clustering
+df_to_cluster &lt;- gene_list_df_heatmap %&gt;%
+  mutate(val = case_when(
+    direction == &quot;Up-Up&quot;     ~  2,
+    direction == &quot;Up-Down&quot;   ~  1,
+    direction == &quot;Down-Up&quot;   ~ -1,
+    direction == &quot;Down-Down&quot; ~ -2,
+    TRUE ~ 0
+  )) %&gt;%
+  select(genes, timepoint_direction, pathogen, val) %&gt;%
+  mutate(cond = paste(pathogen, timepoint_direction, sep = &quot;_&quot;)) %&gt;%
+  select(genes, cond, val) %&gt;%
+  distinct() %&gt;%
+  pivot_wider(names_from = cond, values_from = val, values_fill = 0) %&gt;%
+  column_to_rownames(&quot;genes&quot;)
+
+gene_dist &lt;- dist(as.matrix(df_to_cluster)) 
+gene_hclust &lt;- hclust(gene_dist, method = &quot;ward.D2&quot;)
+
+# 3. Extrair a ordem dos genes clusterizados
+gene_order &lt;- rownames(df_to_cluster)[gene_hclust$order]
+
+# 4. Aplicar a ordem de volta ao dataframe original do ggplot
+gene_list_df_heatmap_clustered &lt;- gene_list_df_heatmap %&gt;%
+  mutate(genes = factor(genes, levels = gene_order))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=7, fig.width=12
+</p>
+<pre><code># Heatmap
+gene_list_df_heatmap_plot = gene_list_df_heatmap %&gt;% 
+  mutate(direction_short = as.character(direction),
+         direction_short = case_when(direction_short == &quot;Up-Up&quot; ~ &quot;UU&quot;,
+                               direction_short == &quot;Up-Down&quot; ~ &quot;UD&quot;,
+                               direction_short == &quot;Down-Down&quot; ~ &quot;DD&quot;,
+                               direction_short == &quot;Down-Up&quot; ~ &quot;DU&quot;,
+                               T~direction_short),
+         direction_short = fct_relevel(direction_short, &quot;UU&quot;, &quot;UD&quot;, &quot;DD&quot;, &quot;DU&quot;),
+        timepoint_direction = paste0(timepoint_mouse, &quot; (&quot;, direction,&quot;)&quot;)) %&gt;% 
+  arrange(timepoint_mouse, direction ) %&gt;% 
+  mutate(timepoint_mouse = fct_rev(timepoint_mouse)) %&gt;% 
+  # filter(pathogen == &quot;Influenza&quot;) %&gt;%
+  ggplot() +
+  aes(x = genes, 
+      y = timepoint_mouse,
+       label = genes,
+      fill = direction) +
+  labs(x = &quot;Genes&quot;,
+         y = &quot;Timepoint&quot;,
+         fill = &quot;Genes (%)&quot;) +
+  facet_grid(~pathogen~direction, 
+             scales = &quot;free&quot;, 
+             axes = &quot;all&quot;, 
+             space = &quot;free&quot;,
+             axis.labels = &quot;margins&quot;,
+             switch = &quot;y&quot;) +
+  geom_tile() +
+  scale_fill_manual(values = colors$direction) +
+  theme_vaxgo() + 
+  theme(axis.text.y = element_text(hjust = 1, size =8),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        strip.text.y = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 8),
+        panel.spacing = unit(0, &quot;lines&quot;),
+        plot.margin = margin(0, 0, 0, 0, unit = &quot;cm&quot;),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.key.width = unit(1, &quot;cm&quot;),
+        legend.text = element_text(size = 8, 
+                                   # hjust = 1, vjust = 1,
+                                   angle = 0),
+        legend.title = element_text(size = 8)) 
+
+
+gene_list_df_heatmap_plot
+
+gene_list_df_heatmap_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_rrho_heatmap_genes_bydirection.png&quot;),
+         width = 12,
+         height = 7)</code></pre>
+</div>
+<h5 id="ora-hallmarks">ORA: Hallmarks</h5>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>
+msigdbr_grouped = read_csv(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;msigdb_hallmarks_grouped_genes.csv&quot;))
+
+# Discretize by quartile
+ora_df_input = gene_list_df_heatmap %&gt;% 
+  mutate(condition = paste0(pathogen, &quot;_&quot;, timepoint_comparison, &quot;_&quot;, direction)) %&gt;% 
+  select(genes, condition)
+
+term2gene_df_input = msigdbr_grouped %&gt;% 
+  select(process, genes = symbol)
+
+# Run ORA Hallmarks
+ora_all_diff_hallmark &lt;- enricher_condition(
+  df = ora_df_input,
+  term2gene_df = term2gene_df_input) %&gt;% 
+  mutate(log_p_adjust = -log(p_adjust),
+         process = str_replace_all(description, &quot;_&quot;, &quot; &quot;)) %&gt;% 
+  separate(condition, into = c(&quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;direction&quot;), sep = &quot;_&quot;)  %&gt;% 
+  separate(timepoint_comparison, sep = &quot;-&quot;, into = c(&quot;timepoint_mouse&quot;, &quot;timepoint_human&quot;)) %&gt;% 
+  inner_join(msigdbr_grouped %&gt;% 
+               select(process, group) %&gt;% 
+               distinct(),
+             by = join_by(id == &quot;process&quot;)) %&gt;% 
+  mutate(timepoint_mouse = fct_relevel(timepoint_mouse, c(&quot;Early&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;)),
+         timepoint_human = fct_relevel(timepoint_mouse, c(&quot;Early&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;)),
+         pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
+         timepoint_direction = paste0(timepoint_mouse, &quot; (&quot;, direction, &quot;)&quot;)) %&gt;% 
+  arrange(fct_rev(direction), timepoint_mouse) %&gt;% 
+  mutate(timepoint_direction = fct_inorder(timepoint_direction)) 
+
+
+ora_all_diff_hallmark2$timepoint_direction %&gt;% levels()
+
+# Save table
+ora_all_diff_hallmark %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;all_human_mouse_rrho_ora_hallmark.rds&quot;))
+
+# Print
+ora_all_diff_hallmark</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Clustering
+df_to_cluster &lt;- ora_all_diff_hallmark %&gt;%
+  mutate(val = case_when(
+    direction == &quot;Up-Up&quot;     ~  2,
+    direction == &quot;Up-Down&quot;   ~  1,
+    direction == &quot;Down-Up&quot;   ~ -1,
+    direction == &quot;Down-Down&quot; ~ -2,
+    TRUE ~ 0
+  )) %&gt;%
+  select(description, timepoint_direction, pathogen, val) %&gt;%
+  mutate(cond = paste(pathogen, timepoint_direction, sep = &quot;_&quot;)) %&gt;%
+  select(description, cond, val) %&gt;%
+  distinct() %&gt;%
+  pivot_wider(names_from = cond, values_from = val, values_fill = 0) %&gt;%
+  column_to_rownames(&quot;description&quot;)
+
+gene_dist &lt;- dist(as.matrix(df_to_cluster)) 
+gene_hclust &lt;- hclust(gene_dist, method = &quot;ward.D2&quot;)
+
+# 3. Extrair a ordem dos description clusterizados
+gene_order &lt;- rownames(df_to_cluster)[gene_hclust$order]
+
+# 4. Aplicar a ordem de volta ao dataframe original do ggplot
+ora_all_diff_hallmark_clustered &lt;- ora_all_diff_hallmark %&gt;%
+  mutate(description = factor(description, levels = gene_order))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=20
+</p>
+<pre><code>ora_all_diff_hallmark_heatmap = ora_all_diff_hallmark %&gt;% 
+  mutate(direction = fct_relevel(direction, &quot;Up-Up&quot;, &quot;Down-Down&quot;, &quot;Up-Down&quot;, &quot;Down-Up&quot;)) %&gt;% 
+  filter(log_p_adjust &gt; 1) %&gt;% 
+  mutate(log_p_adjust = if_else(log_p_adjust &gt;10, 10, log_p_adjust)) %&gt;% 
+  ggplot() +
+  aes(x = timepoint_mouse ,
+      y = description) +
+  # facet_grid(~direction+pathogen, space = &quot;free_x&quot;, scales = &quot;free_x&quot;) +
+    facet_nested_wrap(~direction+pathogen, scales = &quot;free_x&quot;, nrow = 1) +
+  geom_tile(aes(fill = log_p_adjust)) +
+  theme_vaxgo() + 
+  labs(x = &quot;&quot;,
+       y = &quot;&quot;) +
+  theme(axis.text.y = element_text(hjust = 1, size =8),
+        axis.text.x= element_text(size =8, angle = 90, hjust = 1, vjust = 0.5),
+        # axis.ticks.x = element_blank(),
+        strip.text.x = element_text(hjust = 0.5,size = 10, color = &quot;white&quot;, face = &quot;bold&quot;),
+        strip.text.y = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 8),
+        panel.spacing = unit(0.1, &quot;lines&quot;),
+        strip.background.x = element_rect(fill = &quot;black&quot;, color = &quot;white&quot;),
+        panel.grid.major.x = element_line(linetype = 1, color = &quot;gray90&quot;), 
+        panel.grid.major.y = element_line(linetype = 1, color = &quot;gray90&quot;), 
+        plot.margin = margin(0, 0.3, 0, 0.3, unit = &quot;cm&quot;),
+        legend.position = &quot;top&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.key.width = unit(1, &quot;cm&quot;),
+        axis.line.y.right = element_line(linetype = 1, size = 0.5, color = &quot;black&quot;),
+        legend.text = element_text(size = 10, 
+                                   # hjust = 1, vjust = 1,
+                                   angle = 0),
+        legend.title = element_text(size = 10),
+        ggh4x.facet.nestline = element_line(colour = &quot;white&quot;, linetype = 1))  +
+   scale_fill_gradient(
+    low = &quot;#4361ee&quot;, 
+    high = &quot;#46eec6&quot;,
+    limits = c(0, 10),
+    breaks = c(0, 1, 1.3, 2, 10), 
+    labels = c(&quot;0&quot;, &quot;1&quot;, &quot;1.3&quot;, &quot;2&quot;, &quot;≥10&quot;), 
+    na.value = &quot;white&quot;
+  )
+
+ora_all_diff_hallmark_heatmap
+
+ora_all_diff_hallmark_heatmap %&gt;%
+   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_rrho_heatmap_process_hallmarks.png&quot;),
+         width = 20,
+         height = 8)</code></pre>
+</div>
+<h2 id="gene-biotype-vs.-protein-identity">Gene biotype vs. Protein
+Identity%</h2>
+<p>Examine whether gene biotype categories (miRNA, protein-coding,
+pseudogenes, lncRNA, snoRNA) differ in their sequence identity to mouse
+orthologs. This tests whether conservation level relates to functional
+gene class.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width=8
+</p>
+<pre><code># Test whether gene biotype is associated with %Identity
+gene_info_human %&gt;% 
+  filter(!is.na(status)) %&gt;% 
+  select(hgnc_symbol, gene_biotype, treatment, pathogen, status, identity_human2mouse) %&gt;% 
+  filter(gene_biotype %in% c(&quot;protein_coding&quot;)) %&gt;% 
+  mutate(gene_biotype = &quot;Protein coding&quot;) %&gt;% 
+  # Violin with overlaid boxplot for each biotype
+  ggplot() +
+  aes(x = status,
+      y = identity_human2mouse,
+      fill = status) +
+  facet_nested_wrap(~gene_biotype+treatment+pathogen,
+                    nrow = 1) +
+  geom_violin(alpha = 0.2,
+              color = NA, 
+              width = 1) +
+  geom_boxplot(width = 0.3,
+               fill = NA) +
+  scale_fill_manual(values = colors$comparison) +
+  theme_vaxgo() +
+  theme(panel.spacing= grid::unit(0.2, &quot;cm&quot;),
+        legend.position = &quot;top&quot;) +
+  labs(x = &quot;%Identity&quot;,
+       y = &quot;&quot;,
+       fill = &quot;Status&quot;,
+       title = &quot;Biotype and %Identity of mouse orthologs&quot;)</code></pre>
+</div>
+<h2
+id="cellular-component-ontology-vs-protein-sequence-identity">Cellular
+component ontology vs Protein Sequence Identity%</h2>
+<p>Evaluate sequence identity of Leading Edge Genes (LEGs) and other
+categories across major subcellular compartments.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=12
+</p>
+<pre><code># How LEGs are associated with identity by gene cellular component ontology
+# Point-range plot of %Identity across gene categories, faceted by subcellular compartment
+
+gene_info_human %&gt;%
+  # 1. Integrate GO annotations with global identity and status data
+  inner_join(
+    alignments_human2mouse %&gt;% 
+      select(-identity_human2mouse),
+    by = join_by(&quot;hgnc_symbol&quot; == gene)
+  ) %&gt;% 
+  
+  # 2. Filter for specific Cellular Component domains
+  filter(
+    go_domain == &quot;cellular_component&quot;,
+    go_name %in% c(&quot;nucleus&quot;, &quot;cytoplasm&quot;, &quot;membrane&quot;, &quot;extracellular region&quot;)
+  ) %&gt;% 
+  
+  # 3. Clean and reformat status labels for plotting
+  select(hgnc_symbol, go_name, treatment, pathogen,  identity_human2mouse, status) %&gt;% 
+  distinct() %&gt;% 
+  mutate(status = str_replace(status, &quot; &quot;, &quot;\n&quot;)) %&gt;%
+  mutate(status = fct_relevel(
+    status,
+    &quot;Human\nonly&quot;, &quot;Mouse\nonly&quot;, &quot;Shared&quot;, &quot;All&quot;, 
+    &quot;Non-Immune\nBTMs&quot;, &quot;Immune\nBTMs&quot;
+  )) %&gt;% 
+  
+  # 4. Visualization: Compare identity across GO categories using facets
+  ggplot() +
+  aes(x = status,
+      y = identity_human2mouse,
+      fill = status,
+      color = status) +
+  facet_wrap(~str_to_title(go_name)+treatment+pathogen,
+             nrow = 1,
+             axes = &quot;all&quot;) +
+  
+  # 5. Statistical Summary: Mean and 95% CI via bootstrapping
+  stat_summary(fun.data = &quot;mean_cl_boot&quot;,
+               geom = &quot;pointrange&quot;) +
+  
+  # 6. Styling, Scales, and Legends
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;,
+        axis.text.x = element_blank()) +
+  scale_color_manual(values = colors$comparison) +
+  scale_fill_manual(values = colors$comparison) +
+  labs(color = &quot;Status&quot;,
+       y = &quot;%Identity&quot;,
+       x = &quot;&quot;) +
+  guides(color = guide_legend(nrow = 1, byrow = T),
+         fill = &quot;none&quot;)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=12
+</p>
+<pre><code># Distribution, boxplot and violin
+gene_info_human %&gt;%
+  # 1. Join with global filtered identity data
+  inner_join(
+    alignments_human2mouse_all_global_df_filtered %&gt;% 
+      select(-identity_human2mouse),
+    by = join_by(&quot;hgnc_symbol&quot; == gene)
+  ) %&gt;% 
+  
+  # 2. Filter for major subcellular domains (Gene Ontology)
+  filter(
+    go_domain == &quot;cellular_component&quot;,
+    go_name %in% c(&quot;nucleus&quot;, &quot;cytoplasm&quot;, &quot;membrane&quot;, &quot;extracellular region&quot;)
+  ) %&gt;% 
+  
+  # 3. Clean and reorder categories for consistent visualization
+  select(hgnc_symbol, go_name, identity_human2mouse, status) %&gt;% 
+  distinct() %&gt;% 
+  arrange(identity_human2mouse) %&gt;% 
+  mutate(status = str_replace(status, &quot; &quot;, &quot;\n&quot;)) %&gt;% 
+  mutate(status = fct_relevel(
+    status,
+    &quot;Human\nonly&quot;, &quot;Mouse\nonly&quot;, &quot;Shared&quot;, &quot;All&quot;, 
+    &quot;Non-Immune\nBTMs&quot;, &quot;Immune\nBTMs&quot;
+  )) %&gt;% 
+  
+  # 4. Visualization: Layered distribution per compartment
+  ggplot() +
+  aes(x = status,
+      y = identity_human2mouse,
+      fill = status,
+      color = status) +
+  facet_wrap(~str_to_title(go_name),
+             scales = &quot;free&quot;,
+             nrow = 1,
+             axes = &quot;all&quot;) +
+  
+  # 5. Geoms: Violin for density + Boxplot for summary stats
+  geom_violin(alpha = 0.2, color = NA) +
+  geom_boxplot(width = 0.2) +
+  
+  # 6. Styling and Custom Color Scales
+  theme_vaxgo() +
+  theme(axis.text.x = element_blank(),
+        legend.position = &quot;top&quot;,
+        axis.title.x = element_blank()) +
+  scale_color_manual(values = c(colors$comparison_color, &quot;All&quot; = &quot;black&quot;)) +
+  scale_fill_manual(values = c(colors$comparison, &quot;All&quot; = &quot;black&quot;)) +
+  
+  # 7. Legend and Labels
+  guides(color = &quot;none&quot;,
+         fill = guide_legend(nrow = 1, byrow = T)) +
+  labs(fill = &quot;Status&quot;,
+       y = &quot;%Identity&quot;,
+       x = &quot;&quot;)</code></pre>
+</div>
+<p>Visualize the global distribution of sequence identity while
+highlighting specific “exemplar” genes of interest</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=12
+</p>
+<pre><code># Global Statistical Summary: Mean Conservation (Bootstrap)
+alignments_human2mouse_pointrange_all_global = alignments_human2mouse_all_global_df_filtered %&gt;%
+  # 1. Clean labels and establish the logical factor order for the comparison
+  mutate(
+    status = str_replace(status, &quot; &quot;, &quot;\n&quot;),
+    status = fct_relevel(
+      status,
+      &quot;Human\nonly&quot;, &quot;Mouse\nonly&quot;, &quot;Shared&quot;, &quot;All&quot;, 
+      &quot;Non-Immune\nBTMs&quot;, &quot;Immune\nBTMs&quot;
+    )
+  ) %&gt;% 
+  mutate(analysis = &quot;Mean Conservation, Bootstrap&quot;) %&gt;%
+  
+  # 2. Setup the visualization: Aesthetics and Faceting
+  ggplot() +
+  aes(x = status,
+      y = identity_human2mouse,
+      fill = status,
+      color = status,
+      group = status) +
+  facet_wrap(~analysis) +
+  
+  # 3. Layer 1: Pointrange with bootstrapped Mean and CI
+  stat_summary(fun.data = &quot;mean_cl_boot&quot;,
+               geom = &quot;pointrange&quot;,
+               size = 1,
+               fatten = 2,
+               stroke = 0.5,
+               pch = 21,
+               mapping = aes(color = status),
+               position = position_dodge2(0)) +
+  
+  # 4. Layer 2: Text labels for the precise mean values
+  stat_summary(fun.data = &quot;mean_cl_boot&quot;, 
+               geom = &quot;text&quot;, 
+               aes(label = after_stat(round(y, 1))), 
+               hjust = -0.2, 
+               size = 3,
+               color = &quot;black&quot;) +
+  
+  # 5. Custom scales for fill and color
+  scale_fill_manual(values = c(colors$comparison,
+                               &quot;BTMs&quot; = &quot;#4361ee&quot;,
+                               &quot;All&quot; = &quot;white&quot;)) +
+  scale_color_manual(values = c(colors$comparison,
+                                &quot;BTMs&quot; = &quot;#4361ee&quot;,
+                                &quot;All&quot; = &quot;black&quot;)) +
+  
+  # 6. Adjust scales and coordinate system
+  scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0.01, 0.01)) +
+  
+  # 7. Final Theme and Legend Cleanup
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0,  hjust = 0.5, vjust = 1, size = 10),
+        axis.text.y = element_text(size = 10),
+        strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+        panel.spacing = unit(1.1, &quot;lines&quot;),
+        plot.margin = margin(0.3, 0.3, 0, 0, unit = &quot;cm&quot;),
+        legend.position = &quot;none&quot;,
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)) +
+  labs(x = &quot;Status&quot;,
+       y = &quot;%Identity (Human-to-Mouse)&quot;,
+       color = &quot;&quot;,
+       fill = &quot;&quot;)
+# Display
+alignments_human2mouse_pointrange_all_global</code></pre>
+</div>
+<p>Plot boxplot with violin plot and unite with point-range plot</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=12
+</p>
+<pre><code># Global Distribution of Conservation with Highlighted Exemplar Genes
+# Violin + boxplot with highlighted exemplar genes overlaid
+alignments_human2mouse_histogram_all_global = alignments_human2mouse_all_global_df_filtered %&gt;%
+  # 1. Prepare categories and factor levels
+  mutate(analysis = &quot;Distribution of conservation&quot;,
+         status = str_replace(status, &quot; &quot;, &quot;\n&quot;),
+         status = fct_relevel(status, &quot;Human\nonly&quot;, &quot;Mouse\nonly&quot;, &quot;Shared&quot;, 
+                              &quot;All&quot;, &quot;Non-Immune\nBTMs&quot;, &quot;Immune\nBTMs&quot;)) %&gt;% 
+  
+  ggplot() +
+  aes(x = status, y = identity_human2mouse, fill = status, color = status, group = status) +
+  facet_wrap(~analysis) +
+  
+  # 2. Main Layers: Violin for density and transparent Boxplot
+  geom_violin(color = &quot;black&quot;, alpha = 0.7) +
+  geom_boxplot(mapping = aes(color = status), width = 0.1, fill = NA, outliers = F) +
+  
+  # 3. First Color Scale: Category status
+  scale_fill_manual(name = &quot;Status&quot;, values = c(colors$comparison, &quot;All&quot; = &quot;white&quot;)) +
+  scale_color_manual(name = &quot;Status&quot;, 
+                     values = c(&quot;Mouse\nonly&quot; = &quot;white&quot;, &quot;Human\nonly&quot; = &quot;white&quot;, &quot;Shared&quot; = &quot;white&quot;, 
+                                &quot;Immune\nBTMs&quot; = &quot;white&quot;, &quot;Non-Immune\nBTMs&quot; = &quot;white&quot;, &quot;All&quot; = &quot;black&quot;)) +
+  
+  # 4. Secondary Color Scale: Custom filters for highlighted genes
+  new_scale_color() + 
+  scale_color_manual(
+     name = &quot;Filter&quot;,
+     values = c(&quot;High %Identity&quot; = &quot;#4361ee&quot;, &quot;Positive correlation,\nHigh %Identity&quot; = &quot;#4DBBD5FF&quot;,
+                &quot;Negative correlation,\nHigh %Identity&quot; = &quot;#7209b7&quot;, &quot;Low %Identity&quot; = &quot;red&quot;,
+                &quot;Positive correlation,\nLow %Identity&quot; = &quot;#CA6702&quot;, &quot;Negative correlation,\nLow %Identity&quot; = &quot;#AE2012&quot;)) +
+  
+  # 5. Adding highlighted genes as points
+  geom_point(data = alignments_human2mouse_genes_filtered %&gt;% 
+               group_by(status, filter) %&gt;% 
+               slice_head(n = 5), aes(color = filter), pch = 21, fill = &quot;white&quot;) +
+  
+  # 6. Statistical annotation: Median identity labels
+  stat_summary(fun = median, geom = &quot;label&quot;, aes(label = after_stat(round(y, 1))),
+               size = 3, hjust = -0.2, color = &quot;black&quot;, fill = &quot;white&quot;) +
+  
+  # 7. Gene Labeling: Repel prevents overlapping names
+  geom_label_repel(data = alignments_human2mouse_genes_filtered %&gt;% 
+               group_by(status, filter) %&gt;% 
+               slice_head(n = 5),
+                   aes(label = gene, color = filter), 
+                   max.overlaps = 10000, size = 2, direction = &quot;y&quot;, nudge_x = -0.4,
+                   hjust = 0, fill = &quot;white&quot;, box.padding = unit(0, &quot;cm&quot;), label.padding = unit(0.1, &quot;cm&quot;)) +
+  
+  # 8. Scales, Theme, and Layout
+  scale_x_discrete(expand = c(0.1, 0.1)) +
+  scale_y_continuous(expand = c(0.01, 0.01), limits = c(50, 105)) +
+  theme_vaxgo() +
+  theme(axis.text = element_text(size = 10),
+        legend.position = &quot;top&quot;, legend.direction = &quot;vertical&quot;,
+        legend.margin = margin(0,0,0,0), legend.box.margin = margin(0,0,-10,0),
+        plot.margin = margin(0.3, 0.3, 0, 0, unit = &quot;cm&quot;)) +
+  labs(x = &quot;Status&quot;, y = &quot;%Identity (Human-to-Mouse)&quot;, color = &quot;&quot;, fill = &quot;&quot;)
+
+# Display
+alignments_human2mouse_histogram_all_global
+
+# Unite summary and distribution plots using patchwork
+alignments_human2mouse_pointrange_histogram = (alignments_human2mouse_pointrange_all_global /
+alignments_human2mouse_histogram_all_global) +
+  plot_layout(heights = c(0.25, 0.75),
+              guides = &quot;collect&quot;,
+              axis_titles = &quot;collect&quot;
+              ) +
+  plot_annotation(theme = theme(legend.position = &quot;right&quot;,
+                                legend.justification = &quot;top&quot;))
+alignments_human2mouse_pointrange_histogram
+
+# Save composite figure
+alignments_human2mouse_pointrange_histogram %&gt;%
+ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_LEGs_alignment_btms_human2mouse_violinplot_all_global.png&quot;),
+         width = 8,
+         height = 8)</code></pre>
+</div>
+<p>Line plot of %Identity across all genes, faceted by treatment type
+and pathogen. This shows how sequence conservation evolves over time for
+each gene category.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=10
+</p>
+<pre><code># Prepare data: clean timepoints, assign treatment groups, filter outliers
+alignments_human2mouse_pointrange_all_df = alignments_human2mouse %&gt;% 
+  mutate(timepoint = str_replace(timepoint,&quot; &quot;, &quot;\n&quot;),
+         timepoint = fct_relevel(timepoint, c(&quot;Ref&quot;, &quot;Early\nhours&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day\n1&quot;, &quot;Day\n3&quot;, &quot;Day\n7&quot;)),
+         treatment = case_when(pathogen %in% c(&quot;Hepatitis B&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;Saureus&quot;, &quot;Ecoli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+  filter(!(pathogen == &quot;Saureus&quot; &amp; timepoint == &quot;24h&quot;)) %&gt;% 
+  select(!c(process, group, set_size_human:mouse_core, group)) %&gt;% 
+  distinct()
+
+# Compute reference identity means for Immune BTM, Non-Immune BTM, and All
+mean_ref_identity = alignments_human2mouse_all_global_df_filtered %&gt;% 
+  filter(status %in% c(&quot;Immune BTMs&quot;, &quot;Non-Immune BTMs&quot;, &quot;All&quot;)) %&gt;% 
+  group_by(status) %&gt;% 
+  reframe(mean_cl_boot(identity_human2mouse))
+
+# Build line plot with pointrange for each gene category across timepoints
+alignments_human2mouse_pointrange_all_plot = alignments_human2mouse_pointrange_all_df %&gt;% 
+  ggplot() +
+  aes(x = timepoint,
+      y = identity_human2mouse,
+      fill = status,
+      color = status,
+      group = status) +
+  facet_grid(~treatment+pathogen, 
+             scales = &quot;free_x&quot;,
+             space = &quot;free_x&quot;) +
+  # Line connecting mean values
+  stat_summary(fun = mean,
+               geom = &quot;line&quot;,
+               size = 0.5) +
+  # Pointrange with bootstrapped CI
+  stat_summary(fun.data = &quot;mean_cl_boot&quot;,
+               geom = &quot;pointrange&quot;,
+               size = 1,
+               fatten = 1,
+               mapping = aes(color = status))+
+  # Label with number of genes per timepoint
+  geom_text_repel(
+    data = alignments_human2mouse_pointrange_all_df %&gt;%
+      group_by(treatment, pathogen, timepoint, status) %&gt;%
+      summarise(n_genes = n(),
+                identity_human2mouse = mean(identity_human2mouse),
+                .groups = &quot;drop&quot;),
+    aes(x = timepoint,
+        y = identity_human2mouse,
+        label = n_genes,
+        color = status),
+    inherit.aes = FALSE,
+    size = 2, segment.size = 0,
+    box.padding = 0.5
+  ) +
+  # Reference pointrange for overall category mean at baseline
+  geom_pointrange(mapping = aes(x = &quot;Ref&quot;, y = y, ymin = ymin, ymax = ymax),
+                  size = 1,
+                  fatten = 1,
+                  data = mean_ref_identity) +
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = c(colors$comparison, 
+                     &quot;All&quot; = &quot;black&quot;)
+                     ) +
+  scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0.01, 0.01)) +
+  theme_vaxgo() +
+    theme(axis.text.x = element_text(angle = 0,  hjust = 0.5, vjust = 1, size = 10),
+          axis.text.y = element_text(size = 10),
+          strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+          strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+          panel.spacing = unit(1.1, &quot;lines&quot;),
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          legend.margin=margin(0,0,0,0),
+          legend.box.margin=margin(0,0,-10,0),
+          legend.text = element_text(size = 10, hjust = 0),
+          legend.title = element_text(size = 10),
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)
+    ) +
+  labs(x = &quot;Time&quot;,
+       y = &quot;%Identity (Human-to-Mouse)&quot;,
+       color = &quot;&quot;,
+       fill = &quot;&quot;) +
+  guides(fill = &quot;none&quot;)
+
+# Print
+alignments_human2mouse_pointrange_all_plot
+
+# Save plot
+alignments_human2mouse_pointrange_all_plot %&gt;%
+ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_LEGs_alignment_btms_human2mouse_lineplot_all.png&quot;),
+         width = 10,
+         height = 3)</code></pre>
+</div>
+<p>Point-range lineplot of %Identity across time, faceted by BTM
+functional group and treatment. This provides a high-resolution view of
+conservation dynamics within each immunological and metabolic
+module.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=12, fig.width=12
+</p>
+<pre><code># Lineplot faceted by BTM group and treatment across timepoints
+alignments_human2mouse_lineplot_all = 
+  # Append an &quot;All&quot; category alongside individual BTM groups
+  bind_rows(alignments_human2mouse %&gt;% 
+              mutate(group = &quot;All&quot;),
+            alignments_human2mouse
+            ) %&gt;% 
+  # Clean timepoint labels and assign treatment and factor orders
+  mutate(timepoint = str_replace(timepoint,&quot;Early hours&quot;, &quot;Early\nhours&quot;),
+         timepoint = fct_relevel(timepoint, c(&quot;Early\nhours&quot;, &quot;2h&quot;, &quot;4h&quot;, &quot;6h&quot;, &quot;12h&quot;, &quot;24h&quot;, &quot;Day 1&quot;, &quot;Day 3&quot;, &quot;Day 7&quot;)),
+         group = fct_relevel(group, &quot;All&quot;, immune_order),
+         treatment = case_when(pathogen %in% c(&quot;HepB&quot;, &quot;Influenza&quot;) ~ &quot;Vaccination&quot;,
+                               pathogen %in% c( &quot;Saureus&quot;, &quot;Ecoli&quot;) ~ &quot;Infection&quot;,
+                               pathogen %in% c( &quot;Burn&quot;, &quot;Trauma&quot;) ~ &quot;Injury&quot;,
+                               T ~ pathogen),
+         treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+  
+  ggplot() +
+  aes(x = timepoint,
+      y = identity_human2mouse,
+      fill = status,
+      color = status,
+      group = status) +
+  # One row per BTM group, one column per treatment:pathogen
+  facet_grid(group ~ treatment+pathogen, 
+             scales = &quot;free&quot;,
+             space = &quot;free_x&quot;) +
+  # Line connecting mean identity values
+  stat_summary(fun = mean, 
+               geom = &quot;line&quot;, 
+               size = 0.8) +
+  # Pointrange with bootstrapped 95% CI
+  stat_summary(fun.data = &quot;mean_cl_boot&quot;,
+               geom = &quot;pointrange&quot;,
+               mapping = aes(color = status),
+               size = 0.2
+               ) +
+  scale_x_discrete(expand = c(0.05, 0.05)) +
+  scale_y_continuous(expand = c(0.01, 0.01)) +
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  theme_vaxgo() +
+    theme(axis.text.x = element_text(angle = 0,  hjust = 0.5, vjust = 1, size = 8),
+          axis.text.y = element_text(size = 8),
+          strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+          strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+          panel.spacing = unit(1.1, &quot;lines&quot;),
+          plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+          legend.position = &quot;top&quot;,
+          legend.direction = &quot;horizontal&quot;,
+          legend.margin=margin(0,0,0,0),
+          legend.box.margin=margin(0,0,-10,0),
+          legend.text = element_text(size = 10, hjust = 0),
+          legend.title = element_text(size = 10),
+          ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)
+    ) +
+  labs(x = &quot;Time&quot;,
+       y = &quot;%Identity (Human-to-Mouse)&quot;,
+       color = &quot;&quot;,
+       fill = &quot;&quot;)
+
+alignments_human2mouse_lineplot_all
+
+# alignments_human2mouse_lineplot_all %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_LEGs_alignment_btms_human2mouse_lineplot_bygroup.png&quot;),
+# width = 12,
+# height = 12)</code></pre>
+</div>
+<h2 id="align-most-conserved-genes">Align most conserved genes</h2>
+<p>Load the shared LEG data and prepare for gene annotation and
+alignment. The top exemplar genes are extracted from the filtered
+dataset for downstream biomaRt queries and protein sequence
+alignment</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import GSEA core results and BTM annotation table
+gsea_btm_results_core_joined =
+  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_joined.rds&quot;))
+btm_annotation_genes = read_csv(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
+
+# Extract top exemplar genes from the filtered dataset
+shared_genes_df = alignments_human2mouse_genes_filtered %&gt;% 
+  select(filter, status, everything()) %&gt;% 
+  group_by(filter, status) %&gt;% 
+  slice_head(n  = 1) %&gt;% 
+  ungroup()
+
+shared_genes = shared_genes_df %&gt;% 
+  pull(gene) %&gt;% 
+  unique()
+
+# 1. Setup biomaRt for gene annotation
+# Gene annotation
+# human_mart &lt;- useMart(&quot;ensembl&quot;, dataset = &quot;hsapiens_gene_ensembl&quot;)
+# mouse_mart &lt;- useMart(&quot;ensembl&quot;, dataset = &quot;mmusculus_gene_ensembl&quot;)
+
+# 2. Retrieve Pfam domains, GO terms, and Identity
+# We include homology identity to correlate directly
+domains_human &lt;- getBM(
+  attributes = c(
+    &quot;hgnc_symbol&quot;,
+    &quot;interpro&quot;,
+    &quot;interpro_start&quot;,
+    &quot;interpro_end&quot;,
+    &quot;interpro_short_description&quot;,
+    # &quot;tmhmm_start&quot;,
+    # &quot;tmhmm_end&quot;,
+    &quot;phobius&quot;,
+    &quot;phobius_start&quot;,
+    &quot;phobius_end&quot;
+  ),
+  filters = &quot;hgnc_symbol&quot;,
+  values = shared_genes,
+  # values = &quot;ABCE1&quot;,
+  mart = human_mart
+)
+
+sequences_human = getBM(
+  attributes = c(
+    &quot;hgnc_symbol&quot;,
+    &quot;peptide&quot;,
+    &quot;uniprotswissprot&quot;
+  ),
+  filters = &quot;hgnc_symbol&quot;,
+  values = shared_genes,
+  # values = &quot;ABCE1&quot;,
+  mart = human_mart
+) %&gt;% 
+  # Filter out non-canonical/annotated sequences
+  filter(uniprotswissprot != &quot;&quot;)
+
+identity_human &lt;- getBM(
+  attributes = c(&quot;external_gene_name&quot;, 
+                 &quot;mmusculus_homolog_perc_id_r1&quot;,
+                 &quot;mmusculus_homolog_goc_score&quot;,
+                 &quot;mmusculus_homolog_orthology_confidence&quot;),
+  filters = &quot;hgnc_symbol&quot;,
+  # values = &quot;ABCE1&quot;,
+  values = shared_genes,
+  mart = human_mart
+) %&gt;% 
+  rename(hgnc_symbol = external_gene_name,
+         identity = mmusculus_homolog_perc_id_r1)
+
+# REGULATION
+regulation_enhancer_human = getBM(
+  attributes = c(
+    &quot;external_gene_name&quot;,
+    &quot;transcription_start_site&quot;
+  ),
+  filters = &quot;external_gene_name&quot;,
+  values = &quot;MARCKS&quot;,
+  mart = human_mart
+)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>
+
+# Inspect available BioMart attributes for human — identify which annotation columns can be retrieved
+listAttributes(human_mart) %&gt;% View()</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Join the tables
+domains_identity_sequence_human = 
+  sequences_human %&gt;% 
+  inner_join(domains_human, 
+             by = &quot;hgnc_symbol&quot;) %&gt;% 
+  left_join(identity_human, 
+            domains_human,
+            by = &quot;hgnc_symbol&quot;) %&gt;% 
+  group_by(hgnc_symbol, interpro) %&gt;% 
+  mutate(interpro_length = interpro_end - interpro_start) %&gt;% 
+  slice_max(interpro_length, n = 1)
+
+
+# Mouse
+genes_mouse = getBM(
+  attributes = c(&quot;external_gene_name&quot;, 
+                 &quot;hsapiens_homolog_associated_gene_name&quot;),
+  filters = &quot;external_gene_name&quot;,
+  values = str_to_title(shared_genes),
+  mart = mouse_mart
+) %&gt;% 
+  rename(mgi_symbol = external_gene_name,
+         hgnc_symbol = hsapiens_homolog_associated_gene_name)
+
+domains_mouse &lt;- getBM(
+  attributes = c(
+    &quot;external_gene_name&quot;,
+    &quot;interpro&quot;,
+    &quot;interpro_start&quot;,
+    &quot;interpro_end&quot;,
+    &quot;interpro_short_description&quot;,
+    # &quot;tmhmm_start&quot;,
+    # &quot;tmhmm_end&quot;,
+    &quot;phobius&quot;,
+    &quot;phobius_start&quot;,
+    &quot;phobius_end&quot;
+    # &quot;signalp_start&quot;,
+    # &quot;signalp_end&quot;
+  ), 
+  filters = &quot;external_gene_name&quot;,
+  values = genes_mouse$mgi_symbol,
+  mart = mouse_mart
+)
+
+sequences_mouse = getBM(
+  attributes = c(
+    &quot;external_gene_name&quot;,
+    &quot;peptide&quot;,
+    &quot;uniprotswissprot&quot;
+  ),
+  filters = &quot;external_gene_name&quot;,
+  values = genes_mouse$mgi_symbol,
+  # values = &quot;Abce1&quot;,
+  mart = mouse_mart
+) %&gt;% 
+  # Filter out non-canonical/annotated sequences
+  filter(uniprotswissprot != &quot;&quot;)
+
+# enhancer_mouse = getBM(
+# attributes = c(
+# &quot;external_gene_name&quot;,
+# &quot;peptide&quot;,
+# &quot;uniprotswissprot&quot;
+# ),
+# filters = &quot;external_gene_name&quot;,
+# values = genes_mouse$mgi_symbol,
+# values = &quot;Abce1&quot;,
+# mart = mouse_mart
+# ) %&gt;%
+# Filter out non-canonical/annotated sequences
+# filter(uniprotswissprot != &quot;&quot;)
+
+
+# Merge
+domains_identity_sequence_mouse = 
+  sequences_mouse %&gt;% 
+  inner_join(domains_mouse, 
+             by = &quot;external_gene_name&quot;) %&gt;% 
+  rename(mgi_symbol = external_gene_name) %&gt;% 
+  left_join(genes_mouse, 
+            by = &quot;mgi_symbol&quot;) %&gt;% 
+  arrange(interpro_start) %&gt;% 
+  group_by(mgi_symbol, interpro) %&gt;% 
+  mutate(interpro_length = interpro_end - interpro_start) %&gt;% 
+  slice_max(interpro_length, n = 1)
+
+
+# Merge Human and Mouse
+genes_domain_mouse_human &lt;- domains_identity_sequence_mouse %&gt;% 
+  inner_join(domains_identity_sequence_human, 
+             by = join_by(hgnc_symbol, interpro), 
+             suffix = c(&quot;_mouse&quot;, &quot;_human&quot;)) %&gt;% 
+  drop_na(peptide_mouse, peptide_human) %&gt;% 
+  inner_join(shared_genes_df %&gt;% 
+               select(filter, status, hgnc_symbol = gene, n, cor_value, p_value, r_squared, cor_label) %&gt;% 
+               distinct(),
+             by = &quot;hgnc_symbol&quot;)
+
+glimpse(genes_domain_mouse_human)
+
+genes_domain_mouse_human %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_leganalysis_biomart_annotation.rds&quot;))
+
+
+# listAttributes(mouse_mart) %&gt;% View()
+# listAttributes(human_mart) %&gt;% View()</code></pre>
+</div>
+<p>Is there an association between domains and correlation?</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Quick inspection: select distinct domain-level metrics per gene to check whether domain composition correlates with expression conservation
+genes_domain_mouse_human %&gt;%
+  select(hgnc_symbol,
+         interpro,
+         interpro_short_description_human,
+         identity, interpro_length_human,
+         filter:cor_label) %&gt;%
+  distinct() %&gt;%
+  drop_na(cor_value)</code></pre>
+</div>
+<p>Alignment</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>genes_domain_mouse_human =
+  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_leganalysis_biomart_annotation.rds&quot;)) %&gt;% 
+  distinct()
+
+selected_gene = &quot;CD2&quot;
+
+# Align domains
+# sequences_align_domains = genes_domain_mouse_human %&gt;%
+# mutate(
+# Cut sequence: peptide[start : end]
+# domain_seq_human = stringr::str_sub(peptide_human, interpro_start_human, interpro_end_human),
+# domain_seq_mouse = stringr::str_sub(peptide_mouse, interpro_start_mouse, interpro_end_mouse)
+# )
+# 
+# Align full sequence
+# sequences_align_gene &lt;- genes_domain_mouse_human %&gt;%
+# filter(status == &quot;Shared&quot;) %&gt;%
+# ungroup() %&gt;%
+# filter(hgnc_symbol == selected_gene) %&gt;%
+# select(hgnc_symbol, peptide_human, peptide_mouse, status, cor_label) %&gt;%
+# distinct()
+# 
+# Alignment
+# gene_data &lt;- sequences_align_gene
+# 
+# Create AAStringSet to run on msa
+# input_seqs &lt;- AAStringSet(c(gene_data$peptide_human, gene_data$peptide_mouse))
+# names(input_seqs) &lt;- c(&quot;Human&quot;, &quot;Mouse&quot;)
+# 
+# Run MSA
+# aln &lt;- msa(input_seqs, method = &quot;Muscle&quot;, type = &quot;protein&quot;)
+# 
+# Extract sequences
+# Convert to text
+# seqs_alinhadas &lt;- as.character(unmasked(aln))
+
+# Pairwise sequence alignment
+library(pwalign)
+# Compare two original sequences
+alignment &lt;- pairwiseAlignment(
+  pattern = gene_data$peptide_human, 
+  subject = gene_data$peptide_mouse, 
+  substitutionMatrix = &quot;BLOSUM62&quot;,
+  # Garante alinhamento de ponta a ponta
+  type = &quot;global&quot;,
+  # Penalidade padrão
+  gapOpening = 10,
+  gapExtension = 0.5
+)
+
+# Get identity score
+identity_global &lt;- pid(alignment, type = &quot;PID1&quot;)
+
+# Convert to a df
+alignment_results_pairwise &lt;- tibble(
+  hgnc_symbol       = gene_data$hgnc_symbol,
+  seq_human_orig    = gene_data$peptide_human,
+  seq_mouse_orig    = gene_data$peptide_mouse,
+  seq_human_aligned = as.character(pattern(alignment)),
+  seq_mouse_aligned = as.character(subject(alignment)),
+  identity          = identity_global
+) %&gt;% 
+  inner_join(genes_domain_mouse_human %&gt;% 
+  ungroup() %&gt;% 
+  select(mgi_symbol, hgnc_symbol, identity_biomart = identity, peptide_mouse, peptide_human, uniprotswissprot_human,
+         filter, status, n, cor_value, p_value, r_squared, cor_label) %&gt;% 
+  distinct(),
+  by = &quot;hgnc_symbol&quot;)</code></pre>
+</div>
+<h2 id="protein-structure">Protein structure</h2>
+<h3 id="prepare-protein-data-for-cd2">Prepare protein data for CD2</h3>
+<p>Fetch UniProt annotations (topology, domains, PTMs) and compute
+pairwise sequence differences between human and mouse CD2 from the
+alignment. These will feed into a multi-track protein annotation plot
+and 3D visualisation</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width=8
+</p>
+<pre><code># Load tidyverse for data processing
+library(tidyverse)
+
+# Prepare sequence and annotation data for the selected gene
+# Extract the row corresponding to selected_gene and keep the longest isoforms
+# to ensure we have full-length sequences for comparison
+gene_info &lt;- alignment_results_pairwise %&gt;%
+  filter(hgnc_symbol == selected_gene) %&gt;%
+  mutate(
+    len_mouse = nchar(seq_mouse_orig),
+    len_human = nchar(seq_human_orig)
+  ) %&gt;%
+  slice_max(len_human, n = 1) %&gt;%
+  slice_max(len_mouse, n = 1)
+
+# Create a &quot;Full Protein&quot; annotation track covering the entire sequence
+# provides the background rectangle spanning the whole protein length
+full_protein &lt;- gene_info %&gt;%
+  select(hgnc_symbol, len_mouse, len_human, status, cor_label,
+         seq_human_orig, seq_mouse_orig, filter, identity, identity_biomart,
+         seq_human_aligned, seq_mouse_aligned) %&gt;%
+  distinct() %&gt;%
+  pivot_longer(cols = starts_with(&quot;len_&quot;), names_to = &quot;species&quot;, values_to = &quot;end&quot;) %&gt;%
+  group_by(hgnc_symbol, species) %&gt;%
+  slice_max(end, n = 1, with_ties = FALSE) %&gt;%
+  ungroup() %&gt;%
+  mutate(
+    species = str_remove(species, &quot;len_&quot;),
+    start = 1,
+    interpro_short_description_human = &quot;Full Protein&quot;,
+    interpro = &quot;Full&quot;,
+    species_end = species
+  ) %&gt;%
+  distinct()
+
+# Retrieve UniProt feature annotations for CD2 (human and mouse orthologs)
+# fetches transmembrane domains, topology, and other protein features
+prot_data &lt;- drawProteins::get_features(&quot;P06729 P08920&quot;) %&gt;%
+  drawProteins::feature_to_dataframe() %&gt;%
+  mutate(description = case_when(type == &quot;TRANSMEM&quot; ~ &quot;TM&quot;,
+                                  type == &quot;TOPO_DOM&quot; &amp; description == &quot;Extracellular&quot; ~ &quot;EC&quot;,
+                                  type == &quot;TOPO_DOM&quot; &amp; description == &quot;Cytoplasmic&quot; ~ &quot;CP&quot;,
+                                  description == &quot;NONE&quot; ~ type,
+                                  description == &quot;&quot; ~ type,
+                                  TRUE ~ description)) %&gt;%
+  separate(entryName, sep = &quot;_&quot;, into = c(&quot;gene&quot;, &quot;organism&quot;), remove = FALSE) %&gt;%
+  mutate(organism = str_to_title(organism))
+
+# Identify sequence differences between human and mouse from the pairwise alignment
+vec_h &lt;- strsplit(unique(full_protein$seq_human_aligned), &quot;&quot;)[[1]]
+vec_m &lt;- strsplit(unique(full_protein$seq_mouse_aligned), &quot;&quot;)[[1]]
+
+# Find positions where the aligned residues differ
+diff_idx &lt;- which(vec_h != vec_m)
+
+# Map alignment positions back to real (ungapped) residue positions per species
+mutations_base &lt;- tibble(
+  align_pos = diff_idx,
+  res_h = vec_h[diff_idx],
+  res_m = vec_m[diff_idx]
+) %&gt;%
+  mutate(
+    pos_real_human = map_int(align_pos, ~ sum(vec_h[1:.x] != &quot;-&quot;)),
+    pos_real_mouse = map_int(align_pos, ~ sum(vec_m[1:.x] != &quot;-&quot;))
+  )
+
+# Separate by species to track mutations in each organism&#x27;s coordinate system
+mutations_human &lt;- mutations_base %&gt;%
+  filter(res_h != &quot;-&quot;) %&gt;%
+  mutate(species = &quot;human&quot;, x_pos = pos_real_human)
+
+mutations_mouse &lt;- mutations_base %&gt;%
+  filter(res_m != &quot;-&quot;) %&gt;%
+  mutate(species = &quot;mouse&quot;, x_pos = pos_real_mouse)
+
+# Combine mutations into a single table formatted for ggplot annotation
+mutations_plot &lt;- bind_rows(mutations_human, mutations_mouse) %&gt;%
+  rename(organism = species) %&gt;%
+  mutate(gene = unique(gene_info$hgnc_symbol),
+         organism = str_to_title(organism),
+         type = &quot;Alignment&quot;,
+         description = &quot;Mutations&quot;)</code></pre>
+</div>
+<h3 id="visualize-structures">Visualize structures</h3>
+<p>draw proteins</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width= 10, paged.print=TRUE
+</p>
+<pre><code># Get a human-readable protein name for the y-axis label
+prot_name &lt;- unique(prot_data$entryName)
+
+# Split UniProt features into thematic tracks for multi-panel visualisation
+# Track 1: Topology — transmembrane and subcellular localisation
+df_topology &lt;- prot_data %&gt;%
+  filter(type %in% c(&quot;TOPO_DOM&quot;, &quot;TRANSMEM&quot;, &quot;SIGNAL&quot;)) %&gt;%
+  mutate(y_pos = 1)
+
+# Track 2: Domains — functional regions (Ig-like, receptors, etc.)
+df_features &lt;- prot_data %&gt;%
+  filter(type %in% c(&quot;DOMAIN&quot;, &quot;REGION&quot;, &quot;MOTIF&quot;, &quot;RECEPT_DOM&quot;)) %&gt;%
+  mutate(y_pos = 1.5)
+
+# Track 3: Modifications — PTMs and natural variants
+df_modifications &lt;- prot_data %&gt;%
+  filter(type %in% c(&quot;MOD_RES&quot;, &quot;PHOSPHO&quot;, &quot;VARIANT&quot;)) %&gt;%
+  mutate(y_pos = 1.61)
+
+# Alignments-derived mutation data frame
+df_mutations &lt;- mutations_plot
+
+# Create a summary dataframe to define the background line length for each facet
+# ensures the grey backbone scales to the correct length per organism
+background_lines &lt;- prot_data %&gt;%
+  group_by(organism, gene) %&gt;%
+  summarise(max_end = max(end), .groups = &#x27;drop&#x27;) %&gt;%
+  tidyr::crossing(y_val = c(1, 1.5))
+
+# Initialise the multi-layer protein annotation ggplot
+drawprotein_uniprot_ggplot &lt;- ggplot() +
+
+  # Track background: grey line spanning the full protein length per facet
+  geom_segment(data = background_lines,
+               aes(x = 1, xend = max_end, y = y_val, yend = y_val),
+               color = &quot;grey80&quot;, size = 2) +
+
+  # Track 1: Topology rectangles — extracellular, cytoplasmic, transmembrane
+  geom_rect(data = df_topology,
+            aes(xmin = begin, xmax = end,
+                ymin = y_pos - 0.1, ymax = y_pos + 0.1,
+                fill = description),
+            color = &quot;black&quot;, size = 0.2) +
+
+  # Facet by organism and gene for side-by-side species comparison
+  facet_wrap(~ paste(organism, gene), ncol = 1) +
+
+  # Custom fill scale for topology track
+  scale_fill_manual(values = c(&quot;EC&quot; = &quot;#4cc9f0&quot;,
+                                &quot;CP&quot; = &quot;#3a86ff&quot;,
+                                &quot;TM&quot; = &quot;#90A4AEFF&quot;,
+                                &quot;SIGNAL&quot; = &quot;#f72585&quot;),
+                    name = &quot;Topology&quot;) +
+
+  # Reset fill scale for the next aesthetic layer
+  ggnewscale::new_scale_fill() +
+
+  # Track 2: Functional domains — semi-transparent rectangles with independent fill
+  geom_rect(data = df_features,
+            aes(xmin = begin, xmax = end,
+                ymin = y_pos - 0.1, ymax = y_pos + 0.1,
+                fill = description),
+            color = &quot;black&quot;, size = 0.2, alpha = 0.5) +
+  scale_fill_viridis_d(option = &quot;mako&quot;, name = &quot;Domains&quot;) +
+
+  # Track 3: Modification points — diamonds for phosphorylation / variants
+  geom_point(data = df_modifications,
+             aes(x = begin, y = y_pos + 0.02, color = type),
+             size = 3, shape = 18) +
+  scale_color_manual(values = c(&quot;PHOSPHO&quot; = &quot;yellow&quot;, &quot;VARIANT&quot; = &quot;red&quot;),
+                     name = &quot;PTMs&quot;) +
+
+  # Reset color for mutation layer
+  new_scale_color() +
+
+  # Mutation layer: violin + points to show alignment divergence density
+  geom_violin(data = mutations_plot,
+              aes(x = x_pos, y = 1.5, color = &quot;Mutations&quot;),
+              fill = NA, size = 0.4, width = 0.2, scale = &quot;count&quot;, adjust = 0.05) +
+  geom_point(data = mutations_plot,
+             aes(x = x_pos, y = 1.5, color = &quot;Mutations&quot;,
+                 label = paste(align_pos, res_h, res_m)),
+             shape = 124, size = 1, alpha = 0.6) +
+  scale_color_manual(values = c(&quot;Mutations&quot; = &quot;red&quot;), name = &quot;Alignment&quot;) +
+
+  # Axis formatting: map y_pos to track labels
+  scale_y_continuous(breaks = c(unique(df_topology$y_pos), unique(df_features$y_pos)),
+                     labels = c(&quot;Topology&quot;, &quot;Domains&quot;)) +
+  scale_x_continuous(expand = c(0.01, 0.01)) +
+
+  # Annotate domain start and end coordinates on the plot
+  geom_text(aes(label = begin, y = y_pos, x = begin),
+            data = df_features,
+            nudge_y = 0.15, hjust = 0.5, size = 3) +
+  geom_text(aes(label = end, y = y_pos, x = end),
+            data = df_features,
+            nudge_y = -0.15, hjust = 0.5, size = 3) +
+  geom_text(aes(label = begin, y = y_pos, x = begin),
+            data = df_topology,
+            nudge_y = 0.15, hjust = 0.5, size = 3) +
+  geom_text(aes(label = end, y = y_pos, x = end),
+            data = df_topology,
+            nudge_y = -0.15, hjust = 0.5, size = 3) +
+
+  # Custom lab theme
+  theme_vaxgo() +
+  theme(axis.text.y = element_text(size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0),
+        panel.grid.minor = element_blank(),
+        legend.position = &quot;right&quot;,
+        legend.justification = &quot;top&quot;,
+        legend.spacing.y = unit(0, &quot;cm&quot;),
+        plot.margin = margin(1, 1, 2, 1)) +
+
+  # Labels: include identity and correlation metrics in the title
+  labs(x = &quot;Residue position&quot;,
+       y = &quot;Features&quot;,
+       title = paste0(&quot;Gene: &quot;, unique(prot_data$gene),
+                      &quot;, UNIPROT: &quot;, unique(prot_data$accession),
+                      &quot;. Status: &quot;, unique(gene_info$status),
+                      &quot;. Filter: &quot;, str_replace(unique(gene_info$filter), &quot;\n&quot;, &quot; &quot;),
+                      &quot;, Correlation: &quot;, unique(gene_info$cor_label),
+                      &quot;\nIdentity (MUSCLE, BLOSUM62): &quot;, round(unique(gene_info$identity), 1),
+                      &quot;. Identity (BioMart): &quot;, round(unique(gene_info$identity_biomart), 1)))
+
+# Display the plot
+drawprotein_uniprot_ggplot</code></pre>
+</div>
+<p>VIsualize 3d</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Define hex colour codes for topology tracks — each type gets a distinct colour for the 3D viewer
+topo_colors &lt;- list(
+  &quot;EC&quot; = &quot;#4cc9f0&quot;,
+  &quot;CP&quot; = &quot;#3a86ff&quot;,
+  &quot;TM&quot; = &quot;black&quot;,
+  &quot;SIGNAL&quot; = &quot;#FF1493&quot;
+)
+
+# Prepare topology data for NGLVieweR: assign colours and create residue-range selections
+df_topology_3d &lt;- df_topology %&gt;%
+  mutate(
+    color_3d = as.character(topo_colors[description]),
+    selection = paste0(begin, &quot;-&quot;, end)
+  )
+
+# Prepare domain feature data for NGLVieweR: map mako colours and create selections
+df_features_3d &lt;- df_features %&gt;%
+  mutate(
+    selection = paste0(begin, &quot;-&quot;, end),
+    color_hex = as.character(mako(n())[as.numeric(as.factor(description))])
+  )
+
+# Initialise NGLVieweR with the CD2 human AlphaFold structure
+view_initial &lt;- NGLVieweR(here::here(&quot;Structures&quot;, &quot;CD2_HumanAF-P06729-F1-model_v6.pdb&quot;)) %&gt;%
+  stageParameters(backgroundColor = &quot;white&quot;) %&gt;%
+  addRepresentation(&quot;ribbon&quot;,
+                    param = list(color = &quot;#D3D3D3&quot;, opacity = 0.2))
+
+# Apply a small rotation for a better initial view angle
+view_initial %&gt;%
+  setRotation(10, 0, 0)
+
+view_initial</code></pre>
+</div>
+<p>Topology</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Add topology cartoon representations on top of the initial structure
+# Each colour-coded segment (EC, CP, TM, SIGNAL) maps to a UniProt-annotated region
+view_topology &lt;- view_initial
+for (i in seq_len(nrow(df_topology_3d))) {
+  current_color &lt;- df_topology_3d$color_3d[i]
+  if (!is.na(current_color)) {
+    view_topology &lt;- view_topology %&gt;%
+      addRepresentation(&quot;cartoon&quot;, param = list(
+        sele = df_topology_3d$selection[i],
+        color = current_color,
+        opacity = 0.5
+      ))
+  }
+}
+view_topology</code></pre>
+</div>
+<p>domains</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>library(NGLVieweR)
+library(dplyr)
+
+# Define distinct colours for each domain feature to ensure clear visual separation in the 3D structure
+domain_colors &lt;- colors_all
+
+# Prepare the domain feature table with colour assignment and residue range selection
+df_features_3d &lt;- df_features %&gt;%
+  mutate(
+    color_3d = domain_colors[1:n()],
+    selection = paste0(begin, &quot;-&quot;, end)
+  )
+
+# Initialise NGLVieweR with CD2 human AlphaFold structure
+# Set orthographic camera, high sample level for antialiasing, and a transparent ribbon backbone
+view_domain &lt;- NGLVieweR(here::here(&quot;tables&quot;, &quot;Structures&quot;, &quot;CD2_HumanAF-P06729-F1-model_v6.pdb&quot;)) %&gt;%
+  stageParameters(
+    backgroundColor = &quot;white&quot;,
+    cameraType = &quot;orthographic&quot;,
+    clipDist = 0,
+    sampleLevel = 4,
+    preserveDrawingBuffer = TRUE
+  ) %&gt;%
+  addRepresentation(&quot;cartoon&quot;, param = list(color = &quot;#D3D3D3&quot;, opacity = 0.2))
+
+# Overlay each domain with its assigned colour as a cartoon representation
+for (i in seq_len(nrow(df_features_3d))) {
+  current_color &lt;- as.character(df_features_3d$color_3d[i])
+  current_sele  &lt;- as.character(df_features_3d$selection[i])
+  if (!is.na(current_color)) {
+    view_domain &lt;- view_domain %&gt;%
+      addRepresentation(&quot;cartoon&quot;, param = list(
+        sele = current_sele,
+        color = current_color,
+        opacity = 1
+      ))
+  }
+}
+
+# Render and rotate for optimal viewing angle
+view_domain
+view_domain &lt;- view_domain %&gt;%
+  NGLVieweR::setRotation(c(0, 1.57, 0)) %&gt;%
+  NGLVieweR::setSelection(&quot;*&quot;)
+view_domain
+
+# Annotate chains in the PDB object: assign a single-letter code per domain for downstream visualisation
+for (i in seq_len(nrow(df_features_3d))) {
+  desc_char &lt;- toupper(substr(as.character(df_features_3d$description[i]), 1, 1))
+  res_range &lt;- as.numeric(unlist(strsplit(as.character(df_features_3d$selection[i]), &quot;-&quot;)))
+  sele &lt;- atom.select(pdb, resno = res_range[1]:res_range[2])
+  if (length(sele$atom) &gt; 0) {
+    pdb$atom$chain[sele$atom] &lt;- desc_char
+  }
+}
+
+# Save the chain-annotated PDB for later use
+write.pdb(pdb, file = here(&quot;tables&quot;, &quot;Structures&quot;, &quot;cd2_com_chains.pdb&quot;))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Render mutations from the pairwise alignment on the 3D structure
+# Each divergence position between human and mouse CD2 is shown as a solid red cartoon segment
+if (nrow(mutations_plot) &gt; 0) {
+  mut_residues &lt;- unique(as.character(mutations_plot$x_pos))
+  mut_sele &lt;- paste(mut_residues, collapse = &quot; OR &quot;)
+  view_mutations &lt;- view_topology %&gt;%
+    addRepresentation(&quot;cartoon&quot;, param = list(
+      sele = mut_sele,
+      color = &quot;#FF0000&quot;,
+      opacity = 1
+    ))
+}
+view_mutations</code></pre>
+</div>
+<p>Display alignment with ggmsa</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=16
+</p>
+<pre><code># Set the gene for visualisation
+selected_gene &lt;- &quot;CD2&quot;
+
+# Extract the most complete row for CD2 from the alignment results
+data_row &lt;- plot_domains %&gt;%
+  select(hgnc_symbol, identity, identity_biomart,
+          seq_human_orig, seq_mouse_orig,
+          seq_mouse_aligned, seq_human_aligned) %&gt;%
+  distinct()
+
+# Create an AAStringSet object from the human and mouse aligned sequences
+seqs_to_plot &lt;- AAStringSet(c(data_row$seq_human_aligned, data_row$seq_mouse_aligned))
+names(seqs_to_plot) &lt;- c(&quot;Human&quot;, &quot;Mouse&quot;)
+
+# Render the multiple sequence alignment with ggmsa
+# Colour by amino acid chemistry, use Human as reference, and show consensus tracks
+ggmsa(seqs_to_plot,
+      ref = &quot;Human&quot;,
+      start = 1,
+      end = 352,
+      color = &quot;Chemistry_AA&quot;,
+      font = &quot;DroidSansMono&quot;,
+      char_width = 0.8,
+      border = &quot;white&quot;,
+      seq_name = TRUE,
+      consensus_views = TRUE,
+      disagreement = FALSE,
+      use_dot = FALSE,
+      by_conservation = FALSE,
+      ignore_gaps = FALSE) +
+  facet_msa(field = 100) +
+  theme(panel.spacing.y = unit(0, &quot;lines&quot;),
+        legend.position = &quot;right&quot;,
+        axis.text.y = element_text(color = &quot;black&quot;, size = 10),
+        axis.text.x = element_text(color = &quot;black&quot;, size = 10)) +
+  labs(title = paste0(data_row$hgnc_symbol, &quot;, Identity: &quot;, round(data_row$identity, 1), &quot;%&quot;))</code></pre>
+</div>
+<h1 id="align-sequences">Align sequences</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>
+
+# Import homologous CREs from ENCODE
+homologous_cres = read_tsv(here(&quot;Genomic&quot;, &quot;hg38-mm10-Homologous.tsv&quot;),
+  col_names = c(&quot;human_enhancer&quot;, &quot;mouse_enhancer&quot;)
+) 
+
+# Import human CREs
+cres_human &lt;- read_tsv(
+  here(&quot;Genomic&quot;, &quot;GRCh38-cCREs.bed&quot;),
+  col_names = c(&quot;chrom&quot;, &quot;start&quot;, &quot;end&quot;, &quot;id_dhs&quot;, &quot;id_ccre&quot;, &quot;type&quot;),
+  show_col_types = FALSE
+) %&gt;% 
+   rename_with(~paste0(., &quot;_human&quot;))
+              
+              
+# Import mouse CREs
+cres_mouse &lt;- read_tsv(
+  here(&quot;Genomic&quot;, &quot;mm10-cCREs.bed&quot;),
+  col_names = c(&quot;chrom&quot;, &quot;start&quot;, &quot;end&quot;, &quot;id_dhs&quot;, &quot;id_ccre&quot;, &quot;type&quot;),
+  show_col_types = FALSE
+) %&gt;% rename_with(~paste0(., &quot;_mouse&quot;))
+
+
+# Unite info
+cres_annotated = homologous_cres %&gt;% 
+  full_join(cres_human, by = join_by(human_enhancer == id_ccre_human)) %&gt;% 
+  full_join(cres_mouse, by = join_by(mouse_enhancer == id_ccre_mouse))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Instalar ChIPseeker e TxDb se necessário
+if (!require(&quot;ChIPseeker&quot;, quietly = TRUE)) {
+  BiocManager::install(&quot;ChIPseeker&quot;)
+}
+
+library(ChIPseeker)
+library(rtracklayer)
+library(TxDb.Hsapiens.UCSC.hg38.knownGene)
+library(org.Hs.eg.db)
+
+# Look up data types and keytypes
+columns(org.Hs.eg.db)
+keytypes(org.Hs.eg.db)
+
+# Convert to a GRanges object
+cres_human_gr &lt;- GRanges(
+  seqnames = cres_human$chrom_human,
+  ranges = IRanges(start = cres_human$start_human, end = cres_human$end_human)
+)
+
+# Get levels and seqinfo
+seqlevels(cres_human_gr) &lt;- seqlevels(BSgenome.Hsapiens.UCSC.hg38)
+seqinfo(cres_human_gr) &lt;- seqinfo(BSgenome.Hsapiens.UCSC.hg38)
+
+# Annotate peak
+cres_anno &lt;- annotatePeak(
+  cres_human_gr,
+  tssRegion = c(-3000, 3000),
+  TxDb = TxDb.Hsapiens.UCSC.hg38.knownGene,
+  annoDb = &quot;org.Hs.eg.db&quot;
+)
+
+# Get sequences
+sequences_human &lt;- getSeq(BSgenome.Hsapiens.UCSC.hg38, cres_human_gr)
+
+# Convert to dataframe
+cres_anno_df &lt;- as.data.frame(cres_anno)
+
+cres_human_seq &lt;- cres_human %&gt;%
+  mutate(
+    sequence_human = as.character(sequences_human),
+    gene_name = cres_anno_df$SYMBOL,
+    gene_id = cres_anno_df$GENEID,
+    annotation = cres_anno_df$annotation,
+    distance_to_tss = cres_anno_df$distanceToTSS
+  )</code></pre>
+</div>
+<p>Annotate genes</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>library(AnnotationHub)
+
+# 1. Obter as coordenadas dos genes humanos (Ex: hg38)
+txdb &lt;- TxDb.Hsapiens.UCSC.hg38.knownGene
+genes_gr &lt;- genes(txdb)
+
+# Get sequence in a range
+promoters_custom &lt;- promoters(genes_gr, upstream = 2500, downstream = 300)
+
+# Inicializar o Hub
+ah &lt;- AnnotationHub()
+
+# ---- A. ELEMENTOS TRANSPONÍVEIS (RepeatMasker) ----
+rmsk_query &lt;- query(ah, c(&quot;RepeatMasker&quot;, &quot;Homo sapiens&quot;, &quot;hg38&quot;))
+# Inspecione rmsk_query para escolher o ID correto (ex: AH61234 ou similar)
+# Supondo que o ID retornado seja AH99341
+rmsk_gr &lt;- ah[[&quot;AH99341&quot;]] 
+
+# ---- B. CONSERVAÇÃO FILOGENÉTICA (PhastCons) ----
+# Buscar scores de PhastCons (ex: conservação entre 100 vertebrados)
+phast_query &lt;- query(ah, c(&quot;phastCons&quot;, &quot;Homo sapiens&quot;, &quot;hg38&quot;, &quot;BigWig&quot;))
+# BigWigFiles retornam uma referência ao arquivo para consulta rápida por coordenada
+# Substitua pelo ID real da sua busca
+phast_bw &lt;- ah[[&quot;AH75265&quot;]]
+
+
+# Encontrar intersecções entre as janelas dos genes e os elementos repetitivos
+overlaps_rmsk &lt;- findOverlaps(promoters_custom, rmsk_gr)
+
+# Criar um data.frame com o mapeamento
+gene_te_mapping &lt;- data.frame(
+  gene_id = names(promoters_custom)[queryHits(overlaps_rmsk)],
+  te_name = rmsk_gr$repName[subjectHits(overlaps_rmsk)],
+  # Ex: SINE/Alu
+  te_family = rmsk_gr$repClass[subjectHits(overlaps_rmsk)]
+)
+
+# Exemplo para calcular a densidade de elementos Alu por gene
+library(dplyr)
+te_density_per_gene &lt;- gene_te_mapping %&gt;%
+  group_by(gene_id) %&gt;%
+  summarise(
+    total_TEs = n(),
+    total_Alu = sum(te_family == &quot;SINE/Alu&quot;)
+  )
+
+
+# Extrair os scores de conservação apenas para as regiões das nossas janelas promotoras
+phast_scores &lt;- import.bw(phast_bw, selection = BigWigSelection(promoters_custom))
+
+# Calcular o score médio de conservação para a janela de cada gene
+# Usamos aggregate para calcular a média do score sobrepondo as janelas
+score_per_promoter &lt;- aggregate(phast_scores, promoters_custom, score = mean)
+
+# Adicionar o score ao objeto original
+promoters_custom$mean_phastCons &lt;- score_per_promoter$score
+
+
+# Intersecção espacial
+overlaps_cres &lt;- findOverlaps(promoters_custom, cres_human_seq)</code></pre>
+</div>
+<h3 id="gene-annotation">Gene annotation</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r import-gene-annotation
+</p>
+<pre><code>
+# #############
+# ADAPT
+# #############
+
+# Import gene expression correlation
+gene_info_human_log2fc_stats = readRDS(file = here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;gene_info_human_log2fc_stats.rds&quot;))
+# ############
+# Query biomaRt to map human Ensembl IDs to HGNC and MGI symbols
+library(biomaRt)
+human_mart &lt;- useMart(&quot;ensembl&quot;, dataset = &quot;hsapiens_gene_ensembl&quot;)
+
+hgnc_mgi_map &lt;- getBM(
+  attributes = c(&quot;ensembl_gene_id&quot;, &quot;hgnc_symbol&quot;),
+  filters    = &quot;ensembl_gene_id&quot;,
+  values     = unique(gene_info_human_log2fc_stats$gene_id_clean),
+  mart       = human_mart
+)
+
+# Join HGNC symbols to gene table
+genes_cres_human &lt;- genes_cres_human %&gt;%
+  left_join(hgnc_mgi_map, by = c(&quot;gene_id_clean&quot; = &quot;ensembl_gene_id&quot;))
+
+
+# Compute multi-CRE metrics per homologous gene pair
+gene_level_cre_metrics &lt;- genes_cres_human %&gt;%
+  group_by(hgnc_symbol, type_cre) %&gt;%
+  summarise(
+    n_cres_human       = n(),
+    n_cres_orthologous = sum(id_ccre %in% cres_homologous_1to1$human_enhancer),
+    pct_cres_conserved = n_cres_orthologous / n_cres_human,
+    .groups = &quot;drop&quot;
+  ) 
+  # inner_join(all_human_mouse_dge_btm_process_genes_correlation_bygene, by = c(&quot;hgnc_symbol&quot; = &quot;hgnc_symbol&quot;))
+
+
+# Annotate cres_annotated with human gene info (one gene per CRE)
+cres_annotated &lt;- cres_annotated %&gt;%
+  left_join(
+    genes_cres_human %&gt;%
+      dplyr::select(id_ccre, gene_id, hgnc_symbol,                     transcript_id, chrom_gene, start_gene, end_gene, strand_gene) %&gt;%
+      distinct(id_ccre, .keep_all = TRUE),
+    by = c(&quot;human_enhancer&quot; = &quot;id_ccre&quot;)
+  )</code></pre>
+</div>
+<p>(DOES NOT WORK) Get evolutionary distance</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># library(biomaRt)
+# 
+# 1. Definir o banco de dados antigo usando o host do archive desejado (ex: jan2020)
+# Como você quer partir do camundongo para buscar os homólogos humanos, usamos &quot;mmusculus_gene_ensembl&quot;
+# listEnsemblArchives()
+# listMarts()
+# 
+# options(timeout = 600)
+# 
+# ensembl_human_old = useEnsembl(biomart = &quot;ensembl&quot;,
+# dataset=&quot;hsapiens_gene_ensembl&quot;,
+# version=&quot;77&quot;)
+# 
+# ensembl_human_old = useMart(biomart = &quot;ENSEMBL_MART_ENSEMBL&quot;,
+# dataset=&quot;hsapiens_gene_ensembl&quot;,
+# host = &quot;https://oct2014.archive.ensembl.org&quot;)
+# 
+# listFilters(ensembl_human_old) %&gt;% View()
+# listAttributes(ensembl_human_old) %&gt;% View()
+# 
+# 2. Carregar sua lista de IDs de genes de camundongo (ex: ENSMUSG0000XXXXXXXX)
+# human_genes_list &lt;- all_human_mouse_dge_btm_process_genes_correlation_bygene$symbol
+# 
+# 3. Fazer a busca trazendo o ID do camundongo e os dados do homólogo humano (hsapiens)
+# options(timeout = 600)
+# human_mouse_orthologs_old &lt;- getBM(attributes = c(
+# &quot;ensembl_gene_id&quot;,
+# &quot;external_gene_name&quot;
+# &quot;mmusculus_homolog_dn&quot;,
+# &quot;mmusculus_homolog_ds&quot;
+# ),
+# filters = &#x27;external_gene_name&#x27;,
+# values = &quot;CD6&quot;,
+                            # mart = ensembl_human_old)</code></pre>
+</div>
+<hr />
+<h4 id="sequence-extraction">Sequence extraction</h4>
+<p>The HOXD55 matrix (originally derived by Chiaromonte et al., 2002,
+and deeply analyzed in Blanchette et al., 2004) defines nucleotide
+matches and mismatches using large integers to maximize sensitivity when
+calculating neutral substitution rates in mammalian alignments:Match:
+<span class="math inline">+91</span>Mismatch: <span
+class="math inline">−114</span>Because a single mismatch penalizes the
+score by <span class="math inline">−114</span>, the gap penalties must
+be scaled proportionally. If you used a standard gap opening penalty of
+<span class="math inline">−10</span>, the alignment algorithm would
+erroneously introduce hundreds of micro-gaps instead of accepting a
+single nucleotide mismatch, completely ruining the biological alignment
+of your cis-regulatory elements (CREs).</p>
+<p>To maintain perfect parity with the alignments you see on the UCSC
+Genome Browser for human (hg38) and mouse (mm10), you use their default
+parameters:Gap Opening Penalty (<span
+class="math inline"><em>O</em></span>): <span
+class="math inline">−400</span>Gap Extension Penalty (<span
+class="math inline"><em>E</em></span>): <span
+class="math inline">−30</span></p>
+<p>Chiaromonte, F., et al. (2002). Scoring pairwise genomic alignments.
+Pacific Symposium on Biocomputing. This paper established the ancestral
+mammalian repeat substitution matrices (including the HOXD matrices).
+Blanchette, M., et al. (2004). Blastz: A tool for aligning a large
+number of long genomic sequences. Genome Research. This paper formally
+documents the open-source BLASTZ/LASTZ defaults (<span
+class="math inline"><em>O</em> = 400, <em>E</em> = 30</span>, match
+<span class="math inline"> = 91</span>, mismatch <span
+class="math inline"> = 114</span>) used by UCSC. Kent, W. J., et
+al. (2003). Evolution’s Cauldron: Duplication, Deletion, and
+Rearrangement in the Mouse and Human Genomes. PNAS. Documents how UCSC
+constructs the chain and net alignments utilizing these exact
+parameters.</p>
+<p>Align homolog enhancer sequences</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r extract-sequences
+</p>
+<pre><code># Filter homologs with mapped coordinates
+cres_to_align_homologous &lt;- cres_homologous_1to1 %&gt;%
+  filter(human_enhancer %in% genes_cres_human$id_ccre) %&gt;%
+  filter(!is.na(chrom_human), !is.na(chrom_mouse)) %&gt;%
+  # Annotate gene symbol
+  inner_join(cres_annotated %&gt;% 
+            select(human_enhancer, mouse_enhancer, hgnc_symbol),
+        by = join_by(human_enhancer, mouse_enhancer))
+
+# Convert to GRanges objects
+gr_human &lt;- GRanges(seqnames = cres_to_align_homologous$chrom_human, ranges = IRanges(start = cres_to_align_homologous$start_human, end = cres_to_align_homologous$end_human))
+gr_mouse &lt;- GRanges(seqnames = cres_to_align_homologous$chrom_mouse, ranges = IRanges(start = cres_to_align_homologous$start_mouse, end = cres_to_align_homologous$end_mouse))
+
+# Get sequences
+cres_to_align_homologous$sequence_human &lt;- as.character(getSeq(BSgenome.Hsapiens.UCSC.hg38, gr_human))
+cres_to_align_homologous$sequence_mouse &lt;- as.character(getSeq(BSgenome.Mmusculus.UCSC.mm10, gr_mouse))
+
+# Clean sequences from undefined characters
+cres_to_align_homologous_clean = cres_to_align_homologous %&gt;% 
+  mutate(sequence_human = str_remove_all(sequence_human, &quot;N&quot;),
+         sequence_mouse = str_remove_all(sequence_mouse, &quot;N&quot;))
+
+# Parameterize a nucleotide substitution matrix mirroring the standard HOXD55 values
+matriz_hoxd55 &lt;- nucleotideSubstitutionMatrix(match = 91, mismatch = -114, baseOnly = TRUE)
+
+# Align sequences
+aln_cres &lt;- pairwiseAlignment(
+  DNAStringSet(cres_to_align_homologous_clean$sequence_human),
+  DNAStringSet(cres_to_align_homologous_clean$sequence_mouse),
+  type         = &quot;local&quot;,
+  substitutionMatrix = matriz_hoxd55,
+  # Score scale adjusted for standard UCSC genomic alignment scoring
+  gapOpening   = -400,
+  gapExtension = -30
+)
+
+# Calculate percent identity
+cres_to_align_homologous_identity &lt;- cres_to_align_homologous_clean %&gt;%
+  mutate(
+    cre_identity_pct = pid(aln_cres, type = &quot;PID1&quot;),
+    cre_align_score  = score(aln_cres),
+    cre_align_length = nchar(alignedPattern(aln_cres)),
+    cre_coverage_human = cre_align_length / nchar(sequence_human)
+  )
+
+
+
+# Save results
+cres_to_align_homologous_identity %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;Regulation&quot;, &quot;cres_homologous_1to1_annotated_aligned.rds&quot;))
+
+# Summarize alignment results
+summary(cres_to_align$cre_identity_pct)
+
+cat(&quot;\n% identity &gt; 80%:&quot;, round(mean(cres_to_align$cre_identity_pct &gt; 80) * 100, 1), &quot;%\n&quot;)
+cat(&quot;% identity &gt; 70%:&quot;, round(mean(cres_to_align$cre_identity_pct &gt; 70) * 100, 1), &quot;%\n&quot;)
+cat(&quot;% identity &gt; 60%:&quot;, round(mean(cres_to_align$cre_identity_pct &gt; 60) * 100, 1), &quot;%\n&quot;)
+
+# Which genes have the most conserved enhancers?
+cres_to_align %&gt;% 
+  select(hgnc_symbol, human_enhancer, mouse_enhancer, type_human, type_mouse, cre_identity_pct:cre_coverage_human) %&gt;% 
+  group_by(hgnc_symbol, type_human, type_mouse) %&gt;% 
+  summarise(median_pct_id = median(cre_identity_pct)) %&gt;%
+  arrange(-median_pct_id)</code></pre>
+</div>
+<h4 id="alignment-of-proximal-tss-windows">Alignment of proximal TSS
+windows</h4>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>tx_human &lt;- transcripts(TxDb.Hsapiens.UCSC.hg38.knownGene)
+
+# Multi-scale biological window definitions centered on the TSS
+windows_definition &lt;- list(
+  # Full proximal regulatory landscape (pELS/dELS capture)
+  w3000 = list(up = 3000, down = 300),
+  # Core promoter + immediate proximal enhancers
+  w1500 = list(up = 1500, down = 300),
+  # Core promoter locus only
+  w500  = list(up = 500,  down = 100),
+  # Minimal transcription initiation footprint
+  w200  = list(up = 200,  down = 50)
+)
+
+# Exemplary extraction and global alignment (Needleman-Wunsch) loop initialization for w3000
+tss_human_w3000 &lt;- promoters(TxDb.Hsapiens.UCSC.hg38.knownGene, upstream = 3000, downstream = 300)
+tss_mouse_w3000 &lt;- promoters(TxDb.Mmusculus.UCSC.mm10.knownGene, upstream = 3000, downstream = 300)
+
+# Implementation Note: Filter your GRanges objects by matched homologous pairs prior to running global alignment
+aln_global &lt;- pairwiseAlignment(seq_human_gene, seq_mouse_gene, type = &quot;global&quot;, substitutionMatrix = matriz_hoxd55)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>ah &lt;- AnnotationHub()
+
+rmsk_query &lt;- query(ah, c(&quot;RepeatMasker&quot;, &quot;Homo sapiens&quot;, &quot;hg38&quot;))
+rmsk_hg38  &lt;- ah[[names(rmsk_query)[1]]]
+
+# 2. Compute the exact fraction of the CRE masked by repetitive components
+gr_cres_human_all &lt;- GRanges(
+  seqnames = cres_to_align$chrom_human, 
+  ranges = IRanges(start = cres_to_align$start_human, end = cres_to_align$end_human)
+)
+
+hits_rmsk &lt;- findOverlaps(gr_cres_human_all, rmsk_hg38)
+
+# Calculate coverage to map base-pair level masking within the ranges
+repeat_cov &lt;- GenomicRanges::coverage(rmsk_hg38)
+seqlevels(gr_cres_human_all, pruning.mode = &quot;coercion&quot;) &lt;- names(repeat_cov)
+masked_views &lt;- Views(repeat_cov, ranges(gr_cres_human_all))
+
+cres_to_align$repeat_masked_pct &lt;- sapply(masked_views, function(x) sum(as.numeric(x) &gt; 0)) / width(gr_cres_human_all) * 100</code></pre>
+</div>
+<h1 id="distribution-of-cres-by-gene-by-legs">Distribution of CREs by
+gene, by LEGs</h1>
+<p>https://pubmed.ncbi.nlm.nih.gov/29180706/#&amp;gid=article-figures&amp;pid=figure-2-uid-1</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=16
+</p>
+<pre><code># Plot
+# cres_type_categorization_pooled_plot = cres_type_homology_comparison_dge_legs_stats %&gt;%
+# filter(n_type_cat != &quot;0&quot;) %&gt;%
+# filter(status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)) %&gt;%
+# ggplot() +
+# aes(x = n_type_cat,
+# y = abs_log2fc_diff,
+# color = status,
+# fill = status,
+# ) +
+# facet_wrap(~type_human, space = &quot;free_x&quot;,
+# nrow = 1, axes = &quot;all&quot;, scales = &quot;free&quot;) +
+# geom_point(alpha = 0.2,
+# size = 0.5,
+# position = position_jitterdodge(jitter.width = 0.3,
+# dodge.width = 0.75),) +
+# geom_boxplot(width = 0.7,
+# alpha = 0.5,
+# outliers = F,
+# color = &quot;black&quot;)+
+#   
+# STATISTICAL TEST LAYER
+# stat_compare_means(
+# aes(group = status),
+# method = &quot;wilcox.test&quot;,
+# label = &quot;p.signif&quot;,
+# symnum.args = list(
+# cutpoints = c(0, 0.001, 0.01, 0.05, 1),
+# symbols = c(&quot;***&quot;, &quot;**&quot;, &quot;*&quot;, &quot;ns&quot;)
+# ),
+# vjust = 1.2,
+# label.y.np = &quot;top&quot;,
+# hide.ns = T
+# ) +
+# scale_fill_manual(values = colors$comparison) +
+# scale_color_manual(values = colors$comparison) +
+# labs(x = &quot;N&quot;,
+# y = &quot;|ΔLog2FC|&quot;,
+# color = &quot;LEGs&quot;,
+# fill = &quot;LEGs&quot;,
+# title = &quot;Pooled gene expression conditions&quot;) +
+# theme_vaxgo() +
+# theme(legend.position = &quot;top&quot;)
+# 
+# Print
+# cres_type_categorization_pooled_plot
+# 
+# Save plot
+# cres_type_categorization_pooled_plot %&gt;%
+# ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_cres_type_categorization_pooled_plot.png&quot;),
+# height = 3, width = 16)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code>
+# cres_stat_results &lt;- cres_type_homology_comparison_dge_legs_stats %&gt;%
+# dplyr::filter(
+# n_type_cat != &quot;0&quot;,
+# status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)
+# ) %&gt;%
+# dplyr::group_by(type_human) %&gt;%
+# dplyr::summarise(
+# n_shared = sum(status == &quot;Shared&quot;, na.rm = TRUE),
+# n_not_shared = sum(status == &quot;Not-shared&quot;, na.rm = TRUE),
+#     
+# Calculate Wilcoxon test p-value per cCRE type
+# p_val = if (n_shared &gt;= 1 &amp;&amp; n_not_shared &gt;= 1) {
+# stats::wilcox.test(
+# n_total_cre_type_human[status == &quot;Shared&quot;],
+# n_total_cre_type_human[status == &quot;Not-shared&quot;]
+# )$p.value
+# } else {
+# NA_real_
+# },
+# groups = &quot;drop&quot;
+# ) %&gt;%
+# dplyr::mutate(
+# Format p-values into adjusted FDR scientific notation strings
+# fdr_p_val = stats::p.adjust(p_val, method = &quot;BH&quot;),
+# fdr_wilcox_sci = sprintf(&quot;%.2e&quot;, fdr_p_val),
+#     
+# Construct clean label for facet headers
+# facet_label = stringr::str_c(type_human, &quot;\n(p = &quot;, fdr_wilcox_sci, &quot;)&quot;)
+# )
+# 
+# 
+# Plot
+# cres_type_comparison_plot &lt;- cres_type_homology_comparison_dge_legs_stats %&gt;%
+# dplyr::filter(
+# n_type_cat != &quot;0&quot;,
+# status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)
+# ) %&gt;%
+# Attach pre-calculated p-value labels
+# dplyr::inner_join(
+# cres_stat_results %&gt;% dplyr::select(type_human, facet_label),
+# by = &quot;type_human&quot;
+# ) %&gt;%
+# dplyr::mutate(
+# status = factor(status, levels = c(&quot;Shared&quot;, &quot;Not-shared&quot;)),
+# facet_label = forcats::fct_reorder(facet_label, as.numeric(factor(type_human, levels = c(&quot;PLS&quot;, &quot;pELS&quot;, &quot;dELS&quot;))))
+# ) %&gt;%
+# ggplot2::ggplot() +
+# ggplot2::aes(
+# x = status,
+# y = n_total_cre_type_human,
+# color = status,
+# fill = status
+# ) +
+# Create nested wrap facets incorporating the formatted p-value string
+# ggh4x::facet_nested_wrap(
+# ~ facet_label,
+# nrow = 1,
+# scales = &quot;free_y&quot;
+# ) +
+# Render boxplot layer without outliers
+# ggplot2::geom_boxplot(
+# width = 0.3,
+# alpha = 1,
+# outliers = FALSE,
+# color = &quot;black&quot;
+# ) +
+# Apply project custom palettes and labels
+# ggplot2::scale_fill_manual(values = colors$comparison) +
+# ggplot2::scale_color_manual(values = colors$comparison) +
+# ggplot2::labs(
+# x = &quot;Status&quot;,
+# y = &quot;Total cCREs per Gene&quot;,
+# color = &quot;&quot;,
+# fill = &quot;&quot;
+# ) +
+# Set Y-axis view boundaries
+# ggplot2::coord_cartesian(ylim = c(0, NA)) +
+# theme_vaxgo() +
+# ggplot2::theme(
+# legend.position = &quot;top&quot;,
+# axis.text.x = element_blank(),
+# axis.ticks.x = element_blank()
+# )
+# 
+# 
+# cres_type_comparison_plot</code></pre>
+</div>
+<p>CRE ctcf</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=12
+</p>
+<pre><code>cres_ctcf_stat_results &lt;- cres_type_homology_comparison_dge_legs_stats %&gt;%
+  dplyr::filter(
+    n_type_cat != &quot;0&quot;,
+    status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)
+  ) %&gt;%
+  dplyr::group_by(type_human, ctcf_human) %&gt;%
+  dplyr::summarise(
+    n_shared     = sum(status == &quot;Shared&quot;, na.rm = TRUE),
+    n_not_shared = sum(status == &quot;Not-shared&quot;, na.rm = TRUE),
+    
+    # Calculate Wilcoxon test p-value per cCRE type
+    p_val        = if (n_shared &gt;= 1 &amp;&amp; n_not_shared &gt;= 1) {
+      stats::wilcox.test(
+        n_total_cre_type_human[status == &quot;Shared&quot;],
+        n_total_cre_type_human[status == &quot;Not-shared&quot;]
+      )$p.value
+    } else {
+      NA_real_
+    },
+    .groups = &quot;drop&quot;
+  ) %&gt;%
+  dplyr::mutate(
+    # Format p-values into adjusted FDR scientific notation strings
+    fdr_p_val      = stats::p.adjust(p_val, method = &quot;BH&quot;),
+    fdr_wilcox_sci = sprintf(&quot;%.2e&quot;, fdr_p_val),
+    
+    # Construct clean label for facet headers
+    facet_label    = stringr::str_c(type_human, &quot;, &quot;, ctcf_human, &quot;\n(p = &quot;, fdr_wilcox_sci, &quot;)&quot;)
+  )
+# Plot
+cres_ctcf_comparison_plot &lt;- cres_type_homology_comparison_dge_legs_stats %&gt;%
+  dplyr::filter(
+    n_type_cat != &quot;0&quot;,
+    status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)
+  ) %&gt;%
+  # Attach pre-calculated p-value labels
+  dplyr::inner_join(
+    cres_ctcf_stat_results %&gt;% dplyr::select(type_human, ctcf_human, facet_label),
+    by = join_by(type_human, ctcf_human)
+  ) %&gt;%
+  dplyr::mutate(
+    status      = factor(status, levels = c(&quot;Shared&quot;, &quot;Not-shared&quot;)),
+    facet_label = forcats::fct_reorder(facet_label, as.numeric(factor(type_human, levels = c(&quot;PLS&quot;, &quot;pELS&quot;, &quot;dELS&quot;))))
+  ) %&gt;%
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x     = status,
+    y     = n_total_cre_type_human,
+    color = status,
+    fill  = status
+  ) +
+  # Create nested wrap facets incorporating the formatted p-value string
+  ggh4x::facet_nested_wrap(
+    ~ facet_label,
+    nrow   = 1,
+    scales = &quot;free_y&quot;
+  ) +
+  # Render boxplot layer without outliers
+  ggplot2::geom_boxplot(
+    width    = 0.3,
+    alpha    = 1,
+    outliers = FALSE,
+    color    = &quot;black&quot;
+  ) +
+  # Apply project custom palettes and labels
+  ggplot2::scale_fill_manual(values = colors$comparison) +
+  ggplot2::scale_color_manual(values = colors$comparison) +
+  ggplot2::labs(
+    x     = &quot;Status&quot;,
+    y     = &quot;Total cCREs per Gene&quot;,
+    color = &quot;&quot;,
+    fill  = &quot;&quot;
+  ) +
+  # Set Y-axis view boundaries
+  ggplot2::coord_cartesian(ylim = c(0, NA)) +
+  theme_vaxgo() +
+  ggplot2::theme(
+    legend.position = &quot;top&quot;,
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+
+
+cres_ctcf_comparison_plot</code></pre>
+</div>
+<p>CRE type per pathogen</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=8
+</p>
+<pre><code># Step 1: Pre-calculate statistical p-values per pathogen and human cCRE type
+cres_stat_results_pathogen &lt;- cres_type_homology_comparison_dge_legs_stats %&gt;%
+  dplyr::filter(
+    n_type_cat != &quot;0&quot;,
+    status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)
+  ) %&gt;%
+  dplyr::group_by(pathogen, type_human) %&gt;%
+  dplyr::summarise(
+    n_shared     = sum(status == &quot;Shared&quot;, na.rm = TRUE),
+    n_not_shared = sum(status == &quot;Not-shared&quot;, na.rm = TRUE),
+    
+    # Calculate Wilcoxon test p-value per pathogen and cCRE type
+    p_val        = if (n_shared &gt;= 1 &amp;&amp; n_not_shared &gt;= 1) {
+      stats::wilcox.test(
+        n_total_cre_type_human[status == &quot;Shared&quot;],
+        n_total_cre_type_human[status == &quot;Not-shared&quot;]
+      )$p.value
+    } else {
+      NA_real_
+    },
+    .groups = &quot;drop&quot;
+  ) %&gt;%
+  dplyr::mutate(
+    # Format p-values into adjusted FDR scientific notation strings
+    fdr_p_val      = stats::p.adjust(p_val, method = &quot;BH&quot;),
+    fdr_wilcox_sci = sprintf(&quot;%.2e&quot;, fdr_p_val),
+    
+    # Construct clean label for facet headers
+    facet_label    = stringr::str_c(type_human, &quot;\n(p = &quot;, fdr_wilcox_sci, &quot;)&quot;)
+  )
+
+# --------
+# Step 2: Render boxplot comparison plot with p-values in nested facet titles
+# --------
+cres_type_comparison_plot_pathogen &lt;- cres_type_homology_comparison_dge_legs_stats %&gt;%
+  dplyr::filter(
+    n_type_cat != &quot;0&quot;,
+    status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)
+  ) %&gt;%
+  # Attach pre-calculated p-value labels
+  dplyr::inner_join(
+    cres_stat_results_pathogen %&gt;% dplyr::select(pathogen, type_human, facet_label),
+    by = c(&quot;pathogen&quot;, &quot;type_human&quot;)
+  ) %&gt;%
+  dplyr::mutate(
+    status      = factor(status, levels = c(&quot;Shared&quot;, &quot;Not-shared&quot;)),
+    facet_label = forcats::fct_reorder(facet_label, as.numeric(factor(type_human, levels = c(&quot;PLS&quot;, &quot;pELS&quot;, &quot;dELS&quot;))))
+  ) %&gt;%
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x     = status,
+    y     = n_total_cre_type_human,
+    color = status,
+    fill  = status
+  ) +
+  ggh4x::facet_nested_wrap(
+    ~ pathogen + facet_label,
+    ncol   = 3,
+    scales = &quot;free_y&quot;, axes = &quot;all&quot;
+  ) +
+  ggplot2::geom_boxplot(
+    width    = 0.3,
+    alpha    = 1,
+    outliers = FALSE,
+    color    = &quot;black&quot;
+  ) +
+  ggplot2::scale_fill_manual(values = colors$comparison) +
+  ggplot2::scale_color_manual(values = colors$comparison) +
+  ggplot2::labs(
+    x     = &quot;Status&quot;,
+    y     = &quot;Total cCREs per Gene&quot;,
+    color = &quot;&quot;,
+    fill  = &quot;&quot;
+  ) +
+  theme_vaxgo() +
+  ggplot2::theme(
+    legend.position = &quot;top&quot;,
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+
+# Render plot output
+print(cres_type_comparison_plot_pathogen)</code></pre>
+</div>
+<p>CRE ctcftype per pathogen</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=8, fig.width=8
+</p>
+<pre><code># Step 1: Pre-calculate statistical p-values per pathogen and human cCRE type
+cres_ctcf_stat_results_pathogen &lt;- cres_type_homology_comparison_dge_legs_stats %&gt;%
+  dplyr::filter(
+    n_type_cat != &quot;0&quot;,
+    status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)
+  ) %&gt;%
+  dplyr::group_by(pathogen, type_human, ctcf_human) %&gt;%
+  dplyr::summarise(
+    n_shared     = sum(status == &quot;Shared&quot;, na.rm = TRUE),
+    n_not_shared = sum(status == &quot;Not-shared&quot;, na.rm = TRUE),
+    
+    # Calculate Wilcoxon test p-value per pathogen and cCRE type
+    p_val        = if (n_shared &gt;= 1 &amp;&amp; n_not_shared &gt;= 1) {
+      stats::wilcox.test(
+        n_total_cre_type_human[status == &quot;Shared&quot;],
+        n_total_cre_type_human[status == &quot;Not-shared&quot;]
+      )$p.value
+    } else {
+      NA_real_
+    },
+    .groups = &quot;drop&quot;
+  ) %&gt;%
+  dplyr::mutate(
+    # Format p-values into adjusted FDR scientific notation strings
+    fdr_p_val      = stats::p.adjust(p_val, method = &quot;BH&quot;),
+    fdr_wilcox_sci = sprintf(&quot;%.2e&quot;, fdr_p_val),
+    
+    # Construct clean label for facet headers
+    facet_label    = stringr::str_c(&quot;p = &quot;, fdr_wilcox_sci)
+  )
+
+# Step 2: Render boxplot comparison plot with p-values in nested facet titles
+cres_type_comparison_ctcf_plot_pathogen &lt;- cres_type_homology_comparison_dge_legs_stats %&gt;%
+  dplyr::filter(
+    n_type_cat != &quot;0&quot;,
+    status %in% c(&quot;Shared&quot;, &quot;Not-shared&quot;)
+  ) %&gt;%
+  # Attach pre-calculated p-value labels
+  dplyr::inner_join(
+    cres_ctcf_stat_results_pathogen %&gt;% dplyr::select(pathogen, type_human, ctcf_human, facet_label),
+    by = c(&quot;pathogen&quot;, &quot;type_human&quot;, &quot;ctcf_human&quot;)
+  ) %&gt;%
+  dplyr::mutate(
+    status      = factor(status, levels = c(&quot;Shared&quot;, &quot;Not-shared&quot;)),
+    type_human = fct_relevel(type_human, &quot;PLS&quot;, &quot;pELS&quot;, &quot;dELS&quot;)
+  ) %&gt;%
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x     = status,
+    y     = n_total_cre_type_human,
+    color = status,
+    fill  = status
+  ) +
+  ggh4x::facet_nested_wrap(
+    ~ treatment+ pathogen + type_human + ctcf_human + facet_label,
+    nrow   = 4,
+    scales = &quot;free_y&quot;,
+    axes = &quot;all&quot;
+  ) +
+  ggplot2::geom_boxplot(
+    width    = 0.3,
+    alpha    = 1,
+    outliers = FALSE,
+    color    = &quot;black&quot;
+  ) +
+  ggplot2::scale_fill_manual(values = colors$comparison) +
+  ggplot2::scale_color_manual(values = colors$comparison) +
+  ggplot2::labs(
+    x     = &quot;Status&quot;,
+    y     = &quot;Total cCREs per Gene&quot;,
+    color = &quot;&quot;,
+    fill  = &quot;&quot;
+  ) +
+  theme_vaxgo() +
+  ggplot2::theme(
+    legend.position = &quot;top&quot;,
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+
+# Render plot output
+print(cres_type_comparison_ctcf_plot_pathogen)</code></pre>
+</div>
+</body>
+</html>

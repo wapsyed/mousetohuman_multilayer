@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Comparing Human vs Mouse — Functional analysis</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Comparing Human vs Mouse — Functional analysis</h1>
+</header>
+<h1 id="setup">Setup</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+</div>
+<h1 id="functional-enrichment">Functional enrichment</h1>
+<p>Unified pipeline for all 6 conditions (Fluad, Engerix B, S. aureus,
+E. coli,Burn, Trauma). All conditions are loaded from the pre-merged DGE
+file, then each analysis (BTM means, BTM GSEA, Hallmarks means,
+Hallmarks GSEA) runs once on the combined data and produces a single
+output file.</p>
+<h2 id="import-all-conditions">Import all conditions</h2>
+<p>Load the pre-merged DGE file that already contains all 6 conditions
+with consistent column names and pathogen labels.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import gene sets
+btm_annotation_genes &lt;- read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
+msigdbr_grouped &lt;- read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;msigdb_hallmarks_grouped_genes.csv&quot;))
+
+# Import DEGs table
+# Save table
+all_human_mouse_dge_limma_degs_matched_control = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_dge_limma_degs_matched_control.rds&quot;))
+
+# Filter out matched Control (DMD) and add only one timepoint
+all_degs = all_human_mouse_dge_limma_degs_matched_control %&gt;% 
+  filter(organism != &quot;DMD&quot;) %&gt;%
+  bind_rows(all_human_mouse_dge_limma_degs_matched_control %&gt;%
+              filter(organism == &quot;DMD&quot;,
+                     pathogen == &quot;Burn&quot;,
+                     timepoint == &quot;Day 1&quot;) %&gt;%
+              mutate(timepoint = &quot;Day 28&quot;,
+                     pathogen = &quot;DMD&quot;,
+                     organism = &quot;Mouse&quot;,
+                     treatment = &quot;Control&quot;,
+                     condition = &quot;DMD_Day 28&quot;)) %&gt;%
+  select(organism:human_symbol, mean_l2fc:sd, n) %&gt;% 
+  distinct()
+
+# Extract unique condition labels for downstream filtering --------
+annotation_conditions &lt;- all_degs %&gt;%
+  select(condition, timepoint,  organism) %&gt;%
+  distinct()</code></pre>
+</div>
+<h2 id="blood-transcriptional-modules">Blood Transcriptional
+Modules</h2>
+<h3 id="t-test">t-Test</h3>
+<p>Join DEGs with BTM annotation, collapse to module-level means per
+organism and timepoint, test each module against zero, and save the
+unified output.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Annotate each genes with its BTM membership by joining on gene symbol --------
+dge_btm_process_genes &lt;- all_degs %&gt;%
+  rename(symbol = human_symbol) %&gt;%
+  ungroup() %&gt;%
+  inner_join(btm_annotation_genes, by = &quot;symbol&quot;) %&gt;%
+  filter(organism %in% c(&quot;Human&quot;, &quot;Mouse&quot;))
+
+# Pivot the gene-level BTM table wide
+# Create timepoint pairs
+timepoint_map &lt;- dge_btm_process_genes %&gt;%
+  filter(pathogen != &quot;DMD&quot;) %&gt;%
+  select(pathogen, organism, timepoint) %&gt;%
+  distinct() %&gt;%
+  pivot_wider(
+    names_from = organism,
+    values_from = timepoint,
+    values_fn = list
+  )
+
+# Pivot and bind control
+dge_btm_process_genes_wide &lt;- dge_btm_process_genes %&gt;%
+  filter(pathogen != &quot;DMD&quot;) %&gt;%
+  select(symbol, mean_l2fc, adj_p_val, t, se, n_participants = n, pathogen, organism, timepoint, process, group) %&gt;%
+  distinct() %&gt;%
+  
+  # Map and unnest cross-species timepoint combinations
+  left_join(timepoint_map, by = &quot;pathogen&quot;) %&gt;%
+  mutate(opposite_timepoint = if_else(organism == &quot;Human&quot;, Mouse, Human)) %&gt;%
+  unnest(opposite_timepoint) %&gt;%
+  mutate(
+    timepoint_human = if_else(organism == &quot;Human&quot;, timepoint, opposite_timepoint),
+    timepoint_mouse = if_else(organism == &quot;Mouse&quot;, timepoint, opposite_timepoint),
+    timepoint_comparison = stringr::str_c(timepoint_human, &quot;-&quot;, timepoint_mouse)
+  ) %&gt;%
+  select(-Human, -Mouse, -opposite_timepoint, -timepoint_human, -timepoint_mouse, -timepoint) %&gt;%
+  
+  # Pivot the table wide
+  pivot_wider(
+    names_from = organism,
+    values_from = c(mean_l2fc, adj_p_val, t, se, n_participants),
+    values_fn = median
+  ) %&gt;%
+  mutate(group = fct_relevel(group, immune_order)) %&gt;%
+  drop_na(mean_l2fc_Human, mean_l2fc_Mouse) %&gt;% 
+  inner_join(dge_btm_process_genes %&gt;% 
+                ungroup() %&gt;%
+              filter(pathogen == &quot;DMD&quot;) %&gt;%
+              mutate(organism = &quot;Control&quot;) %&gt;% 
+              select(symbol, mean_l2fc, adj_p_val, t, se, n_participants = n, organism, process, group) %&gt;%
+              distinct() %&gt;%
+              group_by(organism, process) %&gt;%
+              pivot_wider(names_from = organism,
+                          values_from = c(mean_l2fc, adj_p_val, t, se, n_participants), values_fn = median) %&gt;%
+              ungroup() %&gt;%
+              mutate(group = fct_relevel(group, c(immune_order))),
+             by = join_by(symbol, process, group)
+  )
+
+# Check
+dge_btm_process_genes_wide
+
+# Save table
+saveRDS(dge_btm_process_genes_wide, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes_wide.rds&quot;))
+
+# Collapse gene-level log2FC to module-level
+dge_btm_mean_process &lt;- dge_btm_process_genes %&gt;%
+  group_by(organism, pathogen, timepoint, process) %&gt;%
+  summarise(mean_log2fc = mean(mean_l2fc, na.rm = T),
+            median_log2fc = median(mean_l2fc, na.rm = T),
+            sd_log2fc = sd(mean_l2fc, na.rm = T),
+            var_log2fc = var(mean_l2fc, na.rm = T),
+            n_genes = n(),
+            n_participants = dplyr::first(n),
+            group = dplyr::first(group),
+            subgroup = dplyr::first(subgroup)) %&gt;%
+  distinct() %&gt;%
+  ungroup() %&gt;%
+  mutate(condition = paste0(organism, &quot;_&quot;, pathogen, &quot;_&quot;, timepoint))
+
+# One-sample t-test per BTM vs zero with BH correction --------
+pvals_vs_zero &lt;- dge_btm_process_genes %&gt;%
+  group_by(organism, pathogen, timepoint, process) %&gt;%
+  filter(n() &gt;= 2) %&gt;%
+  rstatix::t_test(mean_l2fc ~ 1, mu = 0) %&gt;%
+  adjust_pvalue(method = &quot;BH&quot;) %&gt;%
+  add_significance()
+
+# Check
+dge_btm_process_genes %&gt;%
+  dplyr::count(organism, pathogen, timepoint)
+
+# Join module-level means with their t-test p-values --------
+dge_btm_mean_process &lt;- dge_btm_mean_process %&gt;%
+  left_join(
+    pvals_vs_zero %&gt;%
+      select(organism, pathogen, timepoint, process, p, p_adjust = p.adj),
+    by = c(&quot;organism&quot;, &quot;pathogen&quot;, &quot;timepoint&quot;, &quot;process&quot;)
+  ) %&gt;%
+  clean_names()
+
+# Pivot wide
+dge_btm_mean_wide &lt;- dge_btm_mean_process %&gt;%
+  select(organism, pathogen, timepoint, process, group,
+         mean_log2fc, median_log2fc, sd_log2fc, var_log2fc, n_genes, p, p_adjust) %&gt;%
+  group_by(pathogen, timepoint, process) %&gt;%
+  pivot_wider(names_from = organism,
+              values_from = c(mean_log2fc, median_log2fc, sd_log2fc, var_log2fc, n_genes, p, p_adjust),
+              names_sep = &quot;_&quot;) %&gt;% 
+  ungroup() 
+
+
+
+dge_btm_mean_process %&gt;% 
+  dplyr::count(organism, pathogen, timepoint, n_participants) %&gt;% 
+  arrange(pathogen, timepoint)
+
+# Save table
+saveRDS(dge_btm_mean_process, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_mean_process.rds&quot;))
+saveRDS(dge_btm_process_genes, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes.rds&quot;))</code></pre>
+</div>
+<h3 id="btm-gsea">BTM GSEA</h3>
+<p>Rank genes with a composite metric (log2FC x -log(adj_p_val)) and run
+GSEA against the BTM gene sets across all conditions simultaneously.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r message=FALSE, warning=FALSE
+</p>
+<pre><code># Prepare BTM term-to-gene mapping for GSEA
+term2gene &lt;- btm_annotation_genes %&gt;%
+  select(process, genes = symbol)
+
+# Build ranked gene list with composite metric
+df_genes2GSEA &lt;- all_degs %&gt;%
+  distinct() %&gt;%
+  select(organism, pathogen, timepoint,
+         genes = human_symbol, log2fold_change = mean_l2fc, adj_p_val) %&gt;%
+  filter(!is.na(genes), !is.na(log2fold_change)) %&gt;%
+  mutate(condition = paste0(organism, &quot;_&quot;, pathogen, &quot;_&quot;, timepoint),
+         log2fold_change_logp = log2fold_change * -log(adj_p_val)) %&gt;%
+  select(condition, genes, 
+         # Rank metric
+         rank = log2fold_change_logp)
+
+# Run GSEA across all conditions
+gsea_output &lt;- autoGSEA(df = df_genes2GSEA,
+                         TERM2GENE = term2gene,
+                         geneset_name = &quot;BTMs&quot;)
+
+# Clean GSEA output and merge with module-level means --------
+gsea_results &lt;- gsea_output$gsea %&gt;%
+  as.data.frame() %&gt;%
+  clean_names() %&gt;%
+  rename(process = id) %&gt;%
+  filter(!is.na(process)) %&gt;%
+  rownames_to_column(&quot;del&quot;) %&gt;% 
+  select(-del, -description) %&gt;% 
+  full_join(dge_btm_mean_process %&gt;% 
+               rename(p_adjust_mean = p_adjust),
+            by = join_by(&quot;condition&quot;, &quot;process&quot;))
+
+# Check
+gsea_results %&gt;% dplyr::count(pathogen, organism, timepoint)
+
+
+# Save table
+saveRDS(gsea_results, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results.rds&quot;))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r message=FALSE, warning=FALSE
+</p>
+<pre><code># Compare humans to mice
+gsea_results_human = gsea_results %&gt;% 
+  filter(organism == &quot;Human&quot;,
+         pathogen != &quot;DMD&quot;) %&gt;% 
+  select(-organism) %&gt;% 
+  distinct() %&gt;% 
+  rename_with( .fn = ~ stringr::str_c(.x, &quot;_Human&quot;),
+               cols = c(enrichment_score:condition, timepoint, mean_log2fc:p_adjust_mean)) %&gt;% 
+  rename(process = process_Human, gsea_enrichment = gsea_enrichment_Human,
+         pathogen = pathogen_Human, group = group_Human, subgroup = subgroup_Human)
+
+gsea_results_mouse = gsea_results %&gt;% 
+  filter(organism == &quot;Mouse&quot;,
+         pathogen != &quot;DMD&quot;) %&gt;% 
+  select(-organism) %&gt;% 
+  distinct() %&gt;% 
+  rename_with( .fn = ~ stringr::str_c(.x, &quot;_Mouse&quot;),
+               cols = c(enrichment_score:condition, timepoint, mean_log2fc:p_adjust_mean)) %&gt;% 
+  rename(process = process_Mouse, gsea_enrichment = gsea_enrichment_Mouse,
+         pathogen = pathogen_Mouse, group = group_Mouse, subgroup = subgroup_Mouse)
+
+gsea_results_control = gsea_results %&gt;% 
+  filter(organism == &quot;Mouse&quot;,
+         pathogen == &quot;DMD&quot;) %&gt;% 
+  mutate(organism = &quot;Control&quot;,
+         pathogen = &quot;Control&quot;) %&gt;% 
+  select(-organism, -timepoint, -pathogen,) %&gt;% 
+  distinct() %&gt;% 
+  rename_with( .fn = ~ stringr::str_c(.x, &quot;_Control&quot;),
+               cols = c(enrichment_score:condition, timepoint, mean_log2fc:p_adjust_mean)) %&gt;% 
+  rename(process = process_Control, gsea_enrichment = gsea_enrichment_Control, group = group_Control, subgroup = subgroup_Control)
+
+dge_btm_gsea_mean_wide = gsea_results_human %&gt;% 
+  # Add mouse
+  full_join(gsea_results_mouse,
+            by = join_by(process, gsea_enrichment, pathogen, group, subgroup)) %&gt;% 
+  # Add Control
+  full_join(gsea_results_control,
+            by = join_by(process, gsea_enrichment, group, subgroup)) %&gt;% 
+  drop_na(timepoint_Human, timepoint_Mouse) %&gt;% 
+  mutate(timepoint_comparison = paste0(timepoint_Human, &quot;-&quot;, timepoint_Mouse)) %&gt;% 
+  
+  
+# Calculate statistics
+  mutate(
+    # Cross-species effect size delta
+    mean_log2fc_diff = mean_log2fc_Human - mean_log2fc_Mouse,
+    
+    # Joint FDR significance weighting (GSEA)
+    weight_human_gsea_fdr = -log10(pmax(p_adjust_Human, 1e-10)),
+    weight_mouse_gsea_fdr = -log10(pmax(p_adjust_Mouse, 1e-10)),
+    weight_control_gsea_fdr = -log10(pmax(p_adjust_Control, 1e-10)),
+    
+    weight_joint_gsea_fdr = sqrt(weight_human_gsea_fdr * weight_mouse_gsea_fdr),
+    weight_joint_gsea_fdr_ctrl = sqrt(weight_human_gsea_fdr * weight_control_gsea_fdr),
+    
+    # Statistical Weights for Weighted Correlation
+    se_sq_Human = var_log2fc_Human / n_genes_Human,
+    se_sq_Mouse = var_log2fc_Mouse / n_genes_Mouse,
+    se_sq_Control = var_log2fc_Control / n_genes_Control,
+    
+    # Combined variance of the cross-species mean difference
+    var_combined = se_sq_Human + se_sq_Mouse,
+    var_combined_ctrl = se_sq_Human + se_sq_Control,
+    # Correct inverse variance weight
+    weight_var_inverse = 1 / var_combined,
+    weight_var_inverse_ctrl = 1 / var_combined_ctrl,
+  )
+
+# Save table
+saveRDS(dge_btm_gsea_mean_wide, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_gsea_mean_wide.rds&quot;))
+
+
+# Pivot longer
+gsea_btm_results_all_matched = dge_btm_gsea_mean_wide %&gt;% 
+  tidyr::pivot_longer(
+    # Select all organism-suffixed columns
+    cols = dplyr::ends_with(c(&quot;_Human&quot;, &quot;_Mouse&quot;, &quot;_Control&quot;)),
+    
+    # Split column names into the metric name (.value) and the organism level
+    names_to = c(&quot;.value&quot;, &quot;organism&quot;),
+    # Regex splits strictly at the final underscore
+    names_sep = &quot;_(?=[^_]+$)&quot;
+  )
+
+# Save table
+saveRDS(gsea_btm_results_all_matched, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_matched.rds&quot;))</code></pre>
+</div>
+<h1 id="round-2-added-2026-11-17---non-downsampled-gsea-input">Round 2
+(added 2026-11-17) - non-downsampled GSEA input</h1>
+<p>This section rebuilds the GSEA on the
+<strong>non-downsampled</strong> human DEG tables so that the shared-LEG
+fractions can be compared before and after downsampling. Only the human
+rows change; mouse and DMD control rows are taken from the existing
+matched object.</p>
+<p>Executable runner is
+<code>scripts_notebooks/round2_nosub_leg.R</code>; it performs this
+input construction, runs <code>autoGSEA</code>, extracts the LEGs and
+writes <code>round2_shared_leg_before_after.csv</code>. The chunk below
+is kept non-evaluated so that knitting the notebook does not overwrite
+the saved objects; set <code>eval=TRUE</code> only when intentionally
+rerunning the comparison</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_nosub_input, eval=FALSE
+</p>
+<pre><code># Non-downsampled human DEG tables (one per condition family)
+ns_files &lt;- c(&quot;influenza&quot;, &quot;hepatitisb&quot;, &quot;saureus&quot;, &quot;ecoli&quot;, &quot;burn&quot;, &quot;trauma&quot;)
+ns &lt;- purrr::map_dfr(ns_files, function(p) {
+  x &lt;- readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;,
+                    paste0(p, &quot;_human_dge_limma_degs.rds&quot;)))
+  if (&quot;symbol&quot; %in% names(x)) {
+    x &lt;- x %&gt;% rename(human_symbol = symbol, mean_l2fc = mean,
+                      ci_lower = lower, ci_upper = upper)
+  }
+  x %&gt;% select(condition, human_symbol, mean_l2fc, ci_lower, ci_upper,
+               ave_expr, t, p_value, adj_p_val, b)
+}) %&gt;% distinct(condition, human_symbol, .keep_all = TRUE)
+
+comb &lt;- readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;,
+                     &quot;all_human_mouse_dge_limma_degs_matched_control.rds&quot;))
+
+comb_nosub &lt;- comb %&gt;%
+  left_join(ns %&gt;% select(condition, human_symbol,
+                          mean_l2fc_ns = mean_l2fc,
+                          adj_p_val_ns = adj_p_val),
+            by = c(&quot;condition&quot;, &quot;human_symbol&quot;)) %&gt;%
+  mutate(mean_l2fc = if_else(organism == &quot;Human&quot; &amp; !is.na(mean_l2fc_ns),
+                             mean_l2fc_ns, mean_l2fc),
+         adj_p_val = if_else(organism == &quot;Human&quot; &amp; !is.na(adj_p_val_ns),
+                             adj_p_val_ns, adj_p_val),
+         sd_sampling_stability = if_else(organism == &quot;Human&quot;, NA_real_, sd_sampling_stability),
+         pct_iterations_significant = if_else(organism == &quot;Human&quot;, NA_real_, pct_iterations_significant)) %&gt;%
+  select(-ends_with(&quot;_ns&quot;))
+
+# rest is the same GSEA pipeline as above, applied to comb_nosub
+# See scripts_notebooks/round2_nosub_leg.R for the full reproducible run</code></pre>
+</div>
+</body>
+</html>
