@@ -175,33 +175,58 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">Comparing Human vs Mouse — Functional analysis</h1>
 </header>
-<h1 id="setup">Setup</h1>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
-<pre><code>source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
 </div>
+<p class="meta">
+Rendered without execution
+</p>
+<h1 id="setup">Setup</h1>
+<details class="chunk">
+<summary>
+r
+</summary>
+<pre><code>source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+</details>
 <h1 id="functional-enrichment">Functional enrichment</h1>
 <p>Unified pipeline for all 6 conditions (Fluad, Engerix B, S. aureus,
 E. coli,Burn, Trauma). All conditions are loaded from the pre-merged DGE
@@ -211,10 +236,10 @@ output file.</p>
 <h2 id="import-all-conditions">Import all conditions</h2>
 <p>Load the pre-merged DGE file that already contains all 6 conditions
 with consistent column names and pathogen labels.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import gene sets
 btm_annotation_genes &lt;- read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
 msigdbr_grouped &lt;- read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;msigdb_hallmarks_grouped_genes.csv&quot;))
@@ -242,17 +267,17 @@ all_degs = all_human_mouse_dge_limma_degs_matched_control %&gt;%
 annotation_conditions &lt;- all_degs %&gt;%
   select(condition, timepoint,  organism) %&gt;%
   distinct()</code></pre>
-</div>
+</details>
 <h2 id="blood-transcriptional-modules">Blood Transcriptional
 Modules</h2>
 <h3 id="t-test">t-Test</h3>
 <p>Join DEGs with BTM annotation, collapse to module-level means per
 organism and timepoint, test each module against zero, and save the
 unified output.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Annotate each genes with its BTM membership by joining on gene symbol --------
 dge_btm_process_genes &lt;- all_degs %&gt;%
   rename(symbol = human_symbol) %&gt;%
@@ -372,14 +397,14 @@ dge_btm_mean_process %&gt;%
 # Save table
 saveRDS(dge_btm_mean_process, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_mean_process.rds&quot;))
 saveRDS(dge_btm_process_genes, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="btm-gsea">BTM GSEA</h3>
 <p>Rank genes with a composite metric (log2FC x -log(adj_p_val)) and run
 GSEA against the BTM gene sets across all conditions simultaneously.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r message=FALSE, warning=FALSE
-</p>
+<details class="chunk">
+<summary>
+r message=FALSE, warning=FALSE
+</summary>
 <pre><code># Prepare BTM term-to-gene mapping for GSEA
 term2gene &lt;- btm_annotation_genes %&gt;%
   select(process, genes = symbol)
@@ -419,11 +444,11 @@ gsea_results %&gt;% dplyr::count(pathogen, organism, timepoint)
 
 # Save table
 saveRDS(gsea_results, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results.rds&quot;))</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r message=FALSE, warning=FALSE
-</p>
+</details>
+<details class="chunk">
+<summary>
+r message=FALSE, warning=FALSE
+</summary>
 <pre><code># Compare humans to mice
 gsea_results_human = gsea_results %&gt;% 
   filter(organism == &quot;Human&quot;,
@@ -511,7 +536,7 @@ gsea_btm_results_all_matched = dge_btm_gsea_mean_wide %&gt;%
 
 # Save table
 saveRDS(gsea_btm_results_all_matched, here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_matched.rds&quot;))</code></pre>
-</div>
+</details>
 <h1 id="round-2-added-2026-11-17---non-downsampled-gsea-input">Round 2
 (added 2026-11-17) - non-downsampled GSEA input</h1>
 <p>This section rebuilds the GSEA on the
@@ -526,10 +551,10 @@ writes <code>round2_shared_leg_before_after.csv</code>. The chunk below
 is kept non-evaluated so that knitting the notebook does not overwrite
 the saved objects; set <code>eval=TRUE</code> only when intentionally
 rerunning the comparison</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r round2_nosub_input, eval=FALSE
-</p>
+<details class="chunk">
+<summary>
+r round2_nosub_input, eval=FALSE
+</summary>
 <pre><code># Non-downsampled human DEG tables (one per condition family)
 ns_files &lt;- c(&quot;influenza&quot;, &quot;hepatitisb&quot;, &quot;saureus&quot;, &quot;ecoli&quot;, &quot;burn&quot;, &quot;trauma&quot;)
 ns &lt;- purrr::map_dfr(ns_files, function(p) {
@@ -561,6 +586,9 @@ comb_nosub &lt;- comb %&gt;%
 
 # rest is the same GSEA pipeline as above, applied to comb_nosub
 # See scripts_notebooks/round2_nosub_leg.R for the full reproducible run</code></pre>
-</div>
+</details>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>

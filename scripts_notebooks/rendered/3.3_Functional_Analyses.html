@@ -175,36 +175,61 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">Comparing Human vs Mouse — Functional analysis</h1>
 </header>
-<h1 id="setup">Setup</h1>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r message=FALSE, warning=FALSE
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
+</div>
+<p class="meta">
+Rendered without execution
 </p>
+<h1 id="setup">Setup</h1>
+<details class="chunk">
+<summary>
+r message=FALSE, warning=FALSE
+</summary>
 <pre><code># Load core packages for the analysis session
 library(here)
 # Source project-wide functions, themes, and colour palettes
 source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
-</div>
+</details>
 <h1 id="functional-enrichment">Functional enrichment</h1>
 <p>Unified pipeline for all 6 conditions (Fluad, Engerix B, S. aureus,
 E. coli,Burn, Trauma). All conditions are loaded from the pre-merged DGE
@@ -214,10 +239,10 @@ output file.</p>
 <h2 id="import-all-conditions">Import all conditions</h2>
 <p>Load the pre-merged DGE file that already contains all 6 conditions
 with consistent column names and pathogen labels.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import annotation tables for BTMs and Hallmark gene sets
 btm_annotation_genes &lt;- read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
 
@@ -267,7 +292,7 @@ dge_btm_gsea_mean_wide &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional a
 gsea_btm_results_all_matched &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_matched.rds&quot;)) %&gt;% 
   inner_join(conditions_filtered,
              by = join_by(pathogen, timepoint_comparison))</code></pre>
-</div>
+</details>
 <h1 id="section">=========================</h1>
 <h1 id="functional-analysis">Functional analysis</h1>
 <h2 id="condition-wise-analysis">Condition-wise analysis</h2>
@@ -283,10 +308,10 @@ combined data frame with facet-ready labels for downstream plotting.</p>
 <h6 id="correlation">Correlation</h6>
 <p class="heading" id="condition-vs.-condition">Condition
 vs. Condition</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=7
+</summary>
 <pre><code># Correlation between modules ==================
 
 # Conditions ==============
@@ -437,12 +462,12 @@ dge_btm_mean_group_correlation_df %&gt;%
 
 dge_btm_mean_group_correlation_df %&gt;% 
   glimpse()</code></pre>
-</div>
+</details>
 <h6 id="heatmap-of-summary-results">Heatmap of summary results</h6>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=14
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=14
+</summary>
 <pre><code>
 # Merge to one DF
 cor_labels_mean_long_condition_control = bind_rows(cor_labels_mean_long,
@@ -523,12 +548,12 @@ correlation_long_all_btm_mouse_human_timepoints_summary_heatmap_mean %&gt;%
   ggsave(filename = here(&quot;Figures&quot;,  &quot;all_human_mouse_mean_btm_correlation_all_timepoints_summary_heatmap_filtered.png&quot;),
          width = 14,
          height = 4)</code></pre>
-</div>
+</details>
 <p class="heading" id="scatter-plot">Scatter plot</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=14, message=FALSE, warning=FALSE
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=14, message=FALSE, warning=FALSE
+</summary>
 <pre><code># Data preparation
 dge_btm_mean_group_correlation_df_plot &lt;-
   bind_rows(
@@ -617,12 +642,12 @@ dge_btm_mean_group_correlation_plot
 dge_btm_mean_group_correlation_plot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_mean_group_correlation_plot_filtered.png&quot;),
          width = 14, height = 4)</code></pre>
-</div>
+</details>
 <p>Conditions vs. Control</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=14, message=FALSE, warning=FALSE
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=14, message=FALSE, warning=FALSE
+</summary>
 <pre><code># Data preparation
 dge_btm_mean_group_correlation_df_control_plot &lt;-
   bind_rows(
@@ -711,16 +736,16 @@ dge_btm_mean_group_correlation_plot_control
 dge_btm_mean_group_correlation_plot_control %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_mean_group_correlation_plot_filtered_Control.png&quot;),
          width = 14, height = 4)</code></pre>
-</div>
+</details>
 <h5 id="plot-nes">Plot NES</h5>
 <p>Compute Pearson correlations between Human and Mouse NES values
 across BTMs, stratified by pathogen and timepoint, for all genes and for
 significance-filtered subsets.</p>
 <p>Condition vs. Condition</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=7
+</summary>
 <pre><code># Correlation for all modules
 cor_labels_nes &lt;- dge_btm_gsea_mean_wide %&gt;%
   group_by(pathogen, timepoint_comparison) %&gt;% 
@@ -862,12 +887,12 @@ dge_btm_nes_group_correlation_df = dge_btm_gsea_mean_wide %&gt;%
          treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;))
 
 dge_btm_nes_group_correlation_df %&gt;% dplyr::count(pathogen, timepoint_comparison)</code></pre>
-</div>
+</details>
 <h6 id="heatmap-of-summary-results-1">Heatmap of summary results</h6>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=12
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=12
+</summary>
 <pre><code>
 # Merge to one DF
 cor_labels_nes_long_condition_control = bind_rows(cor_labels_nes_long,
@@ -947,12 +972,12 @@ correlation_long_all_btm_mouse_human_timepoints_summary_heatmap %&gt;%
   ggsave(filename = here(&quot;Figures&quot;,  &quot;all_human_mouse_NES_btm_correlation_all_timepoints_summary_heatmap_filtered.png&quot;),
          width = 10,
          height = 3)</code></pre>
-</div>
+</details>
 <h6 id="barplot-of-summary-results">Barplot of summary results</h6>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=6
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=6
+</summary>
 <pre><code># Data preparation
 correlation_long_all_btm_mouse_human_timepoints_summary_barplot = dge_btm_nes_group_correlation_df %&gt;%
   # Reshape
@@ -1014,13 +1039,13 @@ correlation_long_all_btm_mouse_human_timepoints_summary_barplot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;,  &quot;all_human_mouse_NES_btm_correlation_all_timepoints_summary_barplot_filtered.png&quot;),
          width = 6,
          height = 3)</code></pre>
-</div>
+</details>
 <p class="heading" id="line-plot-of-summary-results">Line plot of
 summary results</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code>
 # Data preparation
 correlation_long_all_btm_mouse_human_timepoints_summary_lineplot = dge_btm_nes_group_correlation_df %&gt;%
@@ -1086,12 +1111,12 @@ correlation_long_all_btm_mouse_human_timepoints_summary_lineplot
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_NES_btm_correlation_all_timepoints_summary_lineplot.png&quot;)),
 # width = 10,
 # height = 3)</code></pre>
-</div>
+</details>
 <h6 id="scatter-plot-1">Scatter plot</h6>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=10
+</summary>
 <pre><code>
 # Data preparation: stack filter levels
 dge_btm_nes_group_correlation_plot =
@@ -1193,12 +1218,12 @@ dge_btm_nes_group_correlation_plot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_nes_group_correlation_plot_filtered.png&quot;),
          width = 10,
          height = 4)</code></pre>
-</div>
+</details>
 <h6 id="conditions-vs.-control">Conditions vs. Control</h6>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=12
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=12
+</summary>
 <pre><code>
 # Data preparation: stack filter levels
 dge_btm_nes_group_correlation_control_plot =
@@ -1301,15 +1326,15 @@ dge_btm_nes_group_correlation_control_plot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_nes_group_correlation_plot_Control_filtered.png&quot;),
          width = 10,
          height = 4)</code></pre>
-</div>
+</details>
 <h6
 id="do-modules-with-higher-activation-in-the-model-show-greater-concordance-in-human">Do
 modules with higher activation in the model show greater concordance in
 Human?</h6>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code># Precision analysis by Mouse NES quartiles
 
 # Compute precision per quartile
@@ -1352,14 +1377,14 @@ ggplot(results_quartiles) +
        subtitle = &quot;Higher Quartiles (4) should show higher % of Human validation&quot;,
        x = &quot;Precision (% of BTMs Significant in Human)&quot;,
        y = &quot;Timepoint&quot;)</code></pre>
-</div>
+</details>
 <p>##—————-</p>
 <h3 id="gene-level-btms">Gene-level, BTMs</h3>
 <h4 id="intra-module-correlation">Intra-module correlation</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Define a safe correlation function robust to low n and zero variance
 safe_cor_test &lt;- function(x, y, method) {
   # Remove non-finite values
@@ -1479,15 +1504,15 @@ correlation_processes_bypathogen_time_df %&gt;%
 # 
 # dge_btm_process_genes_correlation_bygene %&gt;%
 # saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_dge_btm_process_genes_correlation_bygene.rds&quot;))</code></pre>
-</div>
+</details>
 <h6 id="violinplot-distribution-of-correlation-values">Violinplot:
 Distribution of Correlation values</h6>
 <p>Distribution of correlations across timepoints and pathogens with a
 violin-boxplot</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height = 5, fig.width=12
-</p>
+<details class="chunk">
+<summary>
+r fig.height = 5, fig.width=12
+</summary>
 <pre><code># Select extreme processes for labelling
 selected_processes_df = bind_rows(
     # Top positive correlations
@@ -1606,13 +1631,13 @@ correlation_processes_bypathogen_time %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btm_intramodule_correlation_violinplot_labeled.png&quot;),
          width = 12,
          height = 5)</code></pre>
-</div>
+</details>
 <h6 id="heatmap-distribution-of-correlation-values">Heatmap:
 Distribution of Correlation values</h6>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=20, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=20, fig.width=10
+</summary>
 <pre><code># Prepare heatmap data
 btm_correlation_process_heatmap_df =
   correlation_processes_bypathogen_time_df %&gt;%
@@ -1673,14 +1698,14 @@ btm_correlation_process_heatmap = btm_correlation_process_heatmap_df %&gt;%
 
 # Render heatmap
 btm_correlation_process_heatmap</code></pre>
-</div>
+</details>
 <h4 id="leading-edge-genes-analysis">Leading-edge genes analysis</h4>
 <p>Compare the leading-edge genes (LEGs): classify each gene as shared,
 Human-only, or Mouse-only.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 
 
@@ -1736,13 +1761,13 @@ gsea_btm_results_core_joined %&gt;%
 # Save table
 gsea_btm_results_core_joined %&gt;%
   saveRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_joined.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Compute the percentage of leading-edge genes shared between
 organisms, stratified by status, process, pathogen, and timepoint.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height = 12, fig.width=4
-</p>
+<details class="chunk">
+<summary>
+r fig.height = 12, fig.width=4
+</summary>
 <pre><code># Import
 gsea_btm_results_core_joined =
   readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_joined.rds&quot;))
@@ -1805,14 +1830,14 @@ legs_perc %&gt;%
             se_perc = sd(percent, na.rm = T),
             median_perc_mouse = median(percent_mouse, na.rm = T),
             mean_perc_mouse = mean(percent_mouse, na.rm = T))</code></pre>
-</div>
+</details>
 <p>Visualise the distribution of shared leading-edge gene percentages
 across processes, pathogens, and timepoints with violin-boxplots,
 annotating extreme processes.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height = 4, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height = 4, fig.width=10
+</summary>
 <pre><code># Import
 legs_perc = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_summary.rds&quot;))
 
@@ -1935,13 +1960,13 @@ shared_processes_bypathogen_time %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btm_intramodule_shared_violinplot_percentage_labeled_horizontal.png&quot;),
          width = 10,
          height = 4)</code></pre>
-</div>
+</details>
 <h5 id="bubble-plot-of-shared-leg-percentage-across-processes">Bubble
 plot of shared LEG percentage across processes</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=15, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=15, fig.width=10
+</summary>
 <pre><code># Build shared percentage bubble plot
 shared_perc_plot = shared_perc_plot_df %&gt;%
   # Align process order with the correlation heatmap
@@ -1988,13 +2013,13 @@ shared_perc_plot = shared_perc_plot_df %&gt;%
 
 # Render bubble plot
 shared_perc_plot</code></pre>
-</div>
+</details>
 <p>Combine the correlation heatmap and the shared-percentage bubble plot
 into a single composite figure.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=20, fig.width=20
-</p>
+<details class="chunk">
+<summary>
+r fig.height=20, fig.width=20
+</summary>
 <pre><code># Combine heatmap and bubble plot
 btm_correlation_shared_perc_plots = (btm_correlation_process_heatmap + theme(plot.title = element_blank())) | (shared_perc_plot) +
   plot_layout(axes = &quot;collect&quot;)
@@ -2006,13 +2031,13 @@ btm_correlation_shared_perc_plots %&gt;%
          height = 20)
 
 btm_correlation_shared_perc_plots</code></pre>
-</div>
+</details>
 <h5 id="compare-the-log2fc-and-ranks-of-core-legs">Compare the log2FC
 and ranks of core LEGs</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Compare log2FC and ranks of Leading Edge genes across species
 
 # 1. Define target process
@@ -2131,12 +2156,12 @@ df_legs_ranked = df_legs %&gt;%
   mutate(facet_label = fct_inorder(facet_label))
 
 df_legs_ranked</code></pre>
-</div>
+</details>
 <h5 id="shared-legs-barplot">%Shared LEGs: Barplot</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=2.5, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=2.5, fig.width=8
+</summary>
 <pre><code># Import
 df_legs = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_legs.rds&quot;))
 legs_perc = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_summary.rds&quot;))
@@ -2144,11 +2169,11 @@ legs_perc = readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&qu
 # Define process
 process_selected &lt;- &quot;cell cycle and transcription&quot;
 # process_selected = &quot;immune activation - generic cluster&quot;</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=2.5, fig.width=8
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=2.5, fig.width=8
+</summary>
 <pre><code># Plot percent of shared Leading Edge genes per condition
 # 1. Prepare data
 legs_perc_barplot = legs_perc %&gt;%
@@ -2207,14 +2232,14 @@ legs_perc_barplot %&gt;%
 ggsave(filename = here(&quot;Figures&quot;, paste0(&quot;all_human_mouse_gsea_btm_results_leadingedge_core_barplot_selected_process_&quot;,process_selected, &quot;.png&quot;)),
          width = 8,
          height = 2.5)</code></pre>
-</div>
+</details>
 <h5 id="shared-legs-ranks-and-effect-size-scatterplot">Shared LEGs,
 Ranks and Effect size: Scatterplot</h5>
 <p>Horizontal</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3.5, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3.5, fig.width=8
+</summary>
 <pre><code>legs_scatterplot_rank_significance_horizontal = df_legs %&gt;%
   mutate(facet_label_vertical = paste0(pathogen, &quot;\nHuman NES=&quot;, nes_Human, &quot;,\nMouse NES = &quot;, nes_Mouse, &quot;\n&quot;, paste0(&quot;rho=&quot;, round(cor_value, 2), &quot;, &quot;, p_label))) %&gt;% 
   arrange(treatment) %&gt;% 
@@ -2257,13 +2282,13 @@ legs_scatterplot_rank_significance_horizontal
 legs_scatterplot_rank_significance_horizontal %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(&quot;all_human_mouse_gsea_btm_results_leadingedge_core_ranks_scatterplot_horizontal_&quot;,process_selected, &quot;.png&quot;)),
          width = 8, height = 3.5 )</code></pre>
-</div>
+</details>
 <h5 id="unite-legs-with-dge-for-future-analyses">Unite LEGs with DGE for
 future analyses</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Gene expression
 dge_btm_process_genes_diff_bygene = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune.rds&quot;))
 
@@ -2334,15 +2359,15 @@ dge_btm_process_genes_diff_bygene_clean_filtered %&gt;%
 
 
 dge_btm_process_genes_diff_bygene_clean_filtered</code></pre>
-</div>
+</details>
 <h5
 id="are-legs-shared-and-not-shared-between-species-different-gene-expression">Are
 LEGs shared and not-shared between species different gene
 expression?</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=2.5, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=2.5, fig.width=8
+</summary>
 <pre><code>
 dge_btm_process_genes_diff_bygene_clean_filtered =
   readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;dge_btm_process_genes_diff_bygene_clean_filtered.rds&quot;))
@@ -2401,11 +2426,11 @@ legs_divergence_plot
 legs_divergence_plot %&gt;% 
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_legs_divergence_plot.png&quot;),
          height = 2.5, width = 8)</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=8, message=FALSE, warning=FALSE
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=8, message=FALSE, warning=FALSE
+</summary>
 <pre><code>
 # ### Difference in means vs. status
 stat_results &lt;- dge_btm_process_genes_diff_bygene_clean_filtered %&gt;%
@@ -2497,11 +2522,11 @@ difflog2fc_distribution_legs_plot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_LEGs_btms_legs_meanlog2fc.png&quot;),
          width = 8,
          height = 3)</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=2, fig.width=8
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=2, fig.width=8
+</summary>
 <pre><code># Gene expression
 
 legs_error_plot = dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
@@ -2564,14 +2589,14 @@ legs_error_plot
 legs_error_plot %&gt;% 
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_legs_error_plot.png&quot;),
          height = 2.5, width = 8)</code></pre>
-</div>
+</details>
 <h5 id="do-legs-interact-with-error-and-divergence">Do LEGS interact
 with Error and divergence?</h5>
 <p>By treatment and pathogen</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=2.5, fig.width=16
-</p>
+<details class="chunk">
+<summary>
+r fig.height=2.5, fig.width=16
+</summary>
 <pre><code># Gene expression
 legs_error_divergence_plot = dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
   filter(treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;%
@@ -2688,13 +2713,13 @@ legs_error_divergence_plot
 # legs_error_divergence_plot %&gt;%
 # ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_legs_error_divergence_plot_pooled.png&quot;),
 # height = 3, width = 16)</code></pre>
-</div>
+</details>
 <h5 id="is-divergence-in-log2fc-associated-with-groups-of-processes">Is
 divergence in Log2FC associated with groups of processes?</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=6
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=6
+</summary>
 <pre><code># ### Is divergence in Log2FC associated with groups of processes?
 dge_btm_process_genes_diff_bygene_process = dge_btm_process_genes_diff_bygene_clean_filtered %&gt;% 
   mutate(process = if_else(is.na(process), &quot;Not BTM&quot;, process),
@@ -2772,7 +2797,7 @@ dge_btm_process_genes_diff_bygene_process_pooled_plot +
 dge_btm_process_genes_diff_bygene_process_pooled_plot %&gt;% 
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_btm_process_genes_diff_bygene_process_pooled.png&quot;),
          height = 4, width = 6)</code></pre>
-</div>
+</details>
 <h1 id="round-2-reviewer-analyses">Round 2 reviewer analyses</h1>
 <p>This section answers Referee 1, Comment 1, second part: the
 shared-LEG fraction must be reported on a common denominator, because
@@ -2786,10 +2811,10 @@ shared-LEG fraction</h2>
 denominator is Shared + Mouse only, and the total-LEG denominator adds
 Human only. The two fractions therefore answer different questions and
 are reported side by side</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r round2_shared_denominators
-</p>
+<details class="chunk">
+<summary>
+r round2_shared_denominators
+</summary>
 <pre><code># Load the leading-edge table and collapse to one count per module and status
 legs_round2 &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;,
                             &quot;all_human_mouse_gsea_btm_legs.rds&quot;))
@@ -2813,7 +2838,7 @@ denominators_round2 &lt;- modules_round2 %&gt;%
   mutate(frac_mouse_leg = shared / (shared + mouse_only),
 # Total-LEG denominator: shared as a proportion of all LEGs
          frac_total_leg = shared / (shared + mouse_only + human_only))</code></pre>
-</div>
+</details>
 <h2 id="bootstrap-interval-over-modules">Bootstrap interval over
 modules</h2>
 <p>200 downsampling iterations described above produce the distribution
@@ -2821,10 +2846,10 @@ of the DEG estimates. For the shared-LEG fraction, the uncertainty is
 dominated by which modules are represented, so the interval is obtained
 by resampling modules with replacement and recomputing both
 fractions</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r round2_shared_bootstrap
-</p>
+<details class="chunk">
+<summary>
+r round2_shared_bootstrap
+</summary>
 <pre><code># Bootstrap both fractions by resampling modules within each condition
 boot_fractions &lt;- function(d, n_boot = 1000) {
   map_dfr(1:n_boot, function(i) {
@@ -2889,7 +2914,7 @@ write_csv(pooled_round2, here(&quot;tables&quot;, &quot;Functional analysis&quot
 
 denominators_round2
 pooled_round2</code></pre>
-</div>
+</details>
 <h2 id="comparison-of-the-two-versions">Comparison of the two
 versions</h2>
 <p>Previous round reported roughly one third, which is the total-LEG
@@ -2897,10 +2922,10 @@ denominator; the revised manuscript reported 67.5 to 79 percent, which
 is the mouse-LEG denominator. The table below puts both on the same page
 so that the change of denominator is explicit and the two rounds can be
 compared directly</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r round2_shared_comparison
-</p>
+<details class="chunk">
+<summary>
+r round2_shared_comparison
+</summary>
 <pre><code># Side-by-side comparison of the two denominators
 comparison_round2 &lt;- denominators_round2 %&gt;%
   transmute(condition = paste(treatment, pathogen, timepoint_comparison, sep = &quot; | &quot;),
@@ -2910,7 +2935,7 @@ comparison_round2 &lt;- denominators_round2 %&gt;%
             total_interval = sprintf(&quot;%.1f-%.1f&quot;, 100 * lower_total, 100 * upper_total))
 
 comparison_round2</code></pre>
-</div>
+</details>
 <h1
 id="round-2-added-2026-11-17---shared-leg-beforeafter-downsampling">Round
 2 (added 2026-11-17) - shared-LEG before/after downsampling</h1>
@@ -2927,11 +2952,14 @@ count ratios (each LEG weighted equally) and the
 <p>Pooled results: 61.7% of mouse LEGs before downsampling versus 63.3%
 after; 42.7% of total LEGs before versus 43.4% after; module mean 65.6%
 before versus 70.4% after.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r round2_shared_before_after, eval=FALSE
-</p>
+<details class="chunk">
+<summary>
+r round2_shared_before_after, eval=FALSE
+</summary>
 <pre><code>source(here(&#x27;scripts_notebooks&#x27;, &#x27;round2_shared_leg_compare.R&#x27;))</code></pre>
-</div>
+</details>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>

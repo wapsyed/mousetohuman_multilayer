@@ -175,46 +175,71 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">Data curation</h1>
 </header>
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
+</div>
+<p class="meta">
+Rendered without execution
+</p>
 <h1 id="required">Required</h1>
 <p>Load <code>here</code> and source the project-wide library and
 utility script. Packages are installed and checked once inside
 <code>required.R</code>, so nothing is installed here.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r message=FALSE, warning=FALSE
-</p>
+<details class="chunk">
+<summary>
+r message=FALSE, warning=FALSE
+</summary>
 <pre><code># Load the paths helper and source packages, palettes, theme, and helpers --------
 library(here)
 source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
-</div>
+</details>
 <h1 id="data-curation">1. Data curation</h1>
 <h2 id="bioproject">BioProject</h2>
 <p>Barplot showing the number of immunization datasets per genus,
 highlighting Homo and Mus in blue.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=2, message=FALSE, warning=FALSE
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=2, message=FALSE, warning=FALSE
+</summary>
 <pre><code># Import cleaned data --------
 datacuration_clean &lt;- read_csv(here(&quot;tables&quot;,  &quot;Data curation&quot;, &quot;datacuration_step2.csv&quot;))
 
@@ -275,14 +300,14 @@ organisms_datacuration_barplot
 ggsave(organisms_datacuration_barplot, 
        filename = here(&quot;Figures&quot;, &quot;organisms_datacuration_barplot.png&quot;),
          width = 2, height = 6)</code></pre>
-</div>
+</details>
 <h3 id="bioproject-metadata">BioProject metadata</h3>
 <p>Filter for Mus musculus vaccination datasets and retrieve BioProject
 metadata via Entrez.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Filter for Mus musculus vaccination-related datasets --------
 mice_vaccination_mining &lt;- datacuration_clean %&gt;% 
   filter(str_detect(organism,&quot;Mus musculus&quot;)) %&gt;% 
@@ -327,14 +352,14 @@ bioproject_metadata_df &lt;- bioproject_metadata_df %&gt;%
 write_excel_csv2(bioproject_metadata_df, here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_step2.csv&quot;))
 
 bioproject_metadata_df &lt;- read_delim(here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_step2.csv&quot;))</code></pre>
-</div>
+</details>
 <h2 id="geo">GEO</h2>
 <p>Retrieve metadata from GEO for individual series and annotate
 platform information.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Get metadata for a single GEO series (commented out) --------
 geo_ids &lt;- &quot;GSE120661&quot;
 series &lt;- entrez_search(db = &quot;gds&quot;,
@@ -368,13 +393,13 @@ gpl_annotation_human_mouse &lt;- platform_mouse %&gt;%
          title_platform = title)
 
 saveRDS(gpl_annotation_human_mouse, file = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;gpl_annotation_human_mouse.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Loop over GEO accession IDs to retrieve metadata for multiple
 datasets.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import GPL annotation --------
 gpl_annotation_human_mouse &lt;- 
   readRDS(file = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;gpl_annotation_human_mouse.rds&quot;))
@@ -416,15 +441,15 @@ datacuration_geo_metadata_df &lt;- geo_metadata_df %&gt;%
 
 # Save GEO metadata --------
 saveRDS(geo_metadata_df, file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;geo_metadata_df.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="merge-geo-and-bioproject-metadata">Merge GEO and BioProject
 metadata</h2>
 <p>Join the manually curated BioProject annotations with GEO metadata,
 separate multi-entry fields, and clean GPL identifiers.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import the manually curated BioProject annotations and the GEO metadata --------
 datacuration_step4 &lt;- read_excel(here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_step4.xlsx&quot;), 
     sheet = &quot;BioProject_Step4_HumanAtlas_Yes&quot;)
@@ -492,14 +517,14 @@ write_csv(datacuration_annotated, file = here(&quot;tables&quot;, &quot;Data cur
 
 datacuration_blood &lt;- datacuration_annotated %&gt;% 
   filter(str_detect(main_sample_source, &quot;Blood|PBMCs&quot;))</code></pre>
-</div>
+</details>
 <h3 id="selected-datasets">Selected datasets</h3>
 <p>Import the annotated dataset and the manually selected datasets, then
 standardize timepoints and adjacency labels.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Reimport the annotated dataset and standardize adjuvanted column --------
 datacuration_annotated &lt;- 
   read_csv(file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated.csv&quot;)) %&gt;% 
@@ -522,15 +547,15 @@ datacuration_selecteddatasets_long &lt;- datacuration_selecteddatasets %&gt;%
          time_type = &quot;Hour&quot;,
          adjuvant = adjuvanted,
          adjuvanted = if_else(adjuvanted != &quot;No&quot;, &quot;Yes&quot;, adjuvanted))</code></pre>
-</div>
+</details>
 <h2 id="visualization">Visualization</h2>
 <h3 id="sunburst">Sunburst</h3>
 <p>Prepare a sunburst dataset with hierarchical metadata columns and
 save for Flourish visualization.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Select hierarchical columns for the sunburst visualization --------
 datacuration_annotated_sunburst &lt;- datacuration_annotated %&gt;% 
   select(
@@ -552,15 +577,15 @@ datacuration_annotated_sunburst &lt;- datacuration_annotated %&gt;%
 
 # Save the sunburst dataset --------
 write_csv(datacuration_annotated_sunburst, file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated_sunburst.csv&quot;))</code></pre>
-</div>
+</details>
 <h3 id="sankey-diagram">Sankey diagram</h3>
 <p>Build each layer of a Sankey diagram from pathogen type through
 sample source, then bind and save.</p>
 <h4 id="all">All</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Layer 1: pathogen_type to target_pathogen --------
 datacuration_annotated_sankey_level1 &lt;- datacuration_annotated %&gt;% 
   select(source = pathogen_type, target = target_pathogen, gse_id) %&gt;%  
@@ -631,14 +656,14 @@ datacuration_annotated_sankey &lt;- datacuration_annotated_sankey_level1 %&gt;%
 
 # Save the Sankey dataset --------
 write_csv(datacuration_annotated_sankey, file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated_sankey_all.csv&quot;))</code></pre>
-</div>
+</details>
 <h4 id="blood-only">Blood only</h4>
 <p>Filter for blood samples and rebuild the Sankey layers from pathogen
 type through sample source.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Filter for blood samples only --------
 datacuration_annotated_blood &lt;- datacuration_annotated %&gt;% 
   filter(main_sample_source == &quot;Blood&quot;)
@@ -712,13 +737,13 @@ datacuration_annotated_sankey &lt;- datacuration_annotated_sankey_level1 %&gt;%
   
 # Save the blood-only Sankey dataset --------
 write_csv(datacuration_annotated_sankey, file = here(&quot;tables&quot;, &quot;Data curation&quot;, &quot;datacuration_annotated_sankey_blood.csv&quot;))</code></pre>
-</div>
+</details>
 <p>Sankey diagram of blood samples, showing flows from pathogen type
 through sequencing method per GSE ID.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=10
+</summary>
 <pre><code># Load ggsankey library --------
 library(ggsankey)
 
@@ -753,15 +778,15 @@ datacuration_blood_sankey_ggplot &lt;- ggplot(sankey_df, aes(x = x,
   theme(legend.position = &quot;none&quot;)
 
 datacuration_blood_sankey_ggplot</code></pre>
-</div>
+</details>
 <h3 id="heatmap">Heatmap</h3>
 <h4 id="all-datasets">All datasets</h4>
 <p>Heatmap of all datasets: columns are metadata variables, rows are
 clustered by pathogen type with unique color per category.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=21, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=21, fig.width=10
+</summary>
 <pre><code># Prepare long-format heatmap data with unique GSE IDs --------
 heatmap_df &lt;- datacuration_annotated %&gt;%
   select(pathogen_type, target_pathogen, target_antigen, vaccine_type, 
@@ -861,16 +886,16 @@ heatmap_plot &lt;- heatmap_df %&gt;%
         axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1, size = 8))  
 
 heatmap_plot</code></pre>
-</div>
+</details>
 <h1 id="demographics">2. Demographics</h1>
 <h2 id="all-1">All</h2>
 <p>Import the combined human-mouse metadata, standardize timepoint
 labels and factor levels, and compute sample counts per pathogen and
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import and standardize the combined human and mouse metadata --------
 all_human_mouse_metadata &lt;- readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;all_human_mouse_metadata.rds&quot;)) %&gt;% 
   mutate(pathogen = as.factor(pathogen) %&gt;% fct_relevel(&quot;Influenza&quot;, &quot;HepB&quot;, &quot;S. aureus&quot;, &quot;E. coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;),
@@ -887,12 +912,12 @@ demography_samples &lt;- all_human_mouse_metadata %&gt;%
   ungroup() %&gt;% 
   distinct()
 demography_samples</code></pre>
-</div>
+</details>
 <h3 id="by-organism">By organism</h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=5
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=5
+</summary>
 <pre><code>
 # Build the multi-pathogen demographic dot plot --------
 demography_samples_plot &lt;- demography_samples %&gt;%
@@ -926,6 +951,9 @@ demography_samples_plot
 # Save the all-pathogens demography plot --------
 ggsave(demography_samples_plot, filename = here(&quot;Figures&quot;, &quot;all_human_mouse_demography.png&quot;),
          width = 5, height = 6)</code></pre>
-</div>
+</details>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>

@@ -175,47 +175,72 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">Preprocessing</h1>
 </header>
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
+</div>
+<p class="meta">
+Rendered without execution
+</p>
 <h1 id="required">Required</h1>
 <p>Load the <code>here</code> package and source the project-wide
 library and utility script.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load the `here` package and source the project-wide library and utility script
 library(here)
 source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
-</div>
+</details>
 <h1 id="section">=====================</h1>
 <h1 id="differential-expression">1. Differential expression</h1>
 <h2 id="influenza">1.1. Influenza</h2>
 <h3 id="mouse">Mouse</h3>
 <p>Build an ExpressionSet from the filtered gene-symbol expression
 matrix with quantile normalization.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Create ExpressionSet
 # Load data
 mouse_fluad_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_exprs_hgnc_symbol.rds&quot;))
@@ -246,15 +271,15 @@ eset_filtered &lt;- ExpressionSet(
   phenoData = AnnotatedDataFrame(mouse_fluad_metadata %&gt;%
                                    mutate(timepoint = as.character(timepoint) %&gt;% as.factor()) %&gt;% 
                                    column_to_rownames(&quot;geo_sample&quot;)))</code></pre>
-</div>
+</details>
 <h4 id="limma">Limma</h4>
 <p>Fit a linear model with array weights, duplicate correlation, and
 empirical Bayes moderation to identify differentially expressed genes at
 each timepoint vs day 0.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Create design matrix
 eset_mouse_fluad = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_eset.rds&quot;))
 
@@ -356,15 +381,15 @@ all_degs_mouse %&gt;%
     
 # Save table
 all_degs_mouse %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_dge_limma_degs.rds&quot;))</code></pre>
-</div>
+</details>
 <h4 id="simple-t-test">Simple t-Test</h4>
 <p>Perform paired and unpaired t-tests comparing each post-vaccination
 timepoint to day 0 for every gene, then combine and save the
 results.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load log2 fold-change and expression data
 mouse_fluad_log2fc_filtered_sample_long = 
   readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_log2fc_sample_clean_long.rds&quot;))
@@ -459,15 +484,15 @@ mouse_fluad_log2fc_paired_unpaired_ttest = mouse_fluad_log2fc_paired_ttest %&gt;
 mouse_fluad_log2fc_paired_unpaired_ttest %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="human">Human</h3>
 <p>Extract the human-only samples from the joint expression matrix,
 filter out three outlier participants, build a human-only ExpressionSet
 with covariates (sex, age, race), and save it.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load joint data
 eset_human_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_mouse_eset.rds&quot;))
 human_mouse_fluad_matrix = eset_human_mouse %&gt;% exprs()
@@ -504,16 +529,16 @@ eset_human &lt;- ExpressionSet(
 
 # Save table
 eset_human %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;fluad_eset_human.rds&quot;))</code></pre>
-</div>
+</details>
 <h4 id="limma-1">Limma</h4>
 <h5 id="all-samples">All samples</h5>
 <p>Fit a Limma model with array weights, duplicate correlation, and
 empirical Bayes moderation to identify DEGs in human Fluad response at
 days 1, 3, and 7 vs day 0</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r All samples
-</p>
+<details class="chunk">
+<summary>
+r All samples
+</summary>
 <pre><code># Load ExpressionSet
 # eset_human = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;fluad_eset_human.rds&quot;))
 # 
@@ -617,15 +642,15 @@ Chunk: r All samples
 # group_by(condition) %&gt;%
 # filter(adj_p_val &lt;= 0.05) %&gt;%
 # summarise(n_degs = n())</code></pre>
-</div>
+</details>
 <h5 id="subsampling-loop">Subsampling loop</h5>
 <p>Run 200 subsampling iterations, each drawing 5 random participants
 and fitting Limma, then aggregate results via median to obtain robust
 DEG estimates across iterations.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r Subsampling loop
-</p>
+<details class="chunk">
+<summary>
+r Subsampling loop
+</summary>
 <pre><code>
 # Load and pre-filter ExpressionSet
 eset_human &lt;- readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;fluad_eset_human.rds&quot;))
@@ -770,14 +795,14 @@ fluad_human_subsampled_degs %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_robust_degs = n()) %&gt;% 
   print()</code></pre>
-</div>
+</details>
 <h4 id="simple-t-test-1">Simple t-Test</h4>
 <p>Compute log2 fold-changes for human Fluad samples (days 1, 3, 7 vs
 day 0), save both long and wide format results.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 eset_human_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_mouse_eset.rds&quot;))
 human_mouse_fluad_matrix = eset_human_mouse %&gt;% exprs()
@@ -844,14 +869,14 @@ human_fluad_log2fc_filtered_sample_wide = human_fluad_log2fc_filtered_sample_lon
   select(-c(value:day0)) %&gt;% 
   pivot_wider(names_from = &quot;participant_id&quot;,
               values_from = &quot;log2fc&quot;)</code></pre>
-</div>
+</details>
 <p>Compute summary statistics (mean log2FC, SE, effect size) and perform
 paired/unpaired t-tests for each gene, then combine and save the
 results.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load log2 fold-change data
 human_fluad_log2fc_filtered_sample_long = 
   readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_log2fc_sample_long.rds&quot;))
@@ -962,14 +987,14 @@ human_fluad_log2fc_paired_unpaired_ttest = human_fluad_log2fc_paired_ttest %&gt;
 # Save table
 human_fluad_log2fc_paired_unpaired_ttest %&gt;% 
   saveRDS(file = here(&quot;tables&quot;, &quot;influenza_human_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="combine-datasets">Combine datasets</h3>
 <p>Merge human and mouse DEG results, log2FC sample-level data, and
 metadata into unified tables for the Fluad condition.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Combine DEG lists
 all_degs_human = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_dge_subsampled_degs.rds&quot;)) 
 all_degs_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_dge_limma_degs.rds&quot;))  %&gt;% 
@@ -1015,15 +1040,15 @@ mutate(pathogen = &quot;Influenza&quot;, vaccine = &quot;Fluad&quot;, adjuvant =
 fluad_human_mouse_metadata %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;fluad_human_mouse_metadata.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="hepatitis-b">1.2. Hepatitis B</h2>
 <h3 id="mouse-1">Mouse</h3>
 <h4 id="limma-2">Limma</h4>
 <p>Paired samples design</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Load data
 mouse_engerixb_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_exprs.rds&quot;))
@@ -1140,13 +1165,13 @@ all_degs_mouse_engerixb %&gt;%
   group_by(condition) %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_degs = n())</code></pre>
-</div>
+</details>
 <h4 id="simple-t-test-2">Simple t-Test</h4>
 <p>Load the dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_log2fc_filtered_sample_long = 
   readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_mouse_log2fc_sample_clean_long.rds&quot;))
@@ -1154,13 +1179,13 @@ mouse_log2fc_filtered_sample_long =
 mouse_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_exprs.rds&quot;)) %&gt;% 
   distinct()
 mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_metadata.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Compute summary statistics and perform paired and unpaired t-tests
 for each timepoint.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Compute summary statistics
 mouse_log2fc_summary = mouse_log2fc_filtered_sample_long %&gt;% 
   group_by(human_symbol, timepoint) %&gt;%
@@ -1252,15 +1277,15 @@ mouse_log2fc_paired_unpaired_ttest = mouse_log2fc_paired_ttest %&gt;%
 mouse_log2fc_paired_unpaired_ttest %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_mouse_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="human-1">Human</h3>
 <h4 id="limma-3">Limma</h4>
 <h6 id="all-samples-1">All samples</h6>
 <p>Load the Engerix B human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r All samples
-</p>
+<details class="chunk">
+<summary>
+r All samples
+</summary>
 <pre><code># Load data
 # human_engerix_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs_hgnc_symbol.rds&quot;))
 # human_metadata_filtered = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
@@ -1370,14 +1395,14 @@ Chunk: r All samples
 #   
 # Save table
 # all_degs_human %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_dge_limma_degs.rds&quot;))</code></pre>
-</div>
+</details>
 <h6 id="subsampling">Subsampling</h6>
 <p>Run the subsampling loop to assess the impact of cohort composition
 on differential expression results.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r Subsampling loop
-</p>
+<details class="chunk">
+<summary>
+r Subsampling loop
+</summary>
 <pre><code># 1. Load and Pre-Filter ExpressionSet Data
 human_metadata_filtered = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
 eset_human = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_eset.rds&quot;))
@@ -1529,12 +1554,12 @@ engerixb_human_subsampled_degs %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_robust_degs = n()) %&gt;% 
   print()</code></pre>
-</div>
+</details>
 <h4 id="simple-t-test-3">Simple t-Test</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_log2fc_filtered_sample_long = 
   readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_log2fc_sample_clean_long.rds&quot;))
@@ -1639,14 +1664,14 @@ human_log2fc_paired_unpaired_ttest = human_log2fc_paired_ttest %&gt;%
 human_log2fc_paired_unpaired_ttest %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="combine-datasets-1">Combine datasets</h3>
 <p>Combine differential expression results from human and mouse datasets
 for cross-species comparison.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Unite DEGs =================
 all_degs_human = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_dge_subsampled_degs.rds&quot;))
 
@@ -1706,15 +1731,15 @@ human_mouse_engerix_metadata =
 human_mouse_engerix_metadata %&gt;% 
 # Save table
   saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_mouse_metadata.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="s.-aureus">1.3. S. aureus</h2>
 <h3 id="mouse-2">Mouse</h3>
 <h4 id="limma-4">Limma</h4>
 <p>Paired samples design</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Load data
 mouse_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_exprs_hgnc_symbol.rds&quot;))
@@ -1826,13 +1851,13 @@ all_degs %&gt;%
   group_by(condition) %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_degs = n())</code></pre>
-</div>
+</details>
 <h4 id="t-test">T test</h4>
 <p>Load the S. aureus mouse dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_exprs_hgnc_symbol.rds&quot;)) %&gt;% 
   ungroup()
@@ -1963,15 +1988,15 @@ log2fc_paired_unpaired_ttest = log2fc_unpaired_ttest %&gt;%
 log2fc_paired_unpaired_ttest %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_mouse_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="human-2">Human</h3>
 <h4 id="limma-5">Limma</h4>
 <h5 id="all-samples-2">All samples</h5>
 <p>Load the S. aureus human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 # eset_human = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_eset.rds&quot;))
 # 
@@ -2075,14 +2100,14 @@ Chunk: r
 # 
 # Save table
 # all_degs_human %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_dge_limma_degs.rds&quot;))</code></pre>
-</div>
+</details>
 <h5 id="subsampling-1">Subsampling</h5>
 <p>Run the subsampling loop to assess the impact of cohort composition
 on differential expression results.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r Subsampling loop
-</p>
+<details class="chunk">
+<summary>
+r Subsampling loop
+</summary>
 <pre><code># 1. Load and Pre-Filter ExpressionSet Data
 eset_human &lt;- readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_eset.rds&quot;))
 human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_metadata.rds&quot;))
@@ -2211,13 +2236,13 @@ saureus_human_subsampled_degs %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_robust_degs = n()) %&gt;% 
   print()</code></pre>
-</div>
+</details>
 <h4 id="t-test-1">T test</h4>
 <p>Load the S. aureus human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs_hgnc_symbol.rds&quot;)) 
 human_metadata =  readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_metadata.rds&quot;)) %&gt;% 
@@ -2292,14 +2317,14 @@ log2fc_paired_unpaired_ttest = log2fc_unpaired_ttest
 log2fc_paired_unpaired_ttest %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="combine-datasets-2">Combine datasets</h3>
 <p>Combine differential expression results from human and mouse datasets
 for cross-species comparison.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import results =======
 # DGE results ===========
 all_degs_mouse = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_mouse_dge_limma_degs.rds&quot;)) %&gt;% 
@@ -2382,14 +2407,14 @@ human_mouse_log2fc_samples$organism %&gt;% unique()
 human_mouse_log2fc_samples %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_mouse_samples_log2fc.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="e.-coli">1.4. E. coli</h2>
 <h3 id="mouse-3">Mouse</h3>
 <p>Load the E. coli mouse dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 ecoli_mouse_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs_hgnc_symbol_long.rds&quot;))
 ecoli_mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_metadata.rds&quot;))
@@ -2405,13 +2430,13 @@ eset_mouse_ecoli &lt;- ExpressionSet(
 
 # Save table
 eset_mouse_ecoli %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_mouse_eset.rds&quot;))</code></pre>
-</div>
+</details>
 <h6 id="limma-6">Limma</h6>
 <p>Paired samples design</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Load data
 ecoli_mouse_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs_hgnc_symbol_long.rds&quot;))
@@ -2535,13 +2560,13 @@ all_degs_mouse_ecoli %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
 # Count the number of differentially expressed genes (adj.p ≤ 0.05) per comparison
   summarise(n_degs = n())</code></pre>
-</div>
+</details>
 <h6 id="t-test-2">T test</h6>
 <p>Load the E. coli mouse dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs_hgnc_symbol_long.rds&quot;))
 mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_metadata.rds&quot;))
@@ -2550,13 +2575,13 @@ log2fc_sample_symbol = log2fc_sample %&gt;%
   inner_join(mouse_exprs %&gt;% 
                select(human_symbol, probe_id = probe),
              by = &quot;probe_id&quot;)</code></pre>
-</div>
+</details>
 <p>Compute summary statistics and perform paired and unpaired t-tests
 for each timepoint.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Compute summary statistics
 log2fc_summary = log2fc_sample_symbol %&gt;% 
   group_by(human_symbol, timepoint) %&gt;%
@@ -2673,14 +2698,14 @@ log2fc_paired_unpaired_ttest = log2fc_unpaired_ttest %&gt;%
 log2fc_paired_unpaired_ttest %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_mouse_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="human-3">Human</h3>
 <p>Create ExpressionSet</p>
 <p>Load the E. coli human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_ecoli_log2_filtered_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs_hgnc_symbol.rds&quot;))
 
@@ -2711,14 +2736,14 @@ eset_human_ecoli &lt;- ExpressionSet(
 
 # Save table
 eset_human_ecoli %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_human_eset.rds&quot;))</code></pre>
-</div>
+</details>
 <h4 id="limma-7">Limma</h4>
 <p>Load the E. coli human dataset from saved RDS files.</p>
 <h5 id="all">All</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 # human_ecoli_log2_filtered_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs_hgnc_symbol.rds&quot;))
 # ecoli_human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_metadata.rds&quot;))
@@ -2825,14 +2850,14 @@ Chunk: r
 # dplyr::group_by(condition) %&gt;%
 # dplyr::filter(adj_p_val &lt;= 0.05) %&gt;%
 # dplyr::summarise(n_degs = n())</code></pre>
-</div>
+</details>
 <h5 id="subsampling-2">Subsampling</h5>
 <p>Run the subsampling loop to assess the impact of cohort composition
 on differential expression results.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r Subsampling loop
-</p>
+<details class="chunk">
+<summary>
+r Subsampling loop
+</summary>
 <pre><code># 1. Load Data &amp; Prepare ExpressionSet
 human_metadata &lt;- readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_metadata.rds&quot;))
 eset_human &lt;- readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_human_eset.rds&quot;))
@@ -2987,13 +3012,13 @@ ecoli_human_subsampled_degs %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_robust_degs = n()) %&gt;% 
   print()</code></pre>
-</div>
+</details>
 <h4 id="t-test-3">T test</h4>
 <p>Load the E. coli human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs_hgnc_symbol.rds&quot;))
 human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_metadata.rds&quot;))
@@ -3054,14 +3079,14 @@ log2fc_unpaired_ttest = log2_hgnc_symbol_wide %&gt;%
 
 log2fc_unpaired_ttest %&gt;% 
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_human_log2fc_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="combine-datasets-3">Combine datasets</h3>
 <p>Combine differential expression results from human and mouse datasets
 for cross-species comparison.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Merge DGE results ===========
 all_degs_mouse = readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_mouse_dge_limma_degs.rds&quot;)) %&gt;% 
@@ -3110,17 +3135,17 @@ human_mouse_metadata_ecoli = human_mouse_ecoli_log2fc_samples_ecoli %&gt;%
 
 human_mouse_metadata_ecoli %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_mouse_samples_metadata.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="injury">1.5. Injury</h2>
 <h3 id="mouse-4">Mouse</h3>
 <h4 id="burn">Burn</h4>
 <h5 id="limma-8">Limma</h5>
 <p>Calculate array weights and fit a Limma model with SVA-adjusted
 design matrix.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_exprs_hgnc_symbol.rds&quot;))
 mouse_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_metadata.csv&quot;)) %&gt;% 
@@ -3213,13 +3238,13 @@ all_degs_mouse_burn %&gt;%
     
 # Save table
 # all_degs_mouse_burn %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;burn_mouse_dge_limma_degs.rds&quot;))</code></pre>
-</div>
+</details>
 <h5 id="t-test-4">T test</h5>
 <p>Load the Burn mouse dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_exprs_hgnc_symbol.rds&quot;))
 mouse_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_metadata.csv&quot;))
@@ -3249,15 +3274,15 @@ log2fc_unpaired_ttest = log2fc_sample_symbol %&gt;%
 log2fc_unpaired_ttest %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;burn_mouse_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <p>####Trauma</p>
 <h5 id="limma-9">Limma</h5>
 <p>Run Limma differential expression analysis on the trauma mouse
 dataset with unpaired samples.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_exprs_hgnc_symbol.rds&quot;))
 mouse_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_metadata.csv&quot;)) %&gt;% 
@@ -3370,13 +3395,13 @@ all_degs_mouse %&gt;%
   group_by(condition) %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_degs = n())</code></pre>
-</div>
+</details>
 <h5 id="t-test-5">T test</h5>
 <p>Load the Burn mouse dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_exprs_hgnc_symbol.rds&quot;))
 mouse_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_metadata.csv&quot;))
@@ -3407,16 +3432,16 @@ log2fc_unpaired_ttest = log2fc_sample_symbol %&gt;%
 log2fc_unpaired_ttest %&gt;% 
 # Save table
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;trauma_mouse_log2fc_paired_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="human-4">Human</h3>
 <h4 id="burn-1">Burn</h4>
 <h5 id="limma-10">Limma</h5>
 <p>Run Limma differential expression analysis on the burn human dataset
 with unpaired samples.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;burn_human_exprs_hgnc_symbol.rds&quot;))
 human_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;burn_human_metadata.csv&quot;)) %&gt;%
@@ -3532,14 +3557,14 @@ all_degs_human %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
 # Count the number of differentially expressed genes (adj.p ≤ 0.05) per comparison
   summarise(n_degs = n())</code></pre>
-</div>
+</details>
 <h6 id="subsampling-3">Subsampling</h6>
 <p>Run the subsampling loop to assess the impact of cohort composition
 on differential expression results.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r Subsampling loop
-</p>
+<details class="chunk">
+<summary>
+r Subsampling loop
+</summary>
 <pre><code># Load required R package: makes its functions available in the current session
 library(tidyverse)
 library(limma)
@@ -3708,13 +3733,13 @@ burn_human_subsampled_degs %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_robust_degs = n()) %&gt;%
   print()</code></pre>
-</div>
+</details>
 <h5 id="t-test-6">T test</h5>
 <p>Load the Burn human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;burn_human_exprs_hgnc_symbol.rds&quot;))
 human_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;burn_human_metadata.csv&quot;))
@@ -3742,13 +3767,13 @@ log2fc_unpaired_ttest = log2fc_sample_symbol %&gt;%
 
 log2fc_unpaired_ttest %&gt;% 
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;burn_human_log2fc_unpaired_ttest.rds&quot;))</code></pre>
-</div>
+</details>
 <p>####Trauma ##### Limma Run unpaired statistical tests comparing each
 timepoint to baseline.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_exprs_hgnc_symbol.rds&quot;))
 outliers = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_metadata_outliers.rds&quot;))
@@ -3872,14 +3897,14 @@ all_degs_human %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
 # Count the number of differentially expressed genes (adj.p ≤ 0.05) per comparison
   summarise(n_degs = n())</code></pre>
-</div>
+</details>
 <h6 id="subsampling-4">Subsampling</h6>
 <p>Run the subsampling loop to assess the impact of cohort composition
 on differential expression results.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r Subsampling loop
-</p>
+<details class="chunk">
+<summary>
+r Subsampling loop
+</summary>
 <pre><code># Load required R package: makes its functions available in the current session
 library(tidyverse)
 library(limma)
@@ -4058,14 +4083,14 @@ trauma_human_subsampled_degs %&gt;%
   filter(adj_p_val &lt;= 0.05) %&gt;% 
   summarise(n_robust_degs = n()) %&gt;%
   print()</code></pre>
-</div>
+</details>
 <p>Demographics Visualise the demographic composition (age, sex, race)
 across subsampling iterations to confirm balance. Visualise demographic
 composition across subsampling iterations.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=8
+</summary>
 <pre><code># Load required R package: makes its functions available in the current session
 library(tidyverse)
 # Load required R package: makes its functions available in the current session
@@ -4209,13 +4234,13 @@ final_canvas &lt;- top_panel / bottom_panel +
   plot_annotation(title = &quot;Trauma Injury, Human Cohort Validation&quot;)
 
 print(final_canvas)</code></pre>
-</div>
+</details>
 <h5 id="t-test-7">T test</h5>
 <p>Load the Trauma human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_exprs_hgnc_symbol.rds&quot;))
 human_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_metadata.csv&quot;))
@@ -4250,14 +4275,14 @@ log2fc_unpaired_ttest %&gt;%
 log2fc_unpaired_ttest %&gt;% 
   filter(padj &lt;= 0.05) %&gt;% 
   dplyr::count(timepoints_new)</code></pre>
-</div>
+</details>
 <h4 id="combine-datasets-4">Combine datasets</h4>
 <p>Combine differential expression results from human and mouse datasets
 for cross-species comparison.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # #### DEGs
 # Burn
@@ -4306,14 +4331,14 @@ all_degs_human_mouse_trauma = bind_rows(all_degs_human_trauma,
 all_degs_human_mouse_trauma %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;trauma_human_mouse_dge_limma_degs.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="duchenne">1.6. Duchenne</h2>
 <p>Build an ExpressionSet from the filtered gene-symbol expression
 matrix with quantile normalization.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Create ExpressionSet
 # Load data
 mouse_duchenne_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs_hgnc_symbol.rds&quot;))
@@ -4343,16 +4368,16 @@ eset_filtered &lt;- ExpressionSet(
 # Save table
 eset_filtered %&gt;% 
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;duchenne_mouse_eset.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="mouse-5">Mouse</h3>
 <h4 id="limma-11">Limma</h4>
 <p>Fit a linear model with array weights, duplicate correlation, and
 empirical Bayes moderation to identify differentially expressed genes at
 each timepoint vs day 0.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Create design matrix
 eset_filtered = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;duchenne_mouse_eset.rds&quot;))
 
@@ -4459,15 +4484,15 @@ all_degs_mouse %&gt;%
     
 # Save table
 all_degs_mouse %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;duchenne_mouse_dge_limma_degs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>#===================</p>
 <h1 id="combine-all-datasets">2. Combine all datasets</h1>
 <h2 id="metadata">Metadata</h2>
 <p>Merge all analysis results into a comprehensive dataset.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Merge results =====================
 # Metadata
 # S. aurues
@@ -4590,14 +4615,14 @@ all_human_mouse_metadata %&gt;%
 all_human_mouse_metadata %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;all_human_mouse_metadata.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="sample-log2fc">Sample log2FC</h2>
 <p>Compile sample-level log2 fold-change data for all conditions and
 organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Load dataset
 all_human_mouse_metadata =
@@ -4716,14 +4741,14 @@ all_human_mouse_samples_log2fc %&gt;%
 # Check result
 # log2fc_samples_annotated_matched %&gt;%
 # dplyr::count(pathogen, treatment, organism, timepoint)</code></pre>
-</div>
+</details>
 <h2 id="dge-results">DGE results</h2>
 <p>Load and combine differential expression results from all
 conditions.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Combine DGE results
 # Load data
 # Fluad
@@ -4787,12 +4812,12 @@ all_degs_human_mouse %&gt;%
 all_degs_human_mouse %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_dge_limma_degs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Duplicate Infection timepoints</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Duplicate to match Infection in human (24h) with different timepoints in mouse (2h, 4h, 6h, 12h, 24h) #========================
 
 all_degs_human_mouse =
@@ -4825,13 +4850,13 @@ all_degs_human_mouse_matched %&gt;%
 all_degs_human_mouse_matched %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_dge_limma_degs_matched.rds&quot;))</code></pre>
-</div>
+</details>
 <h3 id="pair-all-timepoints-by-pathogen">Pair all timepoints by
 pathogen</h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># CREATE ALL TIMEPOINT PAIRS
 
 # Import datasets
@@ -4916,14 +4941,14 @@ all_degs_human_mouse_matched_bionull %&gt;%
 # Save table
 all_degs_human_mouse_matched_bionull %&gt;% 
   saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;all_human_mouse_dge_limma_degs_matched_control.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="dge-t-tests-and-limma-methods">DGE t-tests and Limma
 methods</h2>
 <p>Import previously saved analysis results for combined processing.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import ------
 # t-Test
 # Influenza
@@ -5104,13 +5129,13 @@ all_log2fc_paired_unpaired_ttest %&gt;%
 
 all_degs%&gt;% 
   dplyr::count(pathogen, organism, timepoint, )</code></pre>
-</div>
+</details>
 <p>Summarize DEG counts by method and create a comparison plot across
 all conditions.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=12
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=12
+</summary>
 <pre><code># Summarize
 degs_ttest_limma_summary = degs_ttest_limma %&gt;% 
   group_by(pathogen, organism, timepoint, test) %&gt;% 
@@ -5252,13 +5277,13 @@ degs_ttest_limma_summary_plot_gg %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_dge_ttest_limma_summary.png&quot;),
          width = 12,
          height = 10)</code></pre>
-</div>
+</details>
 <h2 id="fit">FIT</h2>
 <p>Standardize with DGE output.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>fit_saureus_results = readRDS(file = here(&quot;tables&quot;, &quot;saureus_mouse_fit_prediction_results_12h.rds&quot;))
 fit_ecoli_results = readRDS(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;ecoli_mouse_fit_prediction_results_12h.rds&quot;))
 fit_fluad_results = readRDS(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;influenza_mouse_fit_prediction_results.rds&quot;))
@@ -5307,12 +5332,12 @@ all_human_mouse_fit %&gt;%
   filter(pathogen == &quot;Escherichia coli&quot;,
          organism == &quot;Mouse&quot;) %&gt;% 
   pull(timepoint) %&gt;% unique()</code></pre>
-</div>
+</details>
 <p>Visualize distribution.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code>all_human_mouse_fit$timepoint %&gt;% unique()
 
 # Visualize distribution
@@ -5369,7 +5394,7 @@ all_fit_results_histogram %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_fit_results_histogram.png&quot;), 
          width = 16,
          height = 5)</code></pre>
-</div>
+</details>
 <h1 id="round-2-reviewer-analyses">Round 2 reviewer analyses</h1>
 <p>This section answers Referee 1, Comment 1, first part: confidence
 intervals for the downsampling analysis. The 200 iterations already
@@ -5381,10 +5406,10 @@ the median plus or minus 1.96 standard deviations. The interval is
 computed here per gene and summarised per condition.</p>
 <h2 id="interval-of-the-downsampled-log2-fold-change">Interval of the
 downsampled log2 fold change</h2>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r round2_downsampling_ci
-</p>
+<details class="chunk">
+<summary>
+r round2_downsampling_ci
+</summary>
 <pre><code># Load the aggregated downsampling table produced above
 subsampled_round2 &lt;- readRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;,
                                   &quot;influenza_human_dge_subsampled_degs.rds&quot;))
@@ -5410,7 +5435,7 @@ write_csv(subsampled_summary_round2,
           here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;round2_downsampling_ci.csv&quot;))
 
 subsampled_summary_round2</code></pre>
-</div>
+</details>
 <h2 id="reporting-rule">Reporting rule</h2>
 <p>The interval above replaces the median-only reporting used
 previously. In the manuscript, every downsampled estimate is reported as
@@ -5424,10 +5449,10 @@ id="round-2-added-2026-11-17-downsampling-intervals-for-all-conditions">Round
 referee asked for intervals for every conservation metric derived from
 the downsampling procedure, so the same <code>median ± 1.96 SD</code>
 summary is computed here for all six conditions</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r round2_downsampling_ci_all
-</p>
+<details class="chunk">
+<summary>
+r round2_downsampling_ci_all
+</summary>
 <pre><code># One row per condition, all six downsampled DEG tables
 subsampled_files_round2 &lt;- c(&quot;influenza&quot;, &quot;hepatitisb&quot;, &quot;saureus&quot;,
                              &quot;ecoli&quot;, &quot;burn&quot;, &quot;trauma&quot;)
@@ -5455,6 +5480,9 @@ write_csv(subsampled_ci_all_round2,
                &quot;round2_downsampling_ci_all_conditions.csv&quot;))
 
 subsampled_ci_all_round2</code></pre>
-</div>
+</details>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>

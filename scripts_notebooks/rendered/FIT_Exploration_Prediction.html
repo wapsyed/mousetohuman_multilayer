@@ -175,42 +175,67 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">FIT</h1>
 </header>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r setup, include=FALSE
-</p>
-<pre><code>knitr::opts_chunk$set(echo = TRUE, eval=FALSE, cache = TRUE)</code></pre>
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
 </div>
+<p class="meta">
+Rendered without execution
+</p>
+<details class="chunk">
+<summary>
+r setup, include=FALSE
+</summary>
+<pre><code>knitr::opts_chunk$set(echo = TRUE, eval=FALSE, cache = TRUE)</code></pre>
+</details>
 <h1 id="explore-fit-datasets">Explore FIT datasets</h1>
 <h2 id="import-required-codes">Import required codes</h2>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># install.packages(&quot;here&quot;)
 library(here)
 source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
-</div>
+</details>
 <h2 id="found-in-translation">Found in translation</h2>
 <p>Ref: Normand, R., Du, W., Briller, M. et al. Found In Translation: a
 machine learning model for mouse-to-human inference. Nat Methods 15,
@@ -226,10 +251,10 @@ least one of the datasets.</li>
 mice strains, for example A/J and CD1 mice, and timpoints (not clearly
 stated).</li>
 </ul>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Install model package
 # library(devtools)
 library(FIT.mouse2man)
@@ -261,14 +286,14 @@ AllData_V2.0 = FIT.mouse2man::AllData_V2.0 %&gt;%
   
 # Check
 AllData_V2.0$csp_id_index %&gt;% unique()</code></pre>
-</div>
+</details>
 <h2 id="filter-datasets">Filter datasets</h2>
 <p>Get metadata for datasets on Supplementary Files of FIT paper and
 filter datasets with blood-derived samples</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Get metadata for datasets on Supplementary Files of FIT paper and filter datasets with blood-derived samples
 # Import
 fit_training_datasets_metadata &lt;- read_excel(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;FIT_metadata_supplementary.xlsx&quot;))
@@ -326,12 +351,12 @@ AllData_V2.0_blood = AllData_V2.0 %&gt;%
 
 AllData_V2.0_blood %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;FIT&quot;, &quot;AllData_FIT_training_blood.rds&quot;))</code></pre>
-</div>
+</details>
 <p>##Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import data
 fit_training_datasets_metadata_clean = readRDS(file = here(&quot;tables&quot;, &quot;FIT&quot;, &quot;fit_training_datasets_metadata_clean.rds&quot;))
 
@@ -605,12 +630,12 @@ AllData_V2.0_manual = AllData_V2.0 %&gt;%
 # Save table
 # AllData_V2.0_manual %&gt;%
 # saveRDS(here(&quot;tables&quot;, &quot;FIT&quot;, &quot;fit_training_datasets_expression.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="plot-distributions">Plot distributions</h2>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=12, fig.width=20
-</p>
+<details class="chunk">
+<summary>
+r fig.height=12, fig.width=20
+</summary>
 <pre><code>AllData_V2.0_distributions_plot = AllData_V2.0_manual %&gt;% 
   clean_names() %&gt;% 
   pivot_longer(cols = c(fc_hs:qval_mm),
@@ -654,11 +679,11 @@ AllData_V2.0_distributions_plot
 # ggsave(filename = here(&quot;Figures&quot;, &quot;FIT_Trainingdata_distributions_all.png&quot;),
 # width = 20,
 # height = 12)</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=10
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=10
+</summary>
 <pre><code>AllData_V2.0_blood_distributions_plot = AllData_V2.0_manual %&gt;% 
   clean_names() %&gt;% 
   pivot_longer(cols = c(fc_hs:qval_mm),
@@ -714,12 +739,12 @@ AllData_V2.0_distributions_all
 # ggsave(filename = here(&quot;Figures&quot;, &quot;FIT_Trainingdata_distributions_all.png&quot;),
 # width = 10,
 # height = 10)</code></pre>
-</div>
+</details>
 <p>##Correlation plots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=12, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=12, fig.width=10
+</summary>
 <pre><code># Calculate the correlation
 
 AllData_V2.0_manual_correlation = AllData_V2.0_manual %&gt;%
@@ -801,11 +826,11 @@ AllData_V2.0_manual_cor = AllData_V2.0_manual_correlation %&gt;%
              by = join_by(&quot;disease&quot;, &quot;csp_id_index&quot;)) %&gt;% 
   full_join(cor_data_degs %&gt;% select(disease, csp_id_index, label_degs),
              by = join_by(&quot;disease&quot;, &quot;csp_id_index&quot;))</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=16
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=16
+</summary>
 <pre><code># Log2FC scatterplot
 blood_l2fc_scatterplot = AllData_V2.0_manual_cor %&gt;%
   filter(human_tissue_disease == &quot;Blood&quot; &amp; mouse_tissue_disease == &quot;Blood&quot;) %&gt;% 
@@ -868,12 +893,12 @@ blood_l2fc_scatterplot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;FIT_TrainingData_blood_l2fc_scatterplot.png&quot;),
          height = 10,
          width = 16)</code></pre>
-</div>
+</details>
 <h3 id="annotate-genes">Annotate genes</h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=8
+</summary>
 <pre><code>
 # Plot correlation-----
 # cov_genes_FIT_training = AllData_V2.0 %&gt;%
@@ -1028,17 +1053,17 @@ Chunk: r fig.height=8, fig.width=8
 # genes_vary_mouse + genes_vary_human + genes_vary_mouse_human + genes_notvary_mouse_human +
 # plot_layout(guides = &quot;collect&quot;, axes = &quot;collect&quot;, axis_titles = &quot;collect&quot;,
 # ncol = 2)</code></pre>
-</div>
+</details>
 <p>#=================== # Predict with FIT Ref: Normand, R., Du, W.,
 Briller, M. et al. Found In Translation: a machine learning model for
 mouse-to-human inference. Nat Methods 15, 1067–1073 (2018).
 https://doi.org/10.1038/s41592-018-0214-9 Github:
 https://github.com/shenorrLabTRDF/FIT.mouse2man</p>
 <p>Load the FIT.mouse2man orthology mapping package from GitHub.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># (Install orthology package if needed)
 # library(devtools)
 # devtools::install_github(&#x27;shenorrLabTRDF/FIT.mouse2man&#x27;)
@@ -1053,13 +1078,13 @@ slopes_per_gene_V2.0 = FIT.mouse2man::slopes_per_gene_V2.0
 StaphInfection_classifier_pos = FIT.mouse2man::StaphInfection_classifier_pos
 # Training data
 AllData_V2.0 = FIT.mouse2man::AllData_V2.0</code></pre>
-</div>
+</details>
 <p>Obs.: Make sure that datasets from FIT package were retrieved</p>
 <h2 id="fluad">Fluad</h2>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 all_degs_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_dge_limma_degs.rds&quot;)) 
 
@@ -1141,13 +1166,13 @@ fit_example_results %&gt;%
   facet_wrap(~measure, ncol = 1) +
   geom_histogram() +
   theme_vaxgo()</code></pre>
-</div>
+</details>
 <h2 id="engerix-b">Engerix B</h2>
 <p>Load the Engerix B mouse dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 all_degs_human_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_mouse_dge_limma_degs.rds&quot;)) 
 all_degs_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_mouse_dge_limma_degs.rds&quot;)) 
@@ -1239,14 +1264,14 @@ fit_engerixb_results %&gt;%
   facet_wrap(~measure, ncol = 1) +
   geom_histogram() +
   theme_vaxgo()</code></pre>
-</div>
+</details>
 <h2 id="s-aureus">S aureus</h2>
 <p>Calculate mean log2 fold-change values for each gene across
 samples.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Get log2fc mean
 all_degs_human_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_mouse_dge_limma_degs.rds&quot;)) 
 
@@ -1295,14 +1320,14 @@ fit_saureus_results %&gt;%
   facet_wrap(~measure, ncol = 1) +
   geom_histogram() +
   theme_vaxgo()</code></pre>
-</div>
+</details>
 <h2 id="e.-coli">E. coli</h2>
 <p>Calculate mean log2 fold-change values for each gene across
 samples.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Get log2fc mean
 all_degs_human_mouse = readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_human_mouse_dge_limma_degs.rds&quot;)) 
 
@@ -1353,6 +1378,9 @@ fit_ecoli_results %&gt;%
   facet_wrap(~measure, ncol = 1) +
   geom_histogram() +
   theme_vaxgo()</code></pre>
-</div>
+</details>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>

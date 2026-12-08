@@ -175,52 +175,77 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">QualityControl</h1>
 </header>
-<h1 id="required">Required</h1>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r message=FALSE, warning=FALSE
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
+</div>
+<p class="meta">
+Rendered without execution
 </p>
+<h1 id="required">Required</h1>
+<details class="chunk">
+<summary>
+r message=FALSE, warning=FALSE
+</summary>
 <pre><code># install.packages(&quot;here&quot;) if needed
 # install.packages(&quot;here&quot;)
 library(here)
 source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
-</div>
+</details>
 <p>#Influenza ## Quality control Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 eset_human_mouse &lt;- readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_mouse_eset.rds&quot;))
 human_mouse_fluad_matrix &lt;- eset_human_mouse %&gt;% exprs()
 human_mouse_fluad_metadata &lt;- readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_human_mouse_metadata.rds&quot;))</code></pre>
-</div>
+</details>
 <h5 id="array-quality-metrics">Array quality metrics</h5>
 <p>Data processing and analysis.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Array quality metrics
 # All
 # arrayQualityMetrics(expressionset = eset_human_mouse,
@@ -277,14 +302,14 @@ Chunk: r
 # outdir =here(&quot;tables&quot;, &quot;Quality control&quot;, &quot;ArrayQM&quot;, &quot;ArrayQM_Human&quot;),
 # do.logtransform = FALSE,
 # intgroup = &quot;organism&quot;)</code></pre>
-</div>
+</details>
 <h5 id="rle-plot">RLE plot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=18
+</summary>
 <pre><code># Create a long format table
 long_expr &lt;- as.data.frame(human_mouse_fluad_matrix) %&gt;%
   rownames_to_column(&quot;gene&quot;) %&gt;%
@@ -324,14 +349,14 @@ rle_plot %&gt;%
          height = 8)
 
 beep()</code></pre>
-</div>
+</details>
 <h4 id="check-distributions">Check distributions</h4>
 <h5 id="from-expression-and-log2fc">From expression and log2fc</h5>
 <p>Save processed data to disk as an RDS file.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Raw expression + normalized
 human_mouse_fluad_not_normalized &lt;- GSE124689_expression_not_normalized_log2_raw_symbol %&gt;% 
   rownames_to_column(&quot;symbol&quot;) %&gt;% 
@@ -420,13 +445,13 @@ human_mouse_fluad_raw_qn_log2fc_avg %&gt;%
   saveRDS(file = here(&quot;tables&quot;, &quot;influenza_human_mouse_qc_raw_qn_log2fc_avg.rds&quot;))
 
 beep()</code></pre>
-</div>
+</details>
 <h6 id="import-tables">Import tables</h6>
 <p>Import previously saved data tables.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 human_mouse_fluad_raw_qn &lt;-   readRDS(file = here(&quot;tables&quot;, &quot;influenza_human_mouse_qc_raw_qn.rds&quot;))
 human_mouse_fluad_raw_qn_avg &lt;-   readRDS(file = here(&quot;tables&quot;, &quot;influenza_human_mouse_qc_raw_qn_avg.rds&quot;))
@@ -436,12 +461,12 @@ human_mouse_fluad_raw_qn_log2fc_avg &lt;-   readRDS(file = here(&quot;tables&quo
 human_mouse_fluad_metadata &lt;- readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_human_mouse_metadata.rds&quot;))
 
 beep()</code></pre>
-</div>
+</details>
 <p>Sanity check</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Calculate quantiles for each sample and measure
 quantile_summary &lt;- human_mouse_fluad_raw_qn %&gt;%
   group_by(sample_id, measure) %&gt;%
@@ -474,14 +499,14 @@ human_mouse_fluad_raw_qn %&gt;%
     q75  = quantile(value, 0.75, na.rm = TRUE),
     q100 = quantile(value, 1.00, na.rm = TRUE)
   )</code></pre>
-</div>
+</details>
 <h6 id="averaged">Averaged</h6>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code>
 # Plot average expression
 distribution_check_avg_raw_qn_plot_data &lt;- human_mouse_fluad_raw_qn_avg %&gt;% 
@@ -551,13 +576,13 @@ distribution_check_avg_raw_qn_plot &lt;- distribution_check_avg_raw_qn_plot_data
        y = &quot;Frequency&quot;)
 
 distribution_check_avg_raw_qn_plot</code></pre>
-</div>
+</details>
 <h6 id="boxplot-by-organism-averaged">Boxplot by organism, averaged</h6>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Boxplot by organism, averaged
 distribution_check_avg_raw_qn_boxplot &lt;- human_mouse_fluad_raw_qn_avg %&gt;% 
   filter(timepoint %in% c(1)) %&gt;% 
@@ -587,14 +612,14 @@ distribution_check_avg_raw_qn_boxplot &lt;- human_mouse_fluad_raw_qn_avg %&gt;%
        x = &quot;Organism&quot;,
        y = &quot;Expression&quot;)
 distribution_check_avg_raw_qn_boxplot</code></pre>
-</div>
+</details>
 <h6 id="by-subject">By subject</h6>
 <p>Kaboxplot of per-subject expression with IQR boxes and quantile
 lines.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>distribution_check_subject_raw_qn &lt;- human_mouse_fluad_raw_qn %&gt;% 
   filter(timepoint %in% c(0, 1, 3, 7)) %&gt;% 
   mutate(measure = case_when(measure == &quot;value_raw&quot; ~ &quot;Not normalized&quot;,
@@ -668,12 +693,12 @@ distribution_check_subject_raw_qn_plot &lt;- distribution_check_subject_raw_qn %
 
 
 distribution_check_subject_raw_qn_plot</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code># With boxplot
 distribution_check_subject_raw_qn_all &lt;- (distribution_check_subject_raw_qn_plot + theme(strip.text.y = element_blank())) +
   (distribution_check_avg_raw_qn_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;)) +
@@ -689,13 +714,13 @@ distribution_check_subject_raw_qn_all %&gt;%
          height = 5)
 
 distribution_check_subject_raw_qn_all</code></pre>
-</div>
+</details>
 <h5 id="from-log2fc">From Log2FC</h5>
 <p>Averaged</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code>distribution_check_raw_qn_log2fc_plot_data &lt;- human_mouse_fluad_raw_qn_log2fc %&gt;% 
   filter(timepoint %in% c(0, 1, 3, 7)) %&gt;%
   mutate(measure = case_when(measure == &quot;value_raw&quot; ~ &quot;Not normalized&quot;,
@@ -764,14 +789,14 @@ distribution_check_raw_qn_log2fc_plot &lt;- distribution_check_raw_qn_log2fc_plo
        y = &quot;Frequency&quot;)
 
 distribution_check_raw_qn_log2fc_plot</code></pre>
-</div>
+</details>
 <h6 id="plot-correlation-between-genes-mean-log2fc">Plot correlation
 between genes (mean log2fc)</h6>
 <p>Scatter plot comparing human and mouse gene expression metrics.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=12
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=12
+</summary>
 <pre><code># Plot correlation------
 # Log2fc
 human_mouse_fluad_raw_qn_log2fc_avg_correlation_plot &lt;- human_mouse_fluad_raw_qn_log2fc_avg %&gt;% 
@@ -847,14 +872,14 @@ correlationplots_log2fc_effsize %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, &quot;influenza_human_mouse_correlationplots_log2fc_effsize.png&quot;),
          width = 12,
          height = 5)</code></pre>
-</div>
+</details>
 <h6 id="plot-correlation-between-genes-log2fc-for-every-sample">Plot
 correlation between genes (log2fc for every sample)</h6>
 <p>Import previously saved data tables.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 human_mouse_fluad_log2fc_samples &lt;-   readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_mouse_log2fc_samples.rds&quot;)) %&gt;% 
   arrange(human_symbol, timepoint) %&gt;% 
@@ -867,12 +892,12 @@ human_mouse_metadata &lt;-   readRDS(file = here(&quot;tables&quot;, &quot;proce
 all_degs_human_mouse &lt;- readRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_mouse_dge_limma_degs.rds&quot;))
 
 human_mouse_log2fc_samples</code></pre>
-</div>
+</details>
 <p>Data processing and analysis.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Input
 # filename = &quot;influenza_human_mouse&quot;
 # gene_set_name = &quot;AllGenes&quot;
@@ -903,12 +928,12 @@ gene_set_name &lt;- &quot;DEGs_Immune&quot;
 human_mouse_log2fc_samples &lt;- human_mouse_fluad_log2fc_samples  %&gt;%
   filter(human_symbol %in% c(human_degs$human_symbol))  %&gt;%
   filter(human_symbol %in% c(btm_annotation_genes$symbol %&gt;% unique()))</code></pre>
-</div>
+</details>
 <p>Line plot of mean correlation over time with error bars.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=3
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=3
+</summary>
 <pre><code># --- 1) Mouse vs Human, matched timepoints ---
 # Get timepoints
 timepoints_human &lt;- unique(human_mouse_log2fc_samples %&gt;% filter(organism == &quot;Human&quot;) %&gt;% pull(timepoint))
@@ -1113,14 +1138,14 @@ correlation_long_all_mouse_human_timepoints_summary_plot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste(filename, gene_set_name, &quot;correlation_timepoints_summary_plot_square.png&quot;, sep = &quot;_&quot;)),
          width = 3,
          height = 3)</code></pre>
-</div>
+</details>
 <h6 id="only-mice">Only mice</h6>
 <p>Summary table of correlation statistics by timepoint.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
 paged.print=TRUE
-</p>
+</summary>
 <pre><code># Plot correlation------
 # Log2fc (all samples, MOUSE)
 
@@ -1172,12 +1197,12 @@ correlation_long_all_timepoints %&gt;%
             max = max(correlation, na.rm = TRUE),
             comparison = &quot;Mouse vs Mouse&quot;) %&gt;% 
   gt::gt()</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
+</details>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
 paged.print=TRUE
-</p>
+</summary>
 <pre><code># Participants available
 participants_available &lt;- human_mouse_fluad_raw_qn_log2fc %&gt;% 
   filter(organism == organism_select,
@@ -1317,14 +1342,14 @@ mouse_correlation_ggpairs_day7 %&gt;%
          width = 10)
 
 beep()</code></pre>
-</div>
+</details>
 <h6 id="only-human">Only human</h6>
 <p>Summary table of correlation statistics by timepoint.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
 paged.print=TRUE
-</p>
+</summary>
 <pre><code># Calculate the correlation between participants
 # Filters
 organism_select &lt;- &quot;Human&quot;
@@ -1371,12 +1396,12 @@ correlation_long_all_timepoints %&gt;%
             max = max(correlation, na.rm = TRUE),
             comparison = &quot;Human vs Human&quot;) %&gt;% 
   gt::gt()</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=20, message=FALSE, warning=FALSE,
+</details>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=20, message=FALSE, warning=FALSE,
 paged.print=TRUE
-</p>
+</summary>
 <pre><code>
 # Plot heatmap
 correlation_long_all_timepoints %&gt;%
@@ -1412,13 +1437,13 @@ correlation_long_all_timepoints %&gt;%
     x = &quot;Participante 1&quot;,
     y = &quot;Participante 2&quot;
   )</code></pre>
-</div>
+</details>
 <p>Reshape data to wide format.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
 paged.print=TRUE
-</p>
+</summary>
 <pre><code># Plot correlation------
 # Log2fc (all samples, MOUSE)
 
@@ -1446,12 +1471,12 @@ scatter_plot_data &lt;- human_mouse_fluad_raw_qn_log2fc %&gt;%
               values_from = &quot;log2fc&quot;)
 
 scatter_plot_data</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
+</details>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=10, message=FALSE, warning=FALSE,
 paged.print=TRUE
-</p>
+</summary>
 <pre><code># Plot correlation between animals ------
 # GGPairs
 
@@ -1565,13 +1590,13 @@ human_correlation_ggpairs_day7 %&gt;%
          width = 10)
 
 beep()</code></pre>
-</div>
+</details>
 <p>######Boxplot by organism, averaged Violin and boxplot of expression
 or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Boxplot by organism, averaged --------
 distribution_check_avg_raw_qn_log2fc_boxplot &lt;- human_mouse_fluad_raw_qn_log2fc_avg %&gt;% 
@@ -1646,13 +1671,13 @@ distribution_check_avg_raw_qn_log2fc_boxplot_timepoints &lt;- human_mouse_fluad_
        y = &quot;Log2-Fold Change&quot;)
 
 distribution_check_avg_raw_qn_log2fc_boxplot_timepoints</code></pre>
-</div>
+</details>
 <p>######By subject Boxplot of expression or log2 fold change by
 participant or organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 # Log2FC, by subject ------
 distribution_check_subject_raw_qn_log2fc &lt;- human_mouse_fluad_raw_qn_log2fc %&gt;% 
@@ -1692,12 +1717,12 @@ distribution_check_subject_raw_qn_log2fc_plot &lt;- distribution_check_subject_r
        y = &quot;Log2-Fold Change&quot;)
 
 distribution_check_subject_raw_qn_log2fc_plot</code></pre>
-</div>
+</details>
 <p>Sanity check</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Sanity check
 human_mouse_fluad_raw_qn_log2fc %&gt;% 
   mutate(measure = case_when(measure == &quot;value_raw&quot; ~ &quot;Not normalized&quot;,
@@ -1757,12 +1782,12 @@ human_mouse_fluad_raw_qn_log2fc %&gt;%
   labs(fill = &quot;Organism&quot;,
        x = &quot;Participant&quot;,
        y = &quot;Log2-Fold Change&quot;)</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=18
+</summary>
 <pre><code># Combine boxplots-------
 a = (distribution_check_subject_raw_qn_log2fc_plot + theme(strip.text.y = element_blank()))
 b = (distribution_check_avg_raw_qn_log2fc_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;))
@@ -1784,11 +1809,11 @@ distribution_check_subject_raw_qn_log2fc_all %&gt;%
 
 # Print
 distribution_check_subject_raw_qn_log2fc_all</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code># Combine plots and save the composite figure --------
 distribution_check_patch &lt;- ((distribution_check_avg_raw_qn_plot + theme(strip.text.y = element_blank())) | (distribution_check_raw_qn_log2fc_plot)) +
   plot_layout(widths = c(1, 0.5),
@@ -1802,13 +1827,13 @@ distribution_check_patch %&gt;%
   
 distribution_check_patch
 beep(sound = 1)</code></pre>
-</div>
+</details>
 <h5 id="plot-volcano-plot">Plot volcano plot</h5>
 <p>PCA plot of samples on the first two principal components.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=16
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=16
+</summary>
 <pre><code># Volcano plot -------
 volcano_data &lt;- human_mouse_fluad_raw_qn_log2fc_avg %&gt;% 
   mutate(logp = -log10(pval_adj),
@@ -1864,12 +1889,12 @@ volcano_plot_raw_qn %&gt;%
          width = 16,
          height = 3)
 beep()</code></pre>
-</div>
+</details>
 <h5 id="pca">PCA</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=8
+</summary>
 <pre><code># Import data
 human_mouse_fluad_raw_qn &lt;-   readRDS(file = here(&quot;tables&quot;, &quot;influenza_human_mouse_qc_raw_qn.rds&quot;))
 human_mouse_fluad_raw_qn_avg &lt;-   readRDS(file = here(&quot;tables&quot;, &quot;influenza_human_mouse_qc_raw_qn_avg.rds&quot;))
@@ -1893,12 +1918,12 @@ human_degs &lt;- human_mouse_fluad_raw_qn_log2fc_avg %&gt;%
   unique()
 
 beep()</code></pre>
-</div>
+</details>
 <h6 id="all-raw">All: Raw</h6>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=8
+</summary>
 <pre><code># PCA -------
 
 # PCA with raw values
@@ -1938,12 +1963,12 @@ pca_qn_df &lt;- as_tibble(pca_qn$x[, 1:2]) %&gt;%
   left_join(annotation_samples_pca, by = &quot;sample&quot;)
 
 beep()</code></pre>
-</div>
+</details>
 <p>Plot PCAs of expression values</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plots ------
 # With outliers
 pca_raw &lt;- pca_raw_df %&gt;% 
@@ -2147,13 +2172,13 @@ pca_raw_qn_patch %&gt;%
 # Print
 pca_raw_qn_patch
 beep()</code></pre>
-</div>
+</details>
 <h6 id="all-log2fc-values">All: Log2FC values</h6>
 <p>Run PCA and format the PC coordinates.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=8
+</summary>
 <pre><code># PCA with raw values
 clean_matrix_raw &lt;- human_mouse_fluad_raw_qn_log2fc %&gt;% 
   filter(timepoint %in% c(1, 3, 7)) %&gt;% 
@@ -2195,12 +2220,12 @@ pca_qn_df &lt;- as_tibble(pca_qn$x[, 1:2]) %&gt;%
   left_join(annotation_samples_pca, by = &quot;sample&quot;)
 
 beep()</code></pre>
-</div>
+</details>
 <p>Plot PCAs of L2FC values</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plots ------
 # With outliers
 pca_raw &lt;- pca_raw_df %&gt;% 
@@ -2411,15 +2436,15 @@ pca_raw_qn_patch %&gt;%
 # Print
 pca_raw_qn_patch
 beep()</code></pre>
-</div>
+</details>
 <h6
 id="zoom-on-mice-data.-are-the-mice-resembling-the-same-pattern-in-pca">Zoom
 on mice data. Are the mice resembling the same pattern in PCA?</h6>
 <p>Identify the subjects = Shape by participant ID</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=4
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=4
+</summary>
 <pre><code># Zoom on mice data
 
 pca_raw_mouse_zoom_data &lt;- pca_raw_df %&gt;% 
@@ -2470,15 +2495,15 @@ pca_raw_mouse_zoom &lt;- pca_raw_mouse_zoom_data%&gt;%
         axis.line.x = element_blank(),
         axis.line.y = element_blank())
 pca_raw_mouse_zoom</code></pre>
-</div>
+</details>
 <h6 id="where-are-the-outliers-in-the-boxplot">Where are the outliers in
 the boxplot?</h6>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=12
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=12
+</summary>
 <pre><code># Where are the outliers in the boxplot?
 
 # Log2FC
@@ -2590,13 +2615,13 @@ outliers_raw_qn &lt;- distribution_check_subject_raw_qn %&gt;%
 outliers_raw_qn
 
 beep()</code></pre>
-</div>
+</details>
 <h6 id="by-organism-log2fc-values">By organism: Log2FC values</h6>
 <p>Run PCA on the expression or log2 fold change matrix.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=8
+</summary>
 <pre><code># PCA -------
 
 # Mouse only --------
@@ -2661,12 +2686,12 @@ pca_raw_mouse_human_degs &lt;- prcomp(t(clean_matrix_raw_mouse_human_degs), scal
 pca_raw_mouse_human_degs_df &lt;- as_tibble(pca_raw_mouse_human_degs$x[, 1:2]) %&gt;%
   mutate(sample = rownames(pca_raw_mouse_human_degs$x)) %&gt;%
   inner_join(annotation_samples_mouse_pca, by = &quot;sample&quot;)</code></pre>
-</div>
+</details>
 <p>Plots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=8
+</summary>
 <pre><code># Plots ------
 
 # # Mouse
@@ -2713,11 +2738,11 @@ pca_raw_mouse %&gt;%
 # Print
 pca_raw_mouse
 beep()</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=4, fig.width=5
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=4, fig.width=5
+</summary>
 <pre><code># # Mouse with human DEGs
 pca_raw_mouse_human_degs &lt;- pca_raw_mouse_human_degs_df %&gt;% 
   mutate(participant_id = str_remove(participant_id, &quot;TriFLU-MF59_&quot;)) %&gt;%
@@ -2762,12 +2787,12 @@ pca_raw_mouse_human_degs %&gt;%
 # Print
 pca_raw_mouse_human_degs
 beep()</code></pre>
-</div>
+</details>
 <p>Combine plots into a patchwork figure and save.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width = 4
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width = 4
+</summary>
 <pre><code># Combine plots and save the composite figure --------
 patch_human_mouse_separated &lt;- pca_raw_mouse / pca_raw_mouse_human_degs +
   plot_layout(guides = &quot;collect&quot;)
@@ -2777,13 +2802,13 @@ patch_human_mouse_separated %&gt;%
          width = 5,
          height =6)
 patch_human_mouse_separated</code></pre>
-</div>
+</details>
 <p>#=======================</p>
 <p>#Hepatitis B Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 all_human_mouse_samples_log2fc &lt;- readRDS(here(&quot;tables&quot;, &quot;all_human_mouse_samples_log2fc.rds&quot;))
 human_mouse_metadata &lt;- readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;all_human_mouse_metadata.rds&quot;)) 
@@ -2822,12 +2847,12 @@ long_expr_log2fc_avg &lt;- long_expr %&gt;%
 
 # Input
 filename = &quot;hepatitisb_engerixb&quot;</code></pre>
-</div>
+</details>
 <h5 id="rle-plot-1">RLE plot</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=18
+</summary>
 <pre><code># Plot RLE
 rle_plot &lt;- long_expr %&gt;%
   group_by(human_symbol, organism) %&gt;%
@@ -2857,13 +2882,13 @@ rle_plot %&gt;%
          height = 8)
 
 beep()</code></pre>
-</div>
+</details>
 <h4 id="sa-plot">SA Plot</h4>
 <p>SA or MA plot of expression vs. variability or log2 fold change.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Create the SA or MA plot showing mean-variance relationship --------
 # Add smoothed trend line and reference lines --------
 sa_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -2905,13 +2930,13 @@ sa_plot %&gt;%
 ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_saplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h4 id="ma-plot">MA Plot</h4>
 <p>PCA plot of samples on the first two principal components.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Render the plot --------
 # Save the figure to disk --------
 ma_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -2953,15 +2978,15 @@ ma_plot %&gt;%
   ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_maplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-density">Distribution,
 Expression, by organism, Density</h5>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code>
 # Plot average expression
 distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -3027,14 +3052,14 @@ distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_avg_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-violin-plot">Distribution,
 Expression, by organism, Violin plot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Boxplot by organism, averaged
 distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
   filter(timepoint %in% c(&quot;Day 1&quot;)) %&gt;% 
@@ -3068,15 +3093,15 @@ distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Expression&quot;)
 
 distribution_check_avg_boxplot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-subject-kaboxplot">Distribution,
 Expression, by subject, Kaboxplot</h5>
 <p>Kaboxplot of per-subject expression with IQR boxes and quantile
 lines.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 human_mouse_fluad_kaboxplot_data &lt;- long_expr %&gt;%
   filter(timepoint == &quot;Day 1&quot;) %&gt;%
@@ -3148,12 +3173,12 @@ distribution_check_subject_plot &lt;- long_expr %&gt;%
 
 
 distribution_check_subject_plot</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code># With boxplot
 distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(strip.text.y = element_blank())) +
   (distribution_check_avg_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;)) +
@@ -3173,15 +3198,15 @@ distribution_check_subject_all
 # Get outliers
 # distribution_check_subject_all %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <h4 id="distribution-log2fc-by-organism-densities">Distribution, Log2FC,
 by organism, Densities</h4>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># ## Distribution, Log2FC, by organism, Densities
 distribution_check_log2fc_plot &lt;- long_expr %&gt;% 
   ggplot() +
@@ -3247,14 +3272,14 @@ distribution_check_log2fc_plot &lt;- long_expr %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_log2fc_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-organism-boxplot">Distribution, Log2FC,
 by organism, Boxplot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Distribution, Log2FC, by organism, Boxplot --------
 distribution_check_avg_log2fc_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -3322,15 +3347,15 @@ distribution_check_avg_log2fc_boxplot_timepoints &lt;- long_expr_log2fc_avg %&gt
        y = &quot;Log2-Fold Change&quot;)
 
 distribution_check_avg_log2fc_boxplot_timepoints</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-subject-boxplot">Distribution, Log2FC, by
 subject, Boxplot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 # ### Distribution, Log2FC, by subject, Boxplot
 distribution_check_subject_log2fc_plot &lt;- long_expr %&gt;% 
@@ -3366,12 +3391,12 @@ distribution_check_subject_log2fc_plot
 # Get outliers
 # distribution_check_subject_log2fc_plot %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <p>Sanity check</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Sanity check
 long_expr %&gt;% 
   filter(organism == &quot;Mouse&quot;) %&gt;% 
@@ -3427,12 +3452,12 @@ long_expr %&gt;%
   labs(fill = &quot;Organism&quot;,
        x = &quot;Participant&quot;,
        y = &quot;Log2-Fold Change&quot;)</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=18
+</summary>
 <pre><code># Combine boxplots-------
 a = (distribution_check_subject_log2fc_plot + theme(strip.text.y = element_blank()))
 b = (distribution_check_avg_log2fc_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;))
@@ -3461,12 +3486,12 @@ distribution_check_subject_avg_exprs_log2fc_all %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_distribution_subject_expression_log2fc_densities_all.png&quot;)),
          width = 18,
          height = 10)</code></pre>
-</div>
+</details>
 <h5 id="pca-expression-and-log2fc">PCA: Expression and Log2fc</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=7
+</summary>
 <pre><code>
 long_expr &lt;- all_human_mouse_samples_log2fc_annotated %&gt;%  
   filter(pathogen == &quot;Hepatitis B&quot;)
@@ -3618,13 +3643,13 @@ pca_log2fc_expression %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_pca_log2fc.png&quot;)),
          width = 7,
          height = 3)</code></pre>
-</div>
+</details>
 <p>#========================</p>
 <p>#Influenza Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Input
 filename = &quot;influenza_fluad&quot;
 pathogen_selected &lt;- &quot;Influenza&quot;
@@ -3665,14 +3690,14 @@ long_expr_log2fc_avg &lt;- long_expr %&gt;%
          ci_high_expression = avg_expression + 1.96*se_expression,
          ci_low_log2fc = avg_log2fc - 1.96*se_log2fc,
          ci_high_log2fc = avg_log2fc + 1.96*se_log2fc)</code></pre>
-</div>
+</details>
 <h5 id="rle-plot-2">RLE plot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=18
+</summary>
 <pre><code># Plot RLE
 rle_plot &lt;- long_expr %&gt;%
   filter(timepoint == timepoint_selected) %&gt;% 
@@ -3703,13 +3728,13 @@ rle_plot %&gt;%
          height = 8)
 
 beep()</code></pre>
-</div>
+</details>
 <h4 id="sa-plot-1">SA Plot</h4>
 <p>SA or MA plot of expression vs. variability or log2 fold change.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Create the SA or MA plot showing mean-variance relationship --------
 # Add smoothed trend line and reference lines --------
 sa_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -3751,13 +3776,13 @@ sa_plot %&gt;%
 ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_saplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h4 id="ma-plot-1">MA Plot</h4>
 <p>PCA plot of samples on the first two principal components.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Render the plot --------
 # Save the figure to disk --------
 ma_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -3799,15 +3824,15 @@ ma_plot %&gt;%
   ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_maplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-density-1">Distribution,
 Expression, by organism, Density</h5>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code>
 # Plot average expression
 distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -3873,14 +3898,14 @@ distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_avg_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-violin-plot-1">Distribution,
 Expression, by organism, Violin plot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Boxplot by organism, averaged
 distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
   filter(timepoint == timepoint_selected) %&gt;% 
@@ -3914,15 +3939,15 @@ distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Expression&quot;)
 
 distribution_check_avg_boxplot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-subject-kaboxplot-1">Distribution,
 Expression, by subject, Kaboxplot</h5>
 <p>Kaboxplot of per-subject expression with IQR boxes and quantile
 lines.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 human_mouse_fluad_kaboxplot_data &lt;- long_expr %&gt;%
   filter(timepoint == timepoint_selected) %&gt;% 
@@ -3994,12 +4019,12 @@ distribution_check_subject_plot &lt;- long_expr %&gt;%
 
 
 distribution_check_subject_plot</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code># With boxplot
 distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(strip.text.y = element_blank())) +
   (distribution_check_avg_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;)) +
@@ -4019,15 +4044,15 @@ distribution_check_subject_all
 # Get outliers
 # distribution_check_subject_all %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <h4 id="distribution-log2fc-by-organism-densities-1">Distribution,
 Log2FC, by organism, Densities</h4>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># ## Distribution, Log2FC, by organism, Densities
 distribution_check_log2fc_plot &lt;- long_expr %&gt;% 
   ggplot() +
@@ -4093,14 +4118,14 @@ distribution_check_log2fc_plot &lt;- long_expr %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_log2fc_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-organism-boxplot-1">Distribution, Log2FC,
 by organism, Boxplot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Distribution, Log2FC, by organism, Boxplot --------
 distribution_check_avg_log2fc_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -4168,15 +4193,15 @@ distribution_check_avg_log2fc_boxplot_timepoints &lt;- long_expr_log2fc_avg %&gt
        y = &quot;Log2-Fold Change&quot;)
 
 distribution_check_avg_log2fc_boxplot_timepoints</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-subject-boxplot-1">Distribution, Log2FC,
 by subject, Boxplot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 # ### Distribution, Log2FC, by subject, Boxplot
 distribution_check_subject_log2fc_plot &lt;- long_expr %&gt;% 
@@ -4212,12 +4237,12 @@ distribution_check_subject_log2fc_plot
 # Get outliers
 # distribution_check_subject_log2fc_plot %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <p>Sanity check</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Sanity check
 long_expr %&gt;% 
   filter(organism == &quot;Mouse&quot;) %&gt;% 
@@ -4273,12 +4298,12 @@ long_expr %&gt;%
   labs(fill = &quot;Organism&quot;,
        x = &quot;Participant&quot;,
        y = &quot;Log2-Fold Change&quot;)</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=18
+</summary>
 <pre><code># Combine boxplots-------
 a = (distribution_check_subject_log2fc_plot + theme(strip.text.y = element_blank()))
 b = (distribution_check_avg_log2fc_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;))
@@ -4307,12 +4332,12 @@ distribution_check_subject_avg_exprs_log2fc_all %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_distribution_subject_expression_log2fc_densities_all.png&quot;)),
          width = 18,
          height = 10)</code></pre>
-</div>
+</details>
 <h5 id="pca-expression-and-log2fc-1">PCA: Expression and Log2fc</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=7
+</summary>
 <pre><code>
 long_expr &lt;- all_human_mouse_samples_log2fc_annotated %&gt;%  
   filter(pathogen == &quot;Influenza&quot;)
@@ -4464,12 +4489,12 @@ pca_log2fc_expression %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_pca_log2fc.png&quot;)),
          width = 7,
          height = 3)</code></pre>
-</div>
+</details>
 <p>#======================== #Staphylococcus aureus Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Input
 filename = &quot;saureus_infection&quot;
 pathogen_selected &lt;- &quot;Staphylococcus aureus&quot;
@@ -4512,14 +4537,14 @@ long_expr_log2fc_avg &lt;- long_expr %&gt;%
          ci_high_expression = avg_expression + 1.96*se_expression,
          ci_low_log2fc = avg_log2fc - 1.96*se_log2fc,
          ci_high_log2fc = avg_log2fc + 1.96*se_log2fc)</code></pre>
-</div>
+</details>
 <h5 id="rle-plot-3">RLE plot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=18
+</summary>
 <pre><code># Plot RLE
 rle_plot &lt;- long_expr %&gt;%
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -4550,13 +4575,13 @@ rle_plot %&gt;%
          height = 8)
 
 beep()</code></pre>
-</div>
+</details>
 <h4 id="sa-plot-2">SA Plot</h4>
 <p>SA or MA plot of expression vs. variability or log2 fold change.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Create the SA or MA plot showing mean-variance relationship --------
 # Add smoothed trend line and reference lines --------
 sa_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -4597,13 +4622,13 @@ sa_plot %&gt;%
 ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_saplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h4 id="ma-plot-2">MA Plot</h4>
 <p>PCA plot of samples on the first two principal components.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Render the plot --------
 # Save the figure to disk --------
 ma_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -4643,15 +4668,15 @@ ma_plot %&gt;%
   ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_maplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-density-2">Distribution,
 Expression, by organism, Density</h5>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code>
 # Plot average expression
 distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -4717,14 +4742,14 @@ distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_avg_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-violin-plot-2">Distribution,
 Expression, by organism, Violin plot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Boxplot by organism, averaged
 distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -4758,15 +4783,15 @@ distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Expression&quot;)
 
 distribution_check_avg_boxplot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-subject-kaboxplot-2">Distribution,
 Expression, by subject, Kaboxplot</h5>
 <p>Kaboxplot of per-subject expression with IQR boxes and quantile
 lines.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 human_mouse_fluad_kaboxplot_data &lt;- long_expr %&gt;%
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -4838,12 +4863,12 @@ distribution_check_subject_plot &lt;- long_expr %&gt;%
 
 
 distribution_check_subject_plot</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code># With boxplot
 distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(strip.text.y = element_blank())) +
   (distribution_check_avg_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;)) +
@@ -4856,15 +4881,15 @@ distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(st
 # Get outliers
 # distribution_check_subject_all %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <h4 id="distribution-log2fc-by-organism-densities-2">Distribution,
 Log2FC, by organism, Densities</h4>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># ## Distribution, Log2FC, by organism, Densities
 distribution_check_log2fc_plot &lt;- long_expr %&gt;% 
   ggplot() +
@@ -4930,14 +4955,14 @@ distribution_check_log2fc_plot &lt;- long_expr %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_log2fc_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-organism-boxplot-2">Distribution, Log2FC,
 by organism, Boxplot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Distribution, Log2FC, by organism, Boxplot --------
 distribution_check_avg_log2fc_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -5005,15 +5030,15 @@ distribution_check_avg_log2fc_boxplot_timepoints &lt;- long_expr_log2fc_avg %&gt
        y = &quot;Log2-Fold Change&quot;)
 
 distribution_check_avg_log2fc_boxplot_timepoints</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-subject-boxplot-2">Distribution, Log2FC,
 by subject, Boxplot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 # ### Distribution, Log2FC, by subject, Boxplot
 distribution_check_subject_log2fc_plot &lt;- long_expr %&gt;% 
@@ -5049,12 +5074,12 @@ distribution_check_subject_log2fc_plot
 # Get outliers
 # distribution_check_subject_log2fc_plot %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <p>Sanity check</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Sanity check
 long_expr %&gt;% 
   filter(organism == &quot;Mouse&quot;) %&gt;% 
@@ -5110,12 +5135,12 @@ long_expr %&gt;%
   labs(fill = &quot;Organism&quot;,
        x = &quot;Participant&quot;,
        y = &quot;Log2-Fold Change&quot;)</code></pre>
-</div>
+</details>
 <p>##Unite all distributions</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=18
+</summary>
 <pre><code># Combine boxplots-------
 a = (distribution_check_subject_log2fc_plot + theme(strip.text.y = element_blank()))
 b = (distribution_check_avg_log2fc_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;))
@@ -5144,12 +5169,12 @@ distribution_check_subject_avg_exprs_log2fc_all %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_distribution_subject_expression_log2fc_densities_all.png&quot;)),
          width = 18,
          height = 10)</code></pre>
-</div>
+</details>
 <h5 id="pca-expression-and-log2fc-2">PCA: Expression and Log2fc</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=7
+</summary>
 <pre><code>
 long_expr &lt;- all_human_mouse_samples_log2fc_annotated %&gt;%  
   filter(pathogen == &quot;Staphylococcus aureus&quot;)
@@ -5272,13 +5297,13 @@ pca_log2fc_expression %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_pca_log2fc.png&quot;)),
          width = 7,
          height = 3)</code></pre>
-</div>
+</details>
 <p>#===================</p>
 <p>#Escherichia coli Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Input
 filename = &quot;ecoli_infection&quot;
 pathogen_selected &lt;- &quot;Escherichia coli&quot;
@@ -5321,14 +5346,14 @@ long_expr_log2fc_avg &lt;- long_expr %&gt;%
          ci_high_expression = avg_expression + 1.96*se_expression,
          ci_low_log2fc = avg_log2fc - 1.96*se_log2fc,
          ci_high_log2fc = avg_log2fc + 1.96*se_log2fc)</code></pre>
-</div>
+</details>
 <h5 id="rle-plot-4">RLE plot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=18
+</summary>
 <pre><code># Plot RLE
 rle_plot &lt;- long_expr %&gt;%
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -5359,13 +5384,13 @@ rle_plot %&gt;%
          height = 8)
 
 beep()</code></pre>
-</div>
+</details>
 <h4 id="sa-plot-3">SA Plot</h4>
 <p>SA or MA plot of expression vs. variability or log2 fold change.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Create the SA or MA plot showing mean-variance relationship --------
 # Add smoothed trend line and reference lines --------
 sa_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -5406,13 +5431,13 @@ sa_plot %&gt;%
 ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_saplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h4 id="ma-plot-3">MA Plot</h4>
 <p>PCA plot of samples on the first two principal components.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Render the plot --------
 # Save the figure to disk --------
 ma_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -5452,15 +5477,15 @@ ma_plot %&gt;%
   ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_maplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-density-3">Distribution,
 Expression, by organism, Density</h5>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code>
 # Plot average expression
 distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -5526,14 +5551,14 @@ distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_avg_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-violin-plot-3">Distribution,
 Expression, by organism, Violin plot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Boxplot by organism, averaged
 distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -5567,15 +5592,15 @@ distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Expression&quot;)
 
 distribution_check_avg_boxplot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-subject-kaboxplot-3">Distribution,
 Expression, by subject, Kaboxplot</h5>
 <p>Kaboxplot of per-subject expression with IQR boxes and quantile
 lines.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 human_mouse_fluad_kaboxplot_data &lt;- long_expr %&gt;%
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -5647,12 +5672,12 @@ distribution_check_subject_plot &lt;- long_expr %&gt;%
 
 
 distribution_check_subject_plot</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code># With boxplot
 distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(strip.text.y = element_blank())) +
   (distribution_check_avg_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;)) +
@@ -5665,15 +5690,15 @@ distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(st
 # Get outliers
 # distribution_check_subject_all %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <h4 id="distribution-log2fc-by-organism-densities-3">Distribution,
 Log2FC, by organism, Densities</h4>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># ## Distribution, Log2FC, by organism, Densities
 distribution_check_log2fc_plot &lt;- long_expr %&gt;% 
   ggplot() +
@@ -5739,14 +5764,14 @@ distribution_check_log2fc_plot &lt;- long_expr %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_log2fc_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-organism-boxplot-3">Distribution, Log2FC,
 by organism, Boxplot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Distribution, Log2FC, by organism, Boxplot --------
 distribution_check_avg_log2fc_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -5814,15 +5839,15 @@ distribution_check_avg_log2fc_boxplot_timepoints &lt;- long_expr_log2fc_avg %&gt
        y = &quot;Log2-Fold Change&quot;)
 
 distribution_check_avg_log2fc_boxplot_timepoints</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-subject-boxplot-3">Distribution, Log2FC,
 by subject, Boxplot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 # ### Distribution, Log2FC, by subject, Boxplot
 distribution_check_subject_log2fc_plot &lt;- long_expr %&gt;% 
@@ -5858,12 +5883,12 @@ distribution_check_subject_log2fc_plot
 # Get outliers
 # distribution_check_subject_log2fc_plot %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <p>Sanity check</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Sanity check
 long_expr %&gt;% 
   filter(organism == &quot;Mouse&quot;) %&gt;% 
@@ -5919,12 +5944,12 @@ long_expr %&gt;%
   labs(fill = &quot;Organism&quot;,
        x = &quot;Participant&quot;,
        y = &quot;Log2-Fold Change&quot;)</code></pre>
-</div>
+</details>
 <p>##Unite all distributions</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=18
+</summary>
 <pre><code># Combine boxplots-------
 a = (distribution_check_subject_log2fc_plot + theme(strip.text.y = element_blank()))
 b = (distribution_check_avg_log2fc_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;))
@@ -5953,12 +5978,12 @@ distribution_check_subject_avg_exprs_log2fc_all %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_distribution_subject_expression_log2fc_densities_all.png&quot;)),
          width = 18,
          height = 10)</code></pre>
-</div>
+</details>
 <h5 id="pca-expression-and-log2fc-3">PCA: Expression and Log2fc</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=7
+</summary>
 <pre><code>
 long_expr &lt;- all_human_mouse_samples_log2fc_annotated %&gt;%  
   filter(pathogen == &quot;Escherichia coli&quot;)
@@ -6088,12 +6113,12 @@ pca_log2fc_expression %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_pca_log2fc.png&quot;)),
          width = 7,
          height = 3)</code></pre>
-</div>
+</details>
 <p>#============== #Burn Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Input
 filename = &quot;burn&quot;
 pathogen_selected &lt;- &quot;Burn&quot;
@@ -6135,14 +6160,14 @@ long_expr_log2fc_avg &lt;- long_expr %&gt;%
          ci_high_expression = avg_expression + 1.96*se_expression,
          ci_low_log2fc = avg_log2fc - 1.96*se_log2fc,
          ci_high_log2fc = avg_log2fc + 1.96*se_log2fc)</code></pre>
-</div>
+</details>
 <h5 id="rle-plot-5">RLE plot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=18
+</summary>
 <pre><code># Plot RLE
 
 rle_df &lt;- long_expr %&gt;%
@@ -6175,13 +6200,13 @@ rle_plot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_rle_plot.png&quot;)),
          width = 18,
          height = 8)</code></pre>
-</div>
+</details>
 <h4 id="sa-plot-4">SA Plot</h4>
 <p>SA or MA plot of expression vs. variability or log2 fold change.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Create the SA or MA plot showing mean-variance relationship --------
 # Add smoothed trend line and reference lines --------
 sa_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -6222,13 +6247,13 @@ sa_plot %&gt;%
 ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_saplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h4 id="ma-plot-4">MA Plot</h4>
 <p>PCA plot of samples on the first two principal components.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Render the plot --------
 # Save the figure to disk --------
 ma_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -6268,15 +6293,15 @@ ma_plot %&gt;%
   ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_maplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-density-4">Distribution,
 Expression, by organism, Density</h5>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code>
 # Plot average expression
 distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -6342,14 +6367,14 @@ distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_avg_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-violin-plot-4">Distribution,
 Expression, by organism, Violin plot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Boxplot by organism, averaged
 distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -6383,15 +6408,15 @@ distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Expression&quot;)
 
 distribution_check_avg_boxplot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-subject-kaboxplot-4">Distribution,
 Expression, by subject, Kaboxplot</h5>
 <p>Kaboxplot of per-subject expression with IQR boxes and quantile
 lines.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 human_mouse_fluad_kaboxplot_data &lt;- long_expr %&gt;%
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -6463,12 +6488,12 @@ distribution_check_subject_plot &lt;- long_expr %&gt;%
 
 
 distribution_check_subject_plot</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code># With boxplot
 distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(strip.text.y = element_blank())) +
   (distribution_check_avg_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;)) +
@@ -6481,15 +6506,15 @@ distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(st
 # Get outliers
 # distribution_check_subject_all %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <h4 id="distribution-log2fc-by-organism-densities-4">Distribution,
 Log2FC, by organism, Densities</h4>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># ## Distribution, Log2FC, by organism, Densities
 distribution_check_log2fc_plot &lt;- long_expr %&gt;% 
   ggplot() +
@@ -6555,14 +6580,14 @@ distribution_check_log2fc_plot &lt;- long_expr %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_log2fc_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-organism-boxplot-4">Distribution, Log2FC,
 by organism, Boxplot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Distribution, Log2FC, by organism, Boxplot --------
 distribution_check_avg_log2fc_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -6630,15 +6655,15 @@ distribution_check_avg_log2fc_boxplot_timepoints &lt;- long_expr_log2fc_avg %&gt
        y = &quot;Log2-Fold Change&quot;)
 
 distribution_check_avg_log2fc_boxplot_timepoints</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-subject-boxplot-4">Distribution, Log2FC,
 by subject, Boxplot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 # ### Distribution, Log2FC, by subject, Boxplot
 distribution_check_subject_log2fc_plot &lt;- long_expr %&gt;% 
@@ -6674,12 +6699,12 @@ distribution_check_subject_log2fc_plot
 # Get outliers
 # distribution_check_subject_log2fc_plot %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <p>Sanity check</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Sanity check
 long_expr %&gt;% 
   filter(organism == &quot;Mouse&quot;) %&gt;% 
@@ -6735,12 +6760,12 @@ long_expr %&gt;%
   labs(fill = &quot;Organism&quot;,
        x = &quot;Participant&quot;,
        y = &quot;Log2-Fold Change&quot;)</code></pre>
-</div>
+</details>
 <p>##Unite all distributions</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=18
+</summary>
 <pre><code># Combine boxplots-------
 a = (distribution_check_subject_log2fc_plot + theme(strip.text.y = element_blank()))
 b = (distribution_check_avg_log2fc_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;))
@@ -6769,12 +6794,12 @@ distribution_check_subject_avg_exprs_log2fc_all %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_distribution_subject_expression_log2fc_densities_all.png&quot;)),
          width = 18,
          height = 10)</code></pre>
-</div>
+</details>
 <h5 id="pca-expression-and-log2fc-4">PCA: Expression and Log2fc</h5>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=7
+</summary>
 <pre><code>
 long_expr &lt;- all_human_mouse_samples_log2fc_annotated %&gt;%  
   filter(pathogen == &quot;Burn&quot;)
@@ -6902,13 +6927,13 @@ pca_log2fc_expression %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_pca_log2fc.png&quot;)),
          width = 7,
          height = 3)</code></pre>
-</div>
+</details>
 <p>#============================</p>
 <p>#Trauma Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Input
 filename = &quot;trauma&quot;
 pathogen_selected &lt;- &quot;Trauma&quot;
@@ -6950,14 +6975,14 @@ long_expr_log2fc_avg &lt;- long_expr %&gt;%
          ci_high_expression = avg_expression + 1.96*se_expression,
          ci_low_log2fc = avg_log2fc - 1.96*se_log2fc,
          ci_high_log2fc = avg_log2fc + 1.96*se_log2fc)</code></pre>
-</div>
+</details>
 <h5 id="rle-plot-6">RLE plot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=8, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=8, fig.width=18
+</summary>
 <pre><code># Plot RLE
 
 rle_df &lt;- long_expr %&gt;%
@@ -6990,13 +7015,13 @@ rle_plot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_rle_plot.png&quot;)),
          width = 18,
          height = 8)</code></pre>
-</div>
+</details>
 <h4 id="sa-plot-5">SA Plot</h4>
 <p>SA or MA plot of expression vs. variability or log2 fold change.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Create the SA or MA plot showing mean-variance relationship --------
 # Add smoothed trend line and reference lines --------
 sa_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -7037,13 +7062,13 @@ sa_plot %&gt;%
 ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_saplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h4 id="ma-plot-5">MA Plot</h4>
 <p>PCA plot of samples on the first two principal components.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># Render the plot --------
 # Save the figure to disk --------
 ma_plot &lt;- long_expr_log2fc_avg %&gt;%
@@ -7083,15 +7108,15 @@ ma_plot %&gt;%
   ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_maplot.png&quot;)), 
          height = 5,
          width = 10)</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-density-5">Distribution,
 Expression, by organism, Density</h5>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code>
 # Plot average expression
 distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -7157,14 +7182,14 @@ distribution_check_avg_plot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_avg_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-organism-violin-plot-5">Distribution,
 Expression, by organism, Violin plot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Boxplot by organism, averaged
 distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -7198,15 +7223,15 @@ distribution_check_avg_boxplot &lt;- long_expr_log2fc_avg %&gt;%
        y = &quot;Expression&quot;)
 
 distribution_check_avg_boxplot</code></pre>
-</div>
+</details>
 <h5 id="distribution-expression-by-subject-kaboxplot-5">Distribution,
 Expression, by subject, Kaboxplot</h5>
 <p>Kaboxplot of per-subject expression with IQR boxes and quantile
 lines.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 human_mouse_fluad_kaboxplot_data &lt;- long_expr %&gt;%
   filter(timepoint %in% c(timepoint_selected)) %&gt;% 
@@ -7278,12 +7303,12 @@ distribution_check_subject_plot &lt;- long_expr %&gt;%
 
 
 distribution_check_subject_plot</code></pre>
-</div>
+</details>
 <p>Combine boxplots</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=18
+</summary>
 <pre><code># With boxplot
 distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(strip.text.y = element_blank())) +
   (distribution_check_avg_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;)) +
@@ -7296,15 +7321,15 @@ distribution_check_subject_all &lt;- (distribution_check_subject_plot + theme(st
 # Get outliers
 # distribution_check_subject_all %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <h4 id="distribution-log2fc-by-organism-densities-5">Distribution,
 Log2FC, by organism, Densities</h4>
 <p>Density plot comparing expression or log2 fold change distributions
 between organisms.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=10
+</summary>
 <pre><code># ## Distribution, Log2FC, by organism, Densities
 distribution_check_log2fc_plot &lt;- long_expr %&gt;% 
   ggplot() +
@@ -7370,14 +7395,14 @@ distribution_check_log2fc_plot &lt;- long_expr %&gt;%
        y = &quot;Frequency&quot;)
 
 distribution_check_log2fc_plot</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-organism-boxplot-5">Distribution, Log2FC,
 by organism, Boxplot</h5>
 <p>Violin and boxplot of expression or log2 fold change by organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Distribution, Log2FC, by organism, Boxplot --------
 distribution_check_avg_log2fc_boxplot &lt;- long_expr_log2fc_avg %&gt;% 
@@ -7445,15 +7470,15 @@ distribution_check_avg_log2fc_boxplot_timepoints &lt;- long_expr_log2fc_avg %&gt
        y = &quot;Log2-Fold Change&quot;)
 
 distribution_check_avg_log2fc_boxplot_timepoints</code></pre>
-</div>
+</details>
 <h5 id="distribution-log2fc-by-subject-boxplot-5">Distribution, Log2FC,
 by subject, Boxplot</h5>
 <p>Boxplot of expression or log2 fold change by participant or
 organism.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=7, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=7, fig.width=18
+</summary>
 <pre><code>
 # ### Distribution, Log2FC, by subject, Boxplot
 distribution_check_subject_log2fc_plot &lt;- long_expr %&gt;% 
@@ -7489,12 +7514,12 @@ distribution_check_subject_log2fc_plot
 # Get outliers
 # distribution_check_subject_log2fc_plot %&gt;%
 # ggplotly()</code></pre>
-</div>
+</details>
 <p>Sanity check</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Sanity check
 long_expr %&gt;% 
   filter(organism == &quot;Mouse&quot;) %&gt;% 
@@ -7550,12 +7575,12 @@ long_expr %&gt;%
   labs(fill = &quot;Organism&quot;,
        x = &quot;Participant&quot;,
        y = &quot;Log2-Fold Change&quot;)</code></pre>
-</div>
+</details>
 <p>##Unite all distributions</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=10, fig.width=18
-</p>
+<details class="chunk">
+<summary>
+r fig.height=10, fig.width=18
+</summary>
 <pre><code># Combine boxplots-------
 a = (distribution_check_subject_log2fc_plot + theme(strip.text.y = element_blank()))
 b = (distribution_check_avg_log2fc_boxplot + theme(axis.title.y = element_blank(), legend.position = &quot;none&quot;))
@@ -7584,13 +7609,13 @@ distribution_check_subject_avg_exprs_log2fc_all %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_distribution_subject_expression_log2fc_densities_all.png&quot;)),
          width = 18,
          height = 10)</code></pre>
-</div>
+</details>
 <h5 id="pca-expression-and-log2fc-5">PCA: Expression and Log2fc</h5>
 <p>Run PCA and format the PC coordinates.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=7
+</summary>
 <pre><code>long_expr &lt;- all_human_mouse_samples_log2fc_annotated %&gt;%  
   filter(pathogen == &quot;Trauma&quot;)
 
@@ -7718,12 +7743,12 @@ pca_log2fc_expression %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_pca_log2fc.png&quot;)),
          width = 7,
          height = 3)</code></pre>
-</div>
+</details>
 <p>Save processed data to disk as an RDS file.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Data processing step --------
 outliers = pca_log2fc_df %&gt;% 
   filter(PC1 &gt; 100) %&gt;% 
@@ -7731,14 +7756,14 @@ outliers = pca_log2fc_df %&gt;%
 
 outliers %&gt;% 
   saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_metadata_outliers.rds&quot;))</code></pre>
-</div>
+</details>
 <p>#======================== # All</p>
 <p>Load data and compute average expression and log2 fold change per
 group.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 human_mouse_metadata &lt;- readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;all_human_mouse_metadata.rds&quot;)) 
 
@@ -7784,13 +7809,13 @@ long_expr_log2fc_avg &lt;- long_expr %&gt;%
          ci_high_expression = avg_expression + 1.96*se_expression,
          ci_low_log2fc = avg_log2fc - 1.96*se_log2fc,
          ci_high_log2fc = avg_log2fc + 1.96*se_log2fc)</code></pre>
-</div>
+</details>
 <p>##Pvalues PCA plot of samples on the first two principal
 components.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=12, fig.width=16
-</p>
+<details class="chunk">
+<summary>
+r fig.height=12, fig.width=16
+</summary>
 <pre><code># Plot histogram of p-value or adjusted p-value distribution --------
 all_degs_human_mouse %&gt;% 
   mutate(pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;Hepatitis B&quot;, &quot;Staphylococcus aureus&quot;, &quot;Escherichia coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
@@ -7815,11 +7840,11 @@ all_degs_human_mouse %&gt;%
           ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)
     ) +
   guides(color = guide_legend(override.aes = list(size = 5, alpha = 1, shape = 16)))</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=12, fig.width=16
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=12, fig.width=16
+</summary>
 <pre><code># Plot histogram of p-value or adjusted p-value distribution --------
 all_degs_human_mouse %&gt;% 
   mutate(pathogen = fct_relevel(pathogen, &quot;Influenza&quot;, &quot;Hepatitis B&quot;, &quot;Staphylococcus aureus&quot;, &quot;Escherichia coli&quot;, &quot;Burn&quot;, &quot;Trauma&quot;)) %&gt;% 
@@ -7844,13 +7869,13 @@ all_degs_human_mouse %&gt;%
           ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)
     ) +
   guides(color = guide_legend(override.aes = list(size = 5, alpha = 1, shape = 16)))</code></pre>
-</div>
+</details>
 <h4 id="before-sa-plot">Before: SA Plot</h4>
 <p>SA or MA plot of expression vs. variability or log2 fold change.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=12, fig.width=16
-</p>
+<details class="chunk">
+<summary>
+r fig.height=12, fig.width=16
+</summary>
 <pre><code># Create the SA or MA plot showing mean-variance relationship --------
 # Add smoothed trend line and reference lines --------
 sa_plot_before &lt;- long_expr_log2fc_avg %&gt;%
@@ -7891,13 +7916,13 @@ sa_plot_before %&gt;%
 ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_saplot_before.png&quot;)), 
          height = 12,
          width = 16)</code></pre>
-</div>
+</details>
 <h4 id="processed-sa-plot">Processed: SA Plot</h4>
 <p>SA or MA plot of expression vs. variability or log2 fold change.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=12, fig.width=16
-</p>
+<details class="chunk">
+<summary>
+r fig.height=12, fig.width=16
+</summary>
 <pre><code># Create the SA or MA plot showing mean-variance relationship --------
 # Add smoothed trend line and reference lines --------
 sa_plot &lt;- all_degs_human_mouse %&gt;%
@@ -7938,6 +7963,9 @@ sa_plot %&gt;%
 ggsave(file = here(&quot;Figures&quot;, paste0(filename, &quot;_human_mouse_qc_saplot.png&quot;)), 
          height = 12,
          width = 16)</code></pre>
-</div>
+</details>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>

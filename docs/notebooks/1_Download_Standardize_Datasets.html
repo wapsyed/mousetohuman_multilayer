@@ -175,37 +175,62 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">2_Download_Standardize_Datasets</h1>
 </header>
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
+</div>
+<p class="meta">
+Rendered without execution
+</p>
 <h1 id="required">Required</h1>
 <p>Load the <code>here</code> package and source the project-wide
 library and utility script.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load the `here` package and source the project-wide library and utility script
 library(here)
 source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
-</div>
+</details>
 <h1 id="preprocessing">Preprocessing</h1>
 <p>#===================</p>
 <h1 id="fluad-vaccine">1. Fluad, Vaccine</h1>
@@ -214,11 +239,10 @@ source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
 <p>Download the Fluad/MF59 mouse dataset (GSE120661) from GEO. Extract
 metadata from the ExpressionSet, save it as a CSV, then extract and save
 the raw expression matrix.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Download the GEO ExpressionSet
 filename = &quot;GSE120661&quot;
 eset &lt;- getGEO(filename = here::here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE120661_series_matrix.txt.gz&quot;))
@@ -250,14 +274,13 @@ eset &lt;- exprs(eset)
 eset %&gt;% 
   as.data.frame() %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Inspect the distribution of expression values for one representative
 sample (GSM3407136) to confirm the data are on the log2 scale.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Load the expression matrix
 influenza_hepatitisb_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_exprs.rds&quot;))
 
@@ -275,12 +298,12 @@ GSE120661_exprs_distribution %&gt;%
   ggplot() +
   aes(x = value) +
   geom_histogram()</code></pre>
-</div>
+</details>
 <p>Import</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load metadata and expression
 influenza_hepatitisb_mouse_metadata = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_metadata.rds&quot;))
 influenza_hepatitisb_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_exprs.rds&quot;))
@@ -311,12 +334,12 @@ influenza_hepatitisb_mouse_exprs = influenza_hepatitisb_mouse_exprs %&gt;%
 influenza_hepatitisb_mouse_exprs %&gt;% 
   as.data.frame() %&gt;% 
   saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Annotate genes</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Set up Ensembl BioMart for mouse
 ensembl_mart &lt;- biomaRt::useEnsembl(
   biomart = &quot;genes&quot;,
@@ -415,12 +438,12 @@ mouse_fluad_log2_hgnc_symbol %&gt;% get_dupes(human_symbol)
 # Save table
 mouse_fluad_log2_hgnc_symbol %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_exprs_hgnc_symbol.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Create expression set</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load annotation and metadata
 mouse_fluad_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_exprs_hgnc_symbol.rds&quot;))
 mouse_fluad_metadata = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_mouse_metadata.rds&quot;)) 
@@ -461,14 +484,13 @@ mouse_fluad_log2fc_filtered_sample_wide = mouse_fluad_log2fc_filtered_sample_lon
   select(-c(value:day0)) %&gt;% 
   pivot_wider(names_from = &quot;participant_id&quot;,
               values_from = &quot;log2fc&quot;)</code></pre>
-</div>
+</details>
 <h2 id="human">Human</h2>
 <p>Download dataset</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Download GSE124689 from GEO
 GSE124689 &lt;- getGEO(&quot;GSE124689&quot;, GSEMatrix = TRUE) 
 
@@ -485,15 +507,14 @@ influenza_human_metadata = eset %&gt;% pData()
 influenza_human_exprs %&gt;% 
   as.data.frame() %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_human_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Import data</p>
 <p>Load the raw expression matrix and the curated metadata, then filter
 to Fluad-treated PBMC samples only.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Load expression matrix
 influenza_human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_human_exprs.rds&quot;))
 
@@ -505,13 +526,12 @@ flu_metadata %&gt;% filter(exposure_material_reported == &quot;FLUADD&quot;)
 # Filter to Fluad PBMC samples
 human_samples_pbmc_fluad = flu_metadata %&gt;% 
   filter(exposure_material_reported == &quot;FLUADD&quot;)</code></pre>
-</div>
+</details>
 <p>Annotate features</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Load platform annotation
 probes_annotation &lt;- read.delim(here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GPL21272-58809.txt&quot;), skip = 19, header = TRUE, sep = &quot;\t&quot;, quote = &quot;&quot;) %&gt;% 
   select(gene_id = ID, entrez_id = ENTREZ_GENE_ID, ensembl_id = ENSEMBL_ID, gene_symbol = GENE_SYMBOL) %&gt;% 
@@ -608,13 +628,12 @@ human_fluadd_not_normalized_symbol %&gt;%
                values_to = &quot;log2fc&quot;)
 
 human_fluadd_not_normalized_symbol</code></pre>
-</div>
+</details>
 <p>Clean metadata</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Clean and restructure metadata
 flu_metadata_clean = flu_metadata %&gt;% 
   arrange(uid) %&gt;% 
@@ -632,12 +651,12 @@ flu_metadata_clean = flu_metadata %&gt;%
 
 # Save table
 saveRDS(flu_metadata_clean, file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_human_metadata_clean.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Unite and normalize with human</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Filter out duplicated MGI symbols
 filter_out_mgi = influenza_hepatitisb_mouse_exprs_annotations %&gt;% 
   select(mgi_symbol) %&gt;% 
@@ -678,17 +697,17 @@ eset_human_mouse &lt;- ExpressionSet(
 
 # Save table
 eset_human_mouse %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;influenza_human_mouse_eset.rds&quot;))</code></pre>
-</div>
+</details>
 <p>#================== # 2. Engerix B, Vaccine</p>
 <h2 id="mouse-1">Mouse</h2>
 <p>Prepare data</p>
 <p>Filter the GSE120661 dataset to Engerix B-treated PBMC mouse samples,
 recode timepoints from hours to days, save metadata and expression
 matrix.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load expression and metadata
 influenza_hepatitisb_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;influenza_hepatitisb_mouse_exprs.rds&quot;)) %&gt;% 
   as.data.frame()
@@ -709,16 +728,16 @@ mouse_engerixb_metadata %&gt;%
 # Subset expression matrix
 mouse_engerixb_log2 = influenza_hepatitisb_mouse_exprs %&gt;% 
   select(mouse_engerixb_metadata %&gt;% pull(geo_sample))</code></pre>
-</div>
+</details>
 <p>Annotate genes Map probe IDs to gene symbols using BioMart and
 orthology lookup.</p>
 <p>Map Agilent probe IDs to human gene symbols using BioMart and
 FIT.mouse2man orthology lookup, then save the annotated expression
 matrix.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Set up Ensembl BioMart for mouse
 ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
 ensembl_mart &lt;- useDataset(&quot;mmusculus_gene_ensembl&quot;, mart = ensembl_mart)
@@ -804,12 +823,12 @@ mouse_engerixb_log2_hgnc_symbol = mouse_engerixb_log2_filtered_probes %&gt;%
 # Save table
 mouse_engerixb_log2_hgnc_symbol %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Create expression set</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_engerixb_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_exprs.rds&quot;))
 mouse_engerixb_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_mouse_metadata.rds&quot;))
@@ -823,13 +842,13 @@ eset_mouse_engerixb &lt;- ExpressionSet(
 
 # Save table
 eset_mouse_engerixb %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_mouse_eset.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Compute log2 fold-change relative to day 0 for each gene and
 participant, save in long and wide formats.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Compute log2FC
 mouse_engerixb_log2fc_filtered_sample_long = mouse_engerixb_log2_hgnc_symbol %&gt;%
   rownames_to_column(&quot;human_symbol&quot;) %&gt;% 
@@ -862,13 +881,13 @@ mouse_engerixb_log2fc_filtered_sample_wide = mouse_engerixb_log2fc_filtered_samp
   select(-c(value:day0)) %&gt;% 
   pivot_wider(names_from = &quot;participant_id&quot;,
               values_from = &quot;log2fc&quot;)</code></pre>
-</div>
+</details>
 <h2 id="human-1">Human</h2>
 <p>Download directly from GEO. The data is too large. Prepare data</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># EngerixB: GSE124533 -----
 filename = &quot;GSE124533&quot;
 GSE124533 &lt;- getGEO(filename = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE124533_series_matrix.txt.gz&quot;), GSEMatrix = F)
@@ -912,12 +931,12 @@ hepatitisb_human_exprs_engerixb = GSE124533_exprs %&gt;%
   select(c(hepatitisb_human_metadata_filtered$geo_sample))
 # Save table
 hepatitisb_human_exprs_engerixb %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Import Load the required data objects from disk.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_exprs_engerixb = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs.rds&quot;))
 human_engerixb_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
@@ -979,12 +998,12 @@ human_engerix_log2_hgnc_symbol %&gt;%
 # Save table
 human_engerix_log2_hgnc_symbol %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs_hgnc_symbol.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Load the Engerix B human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Load data
 human_engerix_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs_hgnc_symbol.rds&quot;))
@@ -1057,14 +1076,14 @@ human_engerixb_log2fc_filtered_sample_wide = human_engerixb_log2fc_filtered_samp
 # Widen data: reshape so that each timepoint becomes a separate column (required format for t-test input)
   pivot_wider(names_from = &quot;participant_id&quot;,
               values_from = &quot;log2fc&quot;)</code></pre>
-</div>
+</details>
 <p>Create expression set Build an ExpressionSet with the expression
 matrix and phenotype data. Build an ExpressionSet with the expression
 matrix and phenotype data.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_engerix_log2_hgnc_symbol = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_exprs_hgnc_symbol.rds&quot;))
 human_metadata_filtered = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;hepatitisb_human_metadata.rds&quot;))
@@ -1086,13 +1105,13 @@ eset_human &lt;- ExpressionSet(
 
 # Save table
 eset_human %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;hepatitisb_human_eset.rds&quot;))</code></pre>
-</div>
+</details>
 <p>#================== # 3. S. aureus, Infection ## Mouse</p>
 <p>Retrieve Exprs and Metadata from GEO</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># S aureus: GSE19668 -----
 filename = &quot;saureus_GSE19668&quot;
 # Download GEO ExpressionSet using GEOquery package: retrieves both expression data and phenotype metadata
@@ -1127,13 +1146,13 @@ GSE_exprs &lt;- eset %&gt;% exprs()
 
 # Save as RDS
 GSE_exprs %&gt;% as.data.frame() %&gt;% saveRDS(here(&quot;tables&quot;, paste0(filename, &quot;_exprs.rds&quot;)))</code></pre>
-</div>
+</details>
 <p>Clean metadata Clean and restructure the metadata table. Clean and
 restructure the metadata table.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 GSE19668_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_GSE19668_metadata.rds&quot;))
 
@@ -1157,13 +1176,13 @@ GSE19668_metadata_filtered = GSE19668_metadata %&gt;%
 
 # Save table
 GSE19668_metadata_filtered %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_metadata_filtered.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Annotate dataset Load the S. aureus mouse dataset from saved RDS
 files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 saureus_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_GSE19668_exprs.rds&quot;))
 saureus_mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_metadata_filtered.rds&quot;))
@@ -1172,13 +1191,13 @@ saureus_mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed
 filename = &quot;saureus_mouse&quot;
 mouse_exprs = saureus_mouse_exprs 
 mouse_metadata = saureus_mouse_metadata</code></pre>
-</div>
+</details>
 <p>Annotate gene symbols and map probes to human orthologs via
 BioMart.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Annotate genes ------
 # Mouse -----
 # Annotate data and calculate log2fc
@@ -1216,13 +1235,13 @@ mouse_exprs_log2fc_sample %&gt;%
 mouse_exprs_log2fc_sample %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_mouse_log2fc_sample_clean_long.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Annotate probes with gene symbols by querying the Ensembl BioMart
 database.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># ######### Filter and annotate probes -----
 # Configure Ensembl BioMart
 ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
@@ -1342,12 +1361,12 @@ mouse_log2_hgnc_symbol %&gt;% get_dupes(probe)
 
 # Save table
 mouse_log2_hgnc_symbol %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_exprs_hgnc_symbol.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Pivot data and create expression set</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_exprs_hgnc_symbol.rds&quot;))
 mouse_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_mouse_metadata_filtered.rds&quot;))
@@ -1384,14 +1403,14 @@ eset_mouse &lt;- ExpressionSet(
 
 # Save table
 eset_mouse %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_mouse_eset.rds&quot;))</code></pre>
-</div>
+</details>
 <h2 id="human-2">Human</h2>
 <p>Prepare the S. aureus human dataset: download, import, and
 annotate.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># S. aureus: GSE33341 -----
 filename = &quot;GSE33341&quot;
 GSE &lt;- getGEO(&quot;GSE33341&quot;, GSEMatrix = TRUE) 
@@ -1451,13 +1470,13 @@ GSE_exprs &lt;- exprs(eset) %&gt;% as.data.frame()
 
 # Save table
 GSE_exprs %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Prepare data Load and filter data for the current condition. Filter
 and prepare expression data for the current condition.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 saureus_human_exprs = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs.rds&quot;))
 saureus_human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_metadata.rds&quot;))
@@ -1465,13 +1484,13 @@ saureus_human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed
 filename = &quot;saureus_human&quot;
 human_exprs = saureus_human_exprs 
 human_metadata = saureus_human_metadata</code></pre>
-</div>
+</details>
 <p>Annotate gene symbols and map probes to human orthologs via
 BioMart.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Annotate genes ------
 # Human -----
 # Annotate data and calculate log2fc
@@ -1510,13 +1529,13 @@ human_exprs_log2fc_sample %&gt;%
 human_exprs_log2fc_sample %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_log2fc_sample_clean_long.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Annotate probes with gene symbols by querying the Ensembl BioMart
 database.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># ######### Filter and annotate probes -----
 # Configure Ensembl BioMart
 ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
@@ -1606,12 +1625,12 @@ human_log2_filtered_probes %&gt;%
 human_log2_filtered_probes %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs_hgnc_symbol.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Load the S. aureus human dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 human_log2_hgnc_symbol = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_exprs_hgnc_symbol.rds&quot;))
 human_metadata = readRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;saureus_human_metadata.rds&quot;))
@@ -1657,14 +1676,14 @@ eset_human &lt;- ExpressionSet(
 
 # Save table
 eset_human %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;saureus_human_eset.rds&quot;))</code></pre>
-</div>
+</details>
 <p>#================== # 4. E. coli, infection</p>
 <h3 id="human-and-mouse-same-dataset">Human and Mouse, same dataset</h3>
 <p>E. coli: GSE33341 —–.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># E. coli: GSE33341 -----
 filename = &quot;GSE33341&quot;
 # Download GEO ExpressionSet using GEOquery package: retrieves both expression data and phenotype metadata
@@ -1754,12 +1773,12 @@ ecoli_mouse_human_metadata = ecoli_human_metadata %&gt;%
 ecoli_mouse_human_metadata %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_mouse_metadata.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Load the E. coli mouse dataset from saved RDS files.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 ecoli_mouse_human_metadata =
 # Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
@@ -1799,14 +1818,14 @@ human_exprs %&gt;%
   as.data.frame() %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <h4 id="mouse-2">Mouse</h4>
 <p>Annotate genes</p>
 <p>This procedure was done using only one batch (8)</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 ecoli_human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs.rds&quot;))
 ecoli_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs.rds&quot;))
@@ -1867,13 +1886,13 @@ log2fc_sample %&gt;%
 log2fc_sample %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_mouse_log2fc_sample_clean_long.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Annotate probes with gene symbols by querying the Ensembl BioMart
 database.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># ######### Filter and annotate probes -----
 # Configure Ensembl BioMart
 ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
@@ -1990,13 +2009,13 @@ mouse_log2_hgnc_symbol %&gt;%
 mouse_log2_hgnc_symbol %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs_hgnc_symbol_long.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Import Load the required data objects from disk. Load the required
 data objects from disk.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load data
 mouse_counts_log2_summary_annotated_genes = 
 # Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
@@ -2017,13 +2036,13 @@ log2fc_sample_wide = mouse_counts_log2_summary_annotated_probes %&gt;%
   
 # Print
 log2fc_sample_wide</code></pre>
-</div>
+</details>
 <h4 id="human-3">Human</h4>
 <p>There are batches</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 ecoli_human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs.rds&quot;))
 ecoli_mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_mouse_exprs.rds&quot;))
@@ -2088,13 +2107,13 @@ human_log2fc_sample %&gt;%
 human_log2fc_sample %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;ecoli_human_log2fc_sample_clean_long.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Annotate probes with gene symbols by querying the Ensembl BioMart
 database.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># ######### Filter and annotate probes -----
 # Configure Ensembl BioMart
 ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
@@ -2187,7 +2206,7 @@ human_ecoli_log2_filtered_symbol %&gt;%
 human_ecoli_log2_filtered_symbol %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;ecoli_human_exprs_hgnc_symbol.rds&quot;))</code></pre>
-</div>
+</details>
 <p>#====================</p>
 <p>#5. Burn and Trauma, Injuries</p>
 <p>##Download datasets</p>
@@ -2196,11 +2215,10 @@ human_ecoli_log2_filtered_symbol %&gt;%
 <p>Clinical metadata were curated and standardized to ensure consistency
 across the dataset. The time elapsed since injury, originally recorded
 in hours, was converted to days and rounded to one decimal place</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Download datasets
 filename = &quot;trauma_human&quot;
 GSE_matrix &lt;- getGEO(filename = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE36809_series_matrix.txt.gz&quot;), 
@@ -2306,14 +2324,13 @@ GSE_exprs %&gt;%
   as.data.frame() %&gt;% 
   select(GSE_metadata_annotated_filtered$geo_sample) %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, paste0(filename, &quot;_exprs.rds&quot;)))</code></pre>
-</div>
+</details>
 <h4 id="burn-human-gse37069">Burn, Human (GSE37069)</h4>
 <p>Download the raw dataset from GEO using GEOquery.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Download datasets
 filename = &quot;burn_human&quot;
 GSE_matrix &lt;- getGEO(filename = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE37069_series_matrix.txt.gz&quot;), 
@@ -2408,16 +2425,15 @@ GSE_exprs %&gt;%
   as.data.frame() %&gt;% 
   select(GSE_metadata_annotated_filtered$geo_sample) %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, paste0(filename, &quot;_exprs.rds&quot;)))</code></pre>
-</div>
+</details>
 <h3 id="mouse-3">Mouse</h3>
 <h4 id="trauma-and-burn-mouse-gse7404">Trauma and Burn, Mouse
 (GSE7404)</h4>
 <p>Download the raw dataset from GEO using GEOquery.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Download datasets
 filename = &quot;trauma_burn_mouse&quot;
 GSE_matrix &lt;- getGEO(filename = here(&quot;tables&quot;, &quot;raw_data&quot;, &quot;GSE7404_series_matrix.txt.gz&quot;), 
@@ -2487,15 +2503,15 @@ GSE_exprs &lt;- eset %&gt;% exprs()
 # Save as RDS
 GSE_exprs %&gt;% as.data.frame() %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, paste0(filename, &quot;_exprs.rds&quot;)))</code></pre>
-</div>
+</details>
 <h2 id="annotate-genes">Annotate genes</h2>
 <h4 id="mouse-4">Mouse</h4>
 <h5 id="trauma-and-burn">Trauma and Burn</h5>
 <p>Import previously saved analysis results for combined processing.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import datasets
 mouse_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_burn_mouse_exprs.rds&quot;)) %&gt;% 
   as.matrix() %&gt;%
@@ -2537,13 +2553,13 @@ mouse_exprs_log2fc_sample %&gt;%
   filter(participant_id == &quot;rep 1&quot;,
          treatment == &quot;Burn&quot;,
          probe_id == &quot;1415670_at&quot;)</code></pre>
-</div>
+</details>
 <p>Annotate probes with gene symbols by querying the Ensembl BioMart
 database.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># ######### Filter and annotate probes -----
 # Configure Ensembl BioMart
 ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
@@ -2646,14 +2662,14 @@ mouse_exprs_log2fc_sample = mouse_exprs_log2fc_sample %&gt;%
 # Save table
 mouse_exprs_log2fc_sample %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;trauma_burn_mouse_log2fc_sample_clean_long.rds&quot;))</code></pre>
-</div>
+</details>
 <h4 id="human-5">Human</h4>
 <h5 id="trauma">Trauma</h5>
 <p>Import previously saved analysis results for combined processing.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import datasets
 human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_exprs.rds&quot;))
 human_metadata = read_csv(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;trauma_human_metadata.csv&quot;))
@@ -2692,13 +2708,13 @@ human_trauma_log2fc_sample = human_exprs_log2fc_sample
 human_exprs_log2fc_sample %&gt;% 
   filter(description == &quot;Blood, subject 15429976, hours since injury 5.8&quot;,
          probe_id == &quot;1007_s_at&quot;)</code></pre>
-</div>
+</details>
 <p>Annotate probes with gene symbols by querying the Ensembl BioMart
 database.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># ######### Filter and annotate probes -----
 # Configure Ensembl BioMart
 ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
@@ -2792,13 +2808,13 @@ human_exprs_log2fc_sample %&gt;% head()
 human_exprs_log2fc_sample %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;trauma_human_log2fc_sample_clean_long.rds&quot;))</code></pre>
-</div>
+</details>
 <h5 id="burn">Burn</h5>
 <p>Import previously saved analysis results for combined processing.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import datasets
 # Log2 values
 human_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;burn_human_exprs.rds&quot;))
@@ -2929,7 +2945,7 @@ human_exprs_log2fc_sample = human_exprs_log2fc_sample %&gt;%
 
 human_exprs_log2fc_sample %&gt;% 
 saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot;burn_human_log2fc_sample_clean_long.rds&quot;))</code></pre>
-</div>
+</details>
 <h1 id="section">===================</h1>
 <h1 id="duchenne">6. Duchenne</h1>
 <h2 id="mouse-5">Mouse</h2>
@@ -2937,11 +2953,10 @@ saveRDS(here(&quot;tables&quot;, &quot;Differential gene expression&quot;, &quot
 <p>Download the Duchenne mouse dataset (GSE1025) from GEO. Extract
 metadata from the ExpressionSet, save it as a CSV, then extract and save
 the raw expression matrix.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Download the GEO ExpressionSet
 filename = &quot;GSE1025&quot;
 GSE1025 &lt;- getGEO(&quot;GSE1025&quot;, GSEMatrix = TRUE) 
@@ -2988,14 +3003,13 @@ eset &lt;- exprs(eset)
 eset %&gt;% 
   as.data.frame() %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Inspect the distribution of expression values for one representative
 sample (GSM3407136) to confirm the data are on the log2 scale.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache =
-TRUE
-</p>
+<details class="chunk">
+<summary>
+r eval=FALSE, message=FALSE, warning=FALSE, echo=TRUE, cache = TRUE
+</summary>
 <pre><code># Load the expression matrix
 duchenne_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;))
 duchenne_counts_not_normalized_log2 = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;))
@@ -3014,12 +3028,12 @@ duchenne_exprs_distribution %&gt;%
   ggplot() +
   aes(x = value_log) +
   geom_histogram()</code></pre>
-</div>
+</details>
 <p>Import Load the required data objects from disk.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Load metadata and expression
 duchenne_metadata = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_metadata.rds&quot;))
 duchenne_exprs = readRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;)) %&gt;% 
@@ -3079,14 +3093,14 @@ duchenne_exprs %&gt;%
   as.data.frame() %&gt;% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs.rds&quot;))</code></pre>
-</div>
+</details>
 <p>Annotate genes</p>
 <p>Map Agilent probe IDs to human gene symbols using Ensembl BioMart and
 the FIT.mouse2man orthology lookup table.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Set up Ensembl BioMart for mouse
 ensembl_mart &lt;- useMart(&quot;ensembl&quot;)
 ensembl_mart &lt;- useDataset(&quot;mmusculus_gene_ensembl&quot;, mart = ensembl_mart)
@@ -3196,6 +3210,9 @@ mouse_exprs_log2fc_sample %&gt;%
 # Save table
 mouse_log2_hgnc_symbol %&gt;% 
   saveRDS(here(&quot;tables&quot;, &quot;processed_data&quot;, &quot;duchenne_mouse_exprs_hgnc_symbol.rds&quot;))</code></pre>
-</div>
+</details>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>

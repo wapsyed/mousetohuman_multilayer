@@ -1,38 +1,59 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>Notebooks — code only</title><style>
-body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notebooks — code only</title><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script><style>
+:root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+*{box-sizing:border-box}
+body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+#title-block-header{margin:.4rem 0 1rem;text-align:left}
+#title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
 h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-h1{font-size:2.2rem;margin:0 0 .4rem}
-h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-p{color:#cfcfcf}
-a{color:#8fd3ff}
-pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+p{color:var(--fg)}
+a{color:var(--link)}
+.top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+.top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+.top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+#theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
 pre code{font-size:.82rem;line-height:1.5}
-.chunk{margin:1.4rem 0}
-.chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-.meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-
-ul{list-style:none;padding:0} li{border-bottom:1px solid #222;padding:.7rem 0}
-li span{color:#666;font-size:.78rem;margin-left:.6rem}
+details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+details.chunk summary::-webkit-details-marker{display:none}
+details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+details.chunk[open] summary:before{content:"−"}
+details.chunk[open] summary{color:var(--fg)}
+.meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+ul.nb{list-style:none;padding:0;margin:1rem 0}
+ul.nb li{border-bottom:1px solid var(--rule)}
+ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+ul.nb a:hover{color:var(--link)}
+ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+@media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
 </style></head><body><main>
-<p class="meta">Mouse2Human · notebooks rendered without execution</p>
+<div class="top"><a class="brand" href="../index.html">Mouse2Human</a><span></span><button id="theme" type="button" aria-label="Switch theme">◐</button></div>
+<p class="meta">Rendered without execution</p>
 <h1>Notebooks — code only</h1>
-<p>Full markdown structure and every code chunk, exactly as written. No chunk was run.</p>
-<ul><li><a href="0_Data_Curation.html">Data curation</a> <span>0_Data_Curation</span></li>
-<li><a href="1.1_QualityControl.html">QualityControl</a> <span>1.1_QualityControl</span></li>
-<li><a href="1_Download_Standardize_Datasets.html">2_Download_Standardize_Datasets</a> <span>1_Download_Standardize_Datasets</span></li>
-<li><a href="2_Differential_Gene_Expression.html">Preprocessing</a> <span>2_Differential_Gene_Expression</span></li>
-<li><a href="3.1_DGE_analyses.html">2_Comparing_Human_Mouse</a> <span>3.1_DGE_analyses</span></li>
-<li><a href="3.2_Compute_GSEA.html">Comparing Human vs Mouse — Functional analysis</a> <span>3.2_Compute_GSEA</span></li>
-<li><a href="3.3_Functional_Analyses.html">Comparing Human vs Mouse — Functional analysis</a> <span>3.3_Functional_Analyses</span></li>
-<li><a href="4_Performance_DifferentTimepoints.html">4_Performance_Biocontrol</a> <span>4_Performance_DifferentTimepoints</span></li>
-<li><a href="5.1_EvolutionaryAnalysis_Protein.html">5_EvolutionaryAnalysis</a> <span>5.1_EvolutionaryAnalysis_Protein</span></li>
-<li><a href="5.2_EvolutionaryAnalysis_Regulation.html">5_EvolutionaryAnalysis</a> <span>5.2_EvolutionaryAnalysis_Regulation</span></li>
-<li><a href="6_Statistical_Modelling.html">6 Statistical Modelling v2 (consolidated): shared LEGs + rank and direction transfer</a> <span>6_Statistical_Modelling</span></li>
-<li><a href="FIT_Exploration_Prediction.html">FIT</a> <span>FIT_Exploration_Prediction</span></li>
-<li><a href="ImmuneGO_Mouse.html">ImmuneGO_Mouse</a> <span>ImmuneGO_Mouse</span></li>
-<li><a href="NotUsed_Code.html">NotUsed_Code</a> <span>NotUsed_Code</span></li></ul>
+<p>Full markdown structure and every code chunk. Chunks start closed. No chunk was run.</p>
+<ul class="nb"><li><a href="0_Data_Curation.html"><span>Data curation</span><span class="stem">0_Data_Curation</span></a></li>
+<li><a href="1.1_QualityControl.html"><span>QualityControl</span><span class="stem">1.1_QualityControl</span></a></li>
+<li><a href="1_Download_Standardize_Datasets.html"><span>2_Download_Standardize_Datasets</span><span class="stem">1_Download_Standardize_Datasets</span></a></li>
+<li><a href="2_Differential_Gene_Expression.html"><span>Preprocessing</span><span class="stem">2_Differential_Gene_Expression</span></a></li>
+<li><a href="3.1_DGE_analyses.html"><span>2_Comparing_Human_Mouse</span><span class="stem">3.1_DGE_analyses</span></a></li>
+<li><a href="3.2_Compute_GSEA.html"><span>Comparing Human vs Mouse — Functional analysis</span><span class="stem">3.2_Compute_GSEA</span></a></li>
+<li><a href="3.3_Functional_Analyses.html"><span>Comparing Human vs Mouse — Functional analysis</span><span class="stem">3.3_Functional_Analyses</span></a></li>
+<li><a href="4_Performance_DifferentTimepoints.html"><span>4_Performance_Biocontrol</span><span class="stem">4_Performance_DifferentTimepoints</span></a></li>
+<li><a href="5.1_EvolutionaryAnalysis_Protein.html"><span>5_EvolutionaryAnalysis</span><span class="stem">5.1_EvolutionaryAnalysis_Protein</span></a></li>
+<li><a href="5.2_EvolutionaryAnalysis_Regulation.html"><span>5_EvolutionaryAnalysis</span><span class="stem">5.2_EvolutionaryAnalysis_Regulation</span></a></li>
+<li><a href="6_Statistical_Modelling.html"><span>6 Statistical Modelling v2 (consolidated): shared LEGs + rank and direction transfer</span><span class="stem">6_Statistical_Modelling</span></a></li>
+<li><a href="FIT_Exploration_Prediction.html"><span>FIT</span><span class="stem">FIT_Exploration_Prediction</span></a></li>
+<li><a href="ImmuneGO_Mouse.html"><span>ImmuneGO_Mouse</span><span class="stem">ImmuneGO_Mouse</span></a></li>
+<li><a href="NotUsed_Code.html"><span>NotUsed_Code</span><span class="stem">NotUsed_Code</span></a></li></ul>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </main></body></html>

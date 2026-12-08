@@ -175,40 +175,65 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">4_Performance_Biocontrol</h1>
 </header>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r message=FALSE, warning=FALSE
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
+</div>
+<p class="meta">
+Rendered without execution
 </p>
+<details class="chunk">
+<summary>
+r message=FALSE, warning=FALSE
+</summary>
 <pre><code># install.packages(&quot;here&quot;) if needed
 library(here)
 source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
-</div>
+</details>
 <h1 id="performance-tests">Performance tests</h1>
 <h1 id="classification-genes">Classification: Genes</h1>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 # Import BTM annotation genes
 btm_annotation_genes &lt;- read_csv(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
@@ -286,11 +311,11 @@ degs_genes_human = all_degs_human_mouse_matched_filtered %&gt;%
 # Check
 genes_roc_allgenes %&gt;%
   dplyr::count(pathogen, organism, timepoint_comparison)</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+</details>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>set.seed(123)
 # ###### Input =======
 filename = &quot;all_human_mouse_alternative_unicaudal&quot;
@@ -384,13 +409,13 @@ pr_auc_DEGs_df = pr_auc_DEGs_df %&gt;%
                                T ~ pathogen),
          treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
          )</code></pre>
-</div>
+</details>
 <h3 id="plot-roc-curve">Plot ROC curve</h3>
 <h4 id="all-genes">All genes</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plot curves ------------------
 # PLOT ROC Curve
 roc_curve_plot = roc_curve_auc_df %&gt;% 
@@ -482,12 +507,12 @@ roc_curve_auc_df %&gt;%
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_All_OnlyImmune.png&quot;)),
 # width = 8,
 # height = 6)</code></pre>
-</div>
+</details>
 <h4 id="degs">DEGs</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plot curves ------------------
 # PLOT ROC Curve
 roc_curve_degs_plot = roc_curve_auc_df_DEGs %&gt;% 
@@ -575,13 +600,13 @@ roc_curve_degs_plot
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_DEGs_OnlyImmune.png&quot;)),
 # width = 8,
 # height = 6)</code></pre>
-</div>
+</details>
 <h3 id="plot-auc">Plot AUC</h3>
 <h4 id="all-genes-heatmap">All Genes: Heatmap</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=8
+</summary>
 <pre><code>roc_auc_heatmap = roc_auc_df %&gt;% 
   ggplot() +
    aes(x = comparison,
@@ -655,12 +680,12 @@ roc_auc_heatmap
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_auc_heatmap_All_OnlyImmune.png&quot;)),
 # width = 8,
 # height = 3)</code></pre>
-</div>
+</details>
 <h4 id="degs-heatmap">DEGs: Heatmap</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=8
+</summary>
 <pre><code># ## DEGs: Heatmap
 roc_auc_DEGs_heatmap = roc_auc_df_DEGs %&gt;% 
   ggplot() +
@@ -734,13 +759,13 @@ roc_auc_DEGs_heatmap
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_auc_heatmap_DEGs_OnlyImmune.png&quot;)),
 # width = 8,
 # height = 3)</code></pre>
-</div>
+</details>
 <p>###Plot PR curve</p>
 <h4 id="all-genes-1">All genes</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plot curves ------------------
 # PLOT PR Curve
 pr_curve_plot = pr_curve_auc_df %&gt;% 
@@ -828,12 +853,12 @@ pr_curve_plot
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_pr_All_OnlyImmune.png&quot;)),
 # width = 8,
 # height = 6)</code></pre>
-</div>
+</details>
 <h4 id="degs-1">DEGs</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=10
+</summary>
 <pre><code># Plot curves ------------------
 # PLOT PR Curve
 pr_curve_DEGs_plot = pr_curve_auc_df_DEGs %&gt;% 
@@ -922,14 +947,14 @@ pr_curve_DEGs_plot
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_pr_DEGS_OnlyImmune.png&quot;)),
 # width = 8,
 # height = 6)</code></pre>
-</div>
+</details>
 <h3 id="plot-auc-1">Plot AUC</h3>
 <h4 id="all-genes-heatmap-1">All genes: Heatmap</h4>
 <p>PR-AUC as heatmap</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=8
+</summary>
 <pre><code># PR-AUC as heatmap
 pr_auc_heatmap = pr_auc_df %&gt;% 
   ggplot() +
@@ -1007,13 +1032,13 @@ pr_auc_heatmap
 # &quot;_performance_pr_auc_heatmap_All_OnlyImmune.png&quot;)),
 # width = 8,
 # height = 3)</code></pre>
-</div>
+</details>
 <h4 id="degs-heatmap-1">DEGs: Heatmap</h4>
 <p>PR-AUC as heatmap</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=8
+</summary>
 <pre><code># PR-AUC as heatmap
 pr_auc_DEGs_heatmap = pr_auc_DEGs_df %&gt;% 
   ggplot() +
@@ -1091,14 +1116,14 @@ pr_auc_DEGs_heatmap
 # paste0(filename, &quot;_performance_pr_auc_heatmap_DEGs_OnlyImmune.png&quot;)),
 # width = 8,
 # height = 3)</code></pre>
-</div>
+</details>
 <p>#====================</p>
 <h1 id="btms">BTMs</h1>
 <h3 id="means">Means</h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import ========================
 gsea_btm_results_all_matched = readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_matched.rds&quot;))
 
@@ -1138,11 +1163,11 @@ dge_btm_mean_process_all_matched_filtered &lt;- gsea_btm_results_all_matched %&g
 # Check filtered counts
 dge_btm_mean_process_all_matched_filtered %&gt;% 
   dplyr::count(pathogen, organism, timepoint_comparison)</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+</details>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Input ======================
 set.seed(123)
 filename = &quot;all_human_mouse&quot;
@@ -1196,12 +1221,12 @@ pr_auc_df = pr_auc_df %&gt;%
          treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
          )  %&gt;% 
   mutate(pr_auc = round(pr_auc, 2) %&gt;% as.character())</code></pre>
-</div>
+</details>
 <h4 id="roc-curve">ROC curve</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plot curves ------------------
 # PLOT ROC Curve
 roc_curve_plot = roc_curve_auc_df %&gt;% 
@@ -1272,12 +1297,12 @@ roc_curve_plot
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_BTMs.png&quot;)),
 # width = 8,
 # height = 6)</code></pre>
-</div>
+</details>
 <h4 id="roc-auc-heatmap">ROC AUC Heatmap</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=8
+</summary>
 <pre><code># ## All Genes: Heatmap
 roc_auc_heatmap = roc_auc_df %&gt;% 
   mutate(auc = as.numeric(auc)) %&gt;% 
@@ -1366,12 +1391,12 @@ roc_auc_heatmap
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_auc_heatmap_BTMs.png&quot;)),
 # width = 8,
 # height = 3)</code></pre>
-</div>
+</details>
 <h4 id="pr-curve">PR curve</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plot curves ------------------
 # PLOT PR Curve
 pr_curve_plot = pr_curve_auc_df %&gt;% 
@@ -1416,11 +1441,11 @@ pr_curve_plot %&gt;%
   ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_pr_BTMs_NES.png&quot;)),
          width = 8,
          height = 6)</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=8
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=8
+</summary>
 <pre><code># PR-AUC as heatmap
 pr_auc_heatmap = pr_auc_df %&gt;% 
   mutate(pr_auc = as.numeric(pr_auc)) %&gt;% 
@@ -1511,12 +1536,12 @@ pr_auc_heatmap
 # &quot;_performance_pr_auc_heatmap_DEGs.png&quot;)),
 # width = 8,
 # height = 3)</code></pre>
-</div>
+</details>
 <h3 id="nes">NES</h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Input ======================
 set.seed(123)
 filename = &quot;all_human_mouse&quot;
@@ -1570,12 +1595,12 @@ pr_auc_df = pr_auc_df %&gt;%
          treatment = fct_relevel(treatment, &quot;Vaccination&quot;, &quot;Infection&quot;, &quot;Injury&quot;)
          )  %&gt;% 
   mutate(pr_auc = round(pr_auc, 2) %&gt;% as.character())</code></pre>
-</div>
+</details>
 <h4 id="roc-curve-1">ROC curve</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plot curves ------------------
 # PLOT ROC Curve
 roc_curve_plot = roc_curve_auc_df %&gt;% 
@@ -1648,12 +1673,12 @@ roc_curve_plot
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_BTMs_NES.png&quot;)),
 # width = 8,
 # height = 6)</code></pre>
-</div>
+</details>
 <h4 id="roc-auc-heatmap-1">ROC AUC Heatmap</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=8
+</summary>
 <pre><code># ## All Genes: Heatmap
 roc_auc_heatmap = roc_auc_df %&gt;% 
   mutate(auc = as.numeric(auc)) %&gt;% 
@@ -1731,12 +1756,12 @@ roc_auc_heatmap
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_roc_auc_heatmap_BTMs_NES.png&quot;)),
 # width = 10,
 # height = 3)</code></pre>
-</div>
+</details>
 <h4 id="pr-curve-1">PR curve</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=6, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=6, fig.width=8
+</summary>
 <pre><code># Plot curves ------------------
 # PLOT PR Curve
 pr_curve_plot = pr_curve_auc_df %&gt;% 
@@ -1781,12 +1806,12 @@ pr_curve_plot
 # ggsave(filename = here(&quot;Figures&quot;, paste0(filename, &quot;_performance_pr_BTMs_NES.png&quot;)),
 # width = 8,
 # height = 6)</code></pre>
-</div>
+</details>
 <h4 id="pr-auc-heatmap">PR AUC heatmap</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=3, fig.width=10
-</p>
+<details class="chunk">
+<summary>
+r fig.height=3, fig.width=10
+</summary>
 <pre><code># PR-AUC as heatmap
 pr_auc_heatmap = pr_auc_df %&gt;% 
   mutate(pr_auc = as.numeric(pr_auc)) %&gt;% 
@@ -1869,7 +1894,7 @@ pr_auc_heatmap
 # &quot;_performance_pr_auc_heatmap_BTMs_NES.png&quot;)),
 # width = 10,
 # height = 3)</code></pre>
-</div>
+</details>
 <h1 id="round-2-reviewer-analysis">Round 2 reviewer analysis</h1>
 <p>This section answers Referee 1, Comment 4: every PR-AUC must be
 reported with the positive-class prevalence, which is the no-skill
@@ -1878,10 +1903,10 @@ here from the saved score table, so the PR panels above can be annotated
 with the lift over chance.</p>
 <h2 id="prevalence-of-each-classification-universe">Prevalence of each
 classification universe</h2>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r round2_prevalence_universe
-</p>
+<details class="chunk">
+<summary>
+r round2_prevalence_universe
+</summary>
 <pre><code># Load the score table and drop the Pooled block
 score_tbl_round2 &lt;- readRDS(here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;score_table_v2.rds&quot;))
 
@@ -1908,12 +1933,15 @@ prevalence_round2 &lt;- bind_rows(direction_prevalence_round2, shared_prevalence
 write_csv(prevalence_round2, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;round2_prevalence_universe.csv&quot;))
 
 prevalence_round2</code></pre>
-</div>
+</details>
 <h2 id="annotating-the-pr-panels">Annotating the PR panels</h2>
-<p>The prevalence computed above is the no-skill baseline of each PR
-curve. In the PR panels, the horizontal reference line is therefore
-placed at this value and the observed PR-AUC is reported together with
-the lift, defined as PR-AUC divided by prevalence, so a value close to
-1.0 is read as no improvement over chance.</p>
+The prevalence computed above is the no-skill baseline of each PR curve.
+In the PR panels, the horizontal reference line is therefore placed at
+this value and the observed PR-AUC is reported together with the lift,
+defined as PR-AUC divided by prevalence, so a value close to 1.0 is read
+as no improvement over chance.
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>

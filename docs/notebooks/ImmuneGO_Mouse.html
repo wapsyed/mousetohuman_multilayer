@@ -175,36 +175,61 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  :root{--bg:#fff;--fg:#111;--muted:#666;--rule:#e4e4e4;--code:#f6f6f4;--link:#14507f}
+  html[data-theme="dark"]{--bg:#0b0b0b;--fg:#e8e8e8;--muted:#8a8a8a;--rule:#262626;--code:#111;--link:#8fd3ff}
+  *{box-sizing:border-box}
+  body{max-width:980px;margin:0 auto;padding:24px 20px 80px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  #title-block-header{margin:.4rem 0 1rem;text-align:left}
+  #title-block-header h1.title{font-size:clamp(1.55rem,4vw,2rem);text-align:left;margin:0}
+  main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
   h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
-  h1{font-size:2.2rem;margin:0 0 .4rem}
-  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
-  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
-  p{color:#cfcfcf}
-  a{color:#8fd3ff}
-  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
-  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  h1{font-size:1.9rem;margin:.4rem 0 .5rem}
+  h2{margin:2rem 0 .8rem;border-bottom:1px solid var(--rule);padding-bottom:.4rem;font-size:1.3rem}
+  h3{margin:1.6rem 0 .5rem;color:var(--muted);font-size:1.05rem}
+  p{color:var(--fg)}
+  a{color:var(--link)}
+  .top{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1.4rem}
+  .top a{font-size:.8rem;text-decoration:none;letter-spacing:.04em}
+  .top .brand{font-family:Georgia,serif;font-size:.95rem;color:var(--fg);margin-right:auto}
+  #theme{border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:.8rem;padding:.35rem .6rem;cursor:pointer}
+  pre{background:var(--code);border:1px solid var(--rule);padding:12px 14px;overflow:auto;border-radius:4px;margin:.5rem 0 1rem}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85em}
   pre code{font-size:.82rem;line-height:1.5}
-  .chunk{margin:1.4rem 0}
-  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
-  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  </style>
+  details.chunk{border-bottom:1px solid var(--rule);padding:.2rem 0}
+  details.chunk summary{cursor:pointer;list-style:none;padding:.65rem 0;min-height:44px;display:flex;align-items:center;gap:.6rem;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+  details.chunk summary::-webkit-details-marker{display:none}
+  details.chunk summary:before{content:"+";font-family:ui-monospace,monospace;width:1rem;color:var(--muted)}
+  details.chunk[open] summary:before{content:"−"}
+  details.chunk[open] summary{color:var(--fg)}
+  .meta{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  ul.nb{list-style:none;padding:0;margin:1rem 0}
+  ul.nb li{border-bottom:1px solid var(--rule)}
+  ul.nb a{display:flex;flex-direction:column;gap:.15rem;padding:.8rem 0;min-height:44px;text-decoration:none;color:var(--fg)}
+  ul.nb a:hover{color:var(--link)}
+  ul.nb .stem{color:var(--muted);font-size:.78rem;font-family:ui-monospace,Consolas,Menlo,monospace}
+  @media(max-width:700px){main{padding:18px 16px 64px}h1{font-size:1.55rem}h2{font-size:1.15rem}pre{font-size:.78rem}}
+  </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("m2h-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
 <header id="title-block-header">
 <h1 class="title">ImmuneGO_Mouse</h1>
 </header>
+<div class="top">
+<a class="brand" href="../index.html">Mouse2Human</a><a href="index.html">Notebooks</a><button id="theme" type="button" aria-label="Switch theme">◐</button>
+</div>
+<p class="meta">
+Rendered without execution
+</p>
 <h1 id="mouseimmunego">MouseImmuneGO</h1>
 <h2 id="gene-sets-construction">Gene sets construction</h2>
 <h3
 id="blood-transcription-modules-httpswww.nature.comarticlesni.2789">Blood
 transcription modules <a href="https://www.nature.com/articles/ni.2789"
 class="uri">https://www.nature.com/articles/ni.2789</a></h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Import
 btm_annotation_table &lt;- read_excel(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_table.xls&quot;))
 btm_annotation = read.table(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;BTM functional groups V3.txt&quot;), sep=&quot;\t&quot;, header=TRUE) %&gt;% 
@@ -259,11 +284,11 @@ head(btm_annotation_unique)
 
 btm_annotation_table_long
 btm_annotation_table_long_immune</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+</details>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 
 
@@ -310,15 +335,15 @@ write.csv(btm_annotation_unique, file = &quot;btm_annotation_unique.csv&quot;)
 head(btm_annotation_unique)
 
 btm_annotation_table_long_immune</code></pre>
-</div>
+</details>
 <h3 id="cellmarker">CellMarker</h3>
 <p>Download database from “<a
 href="http://117.50.127.228/CellMarker/CellMarker_download_files/file/Cell_marker_Human.xlsx"
 class="uri">http://117.50.127.228/CellMarker/CellMarker_download_files/file/Cell_marker_Human.xlsx</a>”</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># ################### Baixar tabela de marcadores celulares
 
 url &lt;- &quot;http://117.50.127.228/CellMarker/CellMarker_download_files/file/Cell_marker_Human.xlsx&quot; 
@@ -405,12 +430,12 @@ Immune_cells = rbind(Immune_adap, Immune_innate)
 write.csv(Immune_cells, file = &quot;CellMarker_ImmuneCells.csv&quot;)
 
 esquisser(Immune_cells_markersbycells)</code></pre>
-</div>
+</details>
 <p>Top 20 cells by #markers</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>
 Immune_cells_markersbycells = Immune_cells %&gt;% 
   group_by(cell_name, Type) %&gt;% 
@@ -439,12 +464,12 @@ ggImmune_cells_cellsbyimmune = ggplot(Immune_cells_markersbycells_top) +
 ggsave(ggImmune_cells_cellsbyimmune, file= &quot;CellMarker_Top10_cellsbyn_markers.png&quot;, width = 10, height = 5)
 
 print(ggImmune_cells_cellsbyimmune)</code></pre>
-</div>
+</details>
 <p>Number of Cells by immune system</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>Immune_cells_cellsbyimmune = Immune_cells %&gt;% 
   group_by(Type, cell_name) %&gt;% 
   summarise(n_cells = n()) %&gt;% 
@@ -471,12 +496,12 @@ ggImmune_cells_cellsbyimmune = ggplot(Immune_cells_cellsbyimmune) +
 ggsave(ggImmune_cells_cellsbyimmune, file= &quot;CellMarker_nCellsbyimmunesystem.png&quot;, width = 10, height = 2)
 
 print(ggImmune_cells_cellsbyimmune)</code></pre>
-</div>
+</details>
 <h3 id="immunego">ImmuneGO</h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>organism = &quot;org.Mm.eg.db&quot;
 # install.packages(&quot;GO.db&quot;)
 BiocManager::install(organism, character.only = TRUE)
@@ -530,16 +555,16 @@ mm_immunego_go.bp = go_bp %&gt;%
          genes = symbol) %&gt;% 
   mutate(process = toupper(process),
          immune_set = &quot;Mouse_ImmuneGO&quot;)</code></pre>
-</div>
+</details>
 <p>Annotation</p>
 <p>There are 943 processes retrieved, but only 18 are directly annotated
 using Human ImmuneGO. Most general immunological processes are in, like
 innate immune response,immune response, adaptive immune response, and
 others</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Merge annotations with Human ImmuneGO
 
 ImmuneGO_BTM_grouped_genesets_specific = read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;ImmuneGO_BTM_grouped_genesets_specific.csv&quot;))
@@ -568,14 +593,14 @@ mm_immunego_annotation %&gt;%
   saveRDS(here(&quot;VaxGO&quot;, &quot;mm_immunego_annotation.rds&quot;))
 mm_immunego_annotation %&gt;% 
   write_excel_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;mm_immunego_annotation.csv&quot;))</code></pre>
-</div>
+</details>
 <h3 id="stats">Stats</h3>
 <p>There are only 18 immune processes matched by name, and 925
 unmatched.</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>mm_immunego_annotation = read_csv(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;mm_immunego_annotation.csv&quot;))
 
 # How many are not in?
@@ -591,14 +616,14 @@ mm_immunego_annotation %&gt;%
   filter(!is.na(immune_system)) %&gt;% 
   tabyl(immune_system) %&gt;% 
   janitor::adorn_pct_formatting()</code></pre>
-</div>
+</details>
 <p>Annotate by merging genes with the same symbol (using upper case) by
 specific processes There are 2,224 genes not annotated in ImmuneGO
 human</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>mm_immunego_annotation_genes = mm_immunego_annotation %&gt;% 
   separate_rows(genes, sep = &quot;,&quot;) %&gt;% 
   mutate(genes_upper = str_to_upper(genes))
@@ -637,13 +662,13 @@ mm_btm_annotation_genes_human = mm_immunego_annotation_genes %&gt;%
 # There are 2,450 genes not annotated in BTM human
 mm_btm_annotation_genes_human %&gt;% 
   filter(is.na(process))</code></pre>
-</div>
+</details>
 <p>By general processes, there are 1,940 genes that were not annotated
 in both BTM and ImmuneGO</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>ImmuneGO_BTM_grouped_genesets &lt;- read_csv(&quot;VaxGO/ImmuneGO_BTM_grouped_genesets.csv&quot;)
 ImmuneGO_BTM_grouped_genes = ImmuneGO_BTM_grouped_genesets %&gt;% 
   separate_rows(genes) %&gt;% 
@@ -659,12 +684,12 @@ mm_ImmuneGO_BTM_annotation_genes_human = mm_immunego_annotation_genes %&gt;%
 # There are 1,940 genes not annotated in ImmuneGO+BTM
 mm_ImmuneGO_BTM_annotation_genes_human %&gt;% 
   filter(is.na(process))</code></pre>
-</div>
+</details>
 <p>Which are the most gapping processes by genes?</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># ImmuneGO and BTM modules
 mm_ImmuneGO_BTM_annotation_genes_human = mm_immunego_annotation_genes %&gt;% 
   select(genes = genes_upper, 
@@ -679,12 +704,12 @@ mm_ImmuneGO_BTM_annotation_genes_human %&gt;%
   tabyl(process.x) %&gt;% 
   as_data_frame() %&gt;% 
   arrange(-percent)</code></pre>
-</div>
+</details>
 <h3 id="manual-annotation">Manual annotation</h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>mm_immunego_annotated = mm_immunego_go.bp %&gt;% 
   group_by(process) %&gt;%
   summarize(genes = paste0(genes, collapse = &quot;,&quot;)) %&gt;%
@@ -692,23 +717,23 @@ Chunk: r
               dplyr::select(-genes) %&gt;% 
               distinct() %&gt;% 
               mutate(process = str_to_upper(process)), by = &quot;process&quot;)</code></pre>
-</div>
+</details>
 <h4 id="approach-1">Approach 1</h4>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>library(readxl)
 ImmuneGO_Mouse_Manual &lt;- read_excel(here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;ImmuneGO_Mouse.xlsx&quot;))</code></pre>
-</div>
+</details>
 <h4 id="approach-2">Approach 2</h4>
 <p>By percentage: The gene sets were merged exclusively by genes that
 were in both gene sets. The percentage was calculated by the frequency
 of each process in human ImmuneGO divided by the mouse set_size</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>mm_immunego_annotation_genes_match = mm_immunego_annotation_genes %&gt;% 
   select(process_mice = process, genes_mice = genes_upper, set_size) %&gt;% 
   distinct() %&gt;% 
@@ -741,12 +766,12 @@ Chunk: r
   arrange(-match_human, -match_perc) %&gt;% 
   ungroup()
 mm_immunego_annotation_genes_match</code></pre>
-</div>
+</details>
 <p>Specific processes</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>mm_immunego_annotation_genes_match = mm_immunego_annotation_genes %&gt;% 
   select(process_mice = process, set_size) %&gt;% 
   distinct() %&gt;% 
@@ -757,13 +782,13 @@ Chunk: r
               rename(process_human = process, 
                      genes_human = genes),
             by = join_by(&quot;process_mice&quot; == &quot;process_go_human&quot;))</code></pre>
-</div>
+</details>
 <h3 id="plot">Plot</h3>
 <p>General processes</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=8
+</summary>
 <pre><code># General processes
 mm_immunego_annotation_genes_match_general = mm_immunego_annotation_genes_match %&gt;% 
   group_by(process_mice) %&gt;% 
@@ -859,12 +884,12 @@ ggplot(.) +
        subtitle = &quot;Manual grouped annotation&quot;)
 
 mm_immunego_annotation_genes_match_general_plot</code></pre>
-</div>
+</details>
 <p>Specific processes</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=8
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=8
+</summary>
 <pre><code># General processes
 mm_immunego_annotation_genes_match_specific = mm_immunego_annotation_genes_match %&gt;% 
   group_by(process_mice) %&gt;% 
@@ -876,11 +901,11 @@ mm_immunego_annotation_genes_match_specific = mm_immunego_annotation_genes_match
 # Save table
 mm_immunego_annotation_genes_match_specific %&gt;% 
   write_csv(here(&quot;VaxGO&quot;, &quot;mm_immunego_annotation_genes_match_specific_semimanual.csv&quot;))</code></pre>
-</div>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=8
-</p>
+</details>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=8
+</summary>
 <pre><code>mm_immunego_annotation_genes_match_specific_plot = mm_immunego_annotation_genes_match_specific %&gt;% 
 ggplot(.) +
   aes(
@@ -952,12 +977,12 @@ mm_immunego_annotation_genes_match_specific_plot
 mm_immunego_annotation_genes_match_general_plot/mm_immunego_annotation_genes_match_specific_plot +
   patchwork::plot_layout(guides = &quot;collect&quot;,
                          axis_titles = &quot;collect&quot;)</code></pre>
-</div>
+</details>
 <p>Group immune system genes by process and cell</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>ImmuneGO_Annotated_unique = ImmuneGO_Annotated_Genes %&gt;% 
   filter(go_term != &quot;Manual&quot;)
 
@@ -1283,12 +1308,12 @@ saveRDS(ImmuneGO_Annotated_Genes, file = paste0(&quot;ImmuneGO_Annotated_Genes_&
 # Display
 view(ImmuneGO_Annotated_GO)
 view(ImmuneGO_Annotated_Genes)</code></pre>
-</div>
+</details>
 <p>Top 10 gene sets</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code># Top 10 gene sets
 ImmuneGO_Annotated_unique_top10 = ImmuneGO_Annotated_GO %&gt;% 
   clean_names() %&gt;% 
@@ -1318,12 +1343,12 @@ ggsave(ImmuneGO_top10_barplot, file=&quot;ImmuneGO_top10_barplot.png&quot;, widt
 
 # Display
 head(ImmuneGO_top10_barplot)</code></pre>
-</div>
+</details>
 <h3 id="immunego-btm">ImmuneGO + BTM</h3>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r
-</p>
+<details class="chunk">
+<summary>
+r
+</summary>
 <pre><code>btm_annotation_genes = readRDS(here(&quot;VaxGO gene sets&quot;, &quot;btm_annotation_genes.rds&quot;))
 ImmuneGO_Annotated_Genes = readRDS(here(&quot;VaxGO gene sets&quot;, &quot;ImmuneGO_Annotated_Genes_2024-03-26.rds&quot;))
 ImmuneGO_Annotated_GO = read_csv(here(&quot;VaxGO gene sets&quot;, &quot;ImmuneGO_Annotated_GO_2024_03_26.csv&quot;))
@@ -1491,12 +1516,12 @@ immunego_btm_manual_grouped %&gt;%
 
 immunego_btm_manual_grouped_genes %&gt;% 
   write_csv(file = here(&quot;VaxGO gene sets&quot;, &quot;ImmuneGO_BTM_grouped_genes.csv&quot;))</code></pre>
-</div>
+</details>
 <p>Plot relative frequency of genes by main process</p>
-<div class="chunk">
-<p class="chunk-head">
-Chunk: r fig.height=5, fig.width=7
-</p>
+<details class="chunk">
+<summary>
+r fig.height=5, fig.width=7
+</summary>
 <pre><code>
 # Get exclusive genes
 immunego_only_genes = immunego_btm_manual_grouped_genes %&gt;% 
@@ -1584,6 +1609,9 @@ btm_immune_joined_stats_plot %&gt;%
          height = 7)
 
 btm_immune_joined_stats_plot</code></pre>
-</div>
+</details>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("m2h-theme",d)}catch(e){}});})();
+</script>
 </body>
 </html>
