@@ -27,15 +27,15 @@ Load the pre-merged DGE file that already contains all 6 conditions with
 consistent column names and pathogen labels.
 
 ```{r}
-#Import gene sets
+# Import gene sets
 btm_annotation_genes <- read_csv(here("tables", "Gene sets", "btm_annotation_genes.csv"))
 msigdbr_grouped <- read_csv(here("tables", "Gene sets", "msigdb_hallmarks_grouped_genes.csv"))
 
-#Import DEGs table
-#Save
+# Import DEGs table
+# Save table
 all_human_mouse_dge_limma_degs_matched_control = readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs_matched_control.rds"))
 
-#Filter out matched Control (DMD) and add only one timepoint
+# Filter out matched Control (DMD) and add only one timepoint
 all_degs = all_human_mouse_dge_limma_degs_matched_control %>% 
   filter(organism != "DMD") %>%
   bind_rows(all_human_mouse_dge_limma_degs_matched_control %>%
@@ -73,7 +73,7 @@ dge_btm_process_genes <- all_degs %>%
   filter(organism %in% c("Human", "Mouse"))
 
 # Pivot the gene-level BTM table wide
-#Create timepoint pairs
+# Create timepoint pairs
 timepoint_map <- dge_btm_process_genes %>%
   filter(pathogen != "DMD") %>%
   select(pathogen, organism, timepoint) %>%
@@ -84,7 +84,7 @@ timepoint_map <- dge_btm_process_genes %>%
     values_fn = list
   )
 
-#Pivot and bind control
+# Pivot and bind control
 dge_btm_process_genes_wide <- dge_btm_process_genes %>%
   filter(pathogen != "DMD") %>%
   select(symbol, mean_l2fc, adj_p_val, t, se, n_participants = n, pathogen, organism, timepoint, process, group) %>%
@@ -123,10 +123,10 @@ dge_btm_process_genes_wide <- dge_btm_process_genes %>%
              by = join_by(symbol, process, group)
   )
 
-#Check
+# Check
 dge_btm_process_genes_wide
 
-#Save
+# Save table
 saveRDS(dge_btm_process_genes_wide, here("tables", "Functional analysis", "all_human_mouse_dge_btm_process_genes_wide.rds"))
 
 # Collapse gene-level log2FC to module-level
@@ -165,7 +165,7 @@ dge_btm_mean_process <- dge_btm_mean_process %>%
   ) %>%
   clean_names()
 
-#Pivot wide
+# Pivot wide
 dge_btm_mean_wide <- dge_btm_mean_process %>%
   select(organism, pathogen, timepoint, process, group,
          mean_log2fc, median_log2fc, sd_log2fc, var_log2fc, n_genes, p, p_adjust) %>%
@@ -181,7 +181,7 @@ dge_btm_mean_process %>%
   dplyr::count(organism, pathogen, timepoint, n_participants) %>% 
   arrange(pathogen, timepoint)
 
-#Save
+# Save table
 saveRDS(dge_btm_mean_process, here("tables", "Functional analysis", "all_human_mouse_dge_btm_mean_process.rds"))
 saveRDS(dge_btm_process_genes, here("tables", "Functional analysis", "all_human_mouse_dge_btm_process_genes.rds"))
 ```
@@ -205,7 +205,7 @@ df_genes2GSEA <- all_degs %>%
   mutate(condition = paste0(organism, "_", pathogen, "_", timepoint),
          log2fold_change_logp = log2fold_change * -log(adj_p_val)) %>%
   select(condition, genes, 
-         #Rank metric
+         # Rank metric
          rank = log2fold_change_logp)
 
 # Run GSEA across all conditions
@@ -225,17 +225,17 @@ gsea_results <- gsea_output$gsea %>%
                rename(p_adjust_mean = p_adjust),
             by = join_by("condition", "process"))
 
-#Check
+# Check
 gsea_results %>% dplyr::count(pathogen, organism, timepoint)
 
 
-#Save
+# Save table
 saveRDS(gsea_results, here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results.rds"))
 ```
 
 
 ```{r message=FALSE, warning=FALSE}
-#Compare humans to mice
+# Compare humans to mice
 gsea_results_human = gsea_results %>% 
   filter(organism == "Human",
          pathogen != "DMD") %>% 
@@ -268,19 +268,19 @@ gsea_results_control = gsea_results %>%
   rename(process = process_Control, gsea_enrichment = gsea_enrichment_Control, group = group_Control, subgroup = subgroup_Control)
 
 dge_btm_gsea_mean_wide = gsea_results_human %>% 
-  #Add mouse
+  # Add mouse
   full_join(gsea_results_mouse,
             by = join_by(process, gsea_enrichment, pathogen, group, subgroup)) %>% 
-  #Add Control
+  # Add Control
   full_join(gsea_results_control,
             by = join_by(process, gsea_enrichment, group, subgroup)) %>% 
   drop_na(timepoint_Human, timepoint_Mouse) %>% 
   mutate(timepoint_comparison = paste0(timepoint_Human, "-", timepoint_Mouse)) %>% 
   
   
-#Calculate statistics
+# Calculate statistics
   mutate(
-    # Cross-species effect size delta 
+    # Cross-species effect size delta
     mean_log2fc_diff = mean_log2fc_Human - mean_log2fc_Mouse,
     
     # Joint FDR significance weighting (GSEA)
@@ -304,11 +304,11 @@ dge_btm_gsea_mean_wide = gsea_results_human %>%
     weight_var_inverse_ctrl = 1 / var_combined_ctrl,
   )
 
-#Save
+# Save table
 saveRDS(dge_btm_gsea_mean_wide, here("tables", "Functional analysis", "all_human_mouse_dge_btm_gsea_mean_wide.rds"))
 
 
-#Pivot longer
+# Pivot longer
 gsea_btm_results_all_matched = dge_btm_gsea_mean_wide %>% 
   tidyr::pivot_longer(
     # Select all organism-suffixed columns
@@ -316,17 +316,19 @@ gsea_btm_results_all_matched = dge_btm_gsea_mean_wide %>%
     
     # Split column names into the metric name (.value) and the organism level
     names_to = c(".value", "organism"),
-    names_sep = "_(?=[^_]+$)" # Regex splits strictly at the final underscore
+    # Regex splits strictly at the final underscore
+    names_sep = "_(?=[^_]+$)"
   )
 
-#Save
+# Save table
 saveRDS(gsea_btm_results_all_matched, here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_matched.rds"))
+```
 
-# Round 2 (added 2026-11-17) — non-downsampled GSEA input
+# Round 2 (added 2026-11-17) - non-downsampled GSEA input
 
 This section rebuilds the GSEA on the **non-downsampled** human DEG tables so that the shared-LEG fractions can be compared before and after downsampling. Only the human rows change; mouse and DMD control rows are taken from the existing matched object.
 
-The executable runner is `scripts_notebooks/round2_nosub_leg.R`; it performs this input construction, runs `autoGSEA`, extracts the LEGs and writes `round2_shared_leg_before_after.csv`. The chunk below is kept non-evaluated so that knitting the notebook does not overwrite the saved objects; set `eval=TRUE` only when intentionally rerunning the comparison.
+Executable runner is `scripts_notebooks/round2_nosub_leg.R`; it performs this input construction, runs `autoGSEA`, extracts the LEGs and writes `round2_shared_leg_before_after.csv`. The chunk below is kept non-evaluated so that knitting the notebook does not overwrite the saved objects; set `eval=TRUE` only when intentionally rerunning the comparison
 
 ```{r round2_nosub_input, eval=FALSE}
 # Non-downsampled human DEG tables (one per condition family)
@@ -358,12 +360,8 @@ comb_nosub <- comb %>%
          pct_iterations_significant = if_else(organism == "Human", NA_real_, pct_iterations_significant)) %>%
   select(-ends_with("_ns"))
 
-# The rest is the same GSEA pipeline as above, applied to comb_nosub.
-# See scripts_notebooks/round2_nosub_leg.R for the full reproducible run.
-```
-
-
-
+# rest is the same GSEA pipeline as above, applied to comb_nosub
+# See scripts_notebooks/round2_nosub_leg.R for the full reproducible run
 ```
 
 

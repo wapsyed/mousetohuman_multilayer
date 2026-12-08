@@ -75,7 +75,7 @@ organisms_datacuration_barplot <- organisms_datacuration %>%
        y = "",
        title = "Number of immunization\ndatasets, by genus")
 
-#Display
+# Display
 organisms_datacuration_barplot
 
 # Save the barplot --------

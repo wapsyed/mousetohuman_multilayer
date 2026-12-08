@@ -7,17 +7,16 @@ output: html_document
 
 ```{r setup, message=FALSE, warning=FALSE}
 
-# ==============================================================================
 # Setup
-# ==============================================================================
-# Consolidated modelling pipeline for mouse-to-human transfer:
-#   - two nested feature layers (DGE baseline -> Full + BTM)
-#   - leave-one-condition-out (LOCO) cross-validation instead of in-sample metrics
-#   - human-DEG universe with ranks recomputed inside the universe
-#   - two mouse-LEG scopes: all DEGs (Rank, Direction) and mouse LEGs (Shared)
+# Consolidated modelling pipeline for mouse-to-human transfer
+# - two nested feature layers (DGE baseline -> Full + BTM)
+# - leave-one-condition-out (LOCO) cross-validation instead of in-sample metrics
+# - human-DEG universe with ranks recomputed inside the universe
+# - two mouse-LEG scopes: all DEGs (Rank, Direction) and mouse LEGs (Shared)
 
 library(here)
-source(here("scripts_notebooks", "required.R"))   # loads packages, colors, theme_vaxgo
+# loads packages, colors, theme_vaxgo
+source(here("scripts_notebooks", "required.R"))
 library(tidyverse)
 library(tidymodels)
 
@@ -52,9 +51,9 @@ dge_btm_process_genes_diff_bygene_clean_filtered <- readRDS(here("tables", "Func
 ## Feature dictionary
 
 ```{r}
-# Single source of truth for feature labels: raw column name -> readable label.
+# Single source of truth for feature labels: raw column name -> readable label
 # Use `feature_name_original` for selecting columns from the data; use
-# `feature_name` (via clean_feat()) only for plot labels.
+# `feature_name` (via clean_feat()) only for plot labels
 feature_dictionary <- tibble(
   feature_name_original = c(
     # --- DGE baseline (mouse) ---
@@ -113,7 +112,7 @@ feat_seq    <- c("dist_k80", "identity_human2mouse")
 feat_tfs    <- c("n_tf_total", "pct_tf_shared")
 # cis-regulatory element architecture
 # NOTE: use the ORIGINAL column names here (these are selected from the data),
-# not the readable labels produced by clean_feat() (used only for plots).
+# not the readable labels produced by clean_feat() (used only for plots)
 feat_cre    <- c(
   "n_total_cres_gene",
   "n_type_PLS",  "pct_match_type_PLS",  "pct_match_ctcf_PLS_CTCF-bound",
@@ -151,14 +150,13 @@ direction_sets <- list("Direction only"     = c(feat_base_experiment, "sign_mous
 # Universe: human DEGs (p_adj_human <= 0.05). Ranks recomputed WITHIN the universe.
 
 ```{r}
-# ==============================================================================
 # Build modelling table + targets
-# ==============================================================================
-# Two universes are used in this script:
-#   1. All DEGs        -> Convergence, Rank and Direction (ranks across all DEGs)
-#   2. Mouse LEGs only -> Shared classification (ranks within mouse LEGs)
+# Two universes are used in this script
+# 1. All DEGs -> Convergence, Rank and Direction (ranks across all DEGs)
+# 2. Mouse LEGs only -> Shared classification (ranks within mouse LEGs)
 
-deg_universe <- "human"   # primary; sensitivity: "any", "all"
+# primary; sensitivity: "any", "all"
+deg_universe <- "human"
 
 # Merge per-gene expression statistics with the biological feature layers
 base_tbl <- dge_btm_process_genes_diff_bygene_clean_filtered %>%
@@ -169,8 +167,8 @@ base_tbl <- dge_btm_process_genes_diff_bygene_clean_filtered %>%
 # 1. Select the DEG universe
 # ------------------------------------------------------------------------------
 # human = genes differentially expressed in humans (primary)
-# any   = differentially expressed in either species (sensitivity)
-# all   = no DEG filter (sensitivity)
+# any = differentially expressed in either species (sensitivity)
+# all = no DEG filter (sensitivity)
 deg_filter <- function(tbl, universe) {
   switch(universe,
          human = filter(tbl, p_adj_human <= 0.05),
@@ -184,9 +182,9 @@ base_deg <- deg_filter(base_tbl, deg_universe)
 # ------------------------------------------------------------------------------
 # 2. Absolute ranks (all DEGs)
 # ------------------------------------------------------------------------------
-# Absolute rank = percentile (0-100) of |log2FC| x -log10(adjusted P), per condition.
-# High rank = strong AND significant change (direction is ignored).
-# One value per gene per condition.
+# Absolute rank = percentile (0-100) of |log2FC| x -log10(adjusted P), per condition
+# High rank = strong AND significant change (direction is ignored)
+# One value per gene per condition
 ranks_df <- base_deg %>%
   distinct(treatment, pathogen, timepoint_comparison, hgnc_symbol,
            mean_log2fc_mouse, mean_log2fc_human, p_adj_mouse, p_adj_human) %>%
@@ -200,12 +198,12 @@ ranks_df <- base_deg %>%
 # ------------------------------------------------------------------------------
 # 3. Attach ranks and define the targets (all DEGs)
 # ------------------------------------------------------------------------------
-# relevance       = dual_rank = min(mouse rank, human rank)
-#                   high only when the gene is strong in BOTH species
-# convergence     = rank_diff = |mouse rank - human rank|
-#                   low when the gene sits at a similar rank in both species
-# conv_rel        = dual_rank * (1 - rank_diff/100)
-#                   combined: high relevance AND high convergence
+# relevance = dual_rank = min(mouse rank, human rank)
+# high only when the gene is strong in BOTH species
+# convergence = rank_diff = |mouse rank - human rank|
+# low when the gene sits at a similar rank in both species
+# conv_rel = dual_rank * (1 - rank_diff/100)
+# combined: high relevance AND high convergence
 # sign_concordant = TRUE when mouse and human change in the SAME direction
 df_all <- base_deg %>%
   inner_join(ranks_df %>% select(treatment, pathogen, timepoint_comparison, hgnc_symbol, rank_mouse, rank_human),
@@ -223,8 +221,8 @@ df_all <- base_deg %>%
 # ------------------------------------------------------------------------------
 # 4. UNIVERSE 2 - mouse LEGs (used by the Shared classification)
 # ------------------------------------------------------------------------------
-# Keep only Shared and Mouse-only genes, so both classes are mouse LEGs.
-# This controls for mouse LEG status and isolates what makes a mouse LEG shared.
+# Keep only Shared and Mouse-only genes, so both classes are mouse LEGs
+# controls for mouse LEG status and isolates what makes a mouse LEG shared
 df_mouse_legs <- df_all %>%
   filter(status_original %in% c("Shared", "Mouse only"))
 
@@ -265,9 +263,7 @@ table(df_all$pathogen)
 # Helpers
 
 ```{r}
-# ==============================================================================
 # Helpers
-# ==============================================================================
 # Robust min-max scaling that tolerates zero-variance groups
 min_max <- function(x) {
   if (all(is.na(x))) return(rep(0, length(x)))
@@ -278,7 +274,7 @@ min_max <- function(x) {
 
 # ------------------------------------------------------------------------------
 # Generic LOCO regression: fit LM + Lasso + RF + NN, extract coefficients/importance,
-# evaluate with leave-one-condition-out, and return out-of-fold predictions.
+# evaluate with leave-one-condition-out, and return out-of-fold predictions
 # ------------------------------------------------------------------------------
 loco_regression <- function(df, selection, target, set_name, framing) {
   # 1. PREPARE DATASET
@@ -388,7 +384,7 @@ loco_regression <- function(df, selection, target, set_name, framing) {
 # Generic LOCO classification
 # fit logistic + Lasso + RF + NN, extract log-odds/importance,
 # evaluate (ROC-AUC, PR-AUC) with leave-one-condition-out, and return
-# out-of-fold predictions.
+# out-of-fold predictions
 # ------------------------------------------------------------------------------
 loco_classification <- function(df, selection, target, set_name, framing) {
   # 1. PREPARE DATASET (binary factor, FALSE < TRUE)
@@ -510,14 +506,13 @@ loco_classification <- function(df, selection, target, set_name, framing) {
 ## Shared vs. Mouse-only
 
 ```{r}
-# ==============================================================================
 # Shared
-# ==============================================================================
 # status_original is module-specific (a gene can be Shared in one BTM and Mouse
 # only in another), so collapse to one row per gene and condition: a gene is
-# labelled Shared if it is a shared LEG in at least one module.
+# labelled Shared if it is a shared LEG in at least one module
 df_shared <- df_mouse_legs %>%
-  filter(hgnc_symbol %in% btm_gene_set) %>%  # BTM scope only
+  # BTM scope only
+  filter(hgnc_symbol %in% btm_gene_set) %>%
   group_by(treatment, pathogen, timepoint_comparison, hgnc_symbol) %>%
   mutate(shared = factor(any(status_original == "Shared"), levels = c(FALSE, TRUE))) %>%
   ungroup() %>%
@@ -550,10 +545,8 @@ saveRDS(butcher(shared_res_A[["Full + BTM"]]$fit_lasso), here("Modelling", "Mode
 ## Rank
 
 ```{r}
-# ==============================================================================
 # Rank
-# ==============================================================================
-#Compute LOCO regression
+# Compute LOCO regression
 rank_res <- imap(rank_sets, ~ loco_regression(df_all, .x, "rank_human", .y, "transfer"))
 rank_metrics  <- map_dfr(rank_res, "metrics")
 rank_coefs    <- map_dfr(rank_res, "coefficients")
@@ -576,9 +569,7 @@ saveRDS(butcher(rank_res[["Mouse + layers"]]$fit_nn), here("Modelling", "Models"
 ## Direction
 
 ```{r}
-# ==============================================================================
 # Direction
-# ==============================================================================
 direction_res <- imap(direction_sets, ~ loco_classification(df_all, .x, "sign_concordant", .y, "transfer"))
 direction_metrics  <- map_dfr(direction_res, "metrics")
 direction_coefs    <- map_dfr(direction_res, "coefficients")
@@ -586,9 +577,7 @@ direction_imp      <- map_dfr(direction_res, "importance")
 direction_pred_oof <- map_dfr(direction_res, "pred_oof")
 direction_metrics
 
-# ==============================================================================
 # Direction — diagnostics
-# ==============================================================================
 cat("sign_mouse:\n"); print(table(df_all$sign_mouse, useNA = "ifany"))
 cat("sign_human:\n"); print(table(df_all$sign_human, useNA = "ifany"))
 cat("sign_concordant:\n"); print(table(df_all$sign_concordant, useNA = "ifany"))
@@ -616,15 +605,13 @@ saveRDS(butcher(direction_res[["Direction + layers"]]$fit_nn), here("Modelling",
 ## Scores from out-of-fold predictions
 
 ```{r}
-# ==============================================================================
 # SCORES - out-of-fold predictions from the best-performing model per task
-# ==============================================================================
-# Each score is a model prediction, computed out-of-fold (leave-one-condition-out):
-# every gene is predicted by a model trained without its condition.
-#   score_shared        -> probability of being Shared (vs Mouse only)
-#   score_rank          -> predicted human absolute rank
-#   score_direction     -> probability of concordant direction
-#   score_translational -> score_rank * score_direction (high rank AND concordant)
+# Each score is a model prediction, computed out-of-fold (leave-one-condition-out)
+# every gene is predicted by a model trained without its condition
+# score_shared -> probability of being Shared (vs Mouse only)
+# score_rank -> predicted human absolute rank
+# score_direction -> probability of concordant direction
+# score_translational -> score_rank * score_direction (high rank AND concordant)
 
 # Best model per task (by out-of-fold metric)
 best_shared_model <- shared_metrics %>%
@@ -693,16 +680,14 @@ score_plot <- score_tbl %>%
                                  pathogen = "",
                                  timepoint_comparison = ""))
 
-# Save
+# Save table
 saveRDS(score_plot, here("Modelling", "Models", "score_table_v2.rds"))
 ```
 
 ## Observed vs predicted table
 
 ```{r}
-# ==============================================================================
 # OBSERVED VS PREDICTED - table for exploration (plot, threshold, select genes)
-# ==============================================================================
 observed_vs_predicted <- df_all %>%
   select(hgnc_symbol, treatment, pathogen, timepoint_comparison,
          status_original, rank_mouse, rank_human, sign_mouse, sign_concordant,
@@ -730,17 +715,15 @@ write_csv(observed_vs_predicted, here("Modelling", "Tables", "observed_vs_predic
 # Priority list (strict) + annotations
 
 ```{r}
-# ==============================================================================
 # Priority list - candidate genes (pooled)
-# ==============================================================================
-# The table carries all scores, so the ranking can be defined later.
-# Example filters (uncomment/adapt as needed):
-#   filter(score_shared >= 80)                       # by shared score
-#   filter(score_rank >= 80)                         # by predicted human rank
-#   filter(score_direction >= 80)                    # by directional concordance
-#   filter(score_translational >= 60)                # by combined score
-#   filter(score_shared >= 80, score_translational >= 60)   # by several together
-#   arrange(desc(score_translational))               # order by any score
+# table carries all scores, so the ranking can be defined later
+# Example filters (uncomment/adapt as needed)
+# filter(score_shared >= 80) # by shared score
+# filter(score_rank >= 80) # by predicted human rank
+# filter(score_direction >= 80) # by directional concordance
+# filter(score_translational >= 60) # by combined score
+# filter(score_shared >= 80, score_translational >= 60) # by several together
+# arrange(desc(score_translational)) # order by any score
 pooled <- score_plot %>% filter(treatment == "Pooled")
 
 priority_list <- pooled %>%
@@ -782,8 +765,8 @@ library(patchwork)
 # Colors for LEG status (Not LEG shown in white)
 comp_colors <- c(colors$comparison, "Not LEG" = "white")
 
-# Readable feature labels for plots.
-# Derived from feature_dictionary (single source of truth) so labels never drift.
+# Readable feature labels for plots
+# Derived from feature_dictionary (single source of truth) so labels never drift
 clean_feat <- function(x) {
   map <- setNames(feature_dictionary$feature_name,
                   feature_dictionary$feature_name_original)
@@ -957,10 +940,10 @@ rank_direction_plot <- rank_direction_data %>%
        y = "Estimate",
        fill = "Algorithm",
        title = "Rank transfer and direction")
-#Display
+# Display
 rank_direction_plot
 
-#Save
+# Save plot
 rank_direction_plot %>% 
 ggsave(file = here("Modelling", "Figures", "Rank_Direction_Performance_bars.png"),
        width = 8,
@@ -990,7 +973,7 @@ score_shared_vs_rank <- score_shared_data %>%
              size = 2,
              alpha = 1,
              stroke = 0.3) +
-  #Right marginal
+  # Right marginal
   geom_violin(aes(y = rank_mouse, x = 1.1, 
                   fill = status_original),
               width = 0.1,
@@ -1005,7 +988,7 @@ score_shared_vs_rank <- score_shared_data %>%
                color = "black",
                outlier.shape = NA,
                inherit.aes = FALSE) +
-  #Top marginal
+  # Top marginal
   geom_violin(aes(x = score_shared, 
                   y = 105, 
                   fill = status_original),
@@ -1237,7 +1220,7 @@ The requests covered here are: the cumulative contribution of each biological la
 
 ## Reload the modelling table
 
-The score table stores one row per gene and condition, plus a duplicated Pooled block used only for plotting. The Pooled block is removed so the modelling universe matches the one used above.
+Score table stores one row per gene and condition, plus a duplicated Pooled block used only for plotting. The Pooled block is removed so the modelling universe matches the one used above
 
 ```{r round2_load, message=FALSE, warning=FALSE}
 # Load the saved score table and rebuild the modelling universe without the Pooled block
@@ -1256,7 +1239,7 @@ table(df_all_round2$status_original, useNA = "ifany")
 
 ## Shared-LEG universe
 
-The status is module-specific, so a gene is labelled Shared when it is a shared LEG in at least one BTM. The universe is restricted to genes annotated in at least one BTM, matching the classification above.
+Status is module-specific, so a gene is labelled Shared when it is a shared LEG in at least one BTM. The universe is restricted to genes annotated in at least one BTM, matching the classification above
 
 ```{r round2_shared}
 # Genes annotated in at least one blood transcriptional module
@@ -1281,7 +1264,7 @@ cat("shared rows:", nrow(df_shared_round2),
 
 ## Feature blocks
 
-The feature blocks mirror the dictionary above, but the cis-regulatory layer is split into CRE counts and CRE type matching on one side, and CTCF matching on the other, because the reviewer asked for those contributions to be separated.
+Feature blocks mirror the dictionary above, but the cis-regulatory layer is split into CRE counts and CRE type matching on one side, and CTCF matching on the other, because the reviewer asked for those contributions to be separated
 
 ```{r round2_features}
 # Blocks reused to build the cumulative feature sets
@@ -1327,7 +1310,7 @@ sets_shared_round2 <- build_cumulative_sets(c(feat_base_round2, feat_noise_round
 
 ## Cross-validated fit
 
-Folds are rebuilt inside the subset that is actually modelled. This matters because `rsample` stores the data inside the split object: reusing a fold set built on a larger table would silently train on the wrong rows. The recipe mirrors the one above, and the lasso is skipped when the feature set has fewer than two predictors because glmnet requires at least two.
+Folds are rebuilt inside the subset that is modelled. This matters because `rsample` stores the data inside the split object: reusing a fold set built on a larger table would silently train on the wrong rows
 
 ```{r round2_fit_fun}
 # Recipe used for every round-2 fit
@@ -1360,7 +1343,7 @@ round2_fit <- function(df, selection, target, tag = "",
 
   rec <- round2_recipe(d, target, classification)
 
-# Number of predictors after preprocessing, used to cap mtry
+# Number of predictors after preprocessing, cap mtry
   n_pred <- prep(rec, training = d) %>%
     bake(new_data = NULL) %>%
     select(-all_of(target),
@@ -1406,7 +1389,7 @@ round2_fit <- function(df, selection, target, tag = "",
   imap_dfr(wfs, function(wf, nm) {
 # tune 2.1.0 does not expose a seed argument in control_resamples(); resetting
 # the RNG state immediately before each fit_resamples() call is the equivalent
-# and makes every workflow reproducible across runs.
+# and makes every workflow reproducible across runs
     set.seed(seed_use)
     cv <- fit_resamples(wf, resamples = folds,
                         control = control_resamples(save_pred = TRUE))
@@ -1456,7 +1439,7 @@ ablation_round2 <- bind_rows(
   ablation_shared_round2 %>% mutate(task = "Shared-LEG classification")
 )
 
-#Save
+# Save table
 write_csv(ablation_round2, here("Modelling", "Tables", "round2_ablation_cumulative.csv"))
 
 ablation_round2 %>% filter(model == "Random Forest")
@@ -1482,7 +1465,7 @@ gene_blocked_round2 <- bind_rows(
   gb_shared_round2 %>% mutate(task = "Shared-LEG classification")
 )
 
-#Save
+# Save table
 write_csv(gene_blocked_round2, here("Modelling", "Tables", "round2_gene_blocked_cv.csv"))
 
 gene_blocked_round2
@@ -1490,7 +1473,7 @@ gene_blocked_round2
 
 ## Gene-fingerprint control model
 
-The only predictor is the mean human rank of a gene in the training folds. If this model approaches the full model, the annotations act as a gene identifier rather than as a biological explanation. Under gene-blocked folds every test gene is unseen, so the training mean falls back to the global mean and the model becomes the no-information baseline.
+Only predictor is the mean human rank of a gene in the training folds. If this model approaches the full model, the annotations act as a gene identifier rather than as a biological explanation
 
 ```{r round2_control_model}
 # Control under condition-blocked folds: the gene's mean human rank in the other conditions
@@ -1553,7 +1536,7 @@ control_round2 <- bind_rows(
   control_gene_blocked_round2(df_all_round2) %>% mutate(folds = "gene-blocked")
 )
 
-#Save
+# Save table
 write_csv(control_round2, here("Modelling", "Tables", "round2_control_model.csv"))
 
 control_round2
@@ -1561,7 +1544,7 @@ control_round2
 
 ## Partial correlations
 
-The reviewer asked for expression level and gene length to be controlled. The covariates are the limma mean expression, the CDS length and the CDS GC content. The partial Spearman correlation ranks the three variables, regresses the ranks of the feature and of the outcome on the ranks of the covariates, and correlates the residuals.
+Reviewer asked for expression level and gene length to be controlled. The covariates are the limma mean expression, the CDS length and the CDS GC content
 
 ```{r round2_partial}
 # Mean baseline expression per gene, averaged over the human conditions
@@ -1654,7 +1637,7 @@ partial_round2 <- partial_round2 %>%
     boot_partial(gene_level_round2, f, "rank_diff_mean", covariates_round2)
   }))
 
-#Save
+# Save table
 write_csv(partial_round2, here("Modelling", "Tables", "round2_partial_correlations.csv"))
 
 partial_round2
@@ -1672,7 +1655,7 @@ prevalence_round2 <- ablation_round2 %>%
          lift = pr_auc / prevalence) %>%
   select(task, feature_set, model, roc_auc, pr_auc, prevalence, no_skill, lift)
 
-#Save
+# Save table
 write_csv(prevalence_round2, here("Modelling", "Tables", "round2_prevalence.csv"))
 
 prevalence_round2 %>% filter(model == "Random Forest", feature_set == "+ BTM")

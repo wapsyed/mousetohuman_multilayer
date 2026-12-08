@@ -6,7 +6,8 @@ library(ggplot2)
 library(ggfx)
 library(dplyr)
 library(MASS)
-library(here) # Para salvar
+# Para salvar
+library(here)
 
 # ---------------------------------------------------------
 # 1. GERAR DADOS
@@ -28,11 +29,12 @@ df_log2fc <- data.frame(
     # --- LÓGICA DE RANKING (Para as CAMADAS do Blur) ---
     distancia = abs(human_logfc) + abs(mouse_logfc),
     fake_pval = 1 / (distancia + runif(n(), 0, 2)), 
-    pval_rank = rank(fake_pval), # 1 a 1000
+    # 1 a 1000
+    pval_rank = rank(fake_pval),
     
     # --- LÓGICA DE COR (Para o FILL/COLOR) ---
-    # Aqui criamos grupos que NÃO dependem do ranking.
-    # Simula vias biológicas diferentes misturadas nos dados.
+    # Aqui criamos grupos que NÃO dependem do ranking
+    # Simula vias biológicas diferentes misturadas nos dados
     pathway_group = sample(c("Inflammation", "Cell Cycle"), 
                            n(), replace = TRUE)
   )
@@ -60,20 +62,22 @@ glass_plot <- ggplot(df_log2fc, aes(x = human_logfc, y = mouse_logfc)) +
   geom_vline(xintercept = 0, linetype = "dashed", color = "grey80") +
   
   # --- CAMADA 1: BACKGROUND (Todos os 1000 pontos) ---
-  # Blur forte. Usamos shape 16 (sem borda) para um desfoque mais suave.
+  # Blur forte. Usamos shape 16 (sem borda) para um desfoque mais suave
   with_blur(
     geom_point(
       data = . %>% filter(pval_rank > 500),
-      aes(color = pathway_group), # Colore pelo grupo
+      # Colore pelo grupo
+      aes(color = pathway_group),
       size = 3,
       alpha = 0.5,
       shape = 16
     ),
-    sigma = 5 # Blur alto
+    # Blur alto
+    sigma = 5
   ) +
   
   # --- CAMADA 2: MIDGROUND (Top 500 Rank) ---
-  # Blur médio. Filtrado pelo Rank, mas colorido pelo Grupo.
+  # Blur médio. Filtrado pelo Rank, mas colorido pelo Grupo
   with_blur(
     geom_point(
       data = . %>% filter(pval_rank <= 500),
@@ -82,20 +86,24 @@ glass_plot <- ggplot(df_log2fc, aes(x = human_logfc, y = mouse_logfc)) +
       alpha = 0.8,
       shape = 16
     ),
-    sigma = 2 # Blur médio
+    # Blur médio
+    sigma = 2
   ) +
   
   # --- CAMADA 3: FOREGROUND (Top 100 Rank - Foco) ---
-  # Nítido. Usamos shape 21 para ter borda preta e preenchimento (fill) colorido.
+  # Nítido. Usamos shape 21 para ter borda preta e preenchimento (fill) colorido
   with_shadow(
     geom_point(
     data = . %>% filter(pval_rank <= 300),
     aes(fill = pathway_group,
-        color = pathway_group), # Note que aqui usamos FILL, não color
+        # Note que aqui usamos FILL, não color
+        color = pathway_group),
     size = 3,
     # color = "black",
-    shape = 21,                # Círculo preenchido
-    stroke = 0.2,                # Espessura da borda preta
+    # Círculo preenchido
+    shape = 21,
+    # Espessura da borda preta
+    stroke = 0.2,
     alpha = 1
   ),
   x_offset = 2,
@@ -106,8 +114,10 @@ glass_plot <- ggplot(df_log2fc, aes(x = human_logfc, y = mouse_logfc)) +
   geom_smooth(method = "lm", se = FALSE, color = "#c59d45", size = 1.5) +
   
   # --- TEMA E ESCALAS ---
-  scale_color_manual(values = my_colors) + # Para as camadas 1 e 2 (blur)
-  scale_fill_manual(values = my_colors) +  # Para a camada 3 (foco)
+  # Para as camadas 1 e 2 (blur)
+  scale_color_manual(values = my_colors) +
+  # Para a camada 3 (foco)
+  scale_fill_manual(values = my_colors) +
   coord_cartesian(xlim = c(-7, 7), ylim = c(-7, 7)) +
   theme_classic() +
   labs(
@@ -139,29 +149,29 @@ ggsave(filename = here("Figures", "glassplot_test.png"), plot = glass_plot, widt
 ### 2.2. Correlation: Genes, samples
 
 ```{r}
-#Import
+# Import
 btm_annotation_genes = read_csv(file = here("tables", "Gene sets", "btm_annotation_genes.csv"))
 all_human_mouse_metadata = readRDS(here("tables", "processed_data", "all_human_mouse_metadata.rds"))
 
 
-#Filter conditions with too many human samples to reduce computation time
+# Filter conditions with too many human samples to reduce computation time
 set.seed(420)
 all_human_mouse_metadata_filtered =
     all_human_mouse_metadata %>% 
    filter(!(pathogen %in% c("Trauma", "Influenza", "Burn") & organism == "Human")) %>% 
   
    bind_rows(
-     #Sample trauma patients
+     # Sample trauma patients
      all_human_mouse_metadata %>%
       filter(pathogen == "Trauma", treatment == "Trauma", organism == "Human") %>% 
       group_by(timepoint) %>% 
       slice_sample(n = 30, replace = F),
-     #Sample Burn patients
+     # Sample Burn patients
      all_human_mouse_metadata %>%
       filter(pathogen == "Burn", treatment == "Burn", organism == "Human") %>% 
       group_by(timepoint) %>% 
       slice_sample(n = 30, replace = F),
-     #Sample Fluad patients
+     # Sample Fluad patients
      all_human_mouse_metadata %>% 
        filter(participant_id %in% c(all_human_mouse_metadata %>%
                                       filter(pathogen == "Influenza", organism == "Human") %>% 
@@ -170,21 +180,21 @@ all_human_mouse_metadata_filtered =
                                       sample(size = 30, replace = FALSE)))
   )
 
-#Import samples and annotate with metadata
+# Import samples and annotate with metadata
 log2fc_samples = readRDS(here("tables", "all_human_mouse_samples_log2fc.rds")) 
 
 log2fc_samples_annotated = log2fc_samples %>% 
   inner_join(all_human_mouse_metadata_filtered, 
              by = join_by("geo_sample"))   
 
-#Check
+# Check
 log2fc_samples_annotated %>% 
   select(pathogen, organism, timepoint, participant_id) %>% 
   distinct() %>% 
   dplyr::count(pathogen, organism, timepoint) 
 
 
-#DEGs
+# DEGs
 all_degs_human_mouse = 
   readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs_matched.rds"))
 
@@ -192,7 +202,7 @@ all_degs_human_mouse %>%
   dplyr::count(pathogen, organism, timepoint)
 
 
-#Get DEGs from different organisms
+# Get DEGs from different organisms
 mouse_degs = all_degs_human_mouse %>%
   group_by(pathogen, timepoint) %>%
   filter(adj_p_val <= 0.05, organism == "Mouse") %>%
@@ -205,7 +215,7 @@ human_degs = all_degs_human_mouse %>%
   select(pathogen, human_symbol, timepoint) %>% 
   ungroup()
 
-#Get shared DEGs 
+# Get shared DEGs
 human_mouse = mouse_degs %>%
   full_join(human_degs %>%
                ungroup() %>%
@@ -219,11 +229,11 @@ human_mouse %>%
 ```
 
 ```{r}
-# #Input
+# Input
 # filename = "all_human_mouse"
 # human_mouse_log2fc_samples = log2fc_samples_annotated
 
-#Input
+# Input
 filename = "all_human_mouse_DEGs"
 
 human_mouse_log2fc_samples =
@@ -368,7 +378,7 @@ saveRDS(correlation_summary_filtered, file = here("tables", paste0(filename, "_g
 
 Horizontal
 ```{r fig.height=3, fig.width=16}
-#Import
+# Import
 correlation_summary_filtered_DEGs = readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_DEGs_gene_sets_correlation_summary.rds")) %>% 
   mutate(filter = "DEGs")
 correlation_summary_filtered_all = readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gene_sets_correlation_summary.rds")) %>% 
@@ -386,7 +396,7 @@ correlation_summaries =
            str_replace("Escherichia coli", "E. coli"),
          pathogen = fct_relevel(pathogen, "Influenza", "Hepatitis B", "S. aureus", "E. coli", "Burn", "Trauma"))
 
-#Plot
+# Plot
 correlation_long_all_mouse_human_timepoints_summary_plot = correlation_summaries %>% 
   ggplot() +
   aes(x = timepoint,
@@ -461,7 +471,7 @@ correlation_long_all_mouse_human_timepoints_summary_plot %>%
 
 Vertical
 ```{r fig.height=6, fig.width=10}
-#Import
+# Import
 correlation_summary_filtered_DEGs = readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_DEGs_gene_sets_correlation_summary.rds")) %>% 
   mutate(filter = "DEGs")
 correlation_summary_filtered_all = readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gene_sets_correlation_summary.rds")) %>% 
@@ -479,7 +489,7 @@ correlation_summaries =
            str_replace("Escherichia coli", "E. coli"),
          pathogen = fct_relevel(pathogen, "Influenza", "Hepatitis B", "S. aureus", "E. coli", "Burn", "Trauma"))
 
-#Plot
+# Plot
 correlation_long_all_mouse_human_timepoints_summary_plot = correlation_summaries %>% 
   ggplot() +
   aes(x = timepoint,
@@ -605,7 +615,7 @@ for(i in 1:nrow(combinations)) {
     as.data.frame()
 
   # Identify the Biological Split Point (where DDE score crosses zero)
-  # This marks the boundary between Up-regulated and Down-regulated genes
+  # marks the boundary between Up-regulated and Down-regulated genes
   split_h_val <- sum(gene_list1$DDE > 0)
   split_m_val <- sum(gene_list2$DDE > 0)
 
@@ -649,7 +659,8 @@ Extract RRHO2 results and gene lists by quadrant
 ```{r}
 library(dplyr)
 library(tidyr)
-library(RRHO2) # Ensure the library is loaded
+# Ensure the library is loaded
+library(RRHO2)
 
 # 1. Identify all unique pathogen and timepoint combinations
 combinations <- human_mouse_log2fc_avg_wide %>%
@@ -657,7 +668,8 @@ combinations <- human_mouse_log2fc_avg_wide %>%
 
 # 2. Initialize lists to store results
 plot_data_list <- list()
-gene_extraction_list <- list() # New list for the extracted genes
+# New list for the extracted genes
+gene_extraction_list <- list()
 raw_objects_list <- list()
 
 # --- MAIN LOOP ---
@@ -725,7 +737,7 @@ final_results <- list(
 )
 
 
-#Extract gene lists
+# Extract gene lists
 # 1. Define the quadrants we want to extract
 quadrants <- c("uu", "dd", "ud", "du")
 
@@ -788,7 +800,7 @@ final_rrho_df_plot = final_results_final$plotdata
 final_rrho_df_plot <- final_rrho_df %>%
   mutate(pathogen = as.character(pathogen),
     pathogen = fct_relevel(pathogen, "Influenza", "Hepatitis B", "Staphylococcus aureus", "Escherichia coli", "Burn", "Trauma")) %>%
-    #Reorder timepoints
+    # Reorder timepoints
   separate(timepoint, into = c("timepoint_mouse", "timepoint_human"), remove = F) %>% 
   mutate(timepoint_mouse = fct_relevel(timepoint_mouse, c("2h", "4h", "6h", "12h", "24h", "Day 1", "Day 3", "Day 7"))) %>% 
   arrange(timepoint_mouse) %>%
@@ -838,7 +850,7 @@ rrho_plot <- ggplot() +
         legend.key.width = unit(0.5, "cm"),
         legend.key.height = unit(0.2, "cm"), 
         legend.text = element_text(size = 10, 
-                                   # hjust = 1, vjust = 1, 
+                                   # hjust = 1, vjust = 1,
                                    angle = 0),
         legend.title = element_text(size = 10),
         legend.margin=margin(0,0,0,0),
@@ -932,7 +944,7 @@ rank_density_heatmap = rank_data %>%
         legend.direction = "vertical",
         legend.key.width = unit(1, "cm"),
         legend.text = element_text(size = 8, 
-                                   # hjust = 1, vjust = 1, 
+                                   # hjust = 1, vjust = 1,
                                    angle = 0),
         legend.title = element_text(size = 8),
         ggh4x.facet.nestline = element_line(colour = "black", linetype = 1))
@@ -967,7 +979,7 @@ gene_list_df = final_rrho_list$genes %>%
   arrange(timepoint_mouse) %>%
   mutate(timepoint_comparison = fct_inorder(timepoint_comparison),
          direction = fct_relevel(direction, "Up-Up", "Up-Down", "Down-Down", "Down-Up")) %>% 
-  #Calculate percentage
+  # Calculate percentage
   inner_join(
     human_mouse_log2fc_avg_wide  %>% 
       select(pathogen, timepoint_comparison) %>%
@@ -1028,7 +1040,7 @@ gene_list_lineplot = gene_list_df %>%
         legend.key.width = unit(1, "cm"),
         legend.key.height = unit(1, "cm"), 
         legend.text = element_text(size = 10, 
-                                   # hjust = 1, vjust = 1, 
+                                   # hjust = 1, vjust = 1,
                                    angle = 0),
         legend.title = element_text(size = 10),
         legend.margin=margin(0,0,0,0),
@@ -1101,7 +1113,7 @@ gene_list_df_heatmap_clustered <- gene_list_df_heatmap %>%
 
 
 ```{r fig.height=7, fig.width=12}
-#Heatmap
+# Heatmap
 gene_list_df_heatmap_plot = gene_list_df_heatmap %>% 
   mutate(direction_short = as.character(direction),
          direction_short = case_when(direction_short == "Up-Up" ~ "UU",
@@ -1113,7 +1125,7 @@ gene_list_df_heatmap_plot = gene_list_df_heatmap %>%
         timepoint_direction = paste0(timepoint_mouse, " (", direction,")")) %>% 
   arrange(timepoint_mouse, direction ) %>% 
   mutate(timepoint_mouse = fct_rev(timepoint_mouse)) %>% 
-  # filter(pathogen == "Influenza") %>% 
+  # filter(pathogen == "Influenza") %>%
   ggplot() +
   aes(x = genes, 
       y = timepoint_mouse,
@@ -1141,7 +1153,7 @@ gene_list_df_heatmap_plot = gene_list_df_heatmap %>%
         legend.direction = "horizontal",
         legend.key.width = unit(1, "cm"),
         legend.text = element_text(size = 8, 
-                                   # hjust = 1, vjust = 1, 
+                                   # hjust = 1, vjust = 1,
                                    angle = 0),
         legend.title = element_text(size = 8)) 
 
@@ -1162,7 +1174,7 @@ gene_list_df_heatmap_plot %>%
 
 msigdbr_grouped = read_csv(file = here("tables", "Gene sets", "msigdb_hallmarks_grouped_genes.csv"))
 
-#Discretize by quartile
+# Discretize by quartile
 ora_df_input = gene_list_df_heatmap %>% 
   mutate(condition = paste0(pathogen, "_", timepoint_comparison, "_", direction)) %>% 
   select(genes, condition)
@@ -1170,7 +1182,7 @@ ora_df_input = gene_list_df_heatmap %>%
 term2gene_df_input = msigdbr_grouped %>% 
   select(process, genes = symbol)
 
-#Run ORA Hallmarks
+# Run ORA Hallmarks
 ora_all_diff_hallmark <- enricher_condition(
   df = ora_df_input,
   term2gene_df = term2gene_df_input) %>% 
@@ -1192,11 +1204,11 @@ ora_all_diff_hallmark <- enricher_condition(
 
 ora_all_diff_hallmark2$timepoint_direction %>% levels()
 
-#Save
+# Save table
 ora_all_diff_hallmark %>% 
   saveRDS(file = here("tables", "all_human_mouse_rrho_ora_hallmark.rds"))
 
-#Print
+# Print
 ora_all_diff_hallmark
   
 ```
@@ -1262,7 +1274,7 @@ ora_all_diff_hallmark_heatmap = ora_all_diff_hallmark %>%
         legend.key.width = unit(1, "cm"),
         axis.line.y.right = element_line(linetype = 1, size = 0.5, color = "black"),
         legend.text = element_text(size = 10, 
-                                   # hjust = 1, vjust = 1, 
+                                   # hjust = 1, vjust = 1,
                                    angle = 0),
         legend.title = element_text(size = 10),
         ggh4x.facet.nestline = element_line(colour = "white", linetype = 1))  +
@@ -1697,7 +1709,7 @@ alignments_human2mouse_pointrange_all_plot = alignments_human2mouse_pointrange_a
 # Print
 alignments_human2mouse_pointrange_all_plot
 
-# Save
+# Save plot
 alignments_human2mouse_pointrange_all_plot %>%
 ggsave(filename = here("Figures", "all_human_mouse_gsea_LEGs_alignment_btms_human2mouse_lineplot_all.png"),
          width = 10,
@@ -1772,18 +1784,16 @@ alignments_human2mouse_lineplot_all =
 
 alignments_human2mouse_lineplot_all
 
-# alignments_human2mouse_lineplot_all %>% 
-#   ggsave(filename = here("Figures", "all_human_mouse_gsea_LEGs_alignment_btms_human2mouse_lineplot_bygroup.png"),
-#          width = 12,
-#          height = 12)
+# alignments_human2mouse_lineplot_all %>%
+# ggsave(filename = here("Figures", "all_human_mouse_gsea_LEGs_alignment_btms_human2mouse_lineplot_bygroup.png"),
+# width = 12,
+# height = 12)
 
 ```
 
 ## Align most conserved genes
 
-Load the shared LEG data and prepare for gene annotation and alignment.
-The top exemplar genes are extracted from the filtered dataset for
-downstream biomaRt queries and protein sequence alignment.
+Load the shared LEG data and prepare for gene annotation and alignment. The top exemplar genes are extracted from the filtered dataset for downstream biomaRt queries and protein sequence alignment
 
 ```{r}
 # Import GSEA core results and BTM annotation table
@@ -1803,7 +1813,7 @@ shared_genes = shared_genes_df %>%
   unique()
 
 # 1. Setup biomaRt for gene annotation
-## Gene annotation
+# Gene annotation
 # human_mart <- useMart("ensembl", dataset = "hsapiens_gene_ensembl")
 # mouse_mart <- useMart("ensembl", dataset = "mmusculus_gene_ensembl")
 
@@ -1839,7 +1849,7 @@ sequences_human = getBM(
   # values = "ABCE1",
   mart = human_mart
 ) %>% 
-  #Filter out non-canonical/annotated sequences
+  # Filter out non-canonical/annotated sequences
   filter(uniprotswissprot != "")
 
 identity_human <- getBM(
@@ -1855,7 +1865,7 @@ identity_human <- getBM(
   rename(hgnc_symbol = external_gene_name,
          identity = mmusculus_homolog_perc_id_r1)
 
-#REGULATION
+# REGULATION
 regulation_enhancer_human = getBM(
   attributes = c(
     "external_gene_name",
@@ -1870,7 +1880,7 @@ regulation_enhancer_human = getBM(
 ```{r}
 
 
-# Inspect available BioMart attributes for human — used to identify which annotation columns can be retrieved
+# Inspect available BioMart attributes for human — identify which annotation columns can be retrieved
 listAttributes(human_mart) %>% View()
 ```
 
@@ -1888,7 +1898,7 @@ domains_identity_sequence_human =
   slice_max(interpro_length, n = 1)
 
 
-#Mouse
+# Mouse
 genes_mouse = getBM(
   attributes = c("external_gene_name", 
                  "hsapiens_homolog_associated_gene_name"),
@@ -1930,25 +1940,25 @@ sequences_mouse = getBM(
   # values = "Abce1",
   mart = mouse_mart
 ) %>% 
-  #Filter out non-canonical/annotated sequences
+  # Filter out non-canonical/annotated sequences
   filter(uniprotswissprot != "")
 
 # enhancer_mouse = getBM(
-#   attributes = c(
-#     "external_gene_name",
-#     "peptide",
-#     "uniprotswissprot"
-#   ),
-#   filters = "external_gene_name",
-#   values = genes_mouse$mgi_symbol,
-#   # values = "Abce1",
-#   mart = mouse_mart
-# ) %>% 
-#   #Filter out non-canonical/annotated sequences
-#   filter(uniprotswissprot != "")
+# attributes = c(
+# "external_gene_name",
+# "peptide",
+# "uniprotswissprot"
+# ),
+# filters = "external_gene_name",
+# values = genes_mouse$mgi_symbol,
+# values = "Abce1",
+# mart = mouse_mart
+# ) %>%
+# Filter out non-canonical/annotated sequences
+# filter(uniprotswissprot != "")
 
 
-#Merge
+# Merge
 domains_identity_sequence_mouse = 
   sequences_mouse %>% 
   inner_join(domains_mouse, 
@@ -1962,7 +1972,7 @@ domains_identity_sequence_mouse =
   slice_max(interpro_length, n = 1)
 
 
-#Merge Human and Mouse
+# Merge Human and Mouse
 genes_domain_mouse_human <- domains_identity_sequence_mouse %>% 
   inner_join(domains_identity_sequence_human, 
              by = join_by(hgnc_symbol, interpro), 
@@ -2007,52 +2017,54 @@ genes_domain_mouse_human =
 
 selected_gene = "CD2"
 
-# #Align domains
-# sequences_align_domains = genes_domain_mouse_human %>% 
+# Align domains
+# sequences_align_domains = genes_domain_mouse_human %>%
 # mutate(
-#     # Cut sequence: peptide[start : end]
-#     domain_seq_human = stringr::str_sub(peptide_human, interpro_start_human, interpro_end_human),
-#     domain_seq_mouse = stringr::str_sub(peptide_mouse, interpro_start_mouse, interpro_end_mouse)
-#   )
+# Cut sequence: peptide[start : end]
+# domain_seq_human = stringr::str_sub(peptide_human, interpro_start_human, interpro_end_human),
+# domain_seq_mouse = stringr::str_sub(peptide_mouse, interpro_start_mouse, interpro_end_mouse)
+# )
 # 
-# #Align full sequence
+# Align full sequence
 # sequences_align_gene <- genes_domain_mouse_human %>%
-#   filter(status == "Shared") %>% 
-#   ungroup() %>% 
-#   filter(hgnc_symbol == selected_gene) %>% 
-#   select(hgnc_symbol, peptide_human, peptide_mouse, status, cor_label) %>%
-#   distinct()
+# filter(status == "Shared") %>%
+# ungroup() %>%
+# filter(hgnc_symbol == selected_gene) %>%
+# select(hgnc_symbol, peptide_human, peptide_mouse, status, cor_label) %>%
+# distinct()
 # 
-# #Alignment
+# Alignment
 # gene_data <- sequences_align_gene
 # 
-# # Create AAStringSet to run on msa
+# Create AAStringSet to run on msa
 # input_seqs <- AAStringSet(c(gene_data$peptide_human, gene_data$peptide_mouse))
 # names(input_seqs) <- c("Human", "Mouse")
 # 
-# # Run MSA
+# Run MSA
 # aln <- msa(input_seqs, method = "Muscle", type = "protein")
 # 
-# # Extract sequences
-# # Convert to text
+# Extract sequences
+# Convert to text
 # seqs_alinhadas <- as.character(unmasked(aln))
 
 # Pairwise sequence alignment
 library(pwalign)
-#Compare two original sequences
+# Compare two original sequences
 alignment <- pairwiseAlignment(
   pattern = gene_data$peptide_human, 
   subject = gene_data$peptide_mouse, 
   substitutionMatrix = "BLOSUM62",
-  type = "global", # Garante alinhamento de ponta a ponta
-  gapOpening = 10,  # Penalidade padrão
+  # Garante alinhamento de ponta a ponta
+  type = "global",
+  # Penalidade padrão
+  gapOpening = 10,
   gapExtension = 0.5
 )
 
 # Get identity score
 identity_global <- pid(alignment, type = "PID1")
 
-#Convert to a df
+# Convert to a df
 alignment_results_pairwise <- tibble(
   hgnc_symbol       = gene_data$hgnc_symbol,
   seq_human_orig    = gene_data$peptide_human,
@@ -2076,10 +2088,7 @@ alignment_results_pairwise <- tibble(
 
 ### Prepare protein data for CD2
 
-Fetch UniProt annotations (topology, domains, PTMs) and compute pairwise
-sequence differences between human and mouse CD2 from the alignment.
-These will feed into a multi-track protein annotation plot and 3D
-visualisation.
+Fetch UniProt annotations (topology, domains, PTMs) and compute pairwise sequence differences between human and mouse CD2 from the alignment. These will feed into a multi-track protein annotation plot and 3D visualisation
 
 ```{r fig.height=4, fig.width=8}
 # Load tidyverse for data processing
@@ -2098,7 +2107,7 @@ gene_info <- alignment_results_pairwise %>%
   slice_max(len_mouse, n = 1)
 
 # Create a "Full Protein" annotation track covering the entire sequence
-# This provides the background rectangle spanning the whole protein length
+# provides the background rectangle spanning the whole protein length
 full_protein <- gene_info %>%
   select(hgnc_symbol, len_mouse, len_human, status, cor_label,
          seq_human_orig, seq_mouse_orig, filter, identity, identity_biomart,
@@ -2118,7 +2127,7 @@ full_protein <- gene_info %>%
   distinct()
 
 # Retrieve UniProt feature annotations for CD2 (human and mouse orthologs)
-# This fetches transmembrane domains, topology, and other protein features
+# fetches transmembrane domains, topology, and other protein features
 prot_data <- drawProteins::get_features("P06729 P08920") %>%
   drawProteins::feature_to_dataframe() %>%
   mutate(description = case_when(type == "TRANSMEM" ~ "TM",
@@ -2195,7 +2204,7 @@ df_modifications <- prot_data %>%
 df_mutations <- mutations_plot
 
 # Create a summary dataframe to define the background line length for each facet
-# This ensures the grey backbone scales to the correct length per organism
+# ensures the grey backbone scales to the correct length per organism
 background_lines <- prot_data %>%
   group_by(organism, gene) %>%
   summarise(max_end = max(end), .groups = 'drop') %>%
@@ -2502,12 +2511,12 @@ ggmsa(seqs_to_plot,
 ```{r}
 
 
-#Import homologous CREs from ENCODE 
+# Import homologous CREs from ENCODE
 homologous_cres = read_tsv(here("Genomic", "hg38-mm10-Homologous.tsv"),
   col_names = c("human_enhancer", "mouse_enhancer")
 ) 
 
-#Import human CREs
+# Import human CREs
 cres_human <- read_tsv(
   here("Genomic", "GRCh38-cCREs.bed"),
   col_names = c("chrom", "start", "end", "id_dhs", "id_ccre", "type"),
@@ -2516,7 +2525,7 @@ cres_human <- read_tsv(
    rename_with(~paste0(., "_human"))
               
               
-#Import mouse CREs
+# Import mouse CREs
 cres_mouse <- read_tsv(
   here("Genomic", "mm10-cCREs.bed"),
   col_names = c("chrom", "start", "end", "id_dhs", "id_ccre", "type"),
@@ -2524,7 +2533,7 @@ cres_mouse <- read_tsv(
 ) %>% rename_with(~paste0(., "_mouse"))
 
 
-#Unite info
+# Unite info
 cres_annotated = homologous_cres %>% 
   full_join(cres_human, by = join_by(human_enhancer == id_ccre_human)) %>% 
   full_join(cres_mouse, by = join_by(mouse_enhancer == id_ccre_mouse)) 
@@ -2588,7 +2597,7 @@ library(AnnotationHub)
 txdb <- TxDb.Hsapiens.UCSC.hg38.knownGene
 genes_gr <- genes(txdb)
 
-#Get sequence in a range
+# Get sequence in a range
 promoters_custom <- promoters(genes_gr, upstream = 2500, downstream = 300)
 
 # Inicializar o Hub
@@ -2597,14 +2606,15 @@ ah <- AnnotationHub()
 # ---- A. ELEMENTOS TRANSPONÍVEIS (RepeatMasker) ----
 rmsk_query <- query(ah, c("RepeatMasker", "Homo sapiens", "hg38"))
 # Inspecione rmsk_query para escolher o ID correto (ex: AH61234 ou similar)
-# Supondo que o ID retornado seja AH99341:
+# Supondo que o ID retornado seja AH99341
 rmsk_gr <- ah[["AH99341"]] 
 
 # ---- B. CONSERVAÇÃO FILOGENÉTICA (PhastCons) ----
 # Buscar scores de PhastCons (ex: conservação entre 100 vertebrados)
 phast_query <- query(ah, c("phastCons", "Homo sapiens", "hg38", "BigWig"))
 # BigWigFiles retornam uma referência ao arquivo para consulta rápida por coordenada
-phast_bw <- ah[["AH75265"]] # Substitua pelo ID real da sua busca
+# Substitua pelo ID real da sua busca
+phast_bw <- ah[["AH75265"]]
 
 
 # Encontrar intersecções entre as janelas dos genes e os elementos repetitivos
@@ -2614,10 +2624,11 @@ overlaps_rmsk <- findOverlaps(promoters_custom, rmsk_gr)
 gene_te_mapping <- data.frame(
   gene_id = names(promoters_custom)[queryHits(overlaps_rmsk)],
   te_name = rmsk_gr$repName[subjectHits(overlaps_rmsk)],
-  te_family = rmsk_gr$repClass[subjectHits(overlaps_rmsk)] # Ex: SINE/Alu
+  # Ex: SINE/Alu
+  te_family = rmsk_gr$repClass[subjectHits(overlaps_rmsk)]
 )
 
-# Exemplo para calcular a densidade de elementos Alu por gene:
+# Exemplo para calcular a densidade de elementos Alu por gene
 library(dplyr)
 te_density_per_gene <- gene_te_mapping %>%
   group_by(gene_id) %>%
@@ -2652,13 +2663,13 @@ overlaps_cres <- findOverlaps(promoters_custom, cres_human_seq)
 
 ```{r import-gene-annotation}
 
-###############
+# #############
 # ADAPT
-###############
+# #############
 
 # Import gene expression correlation
 gene_info_human_log2fc_stats = readRDS(file = here("tables", "Gene and Protein sequences", "gene_info_human_log2fc_stats.rds"))
-############## 
+# ############
 # Query biomaRt to map human Ensembl IDs to HGNC and MGI symbols
 library(biomaRt)
 human_mart <- useMart("ensembl", dataset = "hsapiens_gene_ensembl")
@@ -2705,37 +2716,37 @@ cres_annotated <- cres_annotated %>%
 ```{r}
 # library(biomaRt)
 # 
-# # 1. Definir o banco de dados antigo usando o host do archive desejado (ex: jan2020)
-# # Como você quer partir do camundongo para buscar os homólogos humanos, usamos "mmusculus_gene_ensembl"
+# 1. Definir o banco de dados antigo usando o host do archive desejado (ex: jan2020)
+# Como você quer partir do camundongo para buscar os homólogos humanos, usamos "mmusculus_gene_ensembl"
 # listEnsemblArchives()
 # listMarts()
 # 
 # options(timeout = 600)
 # 
-# # ensembl_human_old = useEnsembl(biomart = "ensembl",
-# #                        dataset="hsapiens_gene_ensembl",
-# #                        version="77")
+# ensembl_human_old = useEnsembl(biomart = "ensembl",
+# dataset="hsapiens_gene_ensembl",
+# version="77")
 # 
 # ensembl_human_old = useMart(biomart = "ENSEMBL_MART_ENSEMBL",
-#                              dataset="hsapiens_gene_ensembl",
-#                             host = "https://oct2014.archive.ensembl.org")
+# dataset="hsapiens_gene_ensembl",
+# host = "https://oct2014.archive.ensembl.org")
 # 
 # listFilters(ensembl_human_old) %>% View()
 # listAttributes(ensembl_human_old) %>% View()
 # 
-# # 2. Carregar sua lista de IDs de genes de camundongo (ex: ENSMUSG0000XXXXXXXX)
+# 2. Carregar sua lista de IDs de genes de camundongo (ex: ENSMUSG0000XXXXXXXX)
 # human_genes_list <- all_human_mouse_dge_btm_process_genes_correlation_bygene$symbol
 # 
-# # 3. Fazer a busca trazendo o ID do camundongo e os dados do homólogo humano (hsapiens)
+# 3. Fazer a busca trazendo o ID do camundongo e os dados do homólogo humano (hsapiens)
 # options(timeout = 600)
 # human_mouse_orthologs_old <- getBM(attributes = c(
-#                                                   "ensembl_gene_id",
-#                                                   "external_gene_name"
-#                                           # "mmusculus_homolog_dn", 
-#                                           # "mmusculus_homolog_ds"
-#                                           ), 
-#                             filters = 'external_gene_name', 
-#                             values = "CD6", 
+# "ensembl_gene_id",
+# "external_gene_name"
+# "mmusculus_homolog_dn",
+# "mmusculus_homolog_ds"
+# ),
+# filters = 'external_gene_name',
+# values = "CD6",
                             # mart = ensembl_human_old)
 
 ```
@@ -2762,24 +2773,24 @@ Chiaromonte, F., et al. (2002). Scoring pairwise genomic alignments. Pacific Sym
 Align homolog enhancer sequences
 
 ```{r extract-sequences}
-#Filter homologs with mapped coordinates
+# Filter homologs with mapped coordinates
 cres_to_align_homologous <- cres_homologous_1to1 %>%
   filter(human_enhancer %in% genes_cres_human$id_ccre) %>%
   filter(!is.na(chrom_human), !is.na(chrom_mouse)) %>%
-  #Annotate gene symbol
+  # Annotate gene symbol
   inner_join(cres_annotated %>% 
             select(human_enhancer, mouse_enhancer, hgnc_symbol),
         by = join_by(human_enhancer, mouse_enhancer))
 
-#Convert to GRanges objects
+# Convert to GRanges objects
 gr_human <- GRanges(seqnames = cres_to_align_homologous$chrom_human, ranges = IRanges(start = cres_to_align_homologous$start_human, end = cres_to_align_homologous$end_human))
 gr_mouse <- GRanges(seqnames = cres_to_align_homologous$chrom_mouse, ranges = IRanges(start = cres_to_align_homologous$start_mouse, end = cres_to_align_homologous$end_mouse))
 
-#Get sequences
+# Get sequences
 cres_to_align_homologous$sequence_human <- as.character(getSeq(BSgenome.Hsapiens.UCSC.hg38, gr_human))
 cres_to_align_homologous$sequence_mouse <- as.character(getSeq(BSgenome.Mmusculus.UCSC.mm10, gr_mouse))
 
-#Clean sequences from undefined characters
+# Clean sequences from undefined characters
 cres_to_align_homologous_clean = cres_to_align_homologous %>% 
   mutate(sequence_human = str_remove_all(sequence_human, "N"),
          sequence_mouse = str_remove_all(sequence_mouse, "N"))
@@ -2787,17 +2798,18 @@ cres_to_align_homologous_clean = cres_to_align_homologous %>%
 # Parameterize a nucleotide substitution matrix mirroring the standard HOXD55 values
 matriz_hoxd55 <- nucleotideSubstitutionMatrix(match = 91, mismatch = -114, baseOnly = TRUE)
 
-#Align sequences
+# Align sequences
 aln_cres <- pairwiseAlignment(
   DNAStringSet(cres_to_align_homologous_clean$sequence_human),
   DNAStringSet(cres_to_align_homologous_clean$sequence_mouse),
   type         = "local",
   substitutionMatrix = matriz_hoxd55,
-  gapOpening   = -400, # Score scale adjusted for standard UCSC genomic alignment scoring
+  # Score scale adjusted for standard UCSC genomic alignment scoring
+  gapOpening   = -400,
   gapExtension = -30
 )
 
-#Calculate percent identity
+# Calculate percent identity
 cres_to_align_homologous_identity <- cres_to_align_homologous_clean %>%
   mutate(
     cre_identity_pct = pid(aln_cres, type = "PID1"),
@@ -2808,18 +2820,18 @@ cres_to_align_homologous_identity <- cres_to_align_homologous_clean %>%
 
 
 
-#Save results
+# Save results
 cres_to_align_homologous_identity %>% 
   saveRDS(file = here("tables", "Regulation", "cres_homologous_1to1_annotated_aligned.rds"))
 
-#Summarize alignment results
+# Summarize alignment results
 summary(cres_to_align$cre_identity_pct)
 
 cat("\n% identity > 80%:", round(mean(cres_to_align$cre_identity_pct > 80) * 100, 1), "%\n")
 cat("% identity > 70%:", round(mean(cres_to_align$cre_identity_pct > 70) * 100, 1), "%\n")
 cat("% identity > 60%:", round(mean(cres_to_align$cre_identity_pct > 60) * 100, 1), "%\n")
 
-#Which genes have the most conserved enhancers?
+# Which genes have the most conserved enhancers?
 cres_to_align %>% 
   select(hgnc_symbol, human_enhancer, mouse_enhancer, type_human, type_mouse, cre_identity_pct:cre_coverage_human) %>% 
   group_by(hgnc_symbol, type_human, type_mouse) %>% 
@@ -2835,17 +2847,21 @@ tx_human <- transcripts(TxDb.Hsapiens.UCSC.hg38.knownGene)
 
 # Multi-scale biological window definitions centered on the TSS
 windows_definition <- list(
-  w3000 = list(up = 3000, down = 300),  # Full proximal regulatory landscape (pELS/dELS capture)
-  w1500 = list(up = 1500, down = 300),  # Core promoter + immediate proximal enhancers
-  w500  = list(up = 500,  down = 100),  # Core promoter locus only
-  w200  = list(up = 200,  down = 50)    # Minimal transcription initiation footprint
+  # Full proximal regulatory landscape (pELS/dELS capture)
+  w3000 = list(up = 3000, down = 300),
+  # Core promoter + immediate proximal enhancers
+  w1500 = list(up = 1500, down = 300),
+  # Core promoter locus only
+  w500  = list(up = 500,  down = 100),
+  # Minimal transcription initiation footprint
+  w200  = list(up = 200,  down = 50)
 )
 
 # Exemplary extraction and global alignment (Needleman-Wunsch) loop initialization for w3000
 tss_human_w3000 <- promoters(TxDb.Hsapiens.UCSC.hg38.knownGene, upstream = 3000, downstream = 300)
 tss_mouse_w3000 <- promoters(TxDb.Mmusculus.UCSC.mm10.knownGene, upstream = 3000, downstream = 300)
 
-# Implementation Note: Filter your GRanges objects by matched homologous pairs prior to running global alignment:
+# Implementation Note: Filter your GRanges objects by matched homologous pairs prior to running global alignment
 aln_global <- pairwiseAlignment(seq_human_gene, seq_mouse_gene, type = "global", substitutionMatrix = matriz_hoxd55)
 ```
 
@@ -2878,57 +2894,57 @@ cres_to_align$repeat_masked_pct <- sapply(masked_views, function(x) sum(as.numer
 https://pubmed.ncbi.nlm.nih.gov/29180706/#&gid=article-figures&pid=figure-2-uid-1
 
 ```{r fig.height=3, fig.width=16}
-# #Plot
-# cres_type_categorization_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
-#   filter(n_type_cat != "0") %>%
-#   filter(status %in% c("Shared", "Not-shared")) %>%
-#   ggplot() +
-#   aes(x = n_type_cat,
-#       y = abs_log2fc_diff,
-#       color = status,
-#       fill =  status,
-#       ) +
-#   facet_wrap(~type_human, space = "free_x",
-#                     nrow = 1, axes = "all", scales = "free") +
-#     geom_point(alpha = 0.2,
-#              size = 0.5,
-#             position = position_jitterdodge(jitter.width = 0.3, 
-#                                     dodge.width = 0.75),) +
-#   geom_boxplot(width = 0.7,
-#                alpha = 0.5,
-#                outliers = F,
-#                color = "black")+
+# Plot
+# cres_type_categorization_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>%
+# filter(n_type_cat != "0") %>%
+# filter(status %in% c("Shared", "Not-shared")) %>%
+# ggplot() +
+# aes(x = n_type_cat,
+# y = abs_log2fc_diff,
+# color = status,
+# fill = status,
+# ) +
+# facet_wrap(~type_human, space = "free_x",
+# nrow = 1, axes = "all", scales = "free") +
+# geom_point(alpha = 0.2,
+# size = 0.5,
+# position = position_jitterdodge(jitter.width = 0.3,
+# dodge.width = 0.75),) +
+# geom_boxplot(width = 0.7,
+# alpha = 0.5,
+# outliers = F,
+# color = "black")+
 #   
-#   # STATISTICAL TEST LAYER
-#   stat_compare_means(
-#     aes(group = status),
-#     method = "wilcox.test",
-#     label = "p.signif",
-#     symnum.args = list(
-#       cutpoints = c(0, 0.001, 0.01, 0.05, 1),
-#       symbols = c("***", "**", "*", "ns")
-#     ),
-#     vjust = 1.2,
-#     label.y.np = "top",
-#     hide.ns = T
-#   ) +
-#   scale_fill_manual(values = colors$comparison) +
-#   scale_color_manual(values = colors$comparison) +
-#   labs(x = "N",
-#        y = "|ΔLog2FC|",
-#        color = "LEGs",
-#        fill = "LEGs",
-#        title = "Pooled gene expression conditions") +
-#   theme_vaxgo() +
-#   theme(legend.position = "top")
+# STATISTICAL TEST LAYER
+# stat_compare_means(
+# aes(group = status),
+# method = "wilcox.test",
+# label = "p.signif",
+# symnum.args = list(
+# cutpoints = c(0, 0.001, 0.01, 0.05, 1),
+# symbols = c("***", "**", "*", "ns")
+# ),
+# vjust = 1.2,
+# label.y.np = "top",
+# hide.ns = T
+# ) +
+# scale_fill_manual(values = colors$comparison) +
+# scale_color_manual(values = colors$comparison) +
+# labs(x = "N",
+# y = "|ΔLog2FC|",
+# color = "LEGs",
+# fill = "LEGs",
+# title = "Pooled gene expression conditions") +
+# theme_vaxgo() +
+# theme(legend.position = "top")
 # 
-# #Print
+# Print
 # cres_type_categorization_pooled_plot
 # 
-# #Save
-# cres_type_categorization_pooled_plot %>% 
-#   ggsave(filename = here("Figures", "all_human_mouse_cres_type_categorization_pooled_plot.png"),
-#          height = 3, width = 16)
+# Save plot
+# cres_type_categorization_pooled_plot %>%
+# ggsave(filename = here("Figures", "all_human_mouse_cres_type_categorization_pooled_plot.png"),
+# height = 3, width = 16)
 
 ```
 
@@ -2936,88 +2952,88 @@ https://pubmed.ncbi.nlm.nih.gov/29180706/#&gid=article-figures&pid=figure-2-uid-
 ```{r fig.height=3, fig.width=8}
 
 # cres_stat_results <- cres_type_homology_comparison_dge_legs_stats %>%
-#   dplyr::filter(
-#     n_type_cat != "0",
-#     status %in% c("Shared", "Not-shared")
-#   ) %>%
-#   dplyr::group_by(type_human) %>%
-#   dplyr::summarise(
-#     n_shared     = sum(status == "Shared", na.rm = TRUE),
-#     n_not_shared = sum(status == "Not-shared", na.rm = TRUE),
+# dplyr::filter(
+# n_type_cat != "0",
+# status %in% c("Shared", "Not-shared")
+# ) %>%
+# dplyr::group_by(type_human) %>%
+# dplyr::summarise(
+# n_shared = sum(status == "Shared", na.rm = TRUE),
+# n_not_shared = sum(status == "Not-shared", na.rm = TRUE),
 #     
-#     # Calculate Wilcoxon test p-value per cCRE type
-#     p_val        = if (n_shared >= 1 && n_not_shared >= 1) {
-#       stats::wilcox.test(
-#         n_total_cre_type_human[status == "Shared"],
-#         n_total_cre_type_human[status == "Not-shared"]
-#       )$p.value
-#     } else {
-#       NA_real_
-#     },
-#     .groups = "drop"
-#   ) %>%
-#   dplyr::mutate(
-#     # Format p-values into adjusted FDR scientific notation strings
-#     fdr_p_val      = stats::p.adjust(p_val, method = "BH"),
-#     fdr_wilcox_sci = sprintf("%.2e", fdr_p_val),
+# Calculate Wilcoxon test p-value per cCRE type
+# p_val = if (n_shared >= 1 && n_not_shared >= 1) {
+# stats::wilcox.test(
+# n_total_cre_type_human[status == "Shared"],
+# n_total_cre_type_human[status == "Not-shared"]
+# )$p.value
+# } else {
+# NA_real_
+# },
+# groups = "drop"
+# ) %>%
+# dplyr::mutate(
+# Format p-values into adjusted FDR scientific notation strings
+# fdr_p_val = stats::p.adjust(p_val, method = "BH"),
+# fdr_wilcox_sci = sprintf("%.2e", fdr_p_val),
 #     
-#     # Construct clean label for facet headers
-#     facet_label    = stringr::str_c(type_human, "\n(p = ", fdr_wilcox_sci, ")")
-#   )
+# Construct clean label for facet headers
+# facet_label = stringr::str_c(type_human, "\n(p = ", fdr_wilcox_sci, ")")
+# )
 # 
 # 
-# #Plot
+# Plot
 # cres_type_comparison_plot <- cres_type_homology_comparison_dge_legs_stats %>%
-#   dplyr::filter(
-#     n_type_cat != "0",
-#     status %in% c("Shared", "Not-shared")
-#   ) %>%
-#   # Attach pre-calculated p-value labels
-#   dplyr::inner_join(
-#     cres_stat_results %>% dplyr::select(type_human, facet_label),
-#     by = "type_human"
-#   ) %>%
-#   dplyr::mutate(
-#     status      = factor(status, levels = c("Shared", "Not-shared")),
-#     facet_label = forcats::fct_reorder(facet_label, as.numeric(factor(type_human, levels = c("PLS", "pELS", "dELS"))))
-#   ) %>%
-#   ggplot2::ggplot() +
-#   ggplot2::aes(
-#     x     = status,
-#     y     = n_total_cre_type_human,
-#     color = status,
-#     fill  = status
-#   ) +
-#   # Create nested wrap facets incorporating the formatted p-value string
-#   ggh4x::facet_nested_wrap(
-#     ~ facet_label,
-#     nrow   = 1,
-#     scales = "free_y"
-#   ) +
-#   # Render boxplot layer without outliers
-#   ggplot2::geom_boxplot(
-#     width    = 0.3,
-#     alpha    = 1,
-#     outliers = FALSE,
-#     color    = "black"
-#   ) +
-#   # Apply project custom palettes and labels
-#   ggplot2::scale_fill_manual(values = colors$comparison) +
-#   ggplot2::scale_color_manual(values = colors$comparison) +
-#   ggplot2::labs(
-#     x     = "Status",
-#     y     = "Total cCREs per Gene",
-#     color = "",
-#     fill  = ""
-#   ) +
-#   # Set Y-axis view boundaries
-#   ggplot2::coord_cartesian(ylim = c(0, NA)) +
-#   theme_vaxgo() +
-#   ggplot2::theme(
-#     legend.position = "top",
-#     axis.text.x = element_blank(),
-#     axis.ticks.x = element_blank()
-#   )
+# dplyr::filter(
+# n_type_cat != "0",
+# status %in% c("Shared", "Not-shared")
+# ) %>%
+# Attach pre-calculated p-value labels
+# dplyr::inner_join(
+# cres_stat_results %>% dplyr::select(type_human, facet_label),
+# by = "type_human"
+# ) %>%
+# dplyr::mutate(
+# status = factor(status, levels = c("Shared", "Not-shared")),
+# facet_label = forcats::fct_reorder(facet_label, as.numeric(factor(type_human, levels = c("PLS", "pELS", "dELS"))))
+# ) %>%
+# ggplot2::ggplot() +
+# ggplot2::aes(
+# x = status,
+# y = n_total_cre_type_human,
+# color = status,
+# fill = status
+# ) +
+# Create nested wrap facets incorporating the formatted p-value string
+# ggh4x::facet_nested_wrap(
+# ~ facet_label,
+# nrow = 1,
+# scales = "free_y"
+# ) +
+# Render boxplot layer without outliers
+# ggplot2::geom_boxplot(
+# width = 0.3,
+# alpha = 1,
+# outliers = FALSE,
+# color = "black"
+# ) +
+# Apply project custom palettes and labels
+# ggplot2::scale_fill_manual(values = colors$comparison) +
+# ggplot2::scale_color_manual(values = colors$comparison) +
+# ggplot2::labs(
+# x = "Status",
+# y = "Total cCREs per Gene",
+# color = "",
+# fill = ""
+# ) +
+# Set Y-axis view boundaries
+# ggplot2::coord_cartesian(ylim = c(0, NA)) +
+# theme_vaxgo() +
+# ggplot2::theme(
+# legend.position = "top",
+# axis.text.x = element_blank(),
+# axis.ticks.x = element_blank()
+# )
 # 
 # 
 # cres_type_comparison_plot
@@ -3054,7 +3070,7 @@ cres_ctcf_stat_results <- cres_type_homology_comparison_dge_legs_stats %>%
     # Construct clean label for facet headers
     facet_label    = stringr::str_c(type_human, ", ", ctcf_human, "\n(p = ", fdr_wilcox_sci, ")")
   )
-#Plot
+# Plot
 cres_ctcf_comparison_plot <- cres_type_homology_comparison_dge_legs_stats %>%
   dplyr::filter(
     n_type_cat != "0",

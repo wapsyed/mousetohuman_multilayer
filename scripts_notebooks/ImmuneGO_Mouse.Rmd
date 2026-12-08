@@ -6,14 +6,14 @@
 ### Blood transcription modules <https://www.nature.com/articles/ni.2789>
 
 ```{r}
-#Import
+# Import
 btm_annotation_table <- read_excel(here("tables", "Gene sets", "btm_annotation_table.xls"))
 btm_annotation = read.table(file = here("tables", "Gene sets", "BTM functional groups V3.txt"), sep="\t", header=TRUE) %>% 
   clean_names() %>% 
   rename(id = name) %>% 
   filter(group != "")
 
-#Annotate and pivot to long
+# Annotate and pivot to long
 btm_annotation_table_annotated = btm_annotation_table %>% 
                inner_join(btm_annotation %>% 
                             rename('Composite name' = id), 
@@ -27,12 +27,12 @@ btm_annotation_table_long <- btm_annotation_table_annotated %>%
 
 write.csv(btm_annotation_table_long, file = here("tables", "Gene sets", "btm_annotation_table_long.csv"))
 
-#Calculate Set size
+# Calculate Set size
 btm_annotation_nested <- btm_annotation_table_long %>%
   group_by(`module_title`) %>% 
   mutate(SetSize = n())
 
-#Convert gene symbol column to aggregated rows
+# Convert gene symbol column to aggregated rows
 btm_annotation_genes <- btm_annotation_nested %>%
   group_by(`module_title`) %>%
   summarise(genes_nested = paste(`symbol`, collapse = ", "), .groups = "drop") %>% 
@@ -40,10 +40,10 @@ btm_annotation_genes <- btm_annotation_nested %>%
   filter(genes_nested != "NA") %>% 
   rename(process= module_title)
 
-#Salvar
+# Salvar
 write.csv(btm_annotation_genes, file = here("tables", "Gene sets", "btm_annotation_genes.csv"))
 
-#Convert to unique values table
+# Convert to unique values table
 btm_annotation_unique = btm_annotation_genes %>% 
   dplyr::select(-`symbol`)
 
@@ -52,10 +52,10 @@ btm_annotation_unique = btm_annotation_unique %>%
   relocate(genes_nested, .after="SetSize") %>% 
   filter(genes_nested != "NA")
 
-#salvar
+# salvar
 write.csv(btm_annotation_unique, file = here("tables", "Gene sets", "btm_annotation_unique.csv")
 
-#Display
+# Display
 head(btm_annotation_unique)
 
 btm_annotation_table_long
@@ -72,18 +72,19 @@ btm_annotation_table_long_immune <- btm_annotation_table %>%
   separate_rows(`Module member genes`, sep = ",") %>% 
   filter(`Module category` == "immune")
 
-#Salvar
+# Salvar
 write.csv(btm_annotation_table_long_immune, file = "btm_annotation_table_long_immune.csv")
 
-#Display
+# Display
 head(btm_annotation_table_long_immune)
 
-#Calculate Set size
+# Calculate Set size
 btm_annotation_nested <- btm_annotation_table_long %>%
-  group_by(`Module title`) %>% #Somar e agrupar
+  # Somar e agrupar
+  group_by(`Module title`) %>%
   mutate(SetSize = n())
 
-#Convert gene symbol column to aggregated rows
+# Convert gene symbol column to aggregated rows
 btm_annotation_nested <- btm_annotation_nested %>%
   group_by(`Module title`) %>%
   summarize(Genes = paste(`Module member genes`, collapse = ", "), .groups = "drop") %>% 
@@ -91,10 +92,10 @@ btm_annotation_nested <- btm_annotation_nested %>%
   filter(Genes != "NA") %>% 
   relocate(Genes, .after="SetSize")
 
-#Salvar
+# Salvar
 write.csv(btm_annotation_nested, file = "btm_annotation_genes.csv")
 
-#Convert to unique values table
+# Convert to unique values table
 btm_annotation_unique = btm_annotation_nested %>% 
   dplyr::select(-`Module member genes`)
 
@@ -103,10 +104,10 @@ btm_annotation_unique = btm_annotation_unique %>%
   relocate(Genes, .after="SetSize") %>% 
   filter(Genes != "NA")
 
-#salvar
+# salvar
 write.csv(btm_annotation_unique, file = "btm_annotation_unique.csv")
 
-#Display
+# Display
 head(btm_annotation_unique)
 
 btm_annotation_table_long_immune
@@ -118,42 +119,55 @@ Download database from
 "<http://117.50.127.228/CellMarker/CellMarker_download_files/file/Cell_marker_Human.xlsx>"
 
 ```{r}
-##################### Baixar tabela de marcadores celulares
+# ################### Baixar tabela de marcadores celulares
 
 url <- "http://117.50.127.228/CellMarker/CellMarker_download_files/file/Cell_marker_Human.xlsx" 
 f <- tempfile(fileext = ".xlsx")
 download.file(url, f)
 cell_marker_data <- readxl::read_excel(f, 1)
 
-##################### Sub-agrupar células por sistema imunológico
+# ################### Sub-agrupar células por sistema imunológico
 
-#Filtrar marcadores e células por tecido (Blood)
+# Filtrar marcadores e células por tecido (Blood)
 cells <- cell_marker_data %>%
     filter(tissue_class == "Blood") %>%
     dplyr::select(cell_name, marker)
 
-##################### Filtrar células
+# ################### Filtrar células
 # Acessar todos os tipos de células no dataset de Blood
 cellmarker_celltypes <- unique(cells$cell_name)
 
 # Filtrar apenas os tipos que contêm "B cell" e plasmacell
-Bcells_no = cellmarker_celltypes[grep("B cell", cellmarker_celltypes)] #44 outputs
-Plasmacells_no = cellmarker_celltypes[grep("plasma", cellmarker_celltypes)] #5 outputs
+# 44 outputs
+Bcells_no = cellmarker_celltypes[grep("B cell", cellmarker_celltypes)]
+# 5 outputs
+Plasmacells_no = cellmarker_celltypes[grep("plasma", cellmarker_celltypes)]
 
 # Filtrar apenas os tipos que contêm "T cell" e seus subtipos "CD4" e "CD8"
-Tcells_no = cellmarker_celltypes[grep("T cell", cellmarker_celltypes)] #93 outputs
-TCD4_no = cellmarker_celltypes[grep("CD4", cellmarker_celltypes)] #35 outputs
-TCD8_no = cellmarker_celltypes[grep("CD8", cellmarker_celltypes)] #34 outputs
-Treg_no = cellmarker_celltypes[grep("Treg", cellmarker_celltypes)] #7 outputs
-Thelper_no = cellmarker_celltypes[grep("helper", cellmarker_celltypes)] #17 outputs
+# 93 outputs
+Tcells_no = cellmarker_celltypes[grep("T cell", cellmarker_celltypes)]
+# 35 outputs
+TCD4_no = cellmarker_celltypes[grep("CD4", cellmarker_celltypes)]
+# 34 outputs
+TCD8_no = cellmarker_celltypes[grep("CD8", cellmarker_celltypes)]
+# 7 outputs
+Treg_no = cellmarker_celltypes[grep("Treg", cellmarker_celltypes)]
+# 17 outputs
+Thelper_no = cellmarker_celltypes[grep("helper", cellmarker_celltypes)]
 
 # Filtrar outros tipos celulares da resposta imune
-Neutrophils_no = cellmarker_celltypes[grep("neutrophil", cellmarker_celltypes)] #7 outputs
-Monocyte_no = cellmarker_celltypes[grep("monocyte", cellmarker_celltypes)] #14 outputs
-DCells_no = cellmarker_celltypes[grep("dendritic", cellmarker_celltypes)] #25 outputs
-Macrophages_no = cellmarker_celltypes[grep("macrophage", cellmarker_celltypes)] #7 outputs
-NKcells_no = cellmarker_celltypes[grep("killer", cellmarker_celltypes)] # 11 outputs
-Neutrophils_no = cellmarker_celltypes[grep("mastcell", cellmarker_celltypes)] #7 outputs
+# 7 outputs
+Neutrophils_no = cellmarker_celltypes[grep("neutrophil", cellmarker_celltypes)]
+# 14 outputs
+Monocyte_no = cellmarker_celltypes[grep("monocyte", cellmarker_celltypes)]
+# 25 outputs
+DCells_no = cellmarker_celltypes[grep("dendritic", cellmarker_celltypes)]
+# 7 outputs
+Macrophages_no = cellmarker_celltypes[grep("macrophage", cellmarker_celltypes)]
+# 11 outputs
+NKcells_no = cellmarker_celltypes[grep("killer", cellmarker_celltypes)]
+# 7 outputs
+Neutrophils_no = cellmarker_celltypes[grep("mastcell", cellmarker_celltypes)]
 
 # Criar variáveis para cada célula para enriquecimento
 
@@ -177,17 +191,17 @@ Eosinophil <- filter(cells, str_detect(cell_name, regex("Eosinophil", ignore_cas
 Basophil <- filter(cells, str_detect(cell_name, regex("Basophil", ignore_case = TRUE)))
 Granulocyte <- filter(cells, str_detect(cell_name, regex("Granulocyte", ignore_case = TRUE)))
 
-#Agrupar todos os resultados em Immune cells
+# Agrupar todos os resultados em Immune cells
 Immune_adap = rbind(Bcells, TCD4, TCD8, Treg, Thelper)
 Immune_adap$Type = "Adaptive"
 
 Immune_innate = rbind(Neutrophils, Monocyte, DCells, Macrophages, Mastcells, NKcells, Platelets, Eosinophil, Basophil, Granulocyte)
 Immune_innate$Type = "Innate"
 
-#Unir tabelas
+# Unir tabelas
 Immune_cells = rbind(Immune_adap, Immune_innate) 
 
-#Salvar
+# Salvar
 write.csv(Immune_cells, file = "CellMarker_ImmuneCells.csv")
 
 esquisser(Immune_cells_markersbycells)
@@ -268,33 +282,33 @@ library(organism, character.only = TRUE)
 library(clusterProfiler)
 library(GO.db)
 
-#HGNC symbol to Entrez
+# HGNC symbol to Entrez
 x <- org.Mm.egSYMBOL
 mapped_genes <- mappedkeys(x)
 symbols_entrez <- as.data.frame(x[mapped_genes])
 
-## Entrez to GO
+# Entrez to GO
 x <- org.Mm.egGO
 mapped_genes <- mappedkeys(x)
 entrez_geneontology <- as.data.frame(x[mapped_genes])
 
-## GO BP ancestors
+# GO BP ancestors
 go_bp_ancestor = GOBPANCESTOR %>% 
   as.data.frame()
 colnames(go_bp_ancestor)[1] <- "go_id"
 colnames(go_bp_ancestor)[2] <- "go_ancestor"
 
-## GO ID to terms
+# GO ID to terms
 go_bp = AnnotationDbi::select(GO.db, columns=c("GOID","TERM"), keys= "BP", keytype= "ONTOLOGY") %>% 
   clean_names() %>% 
   dplyr::select(go_id = goid, term)
 
-## GO child and ancestor
+# GO child and ancestor
 go_bp_ancestor = go_bp_ancestor %>% 
   inner_join(go_bp %>% rename(go_ancestor = go_id), by = "go_ancestor") %>% 
   rename(term_ancestor = term)
 
-#GO ids to terms
+# GO ids to terms
 go_bp = AnnotationDbi::select(GO.db, columns=c("GOID","TERM"), keys="BP", keytype="ONTOLOGY") %>% 
   clean_names() %>% 
   rename(go_id = goid) %>% 
@@ -305,7 +319,7 @@ go_bp = AnnotationDbi::select(GO.db, columns=c("GOID","TERM"), keys="BP", keytyp
   left_join(go_bp_ancestor, by = "go_id") %>% 
   distinct()
 
-#GO immune process
+# GO immune process
 
 mm_immunego_go.bp = go_bp %>% 
   filter(term_ancestor == "immune system process") %>% 
@@ -320,15 +334,15 @@ mm_immunego_go.bp = go_bp %>%
 
 Annotation
 
-There are 943 processes retrieved, but only 18 are directly annotated using Human ImmuneGO. Most general immunological processes are in, like innate immune response,immune response, adaptive immune response, and others.
+There are 943 processes retrieved, but only 18 are directly annotated using Human ImmuneGO. Most general immunological processes are in, like innate immune response,immune response, adaptive immune response, and others
 ```{r}
-#Merge annotations with Human ImmuneGO
+# Merge annotations with Human ImmuneGO
 
 ImmuneGO_BTM_grouped_genesets_specific = read_csv(here("tables", "Gene sets", "ImmuneGO_BTM_grouped_genesets_specific.csv"))
 
 ImmuneGO_Annotated_GO_specific_original <- read_csv(here("tables", "Gene sets", "ImmuneGO_Annotated_GO_specific_originalGOs.csv"))
 
-## There are 943 processes
+# There are 943 processes
 mm_immunego_annotation = mm_immunego_go.bp %>% 
   select(process, genes, immune_set) %>% 
   group_by(process) %>% 
@@ -345,7 +359,7 @@ mm_immunego_annotation = mm_immunego_go.bp %>%
               mutate(process_human = str_to_upper(process)) %>% 
               select(process_go_human = process_go, process_human = process, go_term_human = go_term, immune_system:cells),
                 by = join_by("process" == "process_go_human"))
-#Save
+# Save table
 mm_immunego_annotation %>% 
   saveRDS(here("VaxGO", "mm_immunego_annotation.rds"))
 mm_immunego_annotation %>% 
@@ -359,12 +373,12 @@ There are only 18 immune processes matched by name, and 925 unmatched.
 ```{r}
 mm_immunego_annotation = read_csv(here("tables", "Gene sets", "mm_immunego_annotation.csv"))
 
-#How many are not in?
-## 925
+# How many are not in?
+# 925
 mm_immunego_annotation %>% 
   filter(is.na(immune_system)) 
 
-## 18 are in
+# 18 are in
 mm_immunego_annotation %>% 
   filter(!is.na(immune_system)) %>% 
   arrange(-set_size)
@@ -399,18 +413,18 @@ BTM_grouped_genesets_specific_genes = ImmuneGO_BTM_grouped_genesets_specific %>%
               select(process, genes) %>% 
   separate_rows(genes, sep = ",")
 
-#ImmuneGO human
+# ImmuneGO human
 mm_immunego_annotation_genes_human = mm_immunego_annotation_genes %>% 
   select(genes = genes_upper) %>% 
   distinct() %>% 
   left_join(ImmuneGO_BTM_grouped_genesets_specific_genes,
             by = "genes")
 
-#There are 2,224 genes not annotated in ImmuneGO human
+# There are 2,224 genes not annotated in ImmuneGO human
 mm_immunego_annotation_genes_human %>% 
   filter(is.na(process))
 
-#BTM modules
+# BTM modules
 mm_btm_annotation_genes_human = mm_immunego_annotation_genes %>% 
   select(genes = genes_upper) %>% 
   distinct() %>% 
@@ -418,7 +432,7 @@ mm_btm_annotation_genes_human = mm_immunego_annotation_genes %>%
             by = "genes")
 
 
-#There are 2,450 genes not annotated in BTM human
+# There are 2,450 genes not annotated in BTM human
 mm_btm_annotation_genes_human %>% 
   filter(is.na(process))
 ```
@@ -430,21 +444,21 @@ ImmuneGO_BTM_grouped_genes = ImmuneGO_BTM_grouped_genesets %>%
   separate_rows(genes) %>% 
   select(process, genes) %>% distinct()
 
-#ImmuneGO and BTM modules
+# ImmuneGO and BTM modules
 mm_ImmuneGO_BTM_annotation_genes_human = mm_immunego_annotation_genes %>% 
   select(genes = genes_upper) %>% 
   distinct() %>% 
   left_join(ImmuneGO_BTM_grouped_genes,
             by = "genes")
 
-#There are 1,940 genes not annotated in ImmuneGO+BTM
+# There are 1,940 genes not annotated in ImmuneGO+BTM
 mm_ImmuneGO_BTM_annotation_genes_human %>% 
   filter(is.na(process))
 ```
 
 Which are the most gapping processes by genes?
 ```{r}
-#ImmuneGO and BTM modules
+# ImmuneGO and BTM modules
 mm_ImmuneGO_BTM_annotation_genes_human = mm_immunego_annotation_genes %>% 
   select(genes = genes_upper, 
          process) %>% 
@@ -452,7 +466,7 @@ mm_ImmuneGO_BTM_annotation_genes_human = mm_immunego_annotation_genes %>%
   left_join(ImmuneGO_BTM_grouped_genes,
             by = "genes")
 
-#There are 1,940 genes not annotated in ImmuneGO+BTM
+# There are 1,940 genes not annotated in ImmuneGO+BTM
 mm_ImmuneGO_BTM_annotation_genes_human %>% 
   filter(is.na(process.y)) %>% 
   tabyl(process.x) %>% 
@@ -484,7 +498,7 @@ ImmuneGO_Mouse_Manual <- read_excel(here("tables", "Gene sets", "ImmuneGO_Mouse.
 ```
 
 #### Approach 2
-By percentage: The gene sets were merged exclusively by genes that were in both gene sets. The percentage was calculated by the frequency of each process in human ImmuneGO divided by the mouse set_size.
+By percentage: The gene sets were merged exclusively by genes that were in both gene sets. The percentage was calculated by the frequency of each process in human ImmuneGO divided by the mouse set_size
 ```{r}
 mm_immunego_annotation_genes_match = mm_immunego_annotation_genes %>% 
   select(process_mice = process, genes_mice = genes_upper, set_size) %>% 
@@ -539,7 +553,7 @@ mm_immunego_annotation_genes_match = mm_immunego_annotation_genes %>%
 
 General processes
 ```{r fig.height=5, fig.width=8}
-#General processes
+# General processes
 mm_immunego_annotation_genes_match_general = mm_immunego_annotation_genes_match %>% 
   group_by(process_mice) %>% 
   filter(immune_set == "ImmuneGO") %>% 
@@ -582,12 +596,12 @@ ggplot(.) +
              aes(fill = immune_system),
              alpha = 0.3) +
   # geom_text_repel(aes(label = ifelse(match_human > 40,
-  #                    paste("mouse:", process_mice, "\nto human:", process_human),
-  #                    NA)),
-  #                  na.rm = TRUE,
-  #                  size = 2,
-  #                  hjust = 0,
-  #                  fill = NA) +
+  # paste("mouse:", process_mice, "\nto human:", process_human),
+  # NA)),
+  # na.rm = TRUE,
+  # size = 2,
+  # hjust = 0,
+  # fill = NA) +
   scale_x_continuous(expand = c(0.01,0.01),
                      limits = c(0, 200)) +
   scale_y_continuous(expand = c(0.01,0.01),
@@ -640,7 +654,7 @@ mm_immunego_annotation_genes_match_general_plot
 
 Specific processes
 ```{r fig.height=5, fig.width=8}
-#General processes
+# General processes
 mm_immunego_annotation_genes_match_specific = mm_immunego_annotation_genes_match %>% 
   group_by(process_mice) %>% 
   filter(immune_set == "ImmuneGO by Modules") %>% 
@@ -648,7 +662,7 @@ mm_immunego_annotation_genes_match_specific = mm_immunego_annotation_genes_match
   slice_max(set_size_human)
 
 
-#Save
+# Save table
 mm_immunego_annotation_genes_match_specific %>% 
   write_csv(here("VaxGO", "mm_immunego_annotation_genes_match_specific_semimanual.csv"))
 ```
@@ -670,12 +684,12 @@ ggplot(.) +
              aes(fill = immune_system),
              alpha = 0.3) +
   # geom_text_repel(aes(label = ifelse(match_human > 40,
-  #                    paste("mouse:", process_mice, "\nto human:", process_human),
-  #                    NA)),
-  #                  na.rm = TRUE,
-  #                  size = 2,
-  #                  hjust = 0,
-  #                  fill = NA) +
+  # paste("mouse:", process_mice, "\nto human:", process_human),
+  # NA)),
+  # na.rm = TRUE,
+  # size = 2,
+  # hjust = 0,
+  # fill = NA) +
   scale_x_continuous(expand = c(0.01,0.01),
                      limits = c(0, 200)) +
   scale_y_continuous(expand = c(0.01,0.01),
@@ -735,7 +749,7 @@ Group immune system genes by process and cell
 ImmuneGO_Annotated_unique = ImmuneGO_Annotated_Genes %>% 
   filter(go_term != "Manual")
 
-#Agrupar genes de todos os processos do sistema imune ----
+# Agrupar genes de todos os processos do sistema imune ----
 
 ImmuneGO_Adaptive <- ImmuneGO_Annotated_unique %>%
   filter(immune_system == "Adaptive") %>% 
@@ -1044,17 +1058,17 @@ immunego_manual = ImmuneGO_Annotated_Genes %>%
   anti_join(TCR_BCR_repertoire %>% dplyr::select(genes) %>% distinct(), by = "genes") %>% 
   bind_rows()
 
-#Verify if all genes are annotated. If there are no left genes, you are good to go
+# Verify if all genes are annotated. If there are no left genes, you are good to go
 a = ImmuneGO_Annotated_Genes %>% filter(go_term == "Manual") %>% dplyr::select(genes) %>% distinct()
 ImmuneGO_Annotated_Genes %>% dplyr::select(process, genes, immune_system) %>% anti_join(a, by = "genes")
 
 
-#Salvar
+# Salvar
 write.csv(ImmuneGO_Annotated_GO, file = paste0("ImmuneGO_Annotated_GO_", today(), ".csv"), row.names = F)
 saveRDS(ImmuneGO_Annotated_GO, file = paste0("ImmuneGO_Annotated_GO_", today(), ".rds"))
 saveRDS(ImmuneGO_Annotated_Genes, file = paste0("ImmuneGO_Annotated_Genes_", today(), ".rds"))
 
-#Display
+# Display
 view(ImmuneGO_Annotated_GO)
 view(ImmuneGO_Annotated_Genes)
 
@@ -1062,18 +1076,19 @@ view(ImmuneGO_Annotated_Genes)
 
 Top 10 gene sets
 ```{r}
-#Top 10 gene sets
+# Top 10 gene sets
 ImmuneGO_Annotated_unique_top10 = ImmuneGO_Annotated_GO %>% 
   clean_names() %>% 
   arrange(desc(set_size)) %>% 
   slice_head(n = 20) %>% 
   mutate(immune_system = if_else(gene_set_short == "Adaptive Immune response", "Adaptive", immune_system))
 
-#Gráfico de barras
+# Gráfico de barras
 ImmuneGO_top10_barplot = ggplot(ImmuneGO_Annotated_unique_top10) +
  aes(x = reorder(gene_set_short, set_size), 
      weight = set_size, 
-     fill = immune_system) +  # Use reorder para reordenar as barras +
+     # Use reorder para reordenar as barras +
+     fill = immune_system) +
   geom_bar()+
   scale_fill_manual(
     values = c(Adaptive = "#6DF8DF",
@@ -1085,10 +1100,10 @@ ImmuneGO_top10_barplot = ggplot(ImmuneGO_Annotated_unique_top10) +
  coord_flip() +
  theme_minimal()
 
-#Salvar
+# Salvar
 ggsave(ImmuneGO_top10_barplot, file="ImmuneGO_top10_barplot.png", width = 10, height = 6)
 
-#Display
+# Display
 head(ImmuneGO_top10_barplot)
 ```
 
@@ -1101,7 +1116,7 @@ btm_annotation_genes = readRDS(here("VaxGO gene sets", "btm_annotation_genes.rds
 ImmuneGO_Annotated_Genes = readRDS(here("VaxGO gene sets", "ImmuneGO_Annotated_Genes_2024-03-26.rds"))
 ImmuneGO_Annotated_GO = read_csv(here("VaxGO gene sets", "ImmuneGO_Annotated_GO_2024_03_26.csv"))
 
-#Unite genes
+# Unite genes
 immunego_btm_genes = ImmuneGO_Annotated_Genes %>% 
               dplyr::select(genes) %>% 
               distinct() %>% 
@@ -1117,7 +1132,7 @@ immunego_btm_genes_joined = immunego_btm_genes %>%
   distinct()
 
 
-#Unite subsets
+# Unite subsets
 btm_annotation_grouped = btm_annotation_genes %>% 
   group_by(complete_name) %>% 
   rename(process = complete_name) %>% 
@@ -1147,7 +1162,7 @@ immunego_btm_specific_grouped %>%
   write_csv(file = here("VaxGO gene sets", "ImmuneGO_BTM_grouped_genesets_specific.csv"))
 
   
-#By immune system
+# By immune system
 btm_immunesystem = btm_annotation_genes %>% 
   dplyr::select(immune_system, genes) %>% 
   distinct() %>% 
@@ -1165,7 +1180,7 @@ btm_immunesystem = btm_annotation_genes %>%
             immune_set = "BTM by Immune System") %>% 
   distinct()
 
-#By immune subsystem
+# By immune subsystem
 btm_immunesubsystem = btm_annotation_genes %>% 
   dplyr::select(immune_subsystem, genes) %>% 
   distinct() %>% 
@@ -1182,7 +1197,7 @@ btm_immunesubsystem = btm_annotation_genes %>%
             annotation_level = "Manual",
             immune_set = "BTM by Immune Sub-System") %>% 
   distinct() 
-#By cell
+# By cell
 btm_cells = btm_annotation_genes %>% 
   dplyr::select(cells, genes) %>%
   distinct() %>% 
@@ -1199,7 +1214,7 @@ btm_cells = btm_annotation_genes %>%
             complete_name = process,
             immune_set = "BTM by Immune Cell") %>% 
   distinct() 
-#Merge
+# Merge
 btm_manual = bind_rows(btm_immunesystem,
           btm_immunesubsystem,
           btm_cells) %>% 
@@ -1212,7 +1227,7 @@ btm_manual_grouped = bind_rows(btm_manual,
   distinct()
 
 
-#Merge ImmuneGO and BTM main processes
+# Merge ImmuneGO and BTM main processes
 immunego_btm_manual_grouped = btm_manual %>% 
   dplyr::select(process, genes, immune_set, set_size) %>% 
   mutate(immune_set = "BTM") %>% 
@@ -1269,7 +1284,7 @@ immunego_btm_manual_grouped_genes %>%
 Plot relative frequency of genes by main process
 ```{r fig.height=5, fig.width=7}
 
-#Get exclusive genes
+# Get exclusive genes
 immunego_only_genes = immunego_btm_manual_grouped_genes %>% 
   filter(immune_set == "ImmuneGO") %>% 
   dplyr::select(-immune_set, -set_size) %>% 

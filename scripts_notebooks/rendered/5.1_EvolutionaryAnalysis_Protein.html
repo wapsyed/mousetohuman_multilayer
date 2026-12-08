@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>5_EvolutionaryAnalysis</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">5_EvolutionaryAnalysis</h1>
+</header>
+<h1 id="evolutionary-analysis">Evolutionary analysis</h1>
+<h1 id="setup">Setup</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r message=FALSE, warning=FALSE
+</p>
+<pre><code># Load core packages for the analysis session
+library(here)
+
+# Source project-wide functions, themes, and colour palettes
+source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))</code></pre>
+</div>
+<h1 id="protein-identity">Protein identity</h1>
+<h2 id="annotate-with-sequence-identity">Annotate with sequence
+identity</h2>
+<p>Import human-to-mouse sequence identity data from Ensembl BioMart and
+annotate BTM core enrichment genes with homology information. This
+annotation enables correlation of sequence conservation with
+cross-species transcriptional concordance.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=5, fig.width=12
+</p>
+<pre><code># Download sequence identity data from Ensembl BioMart
+# http://www.ensembl.org/biomart/martview/cdbaeb7d08ea2dbc5bae9a1b0d6ad871?VIRTUALSCHEMANAME=default&amp;ATTRIBUTES=hsapiens_gene_ensembl.default.homologs.ensembl_gene_id|hsapiens_gene_ensembl.default.homologs.ensembl_gene_id_version|hsapiens_gene_ensembl.default.homologs.ensembl_transcript_id|hsapiens_gene_ensembl.default.homologs.ensembl_transcript_id_version|hsapiens_gene_ensembl.default.homologs.mmusculus_homolog_perc_id_r1|hsapiens_gene_ensembl.default.homologs.mmusculus_homolog_perc_id|hsapiens_gene_ensembl.default.homologs.mmusculus_homolog_associated_gene_name|hsapiens_gene_ensembl.default.homologs.mmusculus_homolog_orthology_type|hsapiens_gene_ensembl.default.homologs.mmusculus_homolog_canonical_transcript_protein|hsapiens_gene_ensembl.default.homologs.mmusculus_homolog_ensembl_gene&amp;FILTERS=&amp;VISIBLEPANEL=attributepanel
+# Import and annotate
+
+# Import BTM core enrichment results
+gsea_btm_results_core_joined =
+  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_results_core_joined.rds&quot;)) %&gt;%
+  distinct()
+
+# Import modules and LEGs
+dge_btm_process_module_diff_and_legs = 
+  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;all_human_mouse_gsea_btm_legs.rds&quot;))
+
+# Import BTM gene-level correlation data
+dge_btm_process_genes_diff_bygene_clean_filtered =  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;dge_btm_process_genes_diff_bygene_clean_filtered.rds&quot;))
+
+# Import homolog alignment data
+all_alignments = read_csv(here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_to_mouse_alignment_mart_export.txt&quot;))
+
+# Import BTM gene annotations
+btm_annotation_genes = read_csv(file = here(&quot;tables&quot;, &quot;Gene sets&quot;, &quot;btm_annotation_genes.csv&quot;))
+
+# Annotate genes with sequence identity and BTM membership
+# Build alignment-annotated dataset for core enrichment gene
+
+# Reference: all high-confidence orthologs in the database (unfiltered)
+alignments_human2mouse_all = all_alignments %&gt;%
+  clean_names() %&gt;%
+  filter(mouse_orthology_confidence_0_low_1_high == 1) %&gt;%
+  drop_na(mouse_gene_name) %&gt;%
+  select(gene = mouse_gene_name, mouse_homology_type,
+         identity_human2mouse = percent_id_query_gene_identical_to_target_mouse_gene,
+         identity_mouse2human = percent_id_target_mouse_gene_identical_to_query_gene) %&gt;%
+  mutate(gene = str_to_upper(gene)) %&gt;%
+  # Resolve multiple identity scores by taking the median per gene
+  group_by(gene) %&gt;%
+  summarise(identity_human2mouse = median(identity_human2mouse)) %&gt;%
+  ungroup()
+
+alignments_human2mouse_all %&gt;% 
+  saveRDS(file = here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;alignments_human2mouse_all.rds&quot;))
+
+# Filter to only BTM core enrichment genes and append process membership
+alignments_human2mouse = alignments_human2mouse_all %&gt;% 
+  inner_join(dge_btm_process_module_diff_and_legs,
+             by = join_by(gene == symbol))  %&gt;% 
+  mutate(status = if_else(status == &quot;Shared&quot;, status, &quot;Not-shared&quot;))
+
+# Group by process
+protein_identity_process = alignments_human2mouse %&gt;% 
+  group_by(treatment, pathogen, timepoint_comparison, process, status) %&gt;% 
+  summarise(facet_label = dplyr::first(facet_label), group = dplyr::first(group),
+            mean_identity = mean(identity_human2mouse, na.rm = T))
+
+# Import pre-computed human gene information and join with alignment data
+gene_info_human =
+  alignments_human2mouse_all %&gt;% 
+  # Add difference in log2FC
+  inner_join(dge_btm_process_genes_diff_bygene_clean_filtered,
+             by = join_by(gene == hgnc_symbol)) 
+
+gene_info_human %&gt;% 
+  dplyr::count(pathogen, status)</code></pre>
+</div>
+<h3 id="protein-id-vs.-diff.-in-means">Protein id% vs. Diff. in
+means</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8, message=FALSE, warning=FALSE
+</p>
+<pre><code># ## Difference in means vs. status
+gene_info_human_clean_dge &lt;- gene_info_human %&gt;%
+  # filter(treatment != &quot;Vaccination&quot;) %&gt;%
+  select(treatment, pathogen, status, timepoint_comparison, gene, identity_human2mouse, abs_log2fc_diff, inverse_se_mouse) %&gt;% 
+  distinct()
+
+# Save table
+gene_info_human_clean_dge %&gt;% 
+  saveRDS(here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_mouse_gene_info_dge_clean.rds&quot;))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8, message=FALSE, warning=FALSE
+</p>
+<pre><code># Import
+gene_info_human_clean_dge =
+  readRDS(here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_mouse_gene_info_dge_clean.rds&quot;))
+
+# Plot
+alignments_human2mouse_legs_identity_log2fc_plot = gene_info_human_clean_dge %&gt;% 
+
+  filter(status != &quot;Not LEG&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+  bind_rows(gene_info_human_clean_dge %&gt;% 
+
+  filter(status != &quot;Not LEG&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+    mutate(treatment = &quot;Pooled&quot;,
+           pathogen = &quot;&quot;)) %&gt;% 
+
+    ggplot() +
+  aes(
+    x = identity_human2mouse,
+    y = abs_log2fc_diff,
+    color = status,
+    fill = status
+  ) +
+  
+  facet_nested_wrap(~treatment+pathogen, nrow = 1) +
+  
+  # Regression
+  geom_smooth(
+    method = &quot;lm&quot;,
+    mapping = aes(color = status, fill = status),
+    se = TRUE
+  ) +
+  # Marginal Boxplot
+  # TOP
+  geom_violin(
+    mapping = aes(
+      x = identity_human2mouse,         
+      y = 3,
+    ),
+    data = . %&gt;% filter(status == &quot;All genes&quot;),
+    outliers = FALSE,
+    outlier.shape = NA,
+    alpha = 0.5,
+    width = 0.5,
+    color = NA,
+    show.legend = FALSE
+  ) +
+  geom_boxplot(
+        data = . %&gt;% filter(status == &quot;All genes&quot;),
+    mapping = aes(
+      x = identity_human2mouse,         
+      y = 3,
+    ),
+    outliers = FALSE,
+    outlier.shape = NA,
+    alpha = 0, linewidth = 0.2,
+    color = &quot;black&quot;,
+    width = 0.5,
+    show.legend = FALSE
+  ) +
+
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  scale_x_continuous(expand = c(0,0)) +
+  labs(
+    x = &quot;%Protein identity&quot;,
+    y = &quot;|ΔLog2FC|&quot;,
+    fill = &quot;LEG status&quot;
+  ) +
+  theme_vaxgo() +
+  theme(
+    legend.position = &quot;top&quot;,
+  ) +
+  guides(
+    color = &quot;none&quot;,
+    fill = guide_legend(
+      title.position = &quot;left&quot;, 
+      byrow = TRUE, 
+      nrow = 1,
+      override.aes = list(shape = 22, alpha = 1, size = 3, linetype = 0)
+    )
+  )
+
+alignments_human2mouse_legs_identity_log2fc_plot 
+
+
+# Save to file
+alignments_human2mouse_legs_identity_log2fc_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_LEGs_alignment_btms_human2mouse_legs_identity_vs_meanlog2fc.png&quot;),
+         width = 8,
+         height = 3)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=3, message=FALSE, warning=FALSE
+</p>
+<pre><code>
+
+# Plot
+alignments_human2mouse_legs_identity_log2fc_pooled_plot = gene_info_human_clean_dge %&gt;% 
+    filter(status == &quot;All genes&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+    ggplot() +
+  aes(
+    x = identity_human2mouse,
+    y = abs_log2fc_diff,
+    color = status,
+    fill = status
+  ) +
+  
+  # Regression
+  geom_smooth(
+    method = &quot;lm&quot;,
+    mapping = aes(color = status, fill = status),
+    se = TRUE,
+  ) +
+    # Marginal Boxplot
+  # TOP
+  geom_violin(
+    mapping = aes(
+      x = identity_human2mouse,         
+      y = 1,
+    ),
+    outliers = FALSE,
+    outlier.shape = NA,
+    alpha = 0.5,
+    width = 0.1,
+    color = NA,
+    show.legend = T
+  ) +
+  geom_boxplot(
+    mapping = aes(
+      x = identity_human2mouse,         
+      y = 1,
+    ),
+    outliers = FALSE,
+    outlier.shape = NA,
+    alpha = 0, 
+    linewidth = 0.2,
+    color = &quot;black&quot;,
+    width = 0.1,
+    show.legend = FALSE
+  ) +
+    # Add correlation stats
+  stat_cor( 
+    method = &quot;spearman&quot;,
+    cor.coef.name = &quot;rho&quot;, 
+    parse = TRUE,      
+    label.y = 0.10,
+    label.x = 52,
+    size = 3.5, 
+    show.legend = F
+  ) +
+  # Line equation
+  stat_regline_equation(
+    aes(label = ..eq.label..),
+    label.y = 0.20,
+    label.x = 52,       
+    size = 3.5
+  ) +
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  scale_x_continuous(expand = c(0,0)) +
+  scale_y_continuous(limits = c(0, NA)) +
+  labs(
+    x = &quot;%Protein identity&quot;,
+    y = &quot;|ΔLog2FC|&quot;,
+    fill = &quot;&quot;
+  ) +
+  theme_vaxgo() +
+  theme(
+    legend.position = &quot;top&quot;,
+    legend.location = &quot;plot&quot;
+  ) +
+  guides(
+    color = &quot;none&quot;,
+    fill = guide_legend(
+      title.position = &quot;left&quot;, 
+      byrow = TRUE, 
+      nrow = 1,
+      override.aes = list(shape = 22, alpha = 1, size = 3, linetype = 0)
+    )
+  ) 
+
+alignments_human2mouse_legs_identity_log2fc_pooled_plot 
+
+# Save plot
+alignments_human2mouse_legs_identity_log2fc_pooled_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btms_legs_identity_vs_meanlog2fc_pooled.png&quot;),
+         width = 3,
+         height = 3)</code></pre>
+</div>
+<h3 id="protein-id-by-sharednotshared-boxplot">Protein id% by
+Shared/NotShared: Boxplot</h3>
+<p>All</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code># Protein identity by Shared/NotShared: Boxplot
+protein_identity_genes_distribution = gene_info_human_clean_dge %&gt;% 
+  filter(status != &quot;Not LEG&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+  bind_rows(gene_info_human_clean_dge %&gt;% 
+  filter(status != &quot;Not LEG&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+    mutate(treatment = &quot;Pooled&quot;,
+           pathogen = &quot;&quot;)) %&gt;% 
+  ggplot() +
+  aes(
+    x     = status,
+    y     = identity_human2mouse,
+    color = status,
+    fill  = status
+  ) +
+  
+  facet_nested_wrap(~treatment+pathogen, nrow = 1) +
+
+  geom_violin(alpha = 0, ) +
+  # Render boxplot layer without outliers
+  geom_boxplot(
+    width    = 0.3,
+    alpha    = 0,
+    outliers = FALSE,
+    # color = &quot;black&quot;
+  ) +
+  # Apply project custom palettes and labels
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  
+  scale_x_discrete(expand = expansion(mult = c(0.2, 0.2))) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.05)),
+                     limits = c(50, 110)) +
+  
+  # Labels (Corrected X and Y axis mappings)
+    labs(
+    x     = &quot;Status&quot;,
+    y     = &quot;% Identity&quot;,
+    color = &quot;&quot;,
+    fill  = &quot;&quot;
+  ) +
+  
+  # Theme and Legend Styling
+  theme_vaxgo() +
+  theme(
+    legend.position = &quot;top&quot;, legend.location = &quot;plot&quot;,
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  ) +
+    # STATISTICAL TEST LAYER
+  stat_compare_means(
+    comparisons = list(c(&quot;Shared&quot;, &quot;Not-shared&quot;),
+                       c(&quot;Shared&quot;, &quot;All genes&quot;),
+                       c(&quot;Not-shared&quot;, &quot;All genes&quot;)),
+    method = &quot;wilcox.test&quot;,
+    label = &quot;p.adj&quot;, 
+    vjust = 1.5,
+    label.y.np = &quot;top&quot;,
+    size = 3, tip.length = 0,
+    hide.ns = F
+  ) 
+
+
+
+protein_identity_genes_distribution
+
+
+# Save plot
+protein_identity_genes_distribution %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btms_legs_proteinsequenceidentity.png&quot;),
+         width = 8,
+         height = 3)</code></pre>
+</div>
+<p>Statistical analysis</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.width=8, fig.height= 4
+</p>
+<pre><code># NON-PARAMETRIC TEST (Wilcoxon) + EFFECT SIZE (r)
+# Calculate Wilcoxon test + manual r effect size
+# 1. Run the Wilcoxon test
+# stat_test &lt;- protein_identity_process %&gt;%
+# group_by(treatment, pathogen, timepoint_comparison) %&gt;%
+# wilcox_test(mean_identity ~ status) %&gt;%
+# add_significance()
+# 
+# 2. Calculate the Effect Size (r)
+# eff_size &lt;- protein_identity_process %&gt;%
+# group_by(treatment, pathogen, timepoint_comparison) %&gt;%
+# wilcox_effsize(mean_identity ~ status)
+# 
+# 3. Combine both results and create the custom label
+# stat_test_group &lt;- stat_test %&gt;%
+# left_join(
+# eff_size %&gt;% select(treatment, pathogen, timepoint_comparison, effsize, magnitude),
+# by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+# ) %&gt;%
+# mutate(
+# label_custom = paste0(p.signif, &quot; (r = &quot;, round(effsize, 2), &quot;)&quot;)
+# )
+# 
+# NON-PARAMETRIC TEST (Wilcoxon) + EFFECT SIZE (r)
+# Calculate Wilcoxon test + manual r effect size
+# 1. Run the Wilcoxon test
+# stat_test &lt;- protein_identity_process %&gt;%
+# group_by(treatment, pathogen, timepoint_comparison) %&gt;%
+# wilcox_test(mean_identity ~ status) %&gt;%
+# add_significance()
+# 
+# 2. Calculate the Effect Size (r)
+# eff_size &lt;- protein_identity_process %&gt;%
+# group_by(treatment, pathogen, timepoint_comparison) %&gt;%
+# wilcox_effsize(mean_identity ~ status)
+# 
+# 3. Combine both results and create the custom label
+# stat_test_group &lt;- stat_test %&gt;%
+# left_join(
+# eff_size %&gt;% select(treatment, pathogen, timepoint_comparison, effsize, magnitude),
+# by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;)
+# ) %&gt;%
+# mutate(
+# label_custom = paste0(p.signif, &quot; (r = &quot;, round(effsize, 2), &quot;)&quot;)
+# )</code></pre>
+</div>
+<p>Integrate sequence identity with cross-species gene correlation,
+organized by functional hierarchy. This prepares data for comparing
+sequence conservation with gene-level expression concordance.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=5, fig.width=12
+</p>
+<pre><code># Establish process order based on median sequence identity
+process_order_median = alignments_human2mouse %&gt;%
+  select(process, group, gene, identity_human2mouse) %&gt;%
+  group_by(process) %&gt;%
+  summarise(median = median(identity_human2mouse)) %&gt;%
+  arrange(median)
+
+group_order_median = alignments_human2mouse %&gt;%
+  select(process, group, gene, identity_human2mouse) %&gt;%
+  group_by(group) %&gt;%
+  summarise(median = median(identity_human2mouse)) %&gt;%
+  arrange(median)
+
+# Prepare the detailed process-level dataframe with correlation stats
+alignments_human2mouse_process = alignments_human2mouse %&gt;%
+  mutate(process = fct_relevel(process, process_order_median$process),
+         group = fct_relevel(group, group_order_median$group) %&gt;% fct_rev()
+         ) %&gt;%
+  distinct()</code></pre>
+</div>
+<p>Compare sequence identity distributions across high-level functional
+groups (BTM groups). A violin-boxplot-pointrange composite visualizes
+the density, quartiles, and bootstrapped mean of human-to-mouse sequence
+identity per group.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=4
+</p>
+<pre><code># Create the distribution plot (Violin + Boxplot + Pointrange)
+alignments_human2mouse_pointrange_group_btm = alignments_human2mouse %&gt;%
+  mutate(group = fct_relevel(group, group_order_median$group)) %&gt;%
+  distinct() %&gt;% 
+  # Data aesthetics
+  ggplot() +
+  aes(x = identity_human2mouse,
+      y = group,
+      fill = group,
+      color = group) +
+  # Geoms
+  geom_violin() +
+  geom_boxplot(alpha = 0.1,
+               width = 0.1,
+               fill = NA,
+               color = &quot;white&quot;) +
+  stat_summary(fun.data = &quot;mean_cl_boot&quot;,
+               geom = &quot;pointrange&quot;,
+               size = 1,
+               fatten = 0.5,
+               color = &quot;black&quot;, show.legend = F) +
+  # Scales
+  scale_fill_manual(values = immune_colors) +
+  scale_color_manual(values = immune_colors) +
+  scale_y_discrete(expand = c(0.05, 0.05)) +
+  scale_x_continuous(expand = c(0.01, 0.01)) +
+  # Theme
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5, vjust = 1, size = 10),
+        axis.text.y = element_text(size = 10),
+        strip.text.x = element_text(angle = 0, hjust = 0.5, vjust = 0.5, size = 10),
+        strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+        panel.spacing = unit(0, &quot;lines&quot;),
+        plot.margin = margin(0, 0.3, 0, 0, unit = &quot;cm&quot;),
+        legend.position = &quot;none&quot;,
+        legend.direction = &quot;horizontal&quot;,
+        legend.margin = margin(0, 0, 0, 0),
+        legend.box.margin = margin(0, 0, -10, 0),
+        legend.text = element_text(size = 10, hjust = 0),
+        legend.title = element_text(size = 10),
+        ggh4x.facet.nestline = element_line(colour = &quot;black&quot;, linetype = 1)
+  ) +
+  # Labels
+  labs(x = &quot;% Identity (Human-to-Mouse)&quot;,
+       y = NULL,
+       color = &quot;Group&quot;,
+       fill = &quot;Group&quot;)
+
+# Render plot
+alignments_human2mouse_pointrange_group_btm
+
+# Save to file
+alignments_human2mouse_pointrange_group_btm %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_LEGs_alignment_btms_human2mouse_violinplot_group.png&quot;),
+         width = 4,
+         height = 6)</code></pre>
+</div>
+<h2 id="evolution-of-protein-sequence">Evolution of protein
+sequence</h2>
+<h3 id="download-sequences">Download sequences</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># ---- 1. Prerequisites &amp; Installation ----
+# Ensure all required packages are installed
+# Gene expression
+dge_btm_process_genes_diff_bygene_clean_filtered =  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;dge_btm_process_genes_diff_bygene_clean_filtered.rds&quot;))
+
+gene_info_human_clean_dge = 
+  readRDS(here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_mouse_gene_info_dge_clean.rds&quot;))
+
+# ---- 3. Connect to Ensembl BioMart ----
+message(&quot;Connecting to Ensembl BioMart...&quot;)
+human_mart &lt;- biomaRt::useEnsembl(
+  biomart = &quot;genes&quot;,
+  dataset = &quot;hsapiens_gene_ensembl&quot;,
+  mirror  = &quot;www&quot; 
+)
+
+mouse_mart &lt;- biomaRt::useEnsembl(
+  biomart = &quot;genes&quot;,
+  dataset = &quot;mmusculus_gene_ensembl&quot;,
+  mirror  = &quot;www&quot; 
+)
+
+
+# listAttributes(human_mart) %&gt;% view()
+
+# ---- 4. Retrieve Human-Mouse 1:1 Orthologs Map ----
+message(&quot;Fetching orthology mapping...&quot;)
+ortholog_map &lt;- getBM(
+  attributes = c(&quot;ensembl_gene_id&quot;, 
+                 &quot;external_gene_name&quot;, 
+                 &quot;mmusculus_homolog_ensembl_gene&quot;, 
+                 &quot;mmusculus_homolog_associated_gene_name&quot;,
+                 &quot;mmusculus_homolog_orthology_type&quot;),
+  mart = human_mart
+) %&gt;% 
+  as_tibble() %&gt;%
+  filter(mmusculus_homolog_orthology_type == &quot;ortholog_one2one&quot;) %&gt;%
+  filter(mmusculus_homolog_ensembl_gene != &quot;&quot; &amp; ensembl_gene_id != &quot;&quot;)
+
+# Filter genes
+target_map &lt;- ortholog_map %&gt;% 
+  filter(external_gene_name %in% c(dge_btm_process_genes_diff_bygene %&gt;% pull(human_symbol) %&gt;% unique()))</code></pre>
+</div>
+<p>Functions</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Functions =============
+# Helper function to process gene chunks safely
+fetch_cds_chunked &lt;- function(df_part, part_label, chunk_size = 100) {
+  message(stringr::str_c(&quot;=== Starting Part &quot;, part_label, &quot; ===&quot;))
+  
+  df_chunked &lt;- df_part %&gt;%
+    dplyr::mutate(chunk = (dplyr::row_number() - 1) %/% chunk_size + 1)
+  
+  total_chunks &lt;- max(df_chunked$chunk)
+  
+  res_tb &lt;- df_chunked %&gt;%
+    dplyr::group_split(chunk) %&gt;%
+    purrr::map_dfr(function(df_chunk) {
+      chunk_id &lt;- df_chunk$chunk[1]
+      message(stringr::str_c(&quot;Part &quot;, part_label, &quot; | Fetching chunk &quot;, chunk_id, &quot; of &quot;, total_chunks, &quot;...&quot;))
+      
+      # Set useCache = FALSE to prevent dbDisconnect / .lock2 SQLite errors
+      biomaRt::getSequence(
+        id       = df_chunk$ensembl_gene_id,
+        type     = &quot;ensembl_gene_id&quot;,
+        seqType  = &quot;coding&quot;,
+        mart     = human_mart,
+        useCache = FALSE
+      ) %&gt;%
+        as_tibble()
+    })
+  
+  return(res_tb)
+}
+
+# Helper function to process mouse CDS gene chunks safely
+fetch_mouse_cds_chunked &lt;- function(df_part, part_label, chunk_size = 100) {
+  message(stringr::str_c(&quot;=== Starting Mouse Part &quot;, part_label, &quot; ===&quot;))
+  
+  df_chunked &lt;- df_part %&gt;%
+    dplyr::mutate(chunk = (dplyr::row_number() - 1) %/% chunk_size + 1)
+  
+  total_chunks &lt;- max(df_chunked$chunk)
+  
+  res_tb &lt;- df_chunked %&gt;%
+    dplyr::group_split(chunk) %&gt;%
+    purrr::map_dfr(function(df_chunk) {
+      chunk_id &lt;- df_chunk$chunk[1]
+      message(stringr::str_c(&quot;Mouse Part &quot;, part_label, &quot; | Fetching chunk &quot;, chunk_id, &quot; of &quot;, total_chunks, &quot;...&quot;))
+      
+      biomaRt::getSequence(
+        id      = df_chunk$mmusculus_homolog_ensembl_gene,
+        type    = &quot;ensembl_gene_id&quot;,
+        seqType = &quot;coding&quot;,
+        mart    = mouse_mart,
+        useCache = FALSE
+      ) %&gt;%
+        as_tibble()
+    })
+  
+  return(res_tb)
+}</code></pre>
+</div>
+<p>Download sequences</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Download Human sequences ====================
+message(&quot;Downloading Mouse coding sequences in 3 batches&quot;)
+# Split target map into 3 balanced partition objects
+target_map_split &lt;- target_map %&gt;%
+  dplyr::mutate(part_id = dplyr::ntile(dplyr::row_number(), 3)) %&gt;%
+  dplyr::group_split(part_id)
+
+target_map_part1 &lt;- target_map_split[[1]]
+target_map_part2 &lt;- target_map_split[[2]]
+target_map_part3 &lt;- target_map_split[[3]]
+
+# Download
+human_cds_raw_part1 &lt;- fetch_cds_chunked(target_map_part1, part_label = &quot;1/3&quot;)
+human_cds_raw_part2 &lt;- fetch_cds_chunked(target_map_part2, part_label = &quot;2/3&quot;)
+human_cds_raw_part3 &lt;- fetch_cds_chunked(target_map_part3, part_label = &quot;3/3&quot;)
+
+# Save temporarily. Connection may be lost during the process
+human_cds_raw_part1 %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;human_cds_raw_part1.rds&quot;))
+human_cds_raw_part2 %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;human_cds_raw_part2.rds&quot;))
+human_cds_raw_part3 %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;human_cds_raw_part3.rds&quot;))
+
+human_cds_raw_part1  =  readRDS(file = here(&quot;tables&quot;, &quot;human_cds_raw_part1.rds&quot;))
+human_cds_raw_part2  =  readRDS(file = here(&quot;tables&quot;, &quot;human_cds_raw_part2.rds&quot;))
+human_cds_raw_part3 = readRDS(file = here(&quot;tables&quot;, &quot;human_cds_raw_part3.rds&quot;))
+
+# Consolidate raw CDS partitions into single master table
+human_cds_raw &lt;- dplyr::bind_rows(
+  human_cds_raw_part1,
+  human_cds_raw_part2,
+  human_cds_raw_part3
+)
+
+notify(
+  title = &quot;Human CDS downloaded!&quot;,
+  msg   = c(&quot;All 3 parts processed and saved successfully.&quot;)
+)
+
+# Filter for Longest Canonical/Isoform CDS per Gene ----
+# BioMart returns multiple rows per gene due to alternative splicing transcripts
+# We pick the longest sequence per stable gene ID to avoid truncation artifacts
+human_cds_clean &lt;- human_cds_raw %&gt;%
+  filter(coding != &quot;Sequence unavailable&quot;) %&gt;%
+  mutate(seq_len = nchar(coding)) %&gt;%
+  group_by(ensembl_gene_id) %&gt;%
+  slice_max(seq_len, n = 1, with_ties = FALSE) %&gt;%
+  ungroup() %&gt;%
+  select(ensembl_gene_id, human_cds = coding)
+
+# Save table
+saveRDS(human_cds_clean, file = here::here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_cds_clean.rds&quot;))</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Download Mouse ==========================
+# Prepare valid mouse homolog target map and split into 3 balanced partitions
+message(&quot;Downloading Mouse coding sequences in 3 batches...&quot;)
+
+target_map_mouse_clean &lt;- target_map %&gt;%
+  dplyr::filter(!is.na(mmusculus_homolog_ensembl_gene) &amp; mmusculus_homolog_ensembl_gene != &quot;&quot;) %&gt;%
+  dplyr::distinct(mmusculus_homolog_ensembl_gene, .keep_all = TRUE)
+
+target_map_mouse_split &lt;- target_map_mouse_clean %&gt;%
+  dplyr::mutate(part_id = dplyr::ntile(dplyr::row_number(), 3)) %&gt;%
+  dplyr::group_split(part_id)
+
+target_map_mouse_part1 &lt;- target_map_mouse_split[[1]]
+target_map_mouse_part2 &lt;- target_map_mouse_split[[2]]
+target_map_mouse_part3 &lt;- target_map_mouse_split[[3]]
+
+# Download
+mouse_cds_raw_part1 &lt;- fetch_mouse_cds_chunked(target_map_mouse_part1, part_label = &quot;1/3&quot;, chunk_size = 100)
+mouse_cds_raw_part2 &lt;- fetch_mouse_cds_chunked(target_map_mouse_part2, part_label = &quot;2/3&quot;, chunk_size = 100)
+mouse_cds_raw_part3 &lt;- fetch_mouse_cds_chunked(target_map_mouse_part3, part_label = &quot;3/3&quot;, chunk_size = 100)
+
+# Save temporarily. Connection may be lost during the process
+mouse_cds_raw_part1 %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;mouse_cds_raw_part1.rds&quot;))
+mouse_cds_raw_part2 %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;mouse_cds_raw_part2.rds&quot;))
+mouse_cds_raw_part3 %&gt;% saveRDS(file = here(&quot;tables&quot;, &quot;mouse_cds_raw_part3.rds&quot;))
+
+mouse_cds_raw_part1  =  readRDS(file = here(&quot;tables&quot;, &quot;mouse_cds_raw_part1.rds&quot;))
+mouse_cds_raw_part2  =  readRDS(file = here(&quot;tables&quot;, &quot;mouse_cds_raw_part2.rds&quot;))
+mouse_cds_raw_part3 = readRDS(file = here(&quot;tables&quot;, &quot;mouse_cds_raw_part3.rds&quot;))
+
+# Consolidate raw Mouse CDS partitions into single master table
+mouse_cds_raw &lt;- dplyr::bind_rows(
+  mouse_cds_raw_part1,
+  mouse_cds_raw_part2,
+  mouse_cds_raw_part3
+)
+
+# Filter for Longest Canonical/Isoform CDS per Gene ----
+# BioMart returns multiple rows per gene due to alternative splicing transcripts
+# We pick the longest sequence per stable gene ID to avoid truncation artifacts
+
+mouse_cds_clean &lt;- mouse_cds_raw %&gt;%
+  filter(coding != &quot;Sequence unavailable&quot;) %&gt;%
+  mutate(seq_len = nchar(coding)) %&gt;%
+  group_by(ensembl_gene_id) %&gt;%
+  slice_max(seq_len, n = 1, with_ties = FALSE) %&gt;%
+  ungroup() %&gt;%
+  select(mmusculus_homolog_ensembl_gene = ensembl_gene_id, mouse_cds = coding)
+
+# Save table
+saveRDS(mouse_cds_clean, file = here::here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;mouse_cds_clean.rds&quot;))
+
+# Send completion notification
+notify(
+  title = &quot;Mouse CDS downloaded!&quot;,
+  msg   = c(&quot;All 3 mouse parts processed and saved successfully.&quot;)
+)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Import
+mouse_cds_clean = readRDS(file = here::here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;mouse_cds_clean.rds&quot;))
+human_cds_clean = readRDS(file = here::here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_cds_clean.rds&quot;))
+
+# -Calculate distance ----
+mouse_human_cds_clean &lt;- ortholog_map %&gt;%
+  inner_join(human_cds_clean, by = &quot;ensembl_gene_id&quot;) %&gt;%
+  inner_join(mouse_cds_clean, by = &quot;mmusculus_homolog_ensembl_gene&quot;)
+
+mouse_human_cds_distance_matrix &lt;- mouse_human_cds_clean %&gt;%
+  dplyr::mutate(
+    dna_metrics = purrr::map2(
+      human_cds, 
+      mouse_cds, 
+      ~ calculate_pairwise_dna_distance(.x, .y)
+    )
+  ) %&gt;%
+  tidyr::unnest(dna_metrics)
+
+human_mouse_cds_distance &lt;- mouse_human_cds_distance_matrix %&gt;%
+  dplyr::select(
+    hgnc_symbol    = external_gene_name,
+    mgi_symbol = mmusculus_homolog_associated_gene_name,
+    human_ensembl  = ensembl_gene_id,
+    mouse_ensembl  = mmusculus_homolog_ensembl_gene,
+    dist_jc69,
+    dist_k80 
+  )
+
+print(head(human_mouse_cds_distance))
+
+# Save table
+saveRDS(human_mouse_cds_distance, file = here::here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_mouse_cds_distance.rds&quot;))
+notify(title = &quot;Alignment done&quot;, msg = &quot;Check it out!&quot;)</code></pre>
+</div>
+<h3
+id="is-leg-status-explaned-by-the-evolutionary-distance-in-the-cds">Is
+LEG status explaned by the evolutionary distance in the CDS?</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=3
+</p>
+<pre><code># Import
+# Gene expression
+dge_btm_process_genes_diff_bygene_clean_filtered =  readRDS(file = here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;dge_btm_process_genes_diff_bygene_clean_filtered.rds&quot;))
+
+human_mouse_cds_distance = 
+  readRDS(file = here::here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_mouse_cds_distance.rds&quot;))
+
+# Merge
+human_mouse_cds_distance_dge = 
+  # LEGs
+  human_mouse_cds_distance %&gt;% 
+  inner_join(dge_btm_process_genes_diff_bygene_clean_filtered,
+             by = &quot;hgnc_symbol&quot;)
+
+human_mouse_cds_distance_dge %&gt;% 
+  dplyr::count(pathogen, status)</code></pre>
+</div>
+<p>Is LEG status explaned by the evolutionary distance in the CDS?</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code># Is LEG status explaned by the evolutionary distance in the CDS?
+distance_legs_plot =  human_mouse_cds_distance_dge %&gt;% 
+  filter(status != &quot;Not LEG&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+  bind_rows(human_mouse_cds_distance_dge %&gt;% 
+  filter(status != &quot;Not LEG&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+    mutate(treatment = &quot;Pooled&quot;,
+           pathogen = &quot;&quot;)) %&gt;% 
+  
+  ggplot() +
+  aes(
+    x     = status,
+    y     = dist_k80,
+    color = status,
+    fill  = status
+  ) +
+  
+  facet_nested_wrap(~treatment+pathogen, nrow = 1) +
+
+  geom_violin(alpha = 0, ) +
+  # Render boxplot layer without outliers
+  geom_boxplot(
+    width    = 0.3,
+    alpha    = 0,
+    outliers = FALSE,
+    # color = &quot;black&quot;
+  ) +
+  # Apply project custom palettes and labels
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  labs(
+    x     = &quot;Status&quot;,
+    y     = &quot;Kimura distance&quot;,
+    color = &quot;&quot;,
+    fill  = &quot;&quot;
+  ) +
+  # Set Y-axis view boundaries
+  coord_cartesian(ylim = c(0, NA)) +
+  theme_vaxgo() +
+  theme(
+    legend.position = &quot;top&quot;, legend.location = &quot;plot&quot;,
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  ) +
+    # STATISTICAL TEST LAYER
+  stat_compare_means(
+    comparisons = list(c(&quot;Shared&quot;, &quot;Not-shared&quot;),
+                       c(&quot;Shared&quot;, &quot;All genes&quot;),
+                       c(&quot;Not-shared&quot;, &quot;All genes&quot;)),
+    method = &quot;wilcox.test&quot;,
+    label = &quot;p.adj&quot;, 
+    vjust = 1.5,
+    label.y.np = &quot;top&quot;,
+    size = 3, tip.length = 0,
+    hide.ns = F
+  ) 
+
+# Save table
+distance_legs_plot
+
+# Save plot
+distance_legs_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btms_legs_kimuradistance.png&quot;),
+         width = 8,
+         height = 3)</code></pre>
+</div>
+<p>Is the absolute difference in Log2FC explained by sequence
+distance?</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=3
+</p>
+<pre><code>difflog2fc_distance_scatter_plot &lt;- human_mouse_cds_distance_dge %&gt;%
+  filter(status == &quot;All genes&quot;) %&gt;% 
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x     = dist_k80,
+    y     = abs_log2fc_diff,
+    color = status,
+    fill  = status
+  ) +
+  geom_smooth(method = &quot;lm&quot;, se = TRUE,
+              show.legend = F) +
+    # Marginal Boxplot
+  # TOP
+  geom_violin(
+    mapping = aes(
+      x = dist_k80,         
+      y = 1,
+    ),
+    outliers = FALSE,
+    outlier.shape = NA,
+    alpha = 0.5,
+    width = 0.1,
+    color = NA,
+    show.legend = T
+  ) +
+  geom_boxplot(
+    mapping = aes(
+      x = dist_k80,         
+      y = 1,
+    ),
+    outliers = FALSE,
+    outlier.shape = NA,
+    alpha = 0, linewidth = 0.2,
+    color = &quot;black&quot;,
+    width = 0.1,
+    show.legend = FALSE
+  ) +
+  # Add correlation stats
+  stat_cor( 
+    method = &quot;spearman&quot;,
+    cor.coef.name = &quot;rho&quot;, 
+    parse = TRUE,      
+    label.y = 0.10,
+    label.x = 0.05,
+    size = 3.5, 
+    show.legend = F
+  ) +
+  # Line equation
+  stat_regline_equation(
+    aes(label = ..eq.label..),
+    label.y = 0.20,
+    label.x = 0.05,       
+    size = 3.5
+  ) +
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  scale_x_continuous(expand = c(0.01, 0.01)) +
+  scale_y_continuous(limits = c(0, 1.2)) +
+  labs(
+    x     = &quot;Kimura Distance&quot;,
+    y     = &quot;|ΔLog2FC|&quot;,
+    fill  = &quot;&quot;,
+    color = &quot;&quot;
+  ) +
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;,
+        legend.location = &quot;plot&quot;) +
+  guides(fill = guide_legend(override.aes = list(alpha = 1)))
+
+difflog2fc_distance_scatter_plot  +
+  scale_y_continuous(limits = c(0, 1.1)) 
+  
+
+
+# Save plot
+difflog2fc_distance_scatter_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btms_legs_kimuradistance_divergence.png&quot;),
+         width = 3,
+         height = 3)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=8
+</p>
+<pre><code>difflog2fc_distance_scatter_condition_plot &lt;- human_mouse_cds_distance_dge %&gt;% 
+  filter(status != &quot;Not LEG&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+  bind_rows(human_mouse_cds_distance_dge %&gt;% 
+  filter(status != &quot;Not LEG&quot;,
+         treatment %in% c(&quot;Infection&quot;, &quot;Injury&quot;)) %&gt;% 
+    mutate(treatment = &quot;Pooled&quot;,
+           pathogen = &quot;&quot;)) %&gt;% 
+  ggplot() +
+  aes(
+    x     = dist_k80,
+    y     = abs_log2fc_diff,
+    color = status,
+    fill  = status
+  ) +
+  facet_nested_wrap(~treatment+pathogen, nrow = 1) +
+  geom_smooth(method = &quot;lm&quot;, se = TRUE) +
+    # Marginal Boxplot
+  # TOP
+  geom_violin(
+    mapping = aes(
+      x = dist_k80,         
+      y = 3,
+    ),
+    outliers = FALSE,
+    outlier.shape = NA,
+    alpha = 0.5,
+    width = 0.5,
+    color = NA,
+    show.legend = FALSE
+  ) +
+  geom_boxplot(
+    mapping = aes(
+      x = dist_k80,         
+      y = 3,
+    ),
+    outliers = FALSE,
+    outlier.shape = NA,
+    alpha = 0, linewidth = 0.2,
+    color = &quot;black&quot;,
+    width = 0.5,
+    show.legend = FALSE
+  ) +
+  scale_fill_manual(values = colors$comparison) +
+  scale_color_manual(values = colors$comparison) +
+  scale_x_continuous(expand = c(0.01, 0.01)) +
+  scale_y_continuous(expand = c(0.01, 0.01)) +
+  labs(
+    x     = &quot;Kimura Distance&quot;,
+    y     = &quot;|ΔLog2FC|&quot;,
+    fill  = &quot;&quot;,
+    color = &quot;&quot;
+  ) +
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;,
+        legend.location = &quot;plot&quot;) +
+  guides(fill = guide_legend(override.aes = list(alpha = 1)))
+
+difflog2fc_distance_scatter_condition_plot 
+
+# Save plot
+difflog2fc_distance_scatter_condition_plot %&gt;%
+  ggsave(filename = here(&quot;Figures&quot;, &quot;all_human_mouse_gsea_btms_legs_kimuradistance_divergence_byCondition.png&quot;),
+         width = 8,
+         height = 3)</code></pre>
+</div>
+</body>
+</html>

@@ -8,7 +8,7 @@ output: html_document
 Load the `here` package and source the project-wide library and utility script.
 
 ```{r}
-# Load the `here` package and source the project-wide library and utility script.
+# Load the `here` package and source the project-wide library and utility script
 library(here)
 source(here("scripts_notebooks", "required.R"))
 ```
@@ -42,10 +42,12 @@ GSE120661_exprs_matrix_fluad_normalized <- normalizeBetweenArrays(GSE120661_expr
                                                                     method = "quantile")
 
 # Diagnostics
-dim(GSE120661_exprs_matrix_fluad_normalized) #14357   20
+# 14357 20
+dim(GSE120661_exprs_matrix_fluad_normalized)
 
 # Convert metadata to AnnotatedDataFrame
-dim(AnnotatedDataFrame(mouse_fluad_metadata %>% column_to_rownames("geo_sample"))) #35
+# 35
+dim(AnnotatedDataFrame(mouse_fluad_metadata %>% column_to_rownames("geo_sample")))
 
 # Create new ExpressionSet with normalized data
 eset_filtered <- ExpressionSet(
@@ -81,7 +83,8 @@ colnames(design) <- make.names(colnames(design))
 corfit <- duplicateCorrelation(eset_filtered, 
                                design = design, 
                                block = eset_filtered$participant_id)
-corfit$consensus #0.024
+# 0.024
+corfit$consensus
 
 # Array weights
 aw <- arrayWeights(eset_filtered, design)
@@ -126,7 +129,7 @@ plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 # Extract DEGs for every contrast
 results_list <- lapply(1:ncol(fit2), function(i) {
   
-# Extract differentially expressed genes 
+# Extract differentially expressed genes
   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
     mutate(comparison = colnames(fit2)[i]) %>% 
     rownames_to_column("symbol")
@@ -159,7 +162,7 @@ all_degs_mouse %>%
   filter(adj_p_val <= 0.05) %>% 
   summarise(n_degs = n())
 	
-#Save
+# Save table
 all_degs_mouse %>% saveRDS(file = here("tables", "Differential gene expression", "influenza_mouse_dge_limma_degs.rds"))
 
 
@@ -262,7 +265,7 @@ mouse_fluad_log2fc_unpaired_ttest <- mouse_fluad_log2_hgnc_symbol_wide %>%
 mouse_fluad_log2fc_paired_unpaired_ttest = mouse_fluad_log2fc_paired_ttest %>% 
   bind_rows(mouse_fluad_log2fc_unpaired_ttest) 
 
-#Save
+# Save table
 mouse_fluad_log2fc_paired_unpaired_ttest %>% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(file = here("tables", "Differential gene expression", "influenza_mouse_log2fc_paired_unpaired_ttest.rds"))
@@ -309,119 +312,119 @@ eset_human <- ExpressionSet(
   assayData = human_mouse_fluad_matrix_human,
   phenoData = AnnotatedDataFrame(human_mouse_fluad_metadata_pData))
 
-#Save
+# Save table
 eset_human %>% saveRDS(file = here("tables", "Differential gene expression", "fluad_eset_human.rds"))
 ```
 #### Limma
 
 ##### All samples
 
-Fit a Limma model with array weights, duplicate correlation, and empirical Bayes moderation to identify DEGs in human Fluad response at days 1, 3, and 7 vs day 0.
+Fit a Limma model with array weights, duplicate correlation, and empirical Bayes moderation to identify DEGs in human Fluad response at days 1, 3, and 7 vs day 0
 
 ```{r All samples}
-# # Load ExpressionSet
+# Load ExpressionSet
 # eset_human = readRDS(file = here("tables", "Differential gene expression", "fluad_eset_human.rds"))
 # 
-# # Filter low-expressed genes (log2 > 6 in at least 5 samples)
-# genes_to_keep <- exprs(eset_human) %>% 
-#   as.data.frame() %>% 
-#   mutate(across(everything(), ~ . > 6)) %>% 
-#   rowSums() %>% 
-#   { . >= 5 }
+# Filter low-expressed genes (log2 > 6 in at least 5 samples)
+# genes_to_keep <- exprs(eset_human) %>%
+# as.data.frame() %>%
+# mutate(across(everything(), ~ . > 6)) %>%
+# rowSums() %>%
+# { . >= 5 }
 # 
 # eset_filtered <- eset_human[genes_to_keep, ]
 # 
-# # Create design matrix with covariates
-# design <- model.matrix(~ condition + sex + age + race + 0, eset_filtered) 
+# Create design matrix with covariates
+# design <- model.matrix(~ condition + sex + age + race + 0, eset_filtered)
 # colnames(design) <- make.names(colnames(design))
 # 
-# # Estimate intra-individual correlation
-# corfit <- duplicateCorrelation(eset_filtered, 
-#                                design = design, 
-#                                block = eset_filtered$participant_id)
+# Estimate intra-individual correlation
+# corfit <- duplicateCorrelation(eset_filtered,
+# design = design,
+# block = eset_filtered$participant_id)
 # corfit$consensus #0.11
 # 
-# # Array weights
+# Array weights
 # aw <- arrayWeights(eset_filtered, design)
 # 
-# # Barplot of array weights
-# barplot(aw, 
-#         names.arg = eset_filtered$condition,
-#         main = "Sample Weights Diagnostic", 
-#         ylab = "Weight", 
-#         las = 2,           
-#         cex.names = 0.7,   
-#         col = "skyblue")
+# Barplot of array weights
+# barplot(aw,
+# names.arg = eset_filtered$condition,
+# main = "Sample Weights Diagnostic",
+# ylab = "Weight",
+# las = 2,
+# cex.names = 0.7,
+# col = "skyblue")
 # 
-# # Fit linear model
-# fluad_human_limma_fit <- lmFit(eset_filtered, 
-#              design, 
-#              weights = aw,
-#                              block = eset_filtered$participant_id, 
-#                              correlation = corfit$consensus)
+# Fit linear model
+# fluad_human_limma_fit <- lmFit(eset_filtered,
+# design,
+# weights = aw,
+# block = eset_filtered$participant_id,
+# correlation = corfit$consensus)
 # 
-# # Define contrasts
-# colnames(design) %>% 
-#   as.data.frame() %>% 
-#   arrange(.)
+# Define contrasts
+# colnames(design) %>%
+# as.data.frame() %>%
+# arrange(.)
 # 
-# # Define contrasts of interest
+# Define contrasts of interest
 # cont.matrix <- makeContrasts(conditionFLUADD.Day.1 - conditionFLUADD.Day.0,
-#                              conditionFLUADD.Day.3 - conditionFLUADD.Day.0,
-#                              conditionFLUADD.Day.7 - conditionFLUADD.Day.0,
-#                              levels=design)
+# conditionFLUADD.Day.3 - conditionFLUADD.Day.0,
+# conditionFLUADD.Day.7 - conditionFLUADD.Day.0,
+# levels=design)
 # 
-# # Apply contrasts to the fitted model
+# Apply contrasts to the fitted model
 # fit2 <- contrasts.fit(fluad_human_limma_fit, cont.matrix)
 # 
-# # Empirical Bayes moderation
-# fit2 <- eBayes(fit2, 
-#                robust = T, 
-#                trend = T)
+# Empirical Bayes moderation
+# fit2 <- eBayes(fit2,
+# robust = T,
+# trend = T)
 # 
-# # Save 
+# Save table
 # fit2 %>% saveRDS(here("tables", "FIT", "fluad_human_limma_fit.rds"))
 # 
-# # Diagnostic plot: scatterplot of log2 residual variance vs average expression (should show no strong trend after moderation)
+# Diagnostic plot: scatterplot of log2 residual variance vs average expression (should show no strong trend after moderation)
 # plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 # 
-# # Load results (re-run if needed)
+# Load results (re-run if needed)
 # fit2 = readRDS(here("tables", "FIT", "fluad_human_limma_fit.rds"))
 # 
-# # Extract DEGs for every contrast
+# Extract DEGs for every contrast
 # results_list <- lapply(1:ncol(fit2), function(i) {
-#   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
-#     mutate(comparison = colnames(fit2)[i]) %>% 
-#     rownames_to_column("symbol")
-#   })
+# topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
+# mutate(comparison = colnames(fit2)[i]) %>%
+# rownames_to_column("symbol")
+# })
 # 
-# # Combine all results
+# Combine all results
 # all_contrasts_degs <- bind_rows(results_list)
 # 
-# # Clean and organise DEG table
-# fluad_human_degs = all_contrasts_degs %>% 
-#   select(comparison, everything()) %>% 
-#   mutate(comparison = str_replace_all(comparison, "\.", " "),
-#         comparison = str_replace_all(comparison, "condition", "")) %>% 
-#   separate(comparison, sep = " - ", into = c("comparisonA", "comparisonRef")) %>% 
-#   select(condition = comparisonA, everything()) %>% 
-#   select(-comparisonRef) %>% 
-#   clean_names() %>% 
-#   select(condition, symbol, mean = log_fc, lower = ci_l, upper = ci_r, ave_expr,
-#          everything()) %>% 
-#   inner_join(human_mouse_fluad_metadata_pData %>% 
-#                select(condition, timepoint, vaccine, sample_type) %>% 
-#                distinct(), by = "condition") %>% 
-#   mutate(organism = "Human") 
+# Clean and organise DEG table
+# fluad_human_degs = all_contrasts_degs %>%
+# select(comparison, everything()) %>%
+# mutate(comparison = str_replace_all(comparison, "\.", " "),
+# comparison = str_replace_all(comparison, "condition", "")) %>%
+# separate(comparison, sep = " - ", into = c("comparisonA", "comparisonRef")) %>%
+# select(condition = comparisonA, everything()) %>%
+# select(-comparisonRef) %>%
+# clean_names() %>%
+# select(condition, symbol, mean = log_fc, lower = ci_l, upper = ci_r, ave_expr,
+# everything()) %>%
+# inner_join(human_mouse_fluad_metadata_pData %>%
+# select(condition, timepoint, vaccine, sample_type) %>%
+# distinct(), by = "condition") %>%
+# mutate(organism = "Human")
 # 
-# #Save
+# Save table
 # fluad_human_degs %>% saveRDS(file = here("tables", "Differential gene expression", "influenza_human_dge_limma_degs.rds"))
 # 
-# # Summarise number of DEGs per condition
-# fluad_human_degs %>% 
-#   group_by(condition) %>%
-#   filter(adj_p_val <= 0.05) %>% 
-#   summarise(n_degs = n())
+# Summarise number of DEGs per condition
+# fluad_human_degs %>%
+# group_by(condition) %>%
+# filter(adj_p_val <= 0.05) %>%
+# summarise(n_degs = n())
 ```
 
 
@@ -535,10 +538,11 @@ fluad_human_subsampled_degs <- df_global_runs %>%
   select(iteration, limma_results) %>%
   unnest(limma_results) %>%
   clean_names() %>%
-  #Calculate errors by iteration
+  # Calculate errors by iteration
   mutate(
     se_iteration = abs(log_fc / t),
-    sd_iteration = se_iteration / sqrt(0.4) # N = 5
+    # N = 5
+    sd_iteration = se_iteration / sqrt(0.4)
   ) %>% 
   group_by(comparison, symbol) %>%
   summarise(
@@ -584,7 +588,7 @@ fluad_human_subsampled_degs %>%
 Compute log2 fold-changes for human Fluad samples (days 1, 3, 7 vs day 0), save both long and wide format results.
 
 ```{r}
-#Import
+# Import
 eset_human_mouse = readRDS(file = here("tables", "Differential gene expression", "influenza_human_mouse_eset.rds"))
 human_mouse_fluad_matrix = eset_human_mouse %>% exprs()
 human_mouse_fluad_metadata = readRDS(file = here("tables", "processed_data", "influenza_human_mouse_metadata.rds.png"))
@@ -641,7 +645,7 @@ mutate(log2fc = value - day0) %>%
                select(participant_id, timepoint, geo_sample),
              by = join_by("participant_id", "timepoint"))
 
-#Save
+# Save table
 human_fluad_log2fc_filtered_sample_long %>% 
   saveRDS(here("tables", "Differential gene expression", "influenza_human_log2fc_sample_long.rds"))
 
@@ -762,7 +766,7 @@ human_fluad_log2fc_unpaired_ttest <- human_fluad_log2_hgnc_symbol_wide %>%
 human_fluad_log2fc_paired_unpaired_ttest = human_fluad_log2fc_paired_ttest %>% 
   bind_rows(human_fluad_log2fc_unpaired_ttest) 
 
-#Save
+# Save table
 human_fluad_log2fc_paired_unpaired_ttest %>% 
   saveRDS(file = here("tables", "influenza_human_log2fc_paired_unpaired_ttest.rds"))
 
@@ -778,7 +782,7 @@ Merge human and mouse DEG results, log2FC sample-level data, and metadata into u
 all_degs_human = readRDS(file = here("tables", "Differential gene expression", "influenza_human_dge_subsampled_degs.rds")) 
 all_degs_mouse = readRDS(file = here("tables", "Differential gene expression", "influenza_mouse_dge_limma_degs.rds"))  %>% 
   mutate(se = abs(mean_l2fc / t),
-         #N = 5
+         # N = 5
          sd = se / sqrt(5))
 
 all_degs_human_mouse = all_degs_mouse %>% 
@@ -849,16 +853,19 @@ genes_to_keep <- exprs(eset_mouse) %>%
 eset_filtered <- eset_mouse[genes_to_keep, ]
 
 # Build design matrix
-design <- model.matrix(~ condition + 0, # 0 defines the way we compare the samples
+# 0 defines the way we compare the samples
+design <- model.matrix(~ condition + 0,
                        eset_filtered) 
 # Ensure syntactically valid column names: replaces spaces/special characters with dots for model.matrix compatibility
-colnames(design) <- make.names(colnames(design))  # Avoids blank spaces
+# Avoids blank spaces
+colnames(design) <- make.names(colnames(design))
 
 # Estimate the correlation between measurements made on the same subject (paired-samples)
 corfit <- duplicateCorrelation(eset_filtered, 
                                design = design, 
                                block = eset_filtered$participant_id)
-corfit$consensus #-0.02688727
+# -0.02688727
+corfit$consensus
 
 
 # Estimate sample-specific quality weights using arrayWeights
@@ -866,11 +873,14 @@ aw <- arrayWeights(eset_filtered, design)
 
 # Barplot of array weights
 barplot(aw, 
-        names.arg = eset_filtered$condition, # Label x-axis with condition names
+        # Label x-axis with condition names
+        names.arg = eset_filtered$condition,
         main = "Sample Weights Diagnostic", 
         ylab = "Weight", 
-        las = 2,           # Rotate x-axis labels 90 degrees
-        cex.names = 0.7,   # Reduce font size when many labels
+        # Rotate x-axis labels 90 degrees
+        las = 2,
+        # Reduce font size when many labels
+        cex.names = 0.7,
         col = "skyblue")
 
 
@@ -879,7 +889,8 @@ fit <- lmFit(eset_filtered,
              design, 
              weights = aw,
              block = eset_filtered$participant_id, 
-             correlation = corfit$consensus) #Use inter-subject correlation as input into the linear model fit
+             # Use inter-subject correlation as input into the linear model fit
+             correlation = corfit$consensus)
 
 # List conditions
 colnames(design) %>% 
@@ -902,10 +913,10 @@ fit2 <- eBayes(fit2,
 plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 # Extract DEGs for every contrast
 
-## For every contrast
+# For every contrast
 # Iterate over each contrast column: extract DEGs from every comparison in one pass
 results_list <- lapply(1:ncol(fit2), function(i) {
-# Extract differentially expressed genes using the treat method (tests whether log2FC exceeds a minimum threshold, not just non-zero)
+# Extract differentially expressed genes using the treat method (tests whether log2FC exceeds a minimum threshold, not non-zero)
   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
     mutate(comparison = colnames(fit2)[i]) %>% 
     rownames_to_column("symbol")
@@ -934,7 +945,7 @@ all_degs_mouse_engerixb = all_contrasts_degs %>%
          ci_upper = ci_r,
          ci_lower = ci_l)
 	
-# #Save
+# Save table
 all_degs_mouse_engerixb %>% saveRDS(file = here("tables", "Differential gene expression", "hepatitisb_mouse_dge_limma_degs.rds"))
 
 # Count the number of differentially expressed genes (adj.p ≤ 0.05) per comparison
@@ -963,15 +974,20 @@ mouse_metadata = readRDS(file = here("tables", "processed_data", "hepatitisb_mou
 Compute summary statistics and perform paired and unpaired t-tests for each timepoint.
 
 ```{r}
-#Compute summary statistics
+# Compute summary statistics
 mouse_log2fc_summary = mouse_log2fc_filtered_sample_long %>% 
   group_by(human_symbol, timepoint) %>%
   summarise(
-    avg_log2fc = mean(log2fc, na.rm = TRUE),  # mean log2 fold change
-    n_subjects = n(),                         # number of samples
-    sd = sd(value, na.rm = TRUE),             # standard deviation
-    se = sd / sqrt(n_subjects),               # standard error
-    effect_size = avg_log2fc / sd)            # Cohen’s d-like effect size
+    # mean log2 fold change
+    avg_log2fc = mean(log2fc, na.rm = TRUE),
+    # number of samples
+    n_subjects = n(),
+    # standard deviation
+    sd = sd(value, na.rm = TRUE),
+    # standard error
+    se = sd / sqrt(n_subjects),
+    # Cohen’s d-like effect size
+    effect_size = avg_log2fc / sd)
 
 mouse_log2_hgnc_symbol_wide = mouse_log2_hgnc_symbol %>%
   rownames_to_column("human_symbol") %>%
@@ -1014,7 +1030,7 @@ mouse_log2fc_paired_ttest <- mouse_log2_hgnc_symbol_wide %>%
          test = "t-Test",
          paired = "Paired")
 
-#Unpaired
+# Unpaired
 mouse_log2fc_unpaired_ttest <- mouse_log2_hgnc_symbol_wide %>%
   group_by(human_symbol) %>%
   
@@ -1062,114 +1078,114 @@ mouse_log2fc_paired_unpaired_ttest %>%
 Load the Engerix B human dataset from saved RDS files.
 
 ```{r All samples}
-# # Load data
+# Load data
 # human_engerix_log2_hgnc_symbol = readRDS(here("tables", "processed_data", "hepatitisb_human_exprs_hgnc_symbol.rds"))
 # human_metadata_filtered = readRDS(file = here("tables", "processed_data", "hepatitisb_human_metadata.rds"))
 # eset_human = readRDS(file = here("tables", "Differential gene expression", "hepatitisb_human_eset.rds"))
 # 
-# # Filter low-expressed genes (log2 > 6 in >= 5 samples)
-# genes_to_keep <- exprs(eset_human) %>% 
-#   as.data.frame() %>% 
-#   mutate(across(everything(), ~ . > 6)) %>% 
-#   rowSums() %>% 
-#   { . >= 5 }
+# Filter low-expressed genes (log2 > 6 in >= 5 samples)
+# genes_to_keep <- exprs(eset_human) %>%
+# as.data.frame() %>%
+# mutate(across(everything(), ~ . > 6)) %>%
+# rowSums() %>%
+# { . >= 5 }
 # 
 # eset_filtered <- eset_human[genes_to_keep, ]
 # 
-# # Build design matrix
-# design <- model.matrix(~ timepoint + sex + age + race + 0, eset_filtered) 
+# Build design matrix
+# design <- model.matrix(~ timepoint + sex + age + race + 0, eset_filtered)
 # 
-# #Avoid blank spaces
+# Avoid blank spaces
 # colnames(design) <- make.names(colnames(design))
 # 
-# # Estimate intra-individual correlation
-# corfit <- duplicateCorrelation(eset_filtered, 
-#                                design = design, 
-#                                block = eset_filtered$participant_id)
+# Estimate intra-individual correlation
+# corfit <- duplicateCorrelation(eset_filtered,
+# design = design,
+# block = eset_filtered$participant_id)
 # corfit$consensus #0.30
 # 
-# # Estimate sample-specific quality weights using arrayWeights
+# Estimate sample-specific quality weights using arrayWeights
 # aw <- arrayWeights(eset_filtered, design)
-# # Barplot of array weights
-# barplot(aw, 
-#         names.arg = eset_filtered$condition,
-#         main = "Sample Weights Diagnostic", 
-#         ylab = "Weight", 
-#         las = 2,           
-#         cex.names = 0.7,   
-#         col = "skyblue")
+# Barplot of array weights
+# barplot(aw,
+# names.arg = eset_filtered$condition,
+# main = "Sample Weights Diagnostic",
+# ylab = "Weight",
+# las = 2,
+# cex.names = 0.7,
+# col = "skyblue")
 # 
 # 
-# # Fit
-# engerix_human_limma_fit <- lmFit(eset_filtered, 
-#                                  design, 
-#                                  weights = aw,
-#                                  block = eset_filtered$participant_id, 
-#                                  correlation = corfit$consensus)
+# Fit
+# engerix_human_limma_fit <- lmFit(eset_filtered,
+# design,
+# weights = aw,
+# block = eset_filtered$participant_id,
+# correlation = corfit$consensus)
 # 
-# # Contrasts
+# Contrasts
 # cont.matrix <- makeContrasts(
-#   timepoint1 - timepoint0,
-#   timepoint3 - timepoint0,
-#   timepoint7 - timepoint0,
-#   levels = design
+# timepoint1 - timepoint0,
+# timepoint3 - timepoint0,
+# timepoint7 - timepoint0,
+# levels = design
 # )
 # 
-# # Apply contrasts to the fitted model
+# Apply contrasts to the fitted model
 # fit2 <- contrasts.fit(engerix_human_limma_fit, cont.matrix)
 # 
-# # Empirical Bayes moderation
-# fit2 <- eBayes(fit2, 
-#                robust = T, 
-#                trend = T)
+# Empirical Bayes moderation
+# fit2 <- eBayes(fit2,
+# robust = T,
+# trend = T)
 # 
-# # Diagnostic plot: scatterplot of log2 residual variance vs average expression (should show no strong trend after moderation)
+# Diagnostic plot: scatterplot of log2 residual variance vs average expression (should show no strong trend after moderation)
 # plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 # 
-# # Save 
+# Save table
 # fit2 %>% saveRDS(here("tables","hepatitisb_human_limma_fit.rds"))
 # 
-# #Import results from Cluster 
+# Import results from Cluster
 # fit2 = readRDS(here("tables","hepatitisb_human_limma_fit.rds"))
 # 
-# # Extract
+# Extract
 # results_list <- lapply(1:ncol(fit2), function(i) {
-#   topTable(fit2, coef = i, adjust.method = "fdr", number = Inf, confint = TRUE) %>%
-#     mutate(comparison = colnames(fit2)[i]) %>%
-#     rownames_to_column("symbol")
+# topTable(fit2, coef = i, adjust.method = "fdr", number = Inf, confint = TRUE) %>%
+# mutate(comparison = colnames(fit2)[i]) %>%
+# rownames_to_column("symbol")
 # })
 # 
 # 
-# # Combine all results
+# Combine all results
 # all_contrasts_degs <- bind_rows(results_list)
 # 
-# # Get all DEGs
-# all_degs_human = all_contrasts_degs %>% 
-#   #Clean table
-#   select(comparison, everything()) %>% 
-#   mutate(comparison = str_replace(comparison, "\\.\\.\\.", "_") %>% 
-#            str_replace(., "timepoint", "Time") %>% 
-#            str_replace(., "treatment", "")) %>% 
-#   separate(comparison, sep = " - ", into = c("comparisonA", "comparisonRef")) %>% 
-#   mutate(comparisonRef = str_replace(comparisonRef, "treatment", "Time0")) %>% 
-#   mutate(condition = case_when(comparisonA == "Time1"	~ "EngerixB_Day1",
-#                                comparisonA == "Time3"	~ "EngerixB_Day3",
-#                                comparisonA == "Time7"	~ "EngerixB_Day7",
-#                                T~comparisonA),
-#          organism = "Human") %>% 
-#   select(condition, everything()) %>% 
-#   clean_names() %>% 
-#   rename(human_symbol = symbol,
-#          mean_l2fc = log_fc,
-#          ci_upper = ci_r,
-#          ci_lower = ci_l)
+# Get all DEGs
+# all_degs_human = all_contrasts_degs %>%
+# Clean table
+# select(comparison, everything()) %>%
+# mutate(comparison = str_replace(comparison, "\\.\\.\\.", "_") %>%
+# str_replace(., "timepoint", "Time") %>%
+# str_replace(., "treatment", "")) %>%
+# separate(comparison, sep = " - ", into = c("comparisonA", "comparisonRef")) %>%
+# mutate(comparisonRef = str_replace(comparisonRef, "treatment", "Time0")) %>%
+# mutate(condition = case_when(comparisonA == "Time1" ~ "EngerixB_Day1",
+# comparisonA == "Time3" ~ "EngerixB_Day3",
+# comparisonA == "Time7" ~ "EngerixB_Day7",
+# T~comparisonA),
+# organism = "Human") %>%
+# select(condition, everything()) %>%
+# clean_names() %>%
+# rename(human_symbol = symbol,
+# mean_l2fc = log_fc,
+# ci_upper = ci_r,
+# ci_lower = ci_l)
 # 
-# all_degs_human %>% 
-#   group_by(condition) %>%
-#   filter(adj_p_val <= 0.05) %>% 
-#   summarise(n_degs = n())
+# all_degs_human %>%
+# group_by(condition) %>%
+# filter(adj_p_val <= 0.05) %>%
+# summarise(n_degs = n())
 # 	
-# #Save
+# Save table
 # all_degs_human %>% saveRDS(file = here("tables", "Differential gene expression", "hepatitisb_human_dge_limma_degs.rds"))
 ```
 
@@ -1180,7 +1196,7 @@ Load the Engerix B human dataset from saved RDS files.
 Run the subsampling loop to assess the impact of cohort composition on differential expression results.
 
 ```{r Subsampling loop}
-## 1. Load and Pre-Filter ExpressionSet Data
+# 1. Load and Pre-Filter ExpressionSet Data
 human_metadata_filtered = readRDS(file = here("tables", "processed_data", "hepatitisb_human_metadata.rds"))
 eset_human = readRDS(file = here("tables", "Differential gene expression", "hepatitisb_human_eset.rds"))
 
@@ -1197,7 +1213,7 @@ meta_df <- as_tibble(pData(eset_filtered), rownames = "sample_id")
 expr_matrix <- exprs(eset_filtered)
 unique_participants <- meta_df %>% pull(participant_id) %>% unique()
 
-## Longitudinal Subsampling Function
+# Longitudinal Subsampling Function
 draw_flexible_subset <- function(participants_list, metadata, target_n = 5) {
   valid_draw <- FALSE
   attempts <- 0
@@ -1222,7 +1238,7 @@ draw_flexible_subset <- function(participants_list, metadata, target_n = 5) {
   return(sub_meta)
 }
 
-## 3. Run Multi-Iteration Simulation Loop
+# 3. Run Multi-Iteration Simulation Loop
 n_iterations <- 200 
 cohort_n <- 5       
 
@@ -1261,7 +1277,7 @@ df_global_runs <- tibble(iteration = 1:n_iterations) %>%
       
       # Apply contrasts to the fitted model
 fit2_sub <- contrasts.fit(fit_sub, cont.matrix)
-# Apply empirical Bayes moderation 
+# Apply empirical Bayes moderation
       fit2_sub <- eBayes(fit2_sub, robust = TRUE, trend = TRUE)
       
       res_list <- lapply(1:ncol(fit2_sub), function(i) {
@@ -1276,15 +1292,16 @@ fit2_sub <- contrasts.fit(fit_sub, cont.matrix)
     })
   )
 
-## 4. Data Processing & Summary
+# 4. Data Processing & Summary
 engerixb_human_subsampled_degs <- df_global_runs %>%
   select(iteration, limma_results) %>%
   unnest(limma_results) %>%
   clean_names() %>%
-  #Calculate errors by iteration
+  # Calculate errors by iteration
   mutate(
     se_iteration = abs(log_fc / t),
-    sd_iteration = se_iteration / sqrt(0.4) # N = 5
+    # N = 5
+    sd_iteration = se_iteration / sqrt(0.4)
   ) %>% 
   group_by(comparison, symbol) %>%
   summarise(
@@ -1302,7 +1319,7 @@ engerixb_human_subsampled_degs <- df_global_runs %>%
     pct_iterations_significant = mean(adj_p_val <= 0.05) * 100,
     .groups = "drop"
   ) %>%
-  #Clean table
+  # Clean table
   select(comparison, everything()) %>% 
   mutate(comparison = str_replace(comparison, "\\.\\.\\.", "_") %>% 
            str_replace(., "timepoint", "Time") %>% 
@@ -1321,7 +1338,7 @@ engerixb_human_subsampled_degs <- df_global_runs %>%
 
 
 
-# Save
+# Save table
 engerixb_human_subsampled_degs %>% saveRDS(file = here("tables", "Differential gene expression", "hepatitisb_human_dge_subsampled_degs.rds"))
 
 # Summary report
@@ -1344,15 +1361,20 @@ human_log2_hgnc_symbol = readRDS(here("tables", "processed_data", "hepatitisb_hu
   distinct()
 human_metadata = readRDS(file = here("tables", "processed_data", "hepatitisb_human_metadata.rds"))
 
-#Compute summary statistics
+# Compute summary statistics
 human_log2fc_summary = human_log2fc_filtered_sample_long %>% 
   group_by(human_symbol, timepoint) %>%
   summarise(
-    avg_log2fc = mean(log2fc, na.rm = TRUE),  # mean log2 fold change
-    n_subjects = n(),                         # number of samples
-    sd = sd(value, na.rm = TRUE),             # standard deviation
-    se = sd / sqrt(n_subjects),               # standard error
-    effect_size = avg_log2fc / sd)            # Cohen’s d-like effect size
+    # mean log2 fold change
+    avg_log2fc = mean(log2fc, na.rm = TRUE),
+    # number of samples
+    n_subjects = n(),
+    # standard deviation
+    sd = sd(value, na.rm = TRUE),
+    # standard error
+    se = sd / sqrt(n_subjects),
+    # Cohen’s d-like effect size
+    effect_size = avg_log2fc / sd)
 
 human_log2_hgnc_symbol_wide = human_log2_hgnc_symbol %>%
   pivot_longer(cols = -human_symbol,
@@ -1398,7 +1420,7 @@ human_log2fc_paired_ttest <- human_log2_hgnc_symbol_wide %>%
          test = "t-Test",
          paired = "Paired")
 
-#Unpaired
+# Unpaired
 human_log2fc_unpaired_ttest <- human_log2_hgnc_symbol_wide %>%
   group_by(human_symbol) %>%
   
@@ -1453,7 +1475,7 @@ all_degs_human = readRDS(file = here("tables", "Differential gene expression", "
 all_degs_mouse = readRDS(file = here("tables", "Differential gene expression", "hepatitisb_mouse_dge_limma_degs.rds")) %>% 
   mutate(timepoint = str_remove(condition, "Engerix_") %>% str_remove("_PBMC")) %>% 
   mutate(se = abs(mean_l2fc / t),
-         #N = 5
+         # N = 5
          sd = se / sqrt(5))
 
 all_degs_human_mouse = all_degs_human %>% 
@@ -1463,19 +1485,19 @@ all_degs_human_mouse = all_degs_human %>%
          timepoint = as.numeric(timepoint),
          timepoint = if_else(organism == "Mouse", as.numeric(timepoint)/24, timepoint))
 
-# Save 
+# Save table
 all_degs_human_mouse %>% saveRDS(here("tables", "Differential gene expression", "hepatitisb_human_mouse_dge_limma_degs.rds"))
 
-#Unite Mouse and Human datasets samples ===============
+# Unite Mouse and Human datasets samples ===============
 human_mouse_log2fc_samples = 
-#Mouse
+# Mouse
 mouse_engerixb_log2fc_filtered_sample_long %>%
   ungroup() %>% 
   select(human_symbol, log2fc, participant_id,
          timepoint, value, day0) %>% 
   mutate(organism = "Mouse") %>% 
   
-  #Human
+  # Human
   bind_rows(human_engerixb_log2fc_filtered_sample_long %>%
   ungroup() %>% 
   select(human_symbol, log2fc, participant_id,
@@ -1486,17 +1508,17 @@ human_mouse_log2fc_samples %>%
 # Save R
   saveRDS(file = here("tables", "Differential gene expression", "hepatitisb_human_mouse_exprs_samples_log2fc.rds"))
 
-#Unite metadata ================
+# Unite metadata ================
 human_engerixb_metadata = readRDS(file = here("tables", "processed_data", "hepatitisb_human_metadata.rds"))
 mouse_engerixb_metadata = readRDS(file = here("tables", "processed_data", "hepatitisb_mouse_metadata.rds"))
 
 human_mouse_engerix_metadata = 
-  #Human
+  # Human
   human_engerixb_metadata %>% 
   select(geo_sample, participant_id, treatment, sex, race, age, organism, timepoint, time_unit) %>% 
   mutate(timepoint = as.numeric(timepoint),
          tissue = "Blood") %>% 
-  #Mouse
+  # Mouse
   bind_rows(
     mouse_engerixb_metadata %>%
       select(geo_sample, participant_id, treatment, sex, strain, timepoint) %>%
@@ -1504,7 +1526,7 @@ human_mouse_engerix_metadata =
   mutate(age = str_remove(age, "y"))
 
 human_mouse_engerix_metadata %>% 
-# Save 
+# Save table
   saveRDS(file = here("tables", "processed_data", "hepatitisb_human_mouse_metadata.rds"))
 
 ```
@@ -1545,13 +1567,15 @@ design <- model.matrix(~ condition + 0,
                        eset_filtered) 
 
 # Ensure syntactically valid column names
-colnames(design) <- make.names(colnames(design))  # Avoids blank spaces
+# Avoids blank spaces
+colnames(design) <- make.names(colnames(design))
 
 # Estimate the correlation between measurements made on the same subject (paired-samples)
 corfit <- duplicateCorrelation(eset_filtered, 
                                design = design, 
                                block = eset_filtered$participant_id)
-corfit$consensus #0.001357108
+# 0.001357108
+corfit$consensus
 
 
 # Estimate sample-specific quality weights using arrayWeights
@@ -1571,7 +1595,8 @@ fit <- lmFit(eset_filtered,
              design, 
              weights = aw,
              block = eset_filtered$participant_id, 
-             correlation = corfit$consensus) #Use inter-subject correlation as input into the linear model fit
+             # Use inter-subject correlation as input into the linear model fit
+             correlation = corfit$consensus)
 
 # List available conditions
 colnames(design) %>% 
@@ -1587,7 +1612,7 @@ cont.matrix <- makeContrasts(conditionStaphylococcus.aureus_C57BL.6J_2.hours - c
 # Apply contrasts to the fitted model
 fit2 <- contrasts.fit(fit, cont.matrix)
 
-# Apply empirical Bayes moderation 
+# Apply empirical Bayes moderation
 fit2 <- eBayes(fit2,
                robust = T,
                trend = T)
@@ -1627,7 +1652,7 @@ all_degs = all_contrasts_degs %>%
          ci_upper = ci_r,
          ci_lower = ci_l)
 	
-# #Save
+# Save table
 all_degs %>% saveRDS(file = here("tables", "Differential gene expression", "saureus_mouse_dge_limma_degs.rds"))
 
 all_degs %>% 
@@ -1656,15 +1681,20 @@ log2fc_sample_symbol = log2fc_sample %>%
                distinct(),
              by = "probe_id")
 
-#Compute summary statistics
+# Compute summary statistics
 log2fc_summary = log2fc_sample_symbol %>% 
   group_by(human_symbol, timepoint) %>%
   summarise(
-    avg_log2fc = mean(log2fc, na.rm = TRUE),  # mean log2 fold change
-    n_subjects = n(),                         # number of samples
-    sd = sd(log2fc, na.rm = TRUE),             # standard deviation
-    se = sd / sqrt(n_subjects),               # standard error
-    effect_size = avg_log2fc / sd)            # Cohen’s d-like effect size
+    # mean log2 fold change
+    avg_log2fc = mean(log2fc, na.rm = TRUE),
+    # number of samples
+    n_subjects = n(),
+    # standard deviation
+    sd = sd(log2fc, na.rm = TRUE),
+    # standard error
+    se = sd / sqrt(n_subjects),
+    # Cohen’s d-like effect size
+    effect_size = avg_log2fc / sd)
 
 log2_hgnc_symbol_wide = mouse_exprs %>%
   # Reshape expression data from wide to long format
@@ -1724,7 +1754,7 @@ log2fc_paired_ttest <- log2_hgnc_symbol_wide %>%
          test = "t-Test",
          paired = "Paired")
 
-#Unpaired
+# Unpaired
 log2fc_unpaired_ttest = log2_hgnc_symbol_wide %>%
   group_by(human_symbol) %>%
   
@@ -1780,108 +1810,108 @@ log2fc_paired_unpaired_ttest %>%
 Load the S. aureus human dataset from saved RDS files.
 
 ```{r}
-# # Load data
+# Load data
 # eset_human = readRDS(file = here("tables", "Differential gene expression", "saureus_human_eset.rds"))
 # 
-# # Filter low-expressed genes (log2 > 6 in >= 5 samples)
-# # Extract raw expression matrix from the ExpressionSet: probes in rows, samples in columns
+# Filter low-expressed genes (log2 > 6 in >= 5 samples)
+# Extract raw expression matrix from the ExpressionSet: probes in rows, samples in columns
 # genes_to_keep <- exprs(eset_human) %>%
 # as.data.frame() %>%
 # mutate(across(everything(), ~ . > 6)) %>%
 # rowSums() %>%
-#   { . >= 5 }
+# { . >= 5 }
 # 
 # eset_filtered <- eset_human[genes_to_keep, ]
 # 
-# # Build design matrix
+# Build design matrix
 # design <- model.matrix(~ pathogen +
-#                          age +
-#                          sex +
-#                          ethnicity +
-#                          batch_experimental,
-#                        data = pData(eset_filtered))
+# age +
+# sex +
+# ethnicity +
+# batch_experimental,
+# data = pData(eset_filtered))
 # 
-# # Ensure syntactically valid column names: replaces spaces/special characters with dots for model.matrix compatibility
-# colnames(design) <- make.names(colnames(design))  
+# Ensure syntactically valid column names: replaces spaces/special characters with dots for model.matrix compatibility
+# colnames(design) <- make.names(colnames(design))
 # rownames(design) <- rownames(pData(eset_filtered))
 # 
 # 
-# # Estimate sample-specific quality weights using arrayWeights: down-weights arrays with excessive noise to improve statistical power
+# Estimate sample-specific quality weights using arrayWeights: down-weights arrays with excessive noise to improve statistical power
 # aw <- arrayWeights(eset_filtered, design,
-#                    var.group = eset_filtered$batch_experimental
-#                    )
+# var.group = eset_filtered$batch_experimental
+# )
 # barplot(
-#   aw,
-#   names.arg = eset_filtered$condition,
-#   main = "Sample Weights Diagnostic",
-#   ylab = "Weight",
-#   las = 2,
-#   cex.names = 0.7,
-#   col = "skyblue"
+# aw,
+# names.arg = eset_filtered$condition,
+# main = "Sample Weights Diagnostic",
+# ylab = "Weight",
+# las = 2,
+# cex.names = 0.7,
+# col = "skyblue"
 # )
 # 
-# # Fit linear model
-# fit <- lmFit(eset_filtered, 
-#              design,
-#              weights = aw
-#              ) 
+# Fit linear model
+# fit <- lmFit(eset_filtered,
+# design,
+# weights = aw
+# )
 # 
-# # List available conditions
-# colnames(design) %>% 
-#   as.data.frame() %>% 
-#   arrange(.)
+# List available conditions
+# colnames(design) %>%
+# as.data.frame() %>%
+# arrange(.)
 # 
-# # Define contrasts
+# Define contrasts
 # cont.matrix <- makeContrasts(pathogenStaphylococcus.aureus, levels = design)
 # 
-# # Apply contrasts to the fitted model
+# Apply contrasts to the fitted model
 # fit2 <- contrasts.fit(fit, cont.matrix)
-# # Apply empirical Bayes moderation to shrink gene-wise variances toward a common value: improves stability for low-variance genes
+# Apply empirical Bayes moderation to shrink gene-wise variances toward a common value: improves stability for low-variance genes
 # fit2 <- limma::eBayes(fit2,
-#                       robust = T,
-#                       trend = T
-#                       )
+# robust = T,
+# trend = T
+# )
 # 
-# # Diagnostic plot: scatterplot of log2 residual variance vs average expression (should show no strong trend after moderation)
+# Diagnostic plot: scatterplot of log2 residual variance vs average expression (should show no strong trend after moderation)
 # plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 # 
-# # Extract DEGs for every contrast
-# # For every contrast
+# Extract DEGs for every contrast
+# For every contrast
 # results_list <- lapply(1:ncol(fit2), function(i) {
-# # Extract differentially expressed genes using the treat method (tests whether log2FC exceeds a minimum threshold, not just non-zero)
-#   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
-#     mutate(comparison = colnames(fit2)[i]) %>%
-#     rownames_to_column("symbol")
-#   })
+# Extract differentially expressed genes using the treat method (tests whether log2FC exceeds a minimum threshold, not non-zero)
+# topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
+# mutate(comparison = colnames(fit2)[i]) %>%
+# rownames_to_column("symbol")
+# })
 # 
-# # Combine all results
+# Combine all results
 # all_contrasts_degs <- bind_rows(results_list)
 # 
-# # Get all DEGs and clean dataset
-# all_degs_human = all_contrasts_degs %>% 
-# # Reorder columns: place comparison/condition column first for readability
-#   dplyr::select(comparison, everything()) %>% 
-# # Map timepoint codes to human-readable condition labels (condition_timepoint_celltype format)
-#   dplyr::mutate(condition = case_when(comparison == "pathogenStaphylococcus.aureus"	~ "Saureus_Day1",
-#                                T~comparison),
-#          organism = "Human",
-#          timepoint = "1") %>% 
-# # Reorder columns: place comparison/condition column first for readability
-#   dplyr::select(condition, everything()) %>% 
-# # Standardise column names to snake_case using janitor::clean_names for consistent tidyverse syntax
-#   clean_names() %>% 
-#   dplyr::rename(human_symbol = symbol,
-#          mean_l2fc = log_fc,
-#          ci_upper = ci_r,
-#          ci_lower = ci_l)
+# Get all DEGs and clean dataset
+# all_degs_human = all_contrasts_degs %>%
+# Reorder columns: place comparison/condition column first for readability
+# dplyr::select(comparison, everything()) %>%
+# Map timepoint codes to human-readable condition labels (condition_timepoint_celltype format)
+# dplyr::mutate(condition = case_when(comparison == "pathogenStaphylococcus.aureus" ~ "Saureus_Day1",
+# T~comparison),
+# organism = "Human",
+# timepoint = "1") %>%
+# Reorder columns: place comparison/condition column first for readability
+# dplyr::select(condition, everything()) %>%
+# Standardise column names to snake_case using janitor::clean_names for consistent tidyverse syntax
+# clean_names() %>%
+# dplyr::rename(human_symbol = symbol,
+# mean_l2fc = log_fc,
+# ci_upper = ci_r,
+# ci_lower = ci_l)
 # 
-# all_degs_human %>% 
-#   dplyr::group_by(condition) %>%
-#   dplyr::filter(adj_p_val <= 0.05) %>% 
-# # Count the number of differentially expressed genes (adj.p ≤ 0.05) per comparison
-#   dplyr::summarise(n_degs = n())
+# all_degs_human %>%
+# dplyr::group_by(condition) %>%
+# dplyr::filter(adj_p_val <= 0.05) %>%
+# Count the number of differentially expressed genes (adj.p ≤ 0.05) per comparison
+# dplyr::summarise(n_degs = n())
 # 
-# #Save
+# Save table
 # all_degs_human %>% saveRDS(file = here("tables", "Differential gene expression", "saureus_human_dge_limma_degs.rds"))
 
 ```
@@ -1892,7 +1922,7 @@ Load the S. aureus human dataset from saved RDS files.
 Run the subsampling loop to assess the impact of cohort composition on differential expression results.
 
 ```{r Subsampling loop}
-## 1. Load and Pre-Filter ExpressionSet Data
+# 1. Load and Pre-Filter ExpressionSet Data
 eset_human <- readRDS(file = here("tables", "Differential gene expression", "saureus_human_eset.rds"))
 human_metadata = readRDS(file = here("tables", "processed_data", "saureus_human_metadata.rds"))
 
@@ -1909,7 +1939,7 @@ meta_df <- as_tibble(pData(eset_filtered), rownames = "sample_id")
 # Extract raw expression matrix from the ExpressionSet: probes in rows, samples in columns
 expr_matrix <- exprs(eset_filtered)
 
-## 2. Defensive Subsampling Function (Independent Samples)
+# 2. Defensive Subsampling Function (Independent Samples)
 # Samples independent individuals balanced by pathogen status
 draw_flexible_subset <- function(metadata, target_n = 10) {
   valid_draw <- FALSE
@@ -1933,7 +1963,7 @@ draw_flexible_subset <- function(metadata, target_n = 10) {
   return(sub_meta)
 }
 
-## 3. Multi-Iteration Simulation Loop
+# 3. Multi-Iteration Simulation Loop
 
 n_iterations <- 200 
 cohort_n <- 10      
@@ -1943,7 +1973,7 @@ set.seed(123)
 
 df_global_runs <- tibble(iteration = 1:n_iterations) %>%
   mutate(
-# Apply the sampling 
+# Apply the sampling
     sampled_metadata = map(iteration, ~ draw_flexible_subset(meta_df, target_n = cohort_n)),
     
 # Apply Limma to each subsample
@@ -1966,7 +1996,7 @@ df_global_runs <- tibble(iteration = 1:n_iterations) %>%
       
       # Apply contrasts to the fitted model
 fit2_sub <- contrasts.fit(fit_sub, cont.matrix)
-# Apply empirical Bayes moderation 
+# Apply empirical Bayes moderation
       fit2_sub <- eBayes(fit2_sub, robust = TRUE, trend = TRUE)
       
       # Extract results
@@ -1982,15 +2012,16 @@ fit2_sub <- contrasts.fit(fit_sub, cont.matrix)
     })
   )
 
-## 4. Data Processing & Summary
+# 4. Data Processing & Summary
 saureus_human_subsampled_degs <- df_global_runs %>%
   select(iteration, limma_results) %>%
   unnest(limma_results) %>%
   clean_names() %>%
-    #Calculate errors by iteration
+    # Calculate errors by iteration
   mutate(
     se_iteration = abs(log_fc / t),
-    sd_iteration = se_iteration / sqrt(0.4) # N = 5
+    # N = 5
+    sd_iteration = se_iteration / sqrt(0.4)
   ) %>% 
   group_by(comparison, symbol) %>%
   summarise(
@@ -2011,7 +2042,7 @@ saureus_human_subsampled_degs <- df_global_runs %>%
   mutate(condition = "Saureus_Day1", organism = "Human", timepoint = "24") %>% 
   rename(human_symbol = symbol)
 
-# Save
+# Save table
 saureus_human_subsampled_degs %>% saveRDS(file = here("tables", "Differential gene expression", "saureus_human_dge_subsampled_degs.rds"))
 
 # Summary report
@@ -2039,15 +2070,20 @@ log2fc_sample_symbol = log2fc_sample %>%
                distinct(),
              by = "probe_id")
 
-#Compute summary statistics
+# Compute summary statistics
 log2fc_summary = log2fc_sample_symbol %>% 
   group_by(human_symbol, timepoint) %>%
   summarise(
-    avg_log2fc = mean(log2fc, na.rm = TRUE),  # mean log2 fold change
-    n_subjects = n(),                         # number of samples
-    sd = sd(log2fc, na.rm = TRUE),             # standard deviation
-    se = sd / sqrt(n_subjects),               # standard error
-    effect_size = avg_log2fc / sd)            # Cohen’s d-like effect size
+    # mean log2 fold change
+    avg_log2fc = mean(log2fc, na.rm = TRUE),
+    # number of samples
+    n_subjects = n(),
+    # standard deviation
+    sd = sd(log2fc, na.rm = TRUE),
+    # standard error
+    se = sd / sqrt(n_subjects),
+    # Cohen’s d-like effect size
+    effect_size = avg_log2fc / sd)
 
 
 # Reshape expression data from wide to long format
@@ -2065,7 +2101,7 @@ log2_hgnc_symbol_wide = human_exprs %>%
   pivot_wider(names_from = timepoint, values_from = value, names_prefix = "day_") 
 
 
-#Unpaired
+# Unpaired
 log2fc_unpaired_ttest = log2_hgnc_symbol_wide %>%
   group_by(human_symbol) %>%
   
@@ -2104,11 +2140,11 @@ log2fc_paired_unpaired_ttest %>%
 Combine differential expression results from human and mouse datasets for cross-species comparison.
 
 ```{r}
-#Import results =======
-#DGE results ===========
+# Import results =======
+# DGE results ===========
 all_degs_mouse = readRDS(here("tables", "Differential gene expression", "saureus_mouse_dge_limma_degs.rds")) %>% 
   mutate(se = abs(mean_l2fc / t),
-         #N = 5
+         # N = 5
          sd = se / sqrt(5))
 
 all_degs_human = readRDS(here("tables", "Differential gene expression", "saureus_human_dge_subsampled_degs.rds")) 
@@ -2121,7 +2157,7 @@ all_degs_human_mouse = all_degs_mouse %>%
 all_degs_human_mouse %>% saveRDS(here("tables", "Differential gene expression", "saureus_human_mouse_dge_limma_degs.rds"))
 
 
-#Metadata ===========
+# Metadata ===========
 mouse_metadata = readRDS(file = here("tables", "processed_data", "saureus_mouse_metadata_filtered.rds"))
 human_metadata = readRDS(file = here("tables", "processed_data", "saureus_human_metadata.rds"))
 
@@ -2133,7 +2169,7 @@ human_mouse_metadata = mouse_metadata %>%
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
 human_mouse_metadata %>% saveRDS(file = here("tables", "processed_data", "saureus_human_mouse_metadata.rds"))
 
-#Merge sample log2fc =============
+# Merge sample log2fc =============
 mouse_log2fc_sample = readRDS(here("tables", "Differential gene expression", "saureus_mouse_log2fc_sample_clean_long.rds")) 
 mouse_exprs = readRDS(file = here("tables", "processed_data", "saureus_mouse_exprs_hgnc_symbol_long.rds"))
 human_log2fc_sample = readRDS(here("tables", "Differential gene expression", "saureus_human_log2fc_sample_clean_long.rds")) 
@@ -2173,7 +2209,7 @@ human_log2fc_sample_symbol = human_log2fc_sample %>%
 human_mouse_log2fc_samples = bind_rows(mouse_log2fc_sample_symbol, human_log2fc_sample_symbol) %>% 
   ungroup()
 
-#Check duplicates and remove
+# Check duplicates and remove
 human_symbol_dupes = human_mouse_log2fc_samples %>% 
 select(organism, timepoint, participant_id, geo_sample, human_symbol, log2fc) %>% 
 # Remove duplicate rows: eliminates redundant probe-to-gene mappings (one probe may match multiple transcript clusters)
@@ -2211,7 +2247,7 @@ Load the E. coli mouse dataset from saved RDS files.
 ecoli_mouse_log2_hgnc_symbol = readRDS(file = here("tables", "processed_data", "ecoli_mouse_exprs_hgnc_symbol_long.rds"))
 ecoli_mouse_metadata = readRDS(file = here("tables", "processed_data", "ecoli_mouse_metadata.rds"))
 
-#Create Expression Set
+# Create Expression Set
 eset_mouse_ecoli <- ExpressionSet(
   assayData = ecoli_mouse_log2_hgnc_symbol %>% 
 # Move identifier column to row names: required format for ExpressionSet and Limma (matrix must have rownames)
@@ -2220,7 +2256,7 @@ eset_mouse_ecoli <- ExpressionSet(
 # Convert metadata to AnnotatedDataFrame: formal phenotype data structure required by ExpressionSet
   phenoData = AnnotatedDataFrame(ecoli_mouse_metadata))
 
-#Save
+# Save table
 eset_mouse_ecoli %>% saveRDS(file = here("tables", "Differential gene expression", "ecoli_mouse_eset.rds"))
 ```
 
@@ -2246,17 +2282,20 @@ rowSums() %>%
 eset_filtered <- eset_mouse_ecoli[genes_to_keep, ]
 
 # Build design matrix
-design <- model.matrix(~ condition + 0, # 0 defines the way we compare the samples
+# 0 defines the way we compare the samples
+design <- model.matrix(~ condition + 0,
                        eset_filtered) 
 
 # Ensure syntactically valid column names: replaces spaces/special characters with dots for model.matrix compatibility
-colnames(design) <- make.names(colnames(design))  # Avoids blank spaces
+# Avoids blank spaces
+colnames(design) <- make.names(colnames(design))
 
 # Estimate the correlation between measurements made on the same subject (paired-samples)
 corfit <- duplicateCorrelation(eset_filtered, 
                                design = design, 
                                block = eset_filtered$subject_id)
-corfit$consensus #-0.06
+# -0.06
+corfit$consensus
 
 # Estimate sample-specific quality weights using arrayWeights: down-weights arrays with excessive noise to improve statistical power
 aw <- arrayWeights(eset_filtered, design)
@@ -2302,10 +2341,10 @@ plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 
 # Extract DEGs for every contrast
 
-## For every contrast
+# For every contrast
 # Iterate over each contrast column: extract DEGs from every comparison in one pass
 results_list <- lapply(1:ncol(fit2), function(i) {
-# Extract differentially expressed genes using the treat method (tests whether log2FC exceeds a minimum threshold, not just non-zero)
+# Extract differentially expressed genes using the treat method (tests whether log2FC exceeds a minimum threshold, not non-zero)
   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
     mutate(comparison = colnames(fit2)[i]) %>% 
     rownames_to_column("symbol")
@@ -2341,7 +2380,7 @@ all_degs_mouse_ecoli= all_contrasts_degs %>%
          ci_upper = ci_r,
          ci_lower = ci_l)
 	
-# #Save
+# Save table
 all_degs_mouse_ecoli %>% saveRDS(file = here("tables", "Differential gene expression", "ecoli_mouse_dge_limma_degs.rds"))
 
 all_degs_mouse_ecoli %>% 
@@ -2373,15 +2412,20 @@ log2fc_sample_symbol = log2fc_sample %>%
 Compute summary statistics and perform paired and unpaired t-tests for each timepoint.
 
 ```{r}
-#Compute summary statistics
+# Compute summary statistics
 log2fc_summary = log2fc_sample_symbol %>% 
   group_by(human_symbol, timepoint) %>%
   summarise(
-    avg_log2fc = mean(log2fc, na.rm = TRUE),  # mean log2 fold change
-    n_subjects = n(),                         # number of samples
-    sd = sd(log2fc, na.rm = TRUE),             # standard deviation
-    se = sd / sqrt(n_subjects),               # standard error
-    effect_size = avg_log2fc / sd)            # Cohen’s d-like effect size
+    # mean log2 fold change
+    avg_log2fc = mean(log2fc, na.rm = TRUE),
+    # number of samples
+    n_subjects = n(),
+    # standard deviation
+    sd = sd(log2fc, na.rm = TRUE),
+    # standard error
+    se = sd / sqrt(n_subjects),
+    # Cohen’s d-like effect size
+    effect_size = avg_log2fc / sd)
 
 log2_hgnc_symbol_wide = mouse_exprs %>%
   select(-probe) %>% 
@@ -2439,7 +2483,7 @@ log2fc_paired_ttest <- log2_hgnc_symbol_wide %>%
          test = "t-Test",
          paired = "Paired")
 
-#Unpaired
+# Unpaired
 log2fc_unpaired_ttest = log2_hgnc_symbol_wide %>%
   group_by(human_symbol) %>%
   
@@ -2514,7 +2558,7 @@ ecoli_human_metadata = readRDS(file = here("tables", "processed_data", "ecoli_hu
 
 dim(ecoli_human_metadata)
 
-#Create Expression Set
+# Create Expression Set
 eset_human_ecoli <- ExpressionSet(
   assayData = human_ecoli_log2_filtered_symbol %>% 
     column_to_rownames("human_symbol") %>% 
@@ -2522,10 +2566,10 @@ eset_human_ecoli <- ExpressionSet(
     as.matrix(),
   phenoData = AnnotatedDataFrame(ecoli_human_metadata)) 
 
-#metadata = 62 rows
-#exprs data = 62 cols
+# metadata = 62 rows
+# exprs data = 62 cols
 
-#Save
+# Save table
 eset_human_ecoli %>% saveRDS(file = here("tables", "Differential gene expression", "ecoli_human_eset.rds"))
 
 
@@ -2538,13 +2582,13 @@ Load the E. coli human dataset from saved RDS files.
 
 ##### All
 ```{r}
-# # Load data
+# Load data
 # human_ecoli_log2_filtered_symbol = readRDS(file = here("tables", "processed_data", "ecoli_human_exprs_hgnc_symbol.rds"))
 # ecoli_human_metadata = readRDS(file = here("tables", "processed_data", "ecoli_human_metadata.rds"))
 # eset_human_ecoli = readRDS(file = here("tables", "Differential gene expression", "ecoli_human_eset.rds"))
 # 
 # 
-# # Filter low-expressed genes (log2 > 6 in >= 5 samples)
+# Filter low-expressed genes (log2 > 6 in >= 5 samples)
 # genes_to_keep <- exprs(eset_human_ecoli) %>%
 # as.data.frame() %>%
 # mutate(across(everything(), ~ . > 6)) %>%
@@ -2553,97 +2597,97 @@ Load the E. coli human dataset from saved RDS files.
 # 
 # eset_filtered <- eset_human_ecoli[genes_to_keep, ]
 # 
-# # Build design matrix
+# Build design matrix
 # design <- model.matrix(~ status + age + sex + ethnicity,
-#                        data = pData(eset_filtered))
+# data = pData(eset_filtered))
 # 
-# # Ensure syntactically valid column names
-# colnames(design) <- make.names(colnames(design))  # Avoids blank spaces
+# Ensure syntactically valid column names
+# colnames(design) <- make.names(colnames(design)) # Avoids blank spaces
 # rownames(design) <- rownames(pData(eset_filtered))
 # 
-# # Estimate sample-specific quality weights using arrayWeights
+# Estimate sample-specific quality weights using arrayWeights
 # aw <- arrayWeights(eset_filtered, design)
-# # Barplot of array weights
+# Barplot of array weights
 # barplot(
-#   aw,
-#   names.arg = eset_filtered$condition,
-#   main = "Sample Weights Diagnostic",
-#   ylab = "Weight",
-#   las = 2,
-#   cex.names = 0.7,
-#   col = "skyblue"
+# aw,
+# names.arg = eset_filtered$condition,
+# main = "Sample Weights Diagnostic",
+# ylab = "Weight",
+# las = 2,
+# cex.names = 0.7,
+# col = "skyblue"
 # )
-#   col = "skyblue"
+# col = "skyblue"
 # )
-#   col = "skyblue"
+# col = "skyblue"
 # )
-#   col = "skyblue"
+# col = "skyblue"
 # )
-#   col = "skyblue"
+# col = "skyblue"
 # )
 # 
-# # Fit linear model
-# fit <- lmFit(eset_filtered, 
-#              design,
-#              weights = aw) 
+# Fit linear model
+# fit <- lmFit(eset_filtered,
+# design,
+# weights = aw)
 # 
-# # List available conditions
-# colnames(design) %>% 
-#   as.data.frame() %>% 
-#   arrange(.)
+# List available conditions
+# colnames(design) %>%
+# as.data.frame() %>%
+# arrange(.)
 # 
-# # Define contrasts
+# Define contrasts
 # cont.matrix <- makeContrasts(statusinfected, levels = design)
 # 
-# # Apply contrasts to the fitted model
+# Apply contrasts to the fitted model
 # fit2 <- contrasts.fit(fit, cont.matrix)
-# # Apply empirical Bayes moderation 
+# Apply empirical Bayes moderation
 # fit2 <- limma::eBayes(fit2,
-#                       trend = T,
-#                       robust = T)
+# trend = T,
+# robust = T)
 # 
-# # Diagnostic plot
+# Diagnostic plot
 # plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 # 
-# # Extract DEGs for every contrast
+# Extract DEGs for every contrast
 # 
-# ## For every contrast
+# For every contrast
 # results_list <- lapply(1:ncol(fit2), function(i) {
-# # Extract differentially expressed genes using the treat method (tests whether log2FC exceeds a minimum threshold, not just non-zero)
-#   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
-#     mutate(comparison = colnames(fit2)[i]) %>% 
-#     rownames_to_column("symbol")
-#   })
+# Extract differentially expressed genes using the treat method (tests whether log2FC exceeds a minimum threshold, not non-zero)
+# topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
+# mutate(comparison = colnames(fit2)[i]) %>%
+# rownames_to_column("symbol")
+# })
 # 
-# # Combine all results
+# Combine all results
 # all_contrasts_degs <- bind_rows(results_list)
 # 
-# # Get all DEGs and clean dataset
-# all_degs_human_ecoli= all_contrasts_degs %>% 
-#   dplyr::select(comparison, everything()) %>% 
-#   dplyr::mutate(comparison = str_replace(comparison, "\\.\\.\\.", "_") %>% 
-#            str_replace(., "timepoint", "Time") %>% 
-#            str_replace(., "treatment", "")) %>% 
-#   separate(comparison, sep = " - ", into = c("comparisonA", "comparisonRef")) %>% 
-#   dplyr::mutate(comparisonRef = str_replace(comparisonRef, "treatment", "Time0")) %>% 
-#   dplyr::mutate(condition = case_when(comparisonA == "statusinfected"	~ "Ecoli_24h",
-#                                T~comparisonA),
-#          organism = "Human",
-#         timepoint = str_remove(condition, "Ecoli_") %>% str_remove("h")) %>% 
-#   dplyr::select(condition, everything()) %>% 
-#   clean_names() %>% 
-#   dplyr::rename(human_symbol = symbol,
-#          mean_l2fc = log_fc,
-#          ci_upper = ci_r,
-#          ci_lower = ci_l)
+# Get all DEGs and clean dataset
+# all_degs_human_ecoli= all_contrasts_degs %>%
+# dplyr::select(comparison, everything()) %>%
+# dplyr::mutate(comparison = str_replace(comparison, "\\.\\.\\.", "_") %>%
+# str_replace(., "timepoint", "Time") %>%
+# str_replace(., "treatment", "")) %>%
+# separate(comparison, sep = " - ", into = c("comparisonA", "comparisonRef")) %>%
+# dplyr::mutate(comparisonRef = str_replace(comparisonRef, "treatment", "Time0")) %>%
+# dplyr::mutate(condition = case_when(comparisonA == "statusinfected" ~ "Ecoli_24h",
+# T~comparisonA),
+# organism = "Human",
+# timepoint = str_remove(condition, "Ecoli_") %>% str_remove("h")) %>%
+# dplyr::select(condition, everything()) %>%
+# clean_names() %>%
+# dplyr::rename(human_symbol = symbol,
+# mean_l2fc = log_fc,
+# ci_upper = ci_r,
+# ci_lower = ci_l)
 # 	
-# # #Save
+# Save
 # all_degs_human_ecoli %>% saveRDS(file = here("tables", "Differential gene expression", "ecoli_human_dge_limma_degs.rds"))
 # 
-# all_degs_human_ecoli %>% 
-#   dplyr::group_by(condition) %>%
-#   dplyr::filter(adj_p_val <= 0.05) %>% 
-#   dplyr::summarise(n_degs = n())
+# all_degs_human_ecoli %>%
+# dplyr::group_by(condition) %>%
+# dplyr::filter(adj_p_val <= 0.05) %>%
+# dplyr::summarise(n_degs = n())
 
 ```
 
@@ -2654,7 +2698,7 @@ Load the E. coli human dataset from saved RDS files.
 Run the subsampling loop to assess the impact of cohort composition on differential expression results.
 
 ```{r Subsampling loop}
-## 1. Load Data & Prepare ExpressionSet
+# 1. Load Data & Prepare ExpressionSet
 human_metadata <- readRDS(file = here("tables", "processed_data", "ecoli_human_metadata.rds"))
 eset_human <- readRDS(file = here("tables", "Differential gene expression", "ecoli_human_eset.rds"))
 
@@ -2710,10 +2754,11 @@ draw_stratified_samples_ecoli <- function(metadata, n_per_status = 5) {
   return(sub_meta)
 }
 
-## 3. Multi-Iteration Simulation Loop
+# 3. Multi-Iteration Simulation Loop
 
 n_iterations <- 200 
-samples_per_group <- 5  # 5 control/healthy + 5 infected = 10 total samples per iteration
+# 5 control/healthy + 5 infected = 10 total samples per iteration
+samples_per_group <- 5
 
 set.seed(123) 
 
@@ -2734,7 +2779,7 @@ df_global_runs <- tibble(iteration = 1:n_iterations) %>%
       # Compute localized array weights
       aw_sub <- arrayWeights(sub_expr, design_sub)
       
-      # Fit linear model 
+      # Fit linear model
       fit_sub <- lmFit(sub_expr, design = design_sub, weights = aw_sub)
       
       # Define directional mathematical contrasts matching column identities
@@ -2762,15 +2807,16 @@ fit2_sub <- contrasts.fit(fit_sub, cont.matrix)
     })
   )
 
-## 4. Data Processing & Summary
+# 4. Data Processing & Summary
 ecoli_human_subsampled_degs <- df_global_runs %>%
   select(iteration, limma_results) %>%
   unnest(limma_results) %>%
    clean_names() %>%
-    #Calculate errors by iteration
+    # Calculate errors by iteration
   mutate(
     se_iteration = abs(log_fc / t),
-    sd_iteration = se_iteration / sqrt(0.4) # N = 5
+    # N = 5
+    sd_iteration = se_iteration / sqrt(0.4)
   ) %>% 
   group_by(comparison, symbol) %>%
   summarise(
@@ -2798,7 +2844,7 @@ ecoli_human_subsampled_degs <- df_global_runs %>%
   dplyr::rename(human_symbol = symbol) %>% 
   clean_names() 
 
-# Save
+# Save table
 ecoli_human_subsampled_degs %>% saveRDS(file = here("tables", "Differential gene expression", "ecoli_human_dge_subsampled_degs.rds"))
 
 # Summary report
@@ -2822,15 +2868,20 @@ log2fc_sample_symbol = log2fc_sample %>%
              by = "probe_id")
 
 
-#Compute summary statistics
+# Compute summary statistics
 log2fc_summary = log2fc_sample_symbol %>% 
   group_by(human_symbol) %>%
   summarise(
-    avg_log2fc = mean(log2fc, na.rm = TRUE),  # mean log2 fold change
-    n_subjects = n(),                         # number of samples
-    sd = sd(log2fc, na.rm = TRUE),             # standard deviation
-    se = sd / sqrt(n_subjects),               # standard error
-    effect_size = avg_log2fc / sd)            # Cohen’s d-like effect size
+    # mean log2 fold change
+    avg_log2fc = mean(log2fc, na.rm = TRUE),
+    # number of samples
+    n_subjects = n(),
+    # standard deviation
+    sd = sd(log2fc, na.rm = TRUE),
+    # standard error
+    se = sd / sqrt(n_subjects),
+    # Cohen’s d-like effect size
+    effect_size = avg_log2fc / sd)
 
 log2_hgnc_symbol_wide = log2fc_sample_symbol %>%
   ungroup() %>% 
@@ -2845,7 +2896,7 @@ log2_hgnc_symbol_wide = log2fc_sample_symbol %>%
   # Reshape to wide format with one column per timepoint
   pivot_wider(names_from = timepoint, values_from = value, names_prefix = "hour_")
 
-#Unpaired
+# Unpaired
 log2fc_unpaired_ttest = log2_hgnc_symbol_wide %>%
   group_by(human_symbol) %>%
     summarise(pval_hour24 = tryCatch(t.test(hour_24, hour_0, paired = F, var.equal = FALSE, alternative = "two.sided")$p.value,
@@ -2877,10 +2928,10 @@ Combine differential expression results from human and mouse datasets for cross-
 
 ```{r}
 
-#Merge DGE results ===========
+# Merge DGE results ===========
 all_degs_mouse = readRDS(here("tables", "Differential gene expression", "ecoli_mouse_dge_limma_degs.rds")) %>% 
   mutate(se = abs(mean_l2fc / t),
-         #N = 5
+         # N = 5
          sd = se / sqrt(5))
 
 all_degs_human = readRDS(here("tables", "Differential gene expression", "ecoli_human_dge_subsampled_degs.rds"))
@@ -2888,10 +2939,10 @@ all_degs_human = readRDS(here("tables", "Differential gene expression", "ecoli_h
 all_degs_human_mouse = all_degs_mouse %>% 
   bind_rows(all_degs_human)
 
-#Save
+# Save table
 all_degs_human_mouse %>% saveRDS(here("tables", "Differential gene expression", "ecoli_human_mouse_dge_limma_degs.rds"))
 
-#Merge sample log2fc =============
+# Merge sample log2fc =============
 mouse_log2fc_sample = readRDS(here("tables", "Differential gene expression", "ecoli_mouse_log2fc_sample_clean_long.rds")) 
 mouse_exprs = readRDS(file = here("tables", "processed_data", "ecoli_mouse_exprs_hgnc_symbol_long.rds"))
 human_log2fc_sample = readRDS(here("tables", "Differential gene expression", "ecoli_human_log2fc_sample_clean_long.rds")) 
@@ -2944,7 +2995,7 @@ mouse_log2_hgnc_symbol = readRDS(file = here("tables", "processed_data", "trauma
 mouse_metadata = read_csv(file = here("tables", "processed_data", "trauma_burn_mouse_metadata.csv")) %>% 
   filter(str_detect(treatment, "Burn"))
 
-#Create Expression Set
+# Create Expression Set
 eset_mouse <- ExpressionSet(
   assayData = mouse_log2_hgnc_symbol %>% 
 # Move identifier column to row names: required format for ExpressionSet and Limma (matrix must have rownames)
@@ -2967,7 +3018,8 @@ genes_to_keep <- exprs(eset_mouse) %>%
 
 eset_filtered <- eset_mouse[genes_to_keep, ]
 
-design <- model.matrix(~ condition + 0, # 0 defines the way we compare the samples
+# 0 defines the way we compare the samples
+design <- model.matrix(~ condition + 0,
                        eset_filtered) 
 
 
@@ -3028,7 +3080,7 @@ all_degs_mouse_burn %>%
   filter(adj_p_val <= 0.05) %>% 
   summarise(n_degs = n())
 	
-#Save
+# Save table
 # all_degs_mouse_burn %>% saveRDS(file = here("tables", "Differential gene expression", "burn_mouse_dge_limma_degs.rds"))
 
 ```
@@ -3083,19 +3135,20 @@ mouse_log2_hgnc_symbol = readRDS(file = here("tables", "processed_data", "trauma
 mouse_metadata = read_csv(file = here("tables", "processed_data", "trauma_burn_mouse_metadata.csv")) %>% 
   filter(str_detect(treatment, "Trauma"))
 
-#Create Expression Set
+# Create Expression Set
 eset_mouse <- ExpressionSet(
   assayData = mouse_log2_hgnc_symbol %>% 
     column_to_rownames("human_symbol") %>% 
     select(all_of(mouse_metadata$geo_sample)) %>%
-    #Check if expression is log2 transformed
+    # Check if expression is log2 transformed
     as.matrix(),
   phenoData = AnnotatedDataFrame(mouse_metadata %>% 
                                    column_to_rownames("geo_sample") %>% 
                                    mutate(condition = paste0(treatment, "_", timepoint))))
 
-#Check if expression is log2 transformed
-exprs(eset_mouse) #values must be in the 0-16 range typically
+# Check if expression is log2 transformed
+# values must be in the 0-16 range typically
+exprs(eset_mouse)
 
 # Filter low-expressed genes (log2 > 6 in >= 5 samples)
 genes_to_keep <- exprs(eset_mouse) %>% 
@@ -3107,21 +3160,26 @@ genes_to_keep <- exprs(eset_mouse) %>%
 eset_filtered <- eset_mouse[genes_to_keep, ]
 
 # Build design matrix
-design <- model.matrix(~ condition + 0, # 0 defines the way we compare the samples
+# 0 defines the way we compare the samples
+design <- model.matrix(~ condition + 0,
                        eset_filtered) 
 
 # Ensure syntactically valid column names
-colnames(design) <- make.names(colnames(design))  # Avoids blank spaces
+# Avoids blank spaces
+colnames(design) <- make.names(colnames(design))
 
 # Estimate sample-specific quality weights using arrayWeights
 aw <- arrayWeights(eset_filtered, design)
 # Barplot of array weights
 barplot(aw, 
-        names.arg = eset_filtered$condition, # Label x-axis with condition names
+        # Label x-axis with condition names
+        names.arg = eset_filtered$condition,
         main = "Sample Weights Diagnostic", 
         ylab = "Weight", 
-        las = 2,           # Rotate x-axis labels 90 degrees
-        cex.names = 0.7,   # Reduce font size when many labels
+        # Rotate x-axis labels 90 degrees
+        las = 2,
+        # Reduce font size when many labels
+        cex.names = 0.7,
         col = "skyblue")
 
 # Fit linear model
@@ -3177,7 +3235,7 @@ all_degs_mouse = all_contrasts_degs %>%
 
 all_degs_mouse$condition %>% unique()
 	
-# #Save
+# Save table
 all_degs_mouse %>% saveRDS(file = here("tables", "Differential gene expression", "trauma_mouse_dge_limma_degs.rds"))
 
 all_degs_mouse %>% 
@@ -3221,7 +3279,7 @@ log2fc_unpaired_ttest = log2fc_sample_symbol %>%
          )
 
 log2fc_unpaired_ttest %>% 
-# Save
+# Save table
   saveRDS(file = here("tables", "Differential gene expression", "trauma_mouse_log2fc_paired_unpaired_ttest.rds"))
 
 ```
@@ -3244,18 +3302,19 @@ human_metadata = read_csv(file = here("tables", "processed_data", "burn_human_me
         age = scale(age)
       )
     
-#Create Expression Set
+# Create Expression Set
 eset_human <- ExpressionSet(
   assayData = human_log2_hgnc_symbol %>% 
     column_to_rownames("human_symbol") %>% 
     select(all_of(human_metadata$geo_sample)) %>%
-    #Check if expression is log2 transformed
+    # Check if expression is log2 transformed
     as.matrix(),
   phenoData = AnnotatedDataFrame(human_metadata %>% 
                                    column_to_rownames("geo_sample")))
 
-#Check if expression is log2 transformed
-exprs(eset_human) #values must be in the 0-16 range typically
+# Check if expression is log2 transformed
+# values must be in the 0-16 range typically
+exprs(eset_human)
 
 # Filter low-expressed genes (log2 > 6 in >= 5 samples)
 # Extract raw expression matrix from the ExpressionSet
@@ -3272,7 +3331,8 @@ design <- model.matrix(~ condition + age + sex + 0,
                        eset_filtered) 
 
 # Ensure syntactically valid column names
-colnames(design) <- make.names(colnames(design))  # Avoids blank spaces
+# Avoids blank spaces
+colnames(design) <- make.names(colnames(design))
 
 # Estimate sample-specific quality weights using arrayWeights
 aw <- arrayWeights(eset_filtered, design)
@@ -3316,7 +3376,7 @@ fit2 <- eBayes(fit2, trend = T, robust = T)
 plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 
 # Extract DEGs for every contrast
-## For every contrast
+# For every contrast
 results_list <- lapply(1:ncol(fit2), function(i) {
   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
     mutate(comparison = colnames(fit2)[i]) %>% 
@@ -3339,7 +3399,7 @@ all_degs_human = all_contrasts_degs %>%
 
 all_degs_human$condition %>% unique()
 	
-# #Save
+# Save table
 all_degs_human %>% saveRDS(file = here("tables", "Differential gene expression", "burn_human_dge_limma_degs.rds"))
 
 all_degs_human %>% 
@@ -3361,7 +3421,7 @@ library(limma)
 library(here)
 library(janitor)
 
-## 1. Load Data & Prepare ExpressionSet
+# 1. Load Data & Prepare ExpressionSet
 human_log2_hgnc_symbol <- readRDS(file = here("tables", "processed_data", "burn_human_exprs_hgnc_symbol.rds"))
 human_metadata <- read_csv(file = here("tables", "processed_data", "burn_human_metadata.csv")) %>%  
   mutate(
@@ -3387,7 +3447,7 @@ genes_to_keep <- exprs(eset_human) %>%
 
 eset_filtered <- eset_human[genes_to_keep, ]
 meta_df <- as_tibble(pData(eset_filtered), rownames = "sample_id")
-# Extract raw expression matrix 
+# Extract raw expression matrix
 expr_matrix <- exprs(eset_filtered)
 unique_participants <- meta_df$sample_id %>% unique()
 
@@ -3431,11 +3491,10 @@ draw_stratified_samples <- function(metadata, n_per_condition = 5) {
   return(sub_meta)
 }
 
-# ==============================================================================
 # 3. RUN MULTI-ITERATION SIMULATION LOOP (DIRECT SAMPLE ESTIMATION)
-# ==============================================================================
 n_iterations <- 200 
-samples_per_group <- 5  # 5 control + (5 samples * 4 timepoints) = 25 total samples per iteration
+# 5 control + (5 samples * 4 timepoints) = 25 total samples per iteration
+samples_per_group <- 5
 
 # Set random seed for reproducibility
 set.seed(123) 
@@ -3485,17 +3544,16 @@ fit2_sub <- contrasts.fit(fit_sub, cont.matrix)
     })
   )
 
-# ==============================================================================
 # 4. POST-SIMULATION COMPILATION & SIGNIFICANCE SUMMARIES
-# ==============================================================================
 burn_human_subsampled_degs <- df_global_runs %>%
   select(iteration, limma_results) %>%
   unnest(limma_results) %>%
     clean_names() %>%
-    #Calculate errors by iteration
+    # Calculate errors by iteration
   mutate(
     se_iteration = abs(log_fc / t),
-    sd_iteration = se_iteration / sqrt(0.4) # N = 5
+    # N = 5
+    sd_iteration = se_iteration / sqrt(0.4)
   ) %>% 
   group_by(comparison, symbol) %>%
   summarise(
@@ -3516,7 +3574,7 @@ burn_human_subsampled_degs <- df_global_runs %>%
   rename(human_symbol = symbol, condition = comparison) %>%
   mutate(organism = "Human") 
 
-# Save Downsampled DEGs Output 
+# Save Downsampled DEGs Output
 burn_human_subsampled_degs %>% saveRDS(file = here("tables", "Differential gene expression", "burn_human_dge_subsampled_degs.rds"))
 
 # Print
@@ -3585,7 +3643,7 @@ human_metadata = read_csv(file = here("tables", "processed_data", "trauma_human_
       ) %>% 
   filter(!subject_id %in% c(outliers))
 
-#Create Expression Set
+# Create Expression Set
 eset_human <- ExpressionSet(
   assayData = human_log2_hgnc_symbol %>% 
     select(-probe) %>% 
@@ -3595,8 +3653,9 @@ eset_human <- ExpressionSet(
   phenoData = AnnotatedDataFrame(human_metadata %>% 
                                    column_to_rownames("geo_sample")))
 
-#Check if expression is log2 transformed
-exprs(eset_human) #values must be in the 0-16 range typically
+# Check if expression is log2 transformed
+# values must be in the 0-16 range typically
+exprs(eset_human)
 
 # Filter low-expressed genes (log2 > 6 in >= 5 samples)
 genes_to_keep <- exprs(eset_human) %>% 
@@ -3612,17 +3671,18 @@ design <- model.matrix(~ condition + age + sex + 0,
                        eset_filtered) 
 
 # Ensure syntactically valid column names
-colnames(design) <- make.names(colnames(design))  # Avoids blank spaces
+# Avoids blank spaces
+colnames(design) <- make.names(colnames(design))
 
 # aw <- arrayWeights(eset_filtered, design)
 # 
-# barplot(aw, 
-#         names.arg = eset_filtered$condition, 
-#         main = "Sample Weights Diagnostic", 
-#         ylab = "Weight", 
-#         las = 2,           
-#         cex.names = 0.7,  
-#         col = "skyblue")
+# barplot(aw,
+# names.arg = eset_filtered$condition,
+# main = "Sample Weights Diagnostic",
+# ylab = "Weight",
+# las = 2,
+# cex.names = 0.7,
+# col = "skyblue")
 
 # Fit linear model
 fit <- lmFit(eset_filtered, 
@@ -3649,7 +3709,7 @@ cont_matrix <- makeContrasts(
 
 # Apply contrasts to the fitted model
 fit2 <- contrasts.fit(fit, cont_matrix)
-# Apply empirical Bayes moderation 
+# Apply empirical Bayes moderation
 fit2 <- eBayes(fit2, 
                # trend = T, #Does not need trend
                robust = T
@@ -3660,10 +3720,10 @@ plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 
 # Extract DEGs for every contrast
 
-## For every contrast
+# For every contrast
 # Iterate over each contrast column: extract DEGs from every comparison in one pass
 results_list <- lapply(1:ncol(fit2), function(i) {
-# Extract differentially expressed genes 
+# Extract differentially expressed genes
   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
     mutate(comparison = colnames(fit2)[i]) %>% 
     rownames_to_column("symbol")
@@ -3685,7 +3745,7 @@ all_degs_human = all_contrasts_degs %>%
 
 all_degs_human$condition %>% unique()
 	
-# #Save
+# Save table
 all_degs_human %>% saveRDS(file = here("tables", "Differential gene expression", "trauma_human_dge_limma_degs.rds"))
 
 all_degs_human %>% 
@@ -3708,7 +3768,7 @@ library(limma)
 library(here)
 library(janitor)
 
-## 1. Load Data, Filter Outliers, & Prepare ExpressionSet
+# 1. Load Data, Filter Outliers, & Prepare ExpressionSet
 human_log2_hgnc_symbol <- readRDS(file = here("tables", "processed_data", "trauma_human_exprs_hgnc_symbol.rds"))
 outliers <- readRDS(file = here("tables", "processed_data", "trauma_human_metadata_outliers.rds"))
 
@@ -3785,11 +3845,10 @@ draw_stratified_samples <- function(metadata, n_per_condition = 5) {
   return(sub_meta)
 }
 
-# ==============================================================================
 # 3. RUN MULTI-ITERATION SIMULATION LOOP (DIRECT SAMPLE ESTIMATION)
-# ==============================================================================
 n_iterations <- 200 
-samples_per_group <- 5  # 5 control + (5 samples * 4 timepoints) = 25 total samples per iteration
+# 5 control + (5 samples * 4 timepoints) = 25 total samples per iteration
+samples_per_group <- 5
 
 # Set random seed for reproducibility: ensures that subsampling draws the same iterations across runs
 set.seed(123) 
@@ -3839,19 +3898,18 @@ fit2_sub <- contrasts.fit(fit_sub, cont.matrix)
     })
   )
 
-# ==============================================================================
 # 4. POST-SIMULATION COMPILATION & SIGNIFICANCE SUMMARIES
-# ==============================================================================
 trauma_human_subsampled_degs <- df_global_runs %>%
   select(iteration, limma_results) %>%
 # Unnest the list-column of Limma results into a flat data frame: one row per gene × comparison × iteration
   unnest(limma_results) %>%
 # Standardise column names to snake_case using janitor::clean_names for consistent tidyverse syntax
     clean_names() %>%
-    #Calculate errors by iteration
+    # Calculate errors by iteration
   mutate(
     se_iteration = abs(log_fc / t),
-    sd_iteration = se_iteration / sqrt(0.4) # N = 5
+    # N = 5
+    sd_iteration = se_iteration / sqrt(0.4)
   ) %>% 
   group_by(comparison, symbol) %>%
   summarise(
@@ -3896,9 +3954,7 @@ library(tidyverse)
 # Load required R package: makes its functions available in the current session
 library(patchwork)
 
-# ==============================================================================
 # 1. PROCESS SIMULATION ITERATIONS DATA (RAW METRICS)
-# ==============================================================================
 demographics_summary <- df_global_runs %>%
   select(iteration, sampled_metadata) %>%
   unnest(sampled_metadata) %>%
@@ -3914,9 +3970,7 @@ demographics_summary <- df_global_runs %>%
   ) %>%
   mutate(iteration = factor(iteration, levels = 1:max(iteration)))
 
-# ==============================================================================
 # 2. BUILD TOP PANEL: SUBSAMPLING RUNS (n=5 PER GROUP-CONDITION SPECIFICATION)
-# ==============================================================================
 
 # Initialise ggplot with aesthetic mappings: defines variables for x-axis, y-axis, colour, and fill
 plot_age <- ggplot(demographics_summary, aes(x = "Mean Age", y = iteration)) +
@@ -3970,9 +4024,7 @@ plot_sex <- demographics_summary %>%
 # Configure patchwork layout: assign relative widths to sub-plots for balanced display
 top_panel <- plot_age + plot_sex + plot_layout(widths = c(1, 1))
 
-# ==============================================================================
 # 3. BUILD BOTTOM PANEL: ORIGINAL TOTAL COHORT BASELINE (N=100)
-# ==============================================================================
 original_demographics <- human_metadata %>%
   mutate(age = str_remove(age, "y") %>% as.numeric(),
          sex = case_when(sex == "F" ~ "Female",
@@ -4033,9 +4085,7 @@ base_sex <- original_demographics %>%
 # Configure patchwork layout: assign relative widths to sub-plots for balanced display
 bottom_panel <- base_age + base_sex + plot_layout(widths = c(1, 1))
 
-# ==============================================================================
 # 4. STITCH COMPLETE GRAPHICAL CANVAS
-# ==============================================================================
 final_canvas <- top_panel / bottom_panel + 
   plot_layout(heights = c(4, 1), guides = "collect") +
 # Add overall title to the combined figure using patchwork
@@ -4106,8 +4156,8 @@ Combine differential expression results from human and mouse datasets for cross-
 
 ```{r}
 
-###### DEGs
-#Burn
+# #### DEGs
+# Burn
 all_degs_human_burn = readRDS(here("tables", "Differential gene expression", "burn_human_dge_subsampled_degs.rds")) %>% 
   mutate(pathogen = "Burn", treatment = "Burn",
          timepoint = str_remove(condition, "Burn_") %>% 
@@ -4119,7 +4169,7 @@ all_degs_mouse_burn = readRDS(here("tables", "Differential gene expression", "bu
          timepoint = str_remove(condition, "Burn_") %>% 
            str_replace("D", "Day "),
          se = abs(mean_l2fc / t),
-         #N = 4
+         # N = 4
          sd = se / sqrt(4))
 
 # Merge DEG results from all conditions into a unified table: enables cross-pathogen comparison of transcriptional responses
@@ -4131,7 +4181,7 @@ all_degs_human_mouse_burn %>%
   saveRDS(file = here("tables", "Differential gene expression", "burn_human_mouse_dge_limma_degs.rds"))
 
 
-#Trauma
+# Trauma
 all_degs_human_trauma = readRDS(here("tables", "Differential gene expression", "trauma_human_dge_subsampled_degs.rds")) %>% 
   mutate(pathogen = "Trauma", treatment = "Trauma",
          timepoint = str_remove(condition, "Trauma_") %>% 
@@ -4143,7 +4193,7 @@ all_degs_mouse_trauma = readRDS(here("tables", "Differential gene expression", "
          timepoint = str_remove(condition, "Trauma_") %>% 
            str_replace("D", "Day "),
          se = abs(mean_l2fc / t),
-         #N = 4
+         # N = 4
          sd = se / sqrt(4))
 
 # Merge DEG results from all conditions into a unified table: enables cross-pathogen comparison of transcriptional responses
@@ -4181,7 +4231,8 @@ duchenne_exprs_matrix_normalized <- normalizeBetweenArrays(duchenne_exprs_matrix
                                                                     method = "quantile")
 
 # Diagnostics
-dim(duchenne_exprs_matrix_normalized) #7367   36
+# 7367 36
+dim(duchenne_exprs_matrix_normalized)
 
 # Create new ExpressionSet with normalized data
 eset_filtered <- ExpressionSet(
@@ -4189,7 +4240,7 @@ eset_filtered <- ExpressionSet(
   phenoData = AnnotatedDataFrame(mouse_duchenne_metadata %>%
                                    mutate(timepoint = as.character(timepoint) %>% as.factor())))
 
-#Save
+# Save table
 eset_filtered %>% 
   saveRDS(file = here("tables", "Differential gene expression", "duchenne_mouse_eset.rds"))
 
@@ -4264,7 +4315,7 @@ plotSA(fit2, main = "Sigma vs Abundance (Weights Applied)")
 # Extract DEGs for every contrast
 results_list <- lapply(1:ncol(fit2), function(i) {
   
-# Extract differentially expressed genes 
+# Extract differentially expressed genes
   topTreat(fit2, coef = i, adjust = "fdr", p.value = 1, number = Inf, confint = TRUE) %>%
     mutate(comparison = colnames(fit2)[i]) %>% 
     rownames_to_column("symbol")
@@ -4290,7 +4341,7 @@ all_degs_mouse = all_contrasts_degs %>%
          treatment = "DMD",
          pathogen = "DMD",
          se = abs(logFC / t),
-         #N = 3
+         # N = 3
          sd = se / sqrt(3)) %>% 
   select(condition, everything()) %>% 
   clean_names() %>% 
@@ -4306,7 +4357,7 @@ all_degs_mouse %>%
 
          
 	
-#Save
+# Save table
 all_degs_mouse %>% saveRDS(file = here("tables", "Differential gene expression", "duchenne_mouse_dge_limma_degs.rds"))
 
 
@@ -4354,9 +4405,9 @@ all_degs_mouse %>% saveRDS(file = here("tables", "Differential gene expression",
 Merge all analysis results into a comprehensive dataset.
 
 ```{r}
-#Merge results =====================
-#Metadata
-#S. aurues
+# Merge results =====================
+# Metadata
+# S. aurues
 human_mouse_metadata_saureus = readRDS(file = here("tables", "processed_data", "saureus_human_mouse_metadata.rds")) %>% 
   select(geo_sample, participant_id, organism, timepoint, time_unit, pathogen, treatment, age, sex, ethnicity, strain, tissue, tissue_infection, batch = batch_experimental) %>% 
   mutate(pathogen = "S. aureus",
@@ -4392,7 +4443,7 @@ fluad_human_mouse_metadata = readRDS(here("tables", "processed_data", "fluad_hum
   mutate(time_unit = "Day", timepoint = as.numeric(timepoint), age = as.character(age)) %>% 
   select(geo_sample, participant_id, organism, timepoint, time_unit, pathogen, vaccine, type, treatment, age, sex, ethnicity, strain, tissue)
 
-#Burn and Trauma
+# Burn and Trauma
 mouse_metadata_burn_trauma = read_csv(file = here("tables", "processed_data", "trauma_burn_mouse_metadata.csv")) %>% 
   filter(!str_detect(treatment, "LPS")) %>% 
   separate(timepoint, into = c("timepoint", "time_unit")) %>% 
@@ -4403,7 +4454,7 @@ mouse_metadata_burn_trauma = read_csv(file = here("tables", "processed_data", "t
          timepoint = as.numeric(timepoint)) %>% 
   select(geo_sample, participant_id, organism, timepoint, time_unit, pathogen, treatment, sex, strain, tissue)
   
-#Burn
+# Burn
 human_burn_metadata = read_csv(file = here("tables", "processed_data", "burn_human_metadata.csv")) %>% 
   rename(timepoint_original = timepoint,
          timepoint = timepoints_new) %>% 
@@ -4418,7 +4469,7 @@ human_burn_metadata = read_csv(file = here("tables", "processed_data", "burn_hum
 
 outliers = readRDS(file = here("tables", "processed_data", "trauma_human_metadata_outliers.rds"))
 
-#Trauma
+# Trauma
 human_trauma_metadata = read_csv(file = here("tables", "processed_data", "trauma_human_metadata.csv")) %>% 
   rename(timepoint_original = timepoint,
          timepoint = timepoints_new) %>% 
@@ -4430,11 +4481,11 @@ human_trauma_metadata = read_csv(file = here("tables", "processed_data", "trauma
          timepoint = str_remove(timepoint, "Day "),
          timepoint = if_else(treatment == "Control", "0", timepoint)) %>% 
   select(geo_sample, participant_id = subject_id, organism, timepoint_original, timepoint, time_unit, pathogen, treatment, age, sex, tissue) %>% 
-  #Remove outliers
+  # Remove outliers
   filter(!participant_id %in% c(outliers))
   
 
-#Unite datasets
+# Unite datasets
 all_human_mouse_metadata = bind_rows(
   human_mouse_metadata_saureus %>% 
     mutate(timepoint = as.character(timepoint),
@@ -4483,7 +4534,7 @@ Compile sample-level log2 fold-change data for all conditions and organisms.
 
 ```{r}
 
-# Load dataset 
+# Load dataset
 all_human_mouse_metadata =
   readRDS(here("tables", "processed_data", "all_human_mouse_metadata.rds"))
 
@@ -4512,7 +4563,7 @@ human_mouse_log2fc_samples_fluad = readRDS(file = here("tables", "Differential g
              by = join_by("participant_id", "timepoint", "organism")) %>% 
   select(human_symbol, geo_sample, log2fc, value_raw = value, day0_value_raw = day0) 
 
-#Burn and Trauma
+# Burn and Trauma
 mouse_log2fc_samples_trauma_burn = readRDS(here("tables", "Differential gene expression", "trauma_burn_mouse_log2fc_sample_clean_long.rds"))  %>% 
   select(human_symbol, geo_sample, log2fc, value_raw, day0_value_raw = value_raw_ref)
 
@@ -4523,7 +4574,7 @@ human_log2fc_samples_burn = readRDS(here("tables", "Differential gene expression
   select(human_symbol, geo_sample, log2fc, value_raw, day0_value_raw = value_raw_ref)
 
 
-#Unite
+# Unite
 all_human_mouse_samples_log2fc = bind_rows(
   human_mouse_log2fc_samples_saureus,
   human_mouse_log2fc_samples_ecoli,
@@ -4535,71 +4586,71 @@ all_human_mouse_samples_log2fc = bind_rows(
 ) %>% 
   select(human_symbol, geo_sample, log2fc, value_raw, day0_value_raw) 
 
-#Save
+# Save table
 all_human_mouse_samples_log2fc %>% 
   saveRDS(here("tables", "all_human_mouse_samples_log2fc.rds"))
 
 
 # --- Table 1: Log2FC Matrix ---
 # log2fc_matrix = all_human_mouse_samples_log2fc %>%
-#   select(human_symbol, geo_sample, log2fc) %>%
-#   pivot_wider(
-#     names_from = geo_sample, 
-#     values_from = log2fc
-#   )
+# select(human_symbol, geo_sample, log2fc) %>%
+# pivot_wider(
+# names_from = geo_sample,
+# values_from = log2fc
+# )
 # 
 # --- Table 2: Raw Values (Current Timepoints) ---
 # raw_values_matrix = all_human_mouse_samples_log2fc %>%
-#   select(human_symbol, geo_sample, value_raw) %>%
-#   pivot_wider(
-#     names_from = geo_sample, 
-#     values_from = value_raw
-#   )
+# select(human_symbol, geo_sample, value_raw) %>%
+# pivot_wider(
+# names_from = geo_sample,
+# values_from = value_raw
+# )
 # 
 # --- Table 3: Baseline (Day 0 Values) ---
 # baseline_day0_matrix = all_human_mouse_samples_log2fc %>%
-#   select(human_symbol, geo_sample, day0_value_raw) %>%
-#   distinct() %>%
-#   pivot_wider(
-#     names_from = geo_sample, 
-#     values_from = day0_value_raw
-#   )
+# select(human_symbol, geo_sample, day0_value_raw) %>%
+# distinct() %>%
+# pivot_wider(
+# names_from = geo_sample,
+# values_from = day0_value_raw
+# )
 # 
 # all_human_mouse_samples_log2fc_list = list(
-#   log2fc    = log2fc_matrix,
-#   raw_expr  = raw_values_matrix,
-#   baseline  = baseline_day0_matrix
+# log2fc = log2fc_matrix,
+# raw_expr = raw_values_matrix,
+# baseline = baseline_day0_matrix
 # )
-# all_human_mouse_samples_log2fc_list %>% 
-#   saveRDS(here("tables", "all_human_mouse_samples_log2fc_list.rds"))
+# all_human_mouse_samples_log2fc_list %>%
+# saveRDS(here("tables", "all_human_mouse_samples_log2fc_list.rds"))
 
-#Insert
+# Insert
 
-# log2fc_samples = readRDS(here("tables", "all_human_mouse_samples_log2fc.rds")) 
+# log2fc_samples = readRDS(here("tables", "all_human_mouse_samples_log2fc.rds"))
 
 # Filter human samples with trauma to decrease computation time
 
-# #Duplicate infection timepoints in human to match the mouse
-# log2fc_samples_annotated_matched = log2fc_samples_annotated %>% 
+# Duplicate infection timepoints in human to match the mouse
+# log2fc_samples_annotated_matched = log2fc_samples_annotated %>%
 #   
-  # #Duplicate infection timepoints in human to match the mouse
+  # Duplicate infection timepoints in human to match the mouse
   # bind_rows(
   # log2fc_samples_annotated %>%
   # filter(organism == "Human",
-  #        pathogen %in% c("Staphylococcus aureus", "Escherichia coli")) %>%
+  # pathogen %in% c("Staphylococcus aureus", "Escherichia coli")) %>%
   # select(pathogen, organism, participant_id, human_symbol, log2fc) %>%
-  # #Get timepoints from mouse
+  # Get timepoints from mouse
   # inner_join(log2fc_samples_annotated %>%
-  #              filter(organism == "Mouse",
-  #                    pathogen %in% c("Staphylococcus aureus", "Escherichia coli")) %>%
-  #              select(pathogen, treatment, timepoint) %>%
-  #              distinct(),
-  #            by = "pathogen")
+  # filter(organism == "Mouse",
+  # pathogen %in% c("Staphylococcus aureus", "Escherichia coli")) %>%
+  # select(pathogen, treatment, timepoint) %>%
+  # distinct(),
+  # by = "pathogen")
   # )
 
-# #Check result
+# Check result
 # log2fc_samples_annotated_matched %>%
-#   dplyr::count(pathogen, treatment, organism, timepoint)
+# dplyr::count(pathogen, treatment, organism, timepoint)
 
 
 ```
@@ -4608,39 +4659,37 @@ all_human_mouse_samples_log2fc %>%
 Load and combine differential expression results from all conditions.
 
 ```{r}
-#========================
 # Combine DGE results
-#========================
 # Load data
-#Fluad
+# Fluad
 all_degs_human_mouse_fluad = readRDS(here("tables", "Differential gene expression", "influenza_human_mouse_dge_limma_degs.rds")) %>% 
   mutate(pathogen = "Influenza", 
          vaccine = "Fluad",
          treatment = "Vaccination") 
 
-#Engerix B
+# Engerix B
 all_degs_human_mouse_engerixb = readRDS(here("tables", "Differential gene expression", "hepatitisb_human_mouse_dge_limma_degs.rds")) %>% 
   mutate(pathogen = "Hepatitis B", treatment = "Vaccination",
          vaccine = "Engerix B",
          timepoint = as.character(timepoint))
 
-#S.aureus
+# S.aureus
 all_degs_human_mouse_saureus = readRDS(here("tables", "Differential gene expression", "saureus_human_mouse_dge_limma_degs.rds")) %>% 
   mutate(pathogen = "Staphylococcus aureus", treatment = "Infection")
 
-#E coli
+# E coli
 all_degs_human_mouse_ecoli = readRDS(here("tables", "Differential gene expression", "ecoli_human_mouse_dge_limma_degs.rds")) %>% 
   mutate(pathogen = "Escherichia coli", treatment = "Infection")
 
-#Burn
+# Burn
 all_degs_human_mouse_burn = readRDS(here("tables", "Differential gene expression", "burn_human_mouse_dge_limma_degs.rds")) %>% 
   mutate(pathogen = "Burn", treatment = "Injury")
 
-#Burn
+# Burn
 all_degs_human_mouse_trauma = readRDS(here("tables", "Differential gene expression", "trauma_human_mouse_dge_limma_degs.rds")) %>% 
   mutate(pathogen = "Trauma", treatment = "Injury")
 
-#Unite
+# Unite
 all_degs_human_mouse = bind_rows(all_degs_human_mouse_saureus, 
                                  all_degs_human_mouse_ecoli, 
                                  all_degs_human_mouse_fluad, 
@@ -4651,7 +4700,7 @@ all_degs_human_mouse = bind_rows(all_degs_human_mouse_saureus,
 # Select all columns: ensures clean column order with key identifier first
   select(organism, pathogen, treatment, timepoint, condition, human_symbol, everything()) %>% 
   mutate(timepoint = if_else(pathogen == "Staphylococcus aureus" & timepoint == "1", "24", timepoint)) %>% 
-  #Annotate timepoints
+  # Annotate timepoints
   mutate(timepoint = case_when(pathogen %in% c("Burn", "Trauma") & timepoint %in% c("2h", "Early hours")~"Early hours", 
                                pathogen %in% c("Influenza", "Hepatitis B") ~ paste0("Day ", timepoint),
                                pathogen %in% c("Escherichia coli", "Staphylococcus aureus") ~ paste0(timepoint, "h"),
@@ -4664,12 +4713,12 @@ all_degs_human_mouse = bind_rows(all_degs_human_mouse_saureus,
                               pathogen == "Hepatitis B" ~ "HepB",
                               T ~ pathogen))
 
-#Check
+# Check
 all_degs_human_mouse %>% 
   filter(adj_p_val <= 0.05) %>% 
   dplyr::count(timepoint, treatment, pathogen, organism) 
 
-#Save
+# Save table
 all_degs_human_mouse %>% 
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds"))
@@ -4677,18 +4726,17 @@ all_degs_human_mouse %>%
 
 Duplicate Infection timepoints
 ```{r}
-#========================
-#Duplicate to match Infection in human (24h) with different timepoints in mouse (2h, 4h, 6h, 12h, 24h) #========================
+# Duplicate to match Infection in human (24h) with different timepoints in mouse (2h, 4h, 6h, 12h, 24h) #========================
 
 all_degs_human_mouse =
   readRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds"))
 
 all_degs_human_mouse_matched = 
   bind_rows(
-  #Maintain all
+  # Maintain all
   all_degs_human_mouse,
     
-  #Duplicate Human infection timepoints with mouse
+  # Duplicate Human infection timepoints with mouse
   all_degs_human_mouse %>% 
   filter(organism == "Human",
          treatment == "Infection") %>% 
@@ -4714,13 +4762,9 @@ all_degs_human_mouse_matched %>%
 
 ### Pair all timepoints by pathogen
 ```{r}
-# ==============================================================================
 # CREATE ALL TIMEPOINT PAIRS
-# ==============================================================================
 
-#=======================
 # Import datasets
-#=======================
 # Import and clean DEGs table
 all_degs_human_mouse_unmatched <- readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds")) %>% 
   mutate(timepoint = if_else(pathogen %in% c("Burn", "Trauma") & timepoint %in% c("2h", "Early hours"), "Early hours", timepoint)) 
@@ -4740,9 +4784,7 @@ biological_null_degs <- readRDS(file = here("tables", "Differential gene express
 all_degs_human_mouse_unmatched %>% dplyr::count(pathogen, organism, timepoint)
 
 
-# ==============================================================================
 # 2. CREATE TIMEPOINT PAIRS (SIMPLIFIED CROSS-ORGANISM PAIRING)
-# ==============================================================================
 
 # Extract species-specific timepoints per pathogen to map them dynamically
 timepoint_map <- all_degs_human_mouse_unmatched %>% 
@@ -4767,15 +4809,15 @@ all_degs_human_mouse_matched %>%
   dplyr::count(pathogen, organism, treatment, timepoint_comparison)
 
 
-######################
-#Bind negative control
-######################
+# ####################
+# Bind negative control
+# ####################
 all_degs_human_mouse_matched_bionull =
   bind_rows(
-  #Keep original
+  # Keep original
   all_degs_human_mouse_matched,
 
-  #Match control with different pathogens and bind
+  # Match control with different pathogens and bind
   biological_null_degs %>%
     dplyr::mutate(organism = "DMD") %>%
     dplyr::select(human_symbol:ave_expr, t:b, se, sd, organism) %>%
@@ -4786,22 +4828,22 @@ all_degs_human_mouse_matched_bionull =
     )
   )  %>%
 
-  #Add n participants
+  # Add n participants
   left_join(all_human_mouse_metadata,
                by = join_by("pathogen", "organism", "timepoint")) %>%
-  #Add n participants for control
+  # Add n participants for control
   mutate(n = if_else(organism == "DMD", 5, n))  %>% 
   group_by(treatment, pathogen) %>% 
-  #Copy timepoint comparison for control to match
+  # Copy timepoint comparison for control to match
   fill(timepoint_comparison, .direction = "down") %>%
   ungroup() %>% 
   mutate(condition = if_else(is.na(condition), paste0(str_replace(pathogen, ". ", ""), "_", timepoint),condition))
 
-#Check
+# Check
 all_degs_human_mouse_matched_bionull %>%
     dplyr::count(treatment, pathogen, organism, condition, timepoint)
 
-#Save
+# Save table
 all_degs_human_mouse_matched_bionull %>% 
   saveRDS(file = here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs_matched_control.rds"))
 
@@ -4817,9 +4859,9 @@ all_degs_human_mouse_matched_bionull %>%
 Import previously saved analysis results for combined processing.
 
 ```{r}
-#Import ------
-#t-Test
-#Influenza
+# Import ------
+# t-Test
+# Influenza
 human_log2fc_paired_unpaired_ttest_influenza =
 # Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
   readRDS(file = here("tables", "Differential gene expression", "influenza_human_dge_paired_unpaired_ttest.rds")) %>% 
@@ -4836,7 +4878,7 @@ mouse_log2fc_paired_unpaired_ttest_influenza =
   mutate(organism = "Mouse",
          pathogen = "Influenza",
          timepoint = paste("Day", timepoint))
-#Hepatitis B
+# Hepatitis B
 human_log2fc_paired_unpaired_ttest_hepatitisb =
 # Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
   readRDS(file = here("tables", "Differential gene expression", "hepatitisb_human_log2fc_paired_unpaired_ttest.rds")) %>% 
@@ -4854,7 +4896,7 @@ mouse_log2fc_paired_unpaired_ttest_hepatitisb =
   mutate(organism = "Mouse",
          pathogen = "Hepatitis B",
          timepoint = paste("Day", timepoint))
-#S. aureus
+# S. aureus
 human_log2fc_paired_unpaired_ttest_saureus =
 # Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
   readRDS(file = here("tables", "Differential gene expression", "saureus_human_log2fc_paired_unpaired_ttest.rds")) %>% 
@@ -4871,7 +4913,7 @@ mouse_log2fc_paired_unpaired_ttest_saureus =
   mutate(organism = "Mouse",
          pathogen = "Staphylococcus aureus",
          timepoint = paste0(timepoint, "h"))
-#E. coli
+# E. coli
 human_log2fc_paired_unpaired_ttest_ecoli =
 # Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
   readRDS(file = here("tables", "Differential gene expression", "ecoli_human_log2fc_unpaired_ttest.rds")) %>% 
@@ -4888,7 +4930,7 @@ mouse_log2fc_paired_unpaired_ttest_ecoli =
   mutate(organism = "Mouse",
          pathogen = "Escherichia coli",
          timepoint = paste0(timepoint, "h"))
-#Burn
+# Burn
 human_log2fc_paired_unpaired_ttest_burn =
 # Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
   readRDS(file = here("tables", "Differential gene expression", "burn_human_log2fc_unpaired_ttest.rds")) %>% 
@@ -4912,7 +4954,7 @@ mouse_log2fc_paired_unpaired_ttest_burn =
   rename(padj = p_adj,
          pval = p_val)
 
-#Trauma
+# Trauma
 human_log2fc_paired_unpaired_ttest_trauma =
 # Load dataset from disk or GEO: reads pre-saved expression matrix / metadata into the R environment
   readRDS(file = here("tables", "Differential gene expression", "trauma_human_log2fc_unpaired_ttest.rds")) %>% 
@@ -4951,7 +4993,7 @@ all_log2fc_paired_unpaired_ttest = bind_rows(
           mouse_log2fc_paired_unpaired_ttest_trauma)
 
 
-#Limma
+# Limma
 all_degs = readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds"))
 
 human_degs = all_degs %>% 
@@ -4976,7 +5018,7 @@ mouse_degs = all_degs %>%
                             pathogen %in% c("Burn", "Trauma") ~ "Paired", 
                             T ~ pathogen)) 
 
-#Merge datasets
+# Merge datasets
 degs_ttest_limma =
   bind_rows(
     all_log2fc_paired_unpaired_ttest,
@@ -5002,7 +5044,7 @@ all_degs%>%
 
 Summarize DEG counts by method and create a comparison plot across all conditions.
 ```{r fig.height=10, fig.width=12}
-#Summarize  
+# Summarize
 degs_ttest_limma_summary = degs_ttest_limma %>% 
   group_by(pathogen, organism, timepoint, test) %>% 
 # Count the number of differentially expressed genes (adj.p ≤ 0.05) per comparison
@@ -5178,7 +5220,7 @@ all_fit_results %>%
 # Save R object to disk in native RDS format: preserves data types and structure for fast loading
   saveRDS(here("tables", "FIT", "all_fit_prediction_results.rds"))
 
-#Standardize with DGE output
+# Standardize with DGE output
 all_human_mouse_fit = 
   
   all_degs_human_mouse %>% 
@@ -5193,7 +5235,7 @@ all_human_mouse_fit =
                      ci_lower = ci_low, ci_upper = ci_high)) %>% 
   
   filter(
-  #Filter out different times in infection in mice and FIT
+  # Filter out different times in infection in mice and FIT
   !(pathogen %in% c("Staphylococcus aureus", "Escherichia coli") &
       organism == "Mouse" &
     timepoint %in% c("0.08", "0.17", "0.25", "1")))
@@ -5212,7 +5254,7 @@ Visualize distribution.
 ```{r fig.height=5, fig.width=18}
 all_human_mouse_fit$timepoint %>% unique()
 
-#Visualize distribution
+# Visualize distribution
 all_fit_results_histogram = all_human_mouse_fit %>% 
   mutate(pathogen = fct_relevel(pathogen, "Influenza", "Hepatitis B", "Staphylococcus aureus", "Escherichia coli")) %>% 
   ggplot() +
@@ -5305,7 +5347,7 @@ subsampled_summary_round2 <- subsampled_ci_round2 %>%
             n_robust = sum(pct_iterations_significant >= 90, na.rm = TRUE),
             .groups = "drop")
 
-#Save
+# Save table
 write_csv(subsampled_summary_round2,
           here("tables", "Differential gene expression", "round2_downsampling_ci.csv"))
 
@@ -5318,7 +5360,7 @@ The interval above replaces the median-only reporting used previously. In the ma
 
 # Round 2 (added 2026-11-17) — downsampling intervals for all conditions
 
-The original Round 2 block summarised only the FLUAD conditions. The referee asked for intervals for every conservation metric derived from the downsampling procedure, so the same `median ± 1.96 SD` summary is computed here for all six conditions. The six `*_human_dge_subsampled_degs.rds` objects already store the 200-iteration distribution, so this block only re-summarises existing objects; it does not refit limma.
+Original Round 2 block summarised only the FLUAD conditions. The referee asked for intervals for every conservation metric derived from the downsampling procedure, so the same `median ± 1.96 SD` summary is computed here for all six conditions
 
 ```{r round2_downsampling_ci_all}
 # One row per condition, all six downsampled DEG tables

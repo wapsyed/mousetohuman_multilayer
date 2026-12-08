@@ -22,11 +22,11 @@ gsea_btm_results_core_joined =
   readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_core_joined.rds")) %>%
   distinct()
 
-#Import modules and LEGs
+# Import modules and LEGs
 dge_btm_process_module_diff_and_legs = 
   readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_legs.rds"))
 
-#Save
+# Save table
 dge_btm_process_genes_diff_bygene_clean_filtered = 
   readRDS(file = here("tables", "Functional analysis", "dge_btm_process_genes_diff_bygene_clean_filtered.rds"))
 
@@ -52,14 +52,14 @@ btm_annotation_genes = read_csv(file = here("tables", "Gene sets", "btm_annotati
 
 ```{r import-data}
 
-#Import gene info with log2fc stats
+# Import gene info with log2fc stats
 gene_info_human_log2fc_stats = readRDS(file = here("tables", "Gene and Protein sequences", "gene_info_human_log2fc_stats.rds"))
-#ENCODE ===============
-#In contrast to the Human dataset, there are no CTCF-bound CREs in the main, full CRE mouse dataset. So, we imported CREs separately and merged them.
+# ENCODE ===============
+# In contrast to the Human dataset, there are no CTCF-bound CREs in the main, full CRE mouse dataset. So, we imported CREs separately and merged them
 
 # Human CREs (GRCh38) =============
 
-#PLS
+# PLS
 cres_human_pls <- read_tsv(
   here("tables", "Genomic", "genomic_human_cCREs_GRCh38_PLS.bed"),
   col_names = c("chrom", "start", "end", "id_dhs", "id_ccre", "type"),
@@ -69,7 +69,7 @@ cres_human_pls <- read_tsv(
   mutate(type_original_human = type_human,
          ctcf_human = "not-CTCF") 
 
-#pELS-dELS
+# pELS-dELS
 cres_human_pelsdels <- read_tsv(
   here("tables", "Genomic", "genomic_human_cCREs_GRCh38_pELS-dELS.bed"),
   col_names = c("chrom", "start", "end", "id_dhs", "id_ccre", "type"),
@@ -79,7 +79,7 @@ cres_human_pelsdels <- read_tsv(
   mutate(type_original_human = type_human,
          ctcf_human = "not-CTCF") 
 
-#CTCF BOUND
+# CTCF BOUND
 cres_human_ctcfbound <- read_tsv(
   here("tables", "Genomic", "genomic_human_cCREs_GRCh38_CTCF-bound.bed"),
   col_names = c("chrom", "start", "end", "id_dhs", "id_ccre", "type_original"),
@@ -96,40 +96,43 @@ genes_cres_human_original <- read_tsv(
                 "chrom_gene", "start_gene", "end_gene", "transcript_id", "score_gene", "strand_gene", "gene_id"),
   show_col_types = FALSE
 ) %>%
-  mutate(gene_id_clean = sub("\\..*", "", gene_id)) #2,651,787
+  # 2,651,787
+  mutate(gene_id_clean = sub("\\..*", "", gene_id))
 
 
-#Check overlaps and remove CTCF-bound cCREs that are not annotated accordingly =====
-#PLS
+# Check overlaps and remove CTCF-bound cCREs that are not annotated accordingly =====
+# PLS
 cres_human_ctcfbound_pls_overlap = cres_human_ctcfbound %>% 
   inner_join(cres_human_pls,
              by = "id_ccre_human") %>% 
   select(id_ccre_human) %>% 
   distinct() %>% 
-  arrange(id_ccre_human) #36,430 IDs
+  # 36,430 IDs
+  arrange(id_ccre_human)
 
-#47,532 -> 11,102 IDs
+# 47,532 -> 11,102 IDs
 cres_human_pls_clean = cres_human_pls %>% 
   filter(!id_ccre_human %in% cres_human_ctcfbound_pls_overlap$id_ccre_human) 
 
-#pELS-dELS
+# pELS-dELS
 cres_human_ctcfbound_pelsdels_overlap = cres_human_ctcfbound %>% 
   inner_join(cres_human_pelsdels,
              by = "id_ccre_human")%>% 
   select(id_ccre_human) %>% 
-  distinct() #720,306 IDs
+  # 720,306 IDs
+  distinct()
 
-#1,718,669 -> 998,363
+# 1,718,669 -> 998,363
 cres_human_pelsdels_clean = cres_human_pelsdels %>% 
   filter(!id_ccre_human %in% cres_human_ctcfbound_pelsdels_overlap$id_ccre_human)
 
-#Merge
+# Merge
 cres_human = bind_rows(cres_human_pls_clean,
           cres_human_pelsdels_clean,
           cres_human_ctcfbound)
 
 
-#Annotate Human symbol ===========
+# Annotate Human symbol ===========
 library(org.Hs.eg.db)
 
 hgnc_symbol <- AnnotationDbi::mapIds(
@@ -148,16 +151,18 @@ genes_cres_human <- genes_cres_human_original %>%
   left_join(hgnc_symbol, by = c("gene_id_clean" = "ensembl_gene_id")) %>% 
   rename(chrom_human = chrom_cre, start_human = start_cre, end_human = end_cre,
          id_ccre_human = id_ccre, id_dhs_human = id_dhs) %>% 
-  #Add CRE ctcf
-  inner_join(cres_human %>% #1,958,107
+  # Add CRE ctcf
+  # 1,958,107
+  inner_join(cres_human %>%
                select(chrom_human, start_human, end_human, id_dhs_human, id_ccre_human, type_human, ctcf_human),
-             by = join_by(chrom_human, start_human, end_human, id_dhs_human, id_ccre_human)) %>% #2,214,457
+             # 2,214,457
+             by = join_by(chrom_human, start_human, end_human, id_dhs_human, id_ccre_human)) %>%
   select(-type_cre)
 
 genes_cres_human
 
 # Mouse CREs (mm10) ============
-#PLS
+# PLS
 cres_mouse_pls <- read_tsv(
   here("tables", "Genomic", "genomic_mouse_cCREs_mm10_PLS.bed"),
   col_names = c("chrom", "start", "end", "id_dhs", "id_ccre", "type"),
@@ -167,7 +172,7 @@ cres_mouse_pls <- read_tsv(
   mutate(type_original_mouse = type_mouse,
          ctcf_mouse = "not-CTCF") 
 
-#pELS-dELS
+# pELS-dELS
 cres_mouse_pelsdels <- read_tsv(
   here("tables", "Genomic", "genomic_mouse_cCREs_mm10_pELS-dELS.bed"),
   col_names = c("chrom", "start", "end", "id_dhs", "id_ccre", "type"),
@@ -177,7 +182,7 @@ cres_mouse_pelsdels <- read_tsv(
   mutate(type_original_mouse = type_mouse,
          ctcf_mouse = "not-CTCF")
 
-#CTCF BOUND
+# CTCF BOUND
 cres_mouse_ctcfbound <- read_tsv(
   here("tables", "Genomic", "genomic_mouse_cCREs_mm10_CTCF-bound.bed"),
   col_names = c("chrom", "start", "end", "id_dhs", "id_ccre", "type_original"),
@@ -188,31 +193,33 @@ cres_mouse_ctcfbound <- read_tsv(
          ctcf_mouse = "CTCF-bound")
 
 
-#Check overlaps and remove CTCF-bound cCREs that are not annotated accordingly =====
-#PLS
+# Check overlaps and remove CTCF-bound cCREs that are not annotated accordingly =====
+# PLS
 cres_mouse_ctcfbound_pls_overlap = cres_mouse_ctcfbound %>% 
   inner_join(cres_mouse_pls,
              by = "id_ccre_mouse") %>% 
   select(id_ccre_mouse) %>% 
   distinct() %>% 
-  arrange(id_ccre_mouse) #11.884 IDs
+  # 11.884 IDs
+  arrange(id_ccre_mouse)
 
-#27.332 -> 15,448 IDs
+# 27.332 -> 15,448 IDs
 cres_mouse_pls_clean = cres_mouse_pls %>% 
   filter(!id_ccre_mouse %in% cres_mouse_ctcfbound_pls_overlap$id_ccre_mouse) 
 
-#pELS-dELS
+# pELS-dELS
 cres_mouse_ctcfbound_pelsdels_overlap = cres_mouse_ctcfbound %>% 
   inner_join(cres_mouse_pelsdels,
              by = "id_ccre_mouse")%>% 
   select(id_ccre_mouse) %>% 
-  distinct() #66.186 IDs
+  # 66.186 IDs
+  distinct()
 
-#512.001 -> 445,815 
+# 512.001 -> 445,815
 cres_mouse_pelsdels_clean = cres_mouse_pelsdels %>% 
   filter(!id_ccre_mouse %in% cres_mouse_ctcfbound_pelsdels_overlap$id_ccre_mouse)
 
-#Merge
+# Merge
 cres_mouse = bind_rows(cres_mouse_pls_clean,
           cres_mouse_pelsdels_clean,
           cres_mouse_ctcfbound)
@@ -223,7 +230,8 @@ homologous_cres <- read_tsv(
   here("tables", "Genomic", "genomic_human_mouse_cCREs_homologous_GRCh38_Mm10.tsv"),
   col_names = c("human_enhancer", "mouse_enhancer"),
   show_col_types = FALSE
-) #537,822
+# 537,822
+)
 
 ```
 
@@ -231,9 +239,9 @@ homologous_cres <- read_tsv(
 Count how many mouse CREs each human CRE maps to (and vice versa)
 
 ```{r classify-match-type}
-#Summarize classes
-#Only elite enhancers
-#Per gene
+# Summarize classes
+# Only elite enhancers
+# Per gene
 genes_cres_human %>% 
   filter(type_human %in% c("pELS", "dELS", "PLS")) %>% 
   group_by(hgnc_symbol, type_human, ctcf_human) %>% 
@@ -258,13 +266,13 @@ mouse_counts <- homologous_cres %>%
 cres_annotated <- homologous_cres %>%
   left_join(human_counts, by = "human_enhancer") %>%
   left_join(mouse_counts, by = "mouse_enhancer") %>%
-  #Annotate with human gene
+  # Annotate with human gene
   full_join(genes_cres_human, by = join_by(human_enhancer == id_ccre_human)) %>%
-  #Annotate mouse enhancer with other info
+  # Annotate mouse enhancer with other info
   full_join(cres_mouse, by = join_by(mouse_enhancer == id_ccre_mouse)) %>%
   mutate(type_mouse = case_when(!type_mouse %in% c("PLS", "pELS", "dELS") ~ "Other",
                                 T ~ type_mouse)) %>% 
-  #Filter out enhancers without mouse annotation
+  # Filter out enhancers without mouse annotation
   drop_na(chrom_mouse, hgnc_symbol) %>% 
   mutate(
     is_homologous = !is.na(human_enhancer) & !is.na(mouse_enhancer),
@@ -279,10 +287,10 @@ cres_annotated <- homologous_cres %>%
     match_cretype = if_else(type_human == type_mouse, "Same", "Different"),
     match_ctcf = if_else(ctcf_human == ctcf_mouse, "Same", "Different")
   ) 
-#Print
+# Print
 cres_annotated
 
-#Save
+# Save table
 cres_annotated %>% saveRDS(file = here("tables", "Regulation", "cres_homologous_annotated.rds"))
 
 
@@ -290,23 +298,23 @@ cres_annotated %>% saveRDS(file = here("tables", "Regulation", "cres_homologous_
 
 #### How many CREs per gene?
 ```{r fig.height=5, fig.width=10}
-#Import annotated CREs
+# Import annotated CREs
 cres_annotated = readRDS(file = here("tables", "Regulation", "cres_homologous_annotated.rds"))
 
-#=======================================
-#Compare classes of CREs between species
-#======================================
+# Compare classes of CREs between species
 
 # Calculate cCRE type, ctcf, and homology percentages per locus
 
-cres_type_homology_comparison <- cres_annotated %>% #453,679
+# 453,679
+cres_type_homology_comparison <- cres_annotated %>%
   
   # Step 1: Filter target human cCRE types and valid gene symbols
   # Note: We do not filter type_mouse here so we don't lose 'Species Specific' cCREs
   dplyr::filter(
     type_human %in% c("pELS", "dELS", "PLS"),
     !is.na(hgnc_symbol) & hgnc_symbol != ""
-  ) %>% #442,995
+  # 442,995
+  ) %>%
   
   # Step 2: Handle NAs BEFORE grouping and calculations
   dplyr::mutate(
@@ -392,10 +400,10 @@ cres_type_homology_comparison <- cres_annotated %>% #453,679
 
  
   
-#Print
+# Print
 cres_type_homology_comparison 
 
-#Save 
+# Save table
 cres_type_homology_comparison %>% 
   saveRDS(file = here("tables", "Regulation", "cres_type_homology_comparison.rds"))
 
@@ -404,9 +412,9 @@ cres_type_homology_comparison %>%
 
 Pivot to wide format
 ```{r} 
-#Pivot to wide format
+# Pivot to wide format
 
-#All variables ===========================
+# All variables ===========================
 cres_type_homology_comparison_wide <- dplyr::bind_rows(
   
   # 1. Total cCRE count per gene locus
@@ -481,7 +489,7 @@ cres_type_homology_comparison_wide %>%
 #### Have CREs diverged their functions?
 
 ```{r classify-match-type, fig.height=6, fig.width=8}
-#Import
+# Import
 cres_type_homology_comparison =  
   readRDS(file = here("tables", "Regulation", "cres_type_homology_comparison.rds"))
 
@@ -516,11 +524,11 @@ cres_type_matrix_pct <- cres_type_homology_comparison %>%
   arrange(type_human) %>% 
   mutate(facet_human = fct_inorder(facet_human))
 
-#Heatmap
+# Heatmap
 cres_type_matrix_pct_mouse_human_plot = cres_type_matrix_pct %>% 
-  #Filter out CREs that do not exist in mice
+  # Filter out CREs that do not exist in mice
   drop_na(type_mouse) %>%
-  #Plot
+  # Plot
   ggplot() +
     aes(x = ctcf_mouse %>% str_replace(., "-", "\n") %>% fct_rev(),
          y = ctcf_human %>% str_replace(., "-", "\n")%>% fct_rev()) +
@@ -549,10 +557,10 @@ cres_type_matrix_pct_mouse_human_plot = cres_type_matrix_pct %>%
        fill = "%Shared,\nfrom human",
        size = "CRE pairs") 
 
-#Print
+# Print
 cres_type_matrix_pct_mouse_human_plot
 
-#Save
+# Save plot
 cres_type_matrix_pct_mouse_human_plot %>% 
   ggsave(filename = here("Figures", "all_human_mouse_regulation_cres_type_matrix_pct_plot.png"),
          width = 8, height = 6)
@@ -620,8 +628,8 @@ cres_type_homology_comparison %>%
 #### Annotate with gene expression and LEGs
 
 ```{r}
-#### Annotate with gene expression and LEGs
-#Import
+# ## Annotate with gene expression and LEGs
+# Import
 cres_type_homology_comparison =  
   readRDS(file = here("tables", "Regulation", "cres_type_homology_comparison.rds"))
 
@@ -632,7 +640,7 @@ dge_btm_process_genes_diff_bygene_clean_filtered =  readRDS(file = here("tables"
 cres_type_homology_comparison_dge_legs_stats <- 
   
   bind_rows( cres_type_homology_comparison %>%
-   #Annotate with gene expression
+   # Annotate with gene expression
   inner_join(dge_btm_process_genes_diff_bygene_clean_filtered,
              by = join_by(hgnc_symbol))
   ) %>% 
@@ -649,13 +657,13 @@ cres_type_homology_comparison_dge_legs_stats <-
   ) %>%
   ungroup()
 
-#Print
+# Print
 cres_type_homology_comparison_dge_legs_stats
 
 
 cres_type_homology_comparison_dge_legs_stats %>% dplyr::count(status)
 
-#Save
+# Save table
 cres_type_homology_comparison_dge_legs_stats %>% 
   saveRDS(file = here("tables", "Regulation", "cres_type_homology_comparison_dge_legs_stats.rds"))
 
@@ -677,7 +685,7 @@ cres_type_homology_comparison_dge_legs_stats %>%
 ###### Regression
 ```{r fig.height=3, fig.width=8}
 
-#Import
+# Import
 cres_type_homology_comparison_dge_legs_stats = 
   readRDS(file = here("tables", "Regulation", "cres_type_homology_comparison_dge_legs_stats.rds"))
 
@@ -686,7 +694,7 @@ cres_type_homology_comparison_dge_legs_stats =
 cres_type_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   distinct() %>% 
   filter(status == "All genes") %>%  
-  #Keep 90% of data
+  # Keep 90% of data
   group_by(type_human) %>% 
   filter(n_type <= quantile(n_type, 0.90, na.rm = TRUE)) %>% 
   ungroup() %>% 
@@ -703,8 +711,8 @@ cres_type_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_stats 
     mapping = aes(color = status, fill = status),
     se = TRUE  ) +
   
-    #Marginal Boxplot
-   # TOP SIDE 
+    # Marginal Boxplot
+   # TOP SIDE
   geom_violin(
     data = . %>% 
       group_by(type_human) %>% 
@@ -739,7 +747,7 @@ cres_type_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_stats 
     color = "black",
     show.legend = FALSE
   ) +
-      #Add correlation stats
+      # Add correlation stats
   stat_cor( 
     method = "spearman",
     cor.coef.name = "rho", 
@@ -786,7 +794,7 @@ cres_type_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_stats 
 # Display composite plot
 cres_type_divergence_pooled_plot 
 
-#Save
+# Save plot
 cres_type_divergence_pooled_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_cres_type_divergence_pooled_plot.png"),
          width = 8,
@@ -801,17 +809,17 @@ cres_type_divergence_pooled_plot %>%
 ##### CTCF binding
 ###### Regression
 ```{r fig.height=2.5, fig.width=8}
-#Plot
+# Plot
 cres_type_ctcf_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   distinct() %>% 
   filter(status == "All genes") %>% 
-  #Keep 90% of data
+  # Keep 90% of data
   group_by(type_human) %>% 
   filter(n_type <= quantile(n_type, 0.90, na.rm = TRUE)) %>% 
   ungroup() %>% 
   
   
-  #Plot
+  # Plot
   ggplot(aes(
     x = n_type,
     y = abs_log2fc_diff,
@@ -828,8 +836,8 @@ cres_type_ctcf_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_s
     se = TRUE
   ) +
   
-  #Marginal Boxplot
-   # TOP SIDE 
+  # Marginal Boxplot
+   # TOP SIDE
   geom_violin(
     data = . %>% 
       group_by(type_human, ctcf_human) %>% 
@@ -868,7 +876,7 @@ cres_type_ctcf_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_s
     width = 0.1,
     show.legend = FALSE
   ) +
-         #Add correlation stats
+         # Add correlation stats
   stat_cor( 
     method = "spearman",
     cor.coef.name = "rho", 
@@ -908,10 +916,10 @@ cres_type_ctcf_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_s
     )
   )
 
-#Print
+# Print
 cres_type_ctcf_divergence_pooled_plot 
 
-# #Save
+# Save plot
 cres_type_ctcf_divergence_pooled_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_cretype_ctcf_human_pooled.png"),
          width = 8,
@@ -925,7 +933,7 @@ cres_type_ctcf_divergence_pooled_plot %>%
 
 ##### Boxplots
 ```{r fig.height=3, fig.width=8}
-#PCT homology
+# PCT homology
 cres_type_matchingpct_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   select(hgnc_symbol, 
          type_human, match_cretype, 
@@ -983,7 +991,7 @@ cres_type_matchingpct_pooled_plot %>%
 
 
 ```{r fig.height=6, fig.width=8}
-#PCT matching
+# PCT matching
 cres_type_ctcf_matchingpct_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   select(hgnc_symbol, 
          type_human, match_cretype, ctcf_human, match_ctcf,
@@ -1041,7 +1049,7 @@ cres_type_ctcf_matchingpct_pooled_plot %>%
 
 ###### Linear model
 ```{r fig.height=2.5, fig.width=8}
-#PCT match
+# PCT match
 cres_type_matchingpct_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   select(hgnc_symbol, 
          type_human,  ctcf_human, 
@@ -1057,13 +1065,13 @@ cres_type_matchingpct_divergence_pooled_plot = cres_type_homology_comparison_dge
     fill = status
   )) +
   facet_nested_wrap(~type_human + match_cretype, scales = "fixed", nrow = 1) +
-    #Regression
+    # Regression
   geom_smooth(method = "lm",
               mapping = aes(color = status,
                             fill = status),
               se = T, show.legend = F) +
-   #Marginal Boxplot
-   # TOP SIDE 
+   # Marginal Boxplot
+   # TOP SIDE
   geom_violin(
     mapping = aes(
       x = pct_match_type,         
@@ -1091,7 +1099,7 @@ cres_type_matchingpct_divergence_pooled_plot = cres_type_homology_comparison_dge
     linewidth = 0.2,
     show.legend = FALSE
   )  +
-           #Add correlation stats
+           # Add correlation stats
   stat_cor( 
     method = "spearman",
     cor.coef.name = "rho", 
@@ -1131,7 +1139,7 @@ cres_type_matchingpct_divergence_pooled_plot = cres_type_homology_comparison_dge
 cres_type_matchingpct_divergence_pooled_plot
    
   
-#Save
+# Save plot
 cres_type_matchingpct_divergence_pooled_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_cres_type_matchingpct_divergence_pooled_plot.png"),
          width = 8,
@@ -1147,7 +1155,7 @@ cres_type_matchingpct_divergence_pooled_plot %>%
 ###### Distribution of %Match CTCF
 
 ```{r fig.height=3, fig.width=8}
-#PCT homology
+# PCT homology
 cres_type_ctcf_matchingpct_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   select(hgnc_symbol, 
          type_human,  ctcf_human, 
@@ -1224,7 +1232,7 @@ cres_type_ctcf_matchingpct_pooled_plot %>%
 
 ###### Linear model
 ```{r fig.height=8, fig.width=12}
-#PCT match
+# PCT match
 cres_type_ctcf_matchingpct_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   select(hgnc_symbol, 
          type_human,  ctcf_human, 
@@ -1241,14 +1249,14 @@ cres_type_ctcf_matchingpct_divergence_pooled_plot = cres_type_homology_compariso
     fill = status
   )) +
   facet_nested_wrap(~type_human + match_cretype + ctcf_human + match_ctcf, scales = "fixed", nrow = 3) +
-    #Regression
+    # Regression
   geom_smooth(
               method = "lm",
               mapping = aes(color = status,
                             fill = status),
               se = T) +
-  #Marginal Boxplot
-   # TOP SIDE 
+  # Marginal Boxplot
+   # TOP SIDE
   geom_violin(
     mapping = aes(
       x = pct_match_ctcf,         
@@ -1276,7 +1284,7 @@ cres_type_ctcf_matchingpct_divergence_pooled_plot = cres_type_homology_compariso
     width = 0.1,
     show.legend = FALSE
   )   +
-              #Add correlation stats
+              # Add correlation stats
   stat_cor( 
     method = "spearman",
     cor.coef.name = "rho", 
@@ -1316,10 +1324,10 @@ cres_type_ctcf_matchingpct_divergence_pooled_plot = cres_type_homology_compariso
     fill = "LEG status"
   ) 
 
-#Display plot  
+# Display plot
 cres_type_ctcf_matchingpct_divergence_pooled_plot 
 
-#Save
+# Save plot
 cres_type_ctcf_matchingpct_divergence_pooled_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_cres_type_ctcf_matchingpct_divergence_pooled_plot_SameOnly.png"),
          width = 12,
@@ -1336,7 +1344,7 @@ cres_type_ctcf_matchingpct_divergence_pooled_plot %>%
 ##### Boxplot
 ```{r fig.height=16, fig.width=8}
 
-#PCT homology
+# PCT homology
 cres_type_ctcf_homology_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   mutate(match_homology_group = str_replace(match_homology_group, " ", "\n"),
          match_cretype = fct_relevel(match_cretype, "Same") , 
@@ -1384,10 +1392,10 @@ cres_type_ctcf_homology_pooled_plot = cres_type_homology_comparison_dge_legs_sta
     fill = "LEG status"
   ) 
 
-#Print
+# Print
 cres_type_ctcf_homology_pooled_plot
 
-#Save
+# Save plot
 cres_type_ctcf_homology_pooled_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_cres_type_ctcf_homology_pooled_plot.png"),
          height = 16, width = 8)
@@ -1400,7 +1408,7 @@ cres_type_ctcf_homology_pooled_plot %>%
 ##### Regression
 ```{r fig.height=3, fig.width=8}
 
-#Plot
+# Plot
 cres_type_ctcf_homology_divergence_pooled_plot = cres_type_homology_comparison_dge_legs_stats %>% 
   distinct() %>% 
   mutate(match_homology_group = str_replace(match_homology_group, " ", "\n"),
@@ -1428,8 +1436,8 @@ cres_type_ctcf_homology_divergence_pooled_plot = cres_type_homology_comparison_d
     data = . %>% filter(status == "All genes") 
   ) +
   
-  #Marginal Boxplot
-   # TOP SIDE 
+  # Marginal Boxplot
+   # TOP SIDE
   geom_violin(
     mapping = aes(
       x = pct_homology,         
@@ -1484,7 +1492,7 @@ cres_type_ctcf_homology_divergence_pooled_plot = cres_type_homology_comparison_d
 cres_type_ctcf_homology_divergence_pooled_plot 
 
 
-#Save
+# Save plot
 cres_type_ctcf_homology_divergence_pooled_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_cres_type_ctcf_homology_divergence_pooled_plot_SameOnly.png"),
          height = 3, width = 8)
@@ -1504,7 +1512,7 @@ Annotate with gene regulation - TF Identify conserved Transcription
 Factors (TFs) regulating specific genes in both Humans and Mice
 
 ```{r}
-#Import ChEA3 ===============================
+# Import ChEA3 ===============================
 
 # Clean and parse the ChEA3 transcription factor–target gene matrix
 gene_attribute_chea <- read_tsv(here("tables", "Regulation", "gene_attribute_matrix.txt"))
@@ -1556,7 +1564,7 @@ saveRDS(gene_attribute_tf_count,
 # Reload the TF-count data and gene DGE stats
 gene_attribute_tf_count <- readRDS(file = here("tables", "Regulation", "regulation_gene_tf_count.rds"))
 
-#Get percentages
+# Get percentages
 tf_percentages <- gene_attribute_tf_count %>%
   dplyr::arrange(dplyr::desc(both)) %>%
   dplyr::select(gene, both) %>% 
@@ -1585,7 +1593,7 @@ tf_counts <- gene_attribute_tf_count %>%
     n_tf_shared = `TRUE`
   )
 
-# Merge 
+# Merge
 gene_tf_shared_unique <- tf_percentages %>%
   dplyr::left_join(tf_counts, by = "gene") %>% 
   mutate(n_tf_total = (n_tf_unique + n_tf_shared))
@@ -1593,7 +1601,7 @@ gene_tf_shared_unique <- tf_percentages %>%
 # Print
 print(gene_tf_shared_unique)
 
-#Save
+# Save table
 gene_tf_shared_unique %>% 
   saveRDS(file = here("tables", "Regulation", "gene_tf_shared_unique.rds"))
 
@@ -1611,9 +1619,9 @@ coloured by classification (Shared vs All). A diagonal line indicates
 equal TF counts between species.
 
 ```{r fig.height=3, fig.width=6}
-#Import
-#### Annotate with gene expression and LEGs
-#TFs
+# Import
+# ## Annotate with gene expression and LEGs
+# TFs
 gene_attribute_tf_count <- readRDS(file = here("tables", "Regulation", "regulation_gene_tf_count.rds"))
 gene_tf_shared_unique = readRDS(file = here("tables", "Regulation", "gene_tf_shared_unique.rds"))
 dge_btm_process_genes_diff_bygene_clean_filtered =  readRDS(file = here("tables", "Functional analysis", "dge_btm_process_genes_diff_bygene_clean_filtered.rds"))
@@ -1622,7 +1630,7 @@ dge_btm_process_genes_diff_bygene_clean_filtered =  readRDS(file = here("tables"
   # Inner join with cross-species differential expression statistics =============
 gene_attribute_tf_count_log2fc_stats <- gene_tf_shared_unique %>%
                rename(hgnc_symbol = gene) %>% 
-   #Annotate with gene expression
+   # Annotate with gene expression
   inner_join(dge_btm_process_genes_diff_bygene_clean_filtered,
              by = join_by(hgnc_symbol))
 
@@ -1634,7 +1642,7 @@ gene_attribute_tf_count_log2fc_stats %>%
 
 ```{r fig.height=3, fig.width=6}
 # Compare total unique TF counts per gene between human and mouse
-#Plot
+# Plot
 # Custom labels for the facet headers
 variable_names <- c(
   "pct_tf_shared" = "Shared TFs (%)",
@@ -1665,7 +1673,7 @@ gene_attribute_tf_divergence_pooled_plot = gene_attribute_tf_count_log2fc_stats 
   geom_smooth(method = "lm",
               se = T
               ) +
-     # 1. TOP SIDE: Boxplot 
+     # 1. TOP SIDE: Boxplot
   geom_violin(
     mapping = aes(
       x = value,         
@@ -1691,7 +1699,7 @@ gene_attribute_tf_divergence_pooled_plot = gene_attribute_tf_count_log2fc_stats 
     linewidth = 0.2,
     show.legend = T
   ) +
-             #Add correlation stats
+             # Add correlation stats
   stat_cor( 
     method = "spearman",
     cor.coef.name = "rho", 
@@ -1725,10 +1733,10 @@ gene_attribute_tf_divergence_pooled_plot = gene_attribute_tf_count_log2fc_stats 
     strip.text = element_text(size = 10, face = "bold") 
   )
 
-#Print
+# Print
 gene_attribute_tf_divergence_pooled_plot 
 
-# Save
+# Save table
 ggsave(gene_attribute_tf_divergence_pooled_plot,
        filename = here("Figures", "all_human_mouse_regulation_tfs_divergence_plots_pooled.png"),
        width = 6, height = 3)
@@ -1740,7 +1748,7 @@ ggsave(gene_attribute_tf_divergence_pooled_plot,
 
 ```{r fig.height=12, fig.width=8}
 # Compare total unique TF counts per gene between human and mouse
-#Plot
+# Plot
 # Custom labels for the facet headers
 variable_names <- c(
   "pct_tf_shared" = "Shared TFs (%)",
@@ -1772,7 +1780,7 @@ gene_attribute_tf_divergence_plot = gene_attribute_tf_count_log2fc_stats %>%
   geom_smooth(method = "lm",
               data = . %>% filter(status == "All genes")
               ) +
-     # 1. TOP SIDE: Boxplot 
+     # 1. TOP SIDE: Boxplot
   geom_violin(
     mapping = aes(
       x = value,         
@@ -1815,10 +1823,10 @@ gene_attribute_tf_divergence_plot = gene_attribute_tf_count_log2fc_stats %>%
     strip.text = element_text(size = 10, face = "bold") 
   )
 
-#Print
+# Print
 gene_attribute_tf_divergence_plot
 
-# Save
+# Save table
 ggsave(gene_attribute_tf_divergence_plot,
        filename = here("Figures", "all_human_mouse_regulation_tfs_divergence_plot.png"),
        width = 8, height = 12)
@@ -1831,7 +1839,7 @@ ggsave(gene_attribute_tf_divergence_plot,
 
 
 ```{r fig.height=3, fig.width=6}
-#Plot
+# Plot
 # Custom labels for the facet headers
 variable_names <- c(
   "pct_tf_shared" = "Shared TFs (%)",
@@ -1870,7 +1878,7 @@ gene_attribute_tf_count_legs_pooled_plot = gene_attribute_tf_count_log2fc_stats 
     alpha = 1,
     outliers = FALSE
   ) +
-    #STAT
+    # STAT
   ggpubr::stat_compare_means(
     comparisons = list(c("Shared", "Not-shared"),
                        c("Shared", "All genes")),
@@ -1901,11 +1909,11 @@ gene_attribute_tf_count_legs_pooled_plot = gene_attribute_tf_count_log2fc_stats 
     strip.text = element_text(size = 10) 
   )
 
-#Print
+# Print
 gene_attribute_tf_count_legs_pooled_plot
     
 
-#Save
+# Save plot
 gene_attribute_tf_count_legs_pooled_plot %>% 
   ggsave(filename = here("Figures", "all_human_mouse_gene_attribute_tf_count_legs_pooled_plot.png"),
          height = 3, width = 6)
@@ -1918,7 +1926,7 @@ gene_attribute_tf_count_legs_pooled_plot %>%
 
 
 ```{r fig.height=6, fig.width=8}
-#Plot
+# Plot
 # Custom labels for the facet headers
 variable_names <- c(
   "pct_tf_shared" = "Shared TFs (%)",
@@ -1961,7 +1969,7 @@ gene_attribute_tf_count_legs_plot = gene_attribute_tf_count_legs_plot_df %>%
     alpha = 1,
     outliers = FALSE
   ) +
-    #STAT
+    # STAT
   ggpubr::stat_compare_means(
     comparisons = list(c("Shared", "Not-shared"),
                        c("Shared", "All genes"),
@@ -1992,11 +2000,11 @@ gene_attribute_tf_count_legs_plot = gene_attribute_tf_count_legs_plot_df %>%
     strip.text = element_text(size = 10) 
   )
 
-#Print
+# Print
 gene_attribute_tf_count_legs_plot
     
 
-#Save
+# Save plot
 gene_attribute_tf_count_legs_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_gene_attribute_tf_count_legs_plot.png"),
          height = 6, width = 8)
@@ -2060,7 +2068,7 @@ cds_covariates_round2 <- readRDS(here("tables", "Gene and Protein sequences",
   select(hgnc_symbol, cds_length, gc_content) %>%
   distinct(hgnc_symbol, .keep_all = TRUE)
 
-#Save
+# Save table
 write_csv(cds_covariates_round2,
           here("tables", "Gene and Protein sequences", "round2_gene_covariates.csv"))
 

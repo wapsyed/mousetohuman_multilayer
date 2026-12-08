@@ -57,39 +57,39 @@ all_degs_human_mouse_matched_filtered <- all_degs_human_mouse_matched_bionull %>
   inner_join(conditions_filtered %>% 
                select(-timepoint, -organism), by = c("pathogen", "treatment", "timepoint_comparison")) %>%
   
-  #Define control
+  # Define control
   mutate(organism = if_else(organism == "DMD", "Control", organism))
 
 # Check filtered counts
 all_degs_human_mouse_matched_filtered %>% 
   dplyr::count(treatment, pathogen, organism, timepoint_comparison)
 
-#############################
+# ###########################
 # Input
-#############################
+# ###########################
 
-#All genes
+# All genes
 genes_roc_allgenes = all_degs_human_mouse_matched_filtered %>%
   select(pathogen, treatment, organism, human_symbol, timepoint_comparison, mean_l2fc, adj_p_val, everything())
 
 genes_roc_allgenes %>% dplyr::count(pathogen, organism,  timepoint_comparison)
 genes_roc_allgenes
 
-#Filter immune genes
+# Filter immune genes
 genes_roc_allgenes_immunegenes = genes_roc_allgenes %>%
   filter(human_symbol %in% c(btm_annotation_genes %>%
                            clean_names() %>% 
                          filter(module_category == "immune") %>%
                          pull(module_member_genes) %>%
                          unique()))
-#Filter DEGs human
+# Filter DEGs human
 degs_genes_human = all_degs_human_mouse_matched_filtered %>% 
   filter(organism == "Human",
         adj_p_val <= 0.05) %>% 
   select(organism, human_symbol, pathogen, timepoint_comparison) %>% 
   distinct()
 
-#Check
+# Check
 genes_roc_allgenes %>%
   dplyr::count(pathogen, organism, timepoint_comparison)
 ```
@@ -97,7 +97,7 @@ genes_roc_allgenes %>%
 
 ```{r}
 set.seed(123)
-######## Input =======
+# ###### Input =======
 filename = "all_human_mouse_alternative_unicaudal"
 
 genes_df_input = bind_rows(
@@ -105,11 +105,11 @@ genes_df_input = bind_rows(
   genes_roc_allgenes_immunegenes %>% mutate(organism = "Immune")
 )
 
-######## Run analysis ======
+# ###### Run analysis ======
 classification_performance_results = classification_performance_compute_genes_degs(
   df = genes_df_input, degs_genes_human = degs_genes_human)
 
-#Extract results
+# Extract results
 roc_auc_df = classification_performance_results$roc_auc_df
 roc_auc_df_DEGs = classification_performance_results$roc_auc_df_DEGs
 roc_curve_auc_df = classification_performance_results$roc_curve_auc_df
@@ -119,8 +119,8 @@ pr_auc_DEGs_df = classification_performance_results$pr_auc_DEGs_df
 pr_curve_auc_df = classification_performance_results$pr_curve_auc_df
 pr_curve_auc_df_DEGs = classification_performance_results$pr_curve_auc_df_DEGs
 
-#Refactor
-#ROC
+# Refactor
+# ROC
 roc_curve_auc_df = roc_curve_auc_df %>% 
     mutate(model = fct_relevel(model, "Human", "Mouse", "Control", "Immune", "Permutation"),
          comparison = fct_relevel(comparison, "Up", "Down"),
@@ -155,7 +155,7 @@ roc_auc_df_DEGs = roc_auc_df_DEGs %>%
          treatment = fct_relevel(treatment, "Vaccination", "Infection", "Injury")
          ) 
 
-#PR
+# PR
 pr_curve_auc_df = pr_curve_auc_df %>% 
     mutate(model = fct_relevel(model, "Mouse", "Immune", "Permutation", "Human", "FIT", "Control"),
          comparison = fct_relevel(comparison, "Up", "Down"),
@@ -198,8 +198,8 @@ pr_auc_DEGs_df = pr_auc_DEGs_df %>%
 
 #### All genes
 ```{r fig.height=6, fig.width=8}
-#Plot curves ------------------
-#PLOT ROC Curve
+# Plot curves ------------------
+# PLOT ROC Curve
 roc_curve_plot = roc_curve_auc_df %>% 
   arrange(pathogen) %>% 
   ungroup() %>% 
@@ -212,7 +212,7 @@ roc_curve_plot = roc_curve_auc_df %>%
   theme_vaxgo() +
   facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = "x",
                     strip = strip_nested(size = "variable")) +
-  #Mouse
+  # Mouse
   geom_text(data = . %>% 
               filter(model == "Mouse", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, auc) %>% 
@@ -233,7 +233,7 @@ roc_curve_plot = roc_curve_auc_df %>%
                 y = 0.3),
             size = 3,
             hjust = 1) +
-  #Immune
+  # Immune
   geom_text(data = . %>% 
               filter(model == "Immune", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, auc) %>% 
@@ -284,18 +284,18 @@ roc_curve_plot
 roc_curve_auc_df %>% 
   dplyr::count(pathogen, timepoint_comparison, comparison, model)
 
-#Save
+# Save plot
 # roc_curve_plot %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_roc_All_OnlyImmune.png")),
-#          width = 8,
-#          height = 6)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_roc_All_OnlyImmune.png")),
+# width = 8,
+# height = 6)
 ```
 
 
 #### DEGs
 ```{r fig.height=6, fig.width=8}
-#Plot curves ------------------
-#PLOT ROC Curve
+# Plot curves ------------------
+# PLOT ROC Curve
 roc_curve_degs_plot = roc_curve_auc_df_DEGs %>% 
   arrange(pathogen) %>% 
   ungroup() %>% 
@@ -308,7 +308,7 @@ roc_curve_degs_plot = roc_curve_auc_df_DEGs %>%
   theme_vaxgo() +
   facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = "x",
                     strip = strip_nested(size = "variable")) +
-  #Mouse
+  # Mouse
   geom_text(data = . %>% 
               filter(model == "Mouse", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, auc) %>% 
@@ -329,7 +329,7 @@ roc_curve_degs_plot = roc_curve_auc_df_DEGs %>%
                 y = 0.3),
             size = 3,
             hjust = 1) +
-  #Immune
+  # Immune
   geom_text(data = . %>% 
               filter(model == "Immune", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, auc) %>% 
@@ -378,9 +378,9 @@ roc_curve_degs_plot = roc_curve_auc_df_DEGs %>%
 roc_curve_degs_plot
 
 # roc_curve_degs_plot %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_roc_DEGs_OnlyImmune.png")),
-#          width = 8,
-#          height = 6)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_roc_DEGs_OnlyImmune.png")),
+# width = 8,
+# height = 6)
 ```
 
 
@@ -405,7 +405,7 @@ roc_auc_heatmap = roc_auc_df %>%
   geom_tile(color = "black",
              stroke = 0.5) + 
   
-  #Add labels
+  # Add labels
   geom_text(aes(label = round(auc, 2)), size = 3,
              color = "black",
              fontface = "bold",
@@ -453,21 +453,21 @@ roc_auc_heatmap = roc_auc_df %>%
           panel.spacing.x = unit(1, "lines"), 
           plot.margin = margin(0, 0.3, 0, 0, unit = "cm"),
           ) 
-#Display
+# Display
 roc_auc_heatmap
 
 
 # roc_auc_heatmap %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_roc_auc_heatmap_All_OnlyImmune.png")),
-#          width = 8,
-#          height = 3)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_roc_auc_heatmap_All_OnlyImmune.png")),
+# width = 8,
+# height = 3)
 ```
 
 
 #### DEGs: Heatmap
 
 ```{r fig.height=3, fig.width=8}
-#### DEGs: Heatmap
+# ## DEGs: Heatmap
 roc_auc_DEGs_heatmap = roc_auc_df_DEGs %>% 
   ggplot() +
    aes(x = comparison,
@@ -485,7 +485,7 @@ roc_auc_DEGs_heatmap = roc_auc_df_DEGs %>%
   geom_tile(color = "black",
              stroke = 0.5) + 
   
-  #Add labels
+  # Add labels
   geom_text(aes(label = round(auc, 2)), size = 3,
              color = "black",
              fontface = "bold",
@@ -535,11 +535,11 @@ roc_auc_DEGs_heatmap = roc_auc_df_DEGs %>%
 
 roc_auc_DEGs_heatmap
   
-#Save
+# Save plot
 # roc_auc_DEGs_heatmap %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_roc_auc_heatmap_DEGs_OnlyImmune.png")),
-#          width = 8,
-#          height = 3)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_roc_auc_heatmap_DEGs_OnlyImmune.png")),
+# width = 8,
+# height = 3)
 ```
 
 
@@ -560,8 +560,8 @@ roc_auc_DEGs_heatmap
 
 #### All genes
 ```{r fig.height=6, fig.width=8}
-#Plot curves ------------------
-#PLOT PR Curve
+# Plot curves ------------------
+# PLOT PR Curve
 pr_curve_plot = pr_curve_auc_df %>% 
   arrange(pathogen) %>% 
   ungroup() %>% 
@@ -573,7 +573,7 @@ pr_curve_plot = pr_curve_auc_df %>%
   theme_vaxgo() +
   facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = "x",
                     strip = strip_nested(size = "variable")) +
-  #Mouse
+  # Mouse
   geom_text(data = . %>% 
               filter(model == "Mouse", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, pr_auc) %>% 
@@ -594,7 +594,7 @@ pr_curve_plot = pr_curve_auc_df %>%
                 y = 0.8),
             size = 3,
             hjust = 1) +
-  #Immune
+  # Immune
   geom_text(data = . %>% 
               filter(model == "Immune", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, pr_auc) %>% 
@@ -640,13 +640,13 @@ pr_curve_plot = pr_curve_auc_df %>%
          fill = "none",
          color = guide_legend(override.aes = list(linewidth = 3)))
 
-#Print
+# Print
 pr_curve_plot
 
 # pr_curve_plot %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_pr_All_OnlyImmune.png")),
-#          width = 8,
-#          height = 6)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_pr_All_OnlyImmune.png")),
+# width = 8,
+# height = 6)
 ```
 
 
@@ -654,8 +654,8 @@ pr_curve_plot
 #### DEGs
 
 ```{r fig.height=6, fig.width=10}
-#Plot curves ------------------
-#PLOT PR Curve
+# Plot curves ------------------
+# PLOT PR Curve
 pr_curve_DEGs_plot = pr_curve_auc_df_DEGs %>% 
   arrange(pathogen) %>% 
   ungroup() %>% 
@@ -667,7 +667,7 @@ pr_curve_DEGs_plot = pr_curve_auc_df_DEGs %>%
   theme_vaxgo() +
   facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = "x",
                     strip = strip_nested(size = "variable")) +
-  #Mouse
+  # Mouse
   geom_text(data = . %>% 
               filter(model == "Mouse", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, pr_auc) %>% 
@@ -688,7 +688,7 @@ pr_curve_DEGs_plot = pr_curve_auc_df_DEGs %>%
                 y = 0.8),
             size = 3,
             hjust = 1) +
-  #Immune
+  # Immune
   geom_text(data = . %>% 
               filter(model == "Immune", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, pr_auc) %>% 
@@ -734,14 +734,14 @@ pr_curve_DEGs_plot = pr_curve_auc_df_DEGs %>%
          fill = "none",
          color = guide_legend(override.aes = list(linewidth = 3)))
 
-#Print
+# Print
 pr_curve_DEGs_plot
 
-#Save
+# Save plot
 # pr_curve_DEGs_plot %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_pr_DEGS_OnlyImmune.png")),
-#          width = 8,
-#          height = 6)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_pr_DEGS_OnlyImmune.png")),
+# width = 8,
+# height = 6)
 ```
 
 
@@ -751,7 +751,7 @@ pr_curve_DEGs_plot
 #### All genes: Heatmap
 PR-AUC as heatmap
 ```{r fig.height=3, fig.width=8}
-#PR-AUC as heatmap
+# PR-AUC as heatmap
 pr_auc_heatmap = pr_auc_df %>% 
   ggplot() +
    aes(x = comparison,
@@ -769,7 +769,7 @@ pr_auc_heatmap = pr_auc_df %>%
   geom_tile(color = "black",
              stroke = 0.5) + 
   
-  #Add labels
+  # Add labels
   geom_text(aes(label = round(pr_auc, 2)), size = 3,
              color = "black",
              fontface = "bold",
@@ -818,16 +818,16 @@ theme(legend.position = "top",
           plot.margin = margin(0, 0.3, 0, 0, unit = "cm")
           ) 
 
-#Print
+# Print
 pr_auc_heatmap
   
-# #Save
+# Save plot
 # pr_auc_heatmap %>%
-#   ggsave(filename = here("Figures", 
-#                          paste0(filename, 
-#                                "_performance_pr_auc_heatmap_All_OnlyImmune.png")),
-#          width = 8,
-#          height = 3)
+# ggsave(filename = here("Figures",
+# paste0(filename,
+# "_performance_pr_auc_heatmap_All_OnlyImmune.png")),
+# width = 8,
+# height = 3)
 
 ```
 
@@ -835,7 +835,7 @@ pr_auc_heatmap
 #### DEGs: Heatmap
 PR-AUC as heatmap
 ```{r fig.height=3, fig.width=8}
-#PR-AUC as heatmap
+# PR-AUC as heatmap
 pr_auc_DEGs_heatmap = pr_auc_DEGs_df %>% 
   ggplot() +
    aes(x = comparison,
@@ -853,7 +853,7 @@ pr_auc_DEGs_heatmap = pr_auc_DEGs_df %>%
   geom_tile(color = "black",
              stroke = 0.5) + 
   
-  #Add labels
+  # Add labels
   geom_text(aes(label = round(pr_auc, 2)), size = 3,
              color = "black",
              fontface = "bold",
@@ -903,15 +903,15 @@ pr_auc_DEGs_heatmap = pr_auc_DEGs_df %>%
           ggh4x.facet.nestline = element_line(colour = "black", linetype = 1, size = 0.5)
     ) 
 
-#Print
+# Print
 pr_auc_DEGs_heatmap
   
-#Save
+# Save plot
 # pr_auc_DEGs_heatmap %>%
-#   ggsave(filename = here("Figures", 
-#                          paste0(filename, "_performance_pr_auc_heatmap_DEGs_OnlyImmune.png")),
-#          width = 8,
-#          height = 3)
+# ggsave(filename = here("Figures",
+# paste0(filename, "_performance_pr_auc_heatmap_DEGs_OnlyImmune.png")),
+# width = 8,
+# height = 3)
 
 ```
 
@@ -927,13 +927,11 @@ pr_auc_DEGs_heatmap
 ### Means
 
 ```{r}
-#Import ========================
+# Import ========================
 gsea_btm_results_all_matched = readRDS(here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_matched.rds"))
 
 
-# ==============================================================================
 # FILTER COMPARISONS BY CORRELATION
-# ==============================================================================
 
 conditions_filtered <- readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_correlation_filtered_inter_weighted_filtered.rds")) %>% 
   mutate(pathogen_human = case_when(pathogen_human == "Hepatitis B" ~ "HepB",
@@ -960,7 +958,7 @@ conditions_filtered <- readRDS(file = here("tables", "Differential gene expressi
 dge_btm_mean_process_all_matched_filtered <- gsea_btm_results_all_matched %>% 
   inner_join(conditions_filtered %>% 
                select(-timepoint, -organism), by = c("pathogen", "timepoint_comparison")) %>%
-  #Define control
+  # Define control
   mutate(organism = if_else(organism == "DMD", "Control", organism)) %>% 
   group_by(pathogen, organism) %>% 
   fill(timepoint, .direction = "down")
@@ -973,7 +971,7 @@ dge_btm_mean_process_all_matched_filtered %>%
 
 
 ```{r}
-#Input ======================
+# Input ======================
 set.seed(123)
 filename = "all_human_mouse"
 gene_set_filename = "BTMs"
@@ -981,16 +979,16 @@ gene_set_filename = "BTMs"
 btms_df_input = dge_btm_mean_process_all_matched_filtered %>% 
   rename(human_symbol = process)
 
-######## Run analysis ======
+# ###### Run analysis ======
 classification_performance_genes_modules_results = classification_performance_compute_modules(btms_df_input, effect_var = mean_log2fc)
 
-#Extract results
+# Extract results
 roc_auc_df = classification_performance_genes_modules_results$roc_auc_df
 roc_curve_auc_df = classification_performance_genes_modules_results$roc_curve_auc_df
 pr_auc_df = classification_performance_genes_modules_results$pr_auc_df
 pr_curve_auc_df = classification_performance_genes_modules_results$pr_curve_auc_df
 
-#Refactor
+# Refactor
 roc_curve_auc_df = roc_curve_auc_df %>% 
     mutate(model = fct_relevel(model, "Human", "Mouse", "Control"),
          comparison = fct_relevel(comparison, "Up", "Down"),
@@ -1032,8 +1030,8 @@ pr_auc_df = pr_auc_df %>%
 
 #### ROC curve
 ```{r fig.height=6, fig.width=8}
-#Plot curves ------------------
-#PLOT ROC Curve
+# Plot curves ------------------
+# PLOT ROC Curve
 roc_curve_plot = roc_curve_auc_df %>% 
   arrange(pathogen) %>% 
   ungroup() %>% 
@@ -1046,7 +1044,7 @@ roc_curve_plot = roc_curve_auc_df %>%
   theme_vaxgo() +
   facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = "x",
                     strip = strip_nested(size = "variable")) +
-  #Mouse
+  # Mouse
   geom_text(data = . %>% 
               filter(model == "Mouse", comparison == "Up") %>% 
               select(pathogen, model, comparison, timepoint_comparison, auc) %>% 
@@ -1094,19 +1092,19 @@ theme(legend.position = "top",
          fill = "none",
          color = guide_legend(override.aes = list(linewidth = 3),
                               nrow = 2))
-#Print
+# Print
 roc_curve_plot
 
-#Save
+# Save plot
 # roc_curve_plot %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_roc_BTMs.png")),
-#          width = 8,
-#          height = 6)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_roc_BTMs.png")),
+# width = 8,
+# height = 6)
 ```
 
 #### ROC AUC Heatmap
 ```{r fig.height=3, fig.width=8}
-#### All Genes: Heatmap
+# ## All Genes: Heatmap
 roc_auc_heatmap = roc_auc_df %>% 
   mutate(auc = as.numeric(auc)) %>% 
   ggplot() +
@@ -1125,7 +1123,7 @@ roc_auc_heatmap = roc_auc_df %>%
   geom_tile(color = "black",
              stroke = 0.5) + 
   
-  #Add labels
+  # Add labels
   geom_text(aes(label = round(auc, 2)), size = 3,
              color = "black",
              fontface = "bold",
@@ -1186,14 +1184,14 @@ roc_auc_heatmap = roc_auc_df %>%
           ggh4x.facet.nestline = element_line(colour = "black", linetype = 1, size = 0.5)
     ) 
 
-#Print
+# Print
 roc_auc_heatmap
   
-# # Save
+# Save plot
 # roc_auc_heatmap %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_roc_auc_heatmap_BTMs.png")),
-#          width = 8,
-#          height = 3)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_roc_auc_heatmap_BTMs.png")),
+# width = 8,
+# height = 3)
 ```
 
 
@@ -1202,8 +1200,8 @@ roc_auc_heatmap
 #### PR curve
 
 ```{r fig.height=6, fig.width=8}
-#Plot curves ------------------
-#PLOT PR Curve
+# Plot curves ------------------
+# PLOT PR Curve
 pr_curve_plot = pr_curve_auc_df %>% 
   arrange(pathogen) %>% 
   ungroup() %>% 
@@ -1241,7 +1239,7 @@ theme(legend.position = "top",
          color = guide_legend(override.aes = list(linewidth = 3)))
 
 pr_curve_plot
-#Save
+# Save plot
 pr_curve_plot %>%
   ggsave(filename = here("Figures", paste0(filename, "_performance_pr_BTMs_NES.png")),
          width = 8,
@@ -1250,7 +1248,7 @@ pr_curve_plot %>%
 
 
 ```{r fig.height=3, fig.width=8}
-#PR-AUC as heatmap
+# PR-AUC as heatmap
 pr_auc_heatmap = pr_auc_df %>% 
   mutate(pr_auc = as.numeric(pr_auc)) %>% 
   ggplot() +
@@ -1269,7 +1267,7 @@ pr_auc_heatmap = pr_auc_df %>%
   geom_tile(color = "black",
              stroke = 0.5) + 
   
-  #Add labels
+  # Add labels
   geom_text(aes(label = round(pr_auc, 2)), size = 3,
              color = "black",
              fontface = "bold",
@@ -1330,16 +1328,16 @@ pr_auc_heatmap = pr_auc_df %>%
           ggh4x.facet.nestline = element_line(colour = "black", linetype = 1, size = 0.5)
     ) 
 
-#Print
+# Print
 pr_auc_heatmap
   
-# #Save
+# Save plot
 # pr_auc_heatmap %>%
-#   ggsave(filename = here("Figures",
-#                          paste0(filename,
-#                                "_performance_pr_auc_heatmap_DEGs.png")),
-#          width = 8,
-#          height = 3)
+# ggsave(filename = here("Figures",
+# paste0(filename,
+# "_performance_pr_auc_heatmap_DEGs.png")),
+# width = 8,
+# height = 3)
 
 ```
 
@@ -1350,7 +1348,7 @@ pr_auc_heatmap
 ### NES
 
 ```{r}
-#Input ======================
+# Input ======================
 set.seed(123)
 filename = "all_human_mouse"
 gene_set_filename = "BTMs_NES"
@@ -1358,16 +1356,16 @@ gene_set_filename = "BTMs_NES"
 btms_df_input = dge_btm_mean_process_all_matched_filtered %>% 
   rename(human_symbol = process)
 
-######## Run analysis ======
+# ###### Run analysis ======
 classification_performance_genes_modules_results = classification_performance_compute_modules(btms_df_input, effect_var = nes)
 
-#Extract results
+# Extract results
 roc_auc_df = classification_performance_genes_modules_results$roc_auc_df
 roc_curve_auc_df = classification_performance_genes_modules_results$roc_curve_auc_df
 pr_auc_df = classification_performance_genes_modules_results$pr_auc_df
 pr_curve_auc_df = classification_performance_genes_modules_results$pr_curve_auc_df
 
-#Refactor
+# Refactor
 roc_curve_auc_df = roc_curve_auc_df %>% 
     mutate(model = fct_relevel(model, "Human", "Mouse", "Control"),
          comparison = fct_relevel(comparison, "Up", "Down"),
@@ -1409,8 +1407,8 @@ pr_auc_df = pr_auc_df %>%
 
 #### ROC curve
 ```{r fig.height=6, fig.width=8}
-#Plot curves ------------------
-#PLOT ROC Curve
+# Plot curves ------------------
+# PLOT ROC Curve
 roc_curve_plot = roc_curve_auc_df %>% 
   arrange(pathogen) %>% 
   ungroup() %>% 
@@ -1423,7 +1421,7 @@ roc_curve_plot = roc_curve_auc_df %>%
   theme_vaxgo() +
   facet_nested_wrap(~pathogen+timepoint_comparison, nrow = 2, axes = "x",
                     strip = strip_nested(size = "variable")) +
-  #Mouse
+  # Mouse
   geom_text(data = . %>% 
               mutate(auc = round(auc, 2)) %>% 
               filter(model == "Mouse", comparison == "Up") %>% 
@@ -1473,19 +1471,19 @@ theme(legend.position = "top",
          fill = "none",
          color = guide_legend(override.aes = list(linewidth = 3),
                               nrow = 2))
-#Print
+# Print
 roc_curve_plot
 
-# #Save
+# Save plot
 # roc_curve_plot %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_roc_BTMs_NES.png")),
-#          width = 8,
-#          height = 6)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_roc_BTMs_NES.png")),
+# width = 8,
+# height = 6)
 ```
 
 #### ROC AUC Heatmap
 ```{r fig.height=3, fig.width=8}
-#### All Genes: Heatmap
+# ## All Genes: Heatmap
 roc_auc_heatmap = roc_auc_df %>% 
   mutate(auc = as.numeric(auc)) %>% 
   ggplot() +
@@ -1504,7 +1502,7 @@ roc_auc_heatmap = roc_auc_df %>%
   geom_tile(color = "black",
              stroke = 0.5) + 
   
-  #Add labels
+  # Add labels
   geom_text(aes(label = round(auc, 2)), size = 3,
              color = "black",
              fontface = "bold",
@@ -1554,22 +1552,22 @@ roc_auc_heatmap = roc_auc_df %>%
           ggh4x.facet.nestline = element_line(colour = "black", linetype = 1, size = 0.5)
     ) 
 
-#Print
+# Print
 roc_auc_heatmap
   
-# # Save
+# Save plot
 # roc_auc_heatmap %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_roc_auc_heatmap_BTMs_NES.png")),
-#          width = 10,
-#          height = 3)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_roc_auc_heatmap_BTMs_NES.png")),
+# width = 10,
+# height = 3)
 ```
 
 
 #### PR curve
 
 ```{r fig.height=6, fig.width=8}
-#Plot curves ------------------
-#PLOT PR Curve
+# Plot curves ------------------
+# PLOT PR Curve
 pr_curve_plot = pr_curve_auc_df %>% 
   arrange(pathogen) %>% 
   ungroup() %>% 
@@ -1607,16 +1605,16 @@ theme(legend.position = "top",
          color = guide_legend(override.aes = list(linewidth = 3)))
 
 pr_curve_plot
-#Save
+# Save plot
 # pr_curve_plot %>%
-#   ggsave(filename = here("Figures", paste0(filename, "_performance_pr_BTMs_NES.png")),
-#          width = 8,
-#          height = 6)
+# ggsave(filename = here("Figures", paste0(filename, "_performance_pr_BTMs_NES.png")),
+# width = 8,
+# height = 6)
 ```
 
 #### PR AUC heatmap
 ```{r fig.height=3, fig.width=10}
-#PR-AUC as heatmap
+# PR-AUC as heatmap
 pr_auc_heatmap = pr_auc_df %>% 
   mutate(pr_auc = as.numeric(pr_auc)) %>% 
   ggplot() +
@@ -1635,7 +1633,7 @@ pr_auc_heatmap = pr_auc_df %>%
   geom_tile(color = "black",
              stroke = 0.5) + 
   
-  #Add labels
+  # Add labels
   geom_text(aes(label = round(pr_auc, 2)), 
              size = 3,
              color = "black",
@@ -1691,13 +1689,13 @@ pr_auc_heatmap = pr_auc_df %>%
 
 pr_auc_heatmap
   
-# #Save
+# Save plot
 # pr_auc_heatmap %>%
-#   ggsave(filename = here("Figures",
-#                          paste0(filename,
-#                                "_performance_pr_auc_heatmap_BTMs_NES.png")),
-#          width = 10,
-#          height = 3)
+# ggsave(filename = here("Figures",
+# paste0(filename,
+# "_performance_pr_auc_heatmap_BTMs_NES.png")),
+# width = 10,
+# height = 3)
 
 ```
 
@@ -1769,7 +1767,7 @@ shared_prevalence_round2 <- df_all_round2 %>%
 
 prevalence_round2 <- bind_rows(direction_prevalence_round2, shared_prevalence_round2)
 
-#Save
+# Save table
 write_csv(prevalence_round2, here("Modelling", "Tables", "round2_prevalence_universe.csv"))
 
 prevalence_round2

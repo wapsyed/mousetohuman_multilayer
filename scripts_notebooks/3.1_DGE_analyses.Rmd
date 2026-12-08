@@ -18,22 +18,22 @@ source(here("scripts_notebooks", "required.R"))
 
 ### Pivot DEGs table
 ```{r fig.height=20, fig.width=20}
-#Import datasets ==============
-#DEGs (matched)
+# Import datasets ==============
+# DEGs (matched)
 all_degs_human_mouse =
   readRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs_matched.rds"))
-#DEGs (unmatched)
+# DEGs (unmatched)
 all_degs_human_mouse_unmatched =
   readRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds"))
-#DEGs (matched with controls)
+# DEGs (matched with controls)
 all_degs_human_mouse_matched_bionull =
   readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs_matched_control.rds"))
 
-#Check
+# Check
 all_degs_human_mouse %>% 
   dplyr::count(timepoint, organism, treatment, pathogen) 
 
-#Functional modules
+# Functional modules
 btm_annotation_genes = read_csv(file = here("tables", "Gene sets", "btm_annotation_genes.csv")) %>% 
   clean_names() %>% 
   filter(module_category == "immune")
@@ -42,14 +42,14 @@ btm_annotation_genes = read_csv(file = here("tables", "Gene sets", "btm_annotati
 
 human_mouse_log2fc_avg_wide_all =
 
-  #Condition 1
+  # Condition 1
   all_degs_human_mouse_unmatched %>% 
   select(organism, pathogen:human_symbol, mean_l2fc:sd, sd_sampling_stability) %>% 
   rename(mean_log2fc = mean_l2fc, p_adj = adj_p_val, 
     tstatistic = t, bstatistic = b) %>% 
   rename_with(~ paste0(.x, "_1"), all_of(c("organism", "condition", "timepoint", "mean_log2fc", "ci_lower", "ci_upper", "ave_expr", "tstatistic", "p_value", "p_adj", "bstatistic", "se", "sd", "sd_sampling_stability"))) %>% 
   inner_join(
-  #Condition 2
+  # Condition 2
    all_degs_human_mouse_unmatched %>% 
   select(organism, pathogen:human_symbol, mean_l2fc:sd, sd_sampling_stability) %>% 
   rename(mean_log2fc = mean_l2fc, p_adj = adj_p_val, 
@@ -71,7 +71,8 @@ human_mouse_log2fc_avg_wide_all =
     # Coefficient of Variation - CV
     cv_1 = sd_1 / abs(mean_log2fc_1),
     cv_2 = sd_2 / abs(mean_log2fc_2),
-    cv_mean  = (cv_1 + cv_2) / 2, # Combined cross-species relative noise
+    # Combined cross-species relative noise
+    cv_mean  = (cv_1 + cv_2) / 2,
     
     # Statistical Weights for Downstream Weighted Correlation
     weight_sd_inverse = 1 / (sd_1^2 + sd_2^2),
@@ -82,7 +83,7 @@ human_mouse_log2fc_avg_wide_all =
   ) %>% 
   
   
-  #Factor reordering
+  # Factor reordering
     mutate(pathogen = fct_relevel(pathogen, "Influenza", "Hepatitis B", "Staphylococcus aureus", "Escherichia coli", "Burn", "Trauma"),
        timepoint_comparison = paste0(timepoint_1,  sep = "-", timepoint_2)) %>% 
   # filter(!c(pathogen == "Staphylococcus aureus" & timepoint_mouse == "24h")) %>%
@@ -96,12 +97,12 @@ human_mouse_log2fc_avg_wide_all =
                                T ~ pathogen),
          treatment = fct_relevel(treatment, "Vaccination", "Infection", "Injury")) %>% 
   arrange(timepoint_1) %>%
-  #Annotate Inter and intra-species comparisons
+  # Annotate Inter and intra-species comparisons
   mutate(comparison_set = case_when(organism_1 != organism_2 ~ "Inter-species",
                                     organism_1 == organism_2 ~ "Intra-species",
                                     T ~ NA)) 
 
-#### Create Biological null distribution
+# ## Create Biological null distribution
 biological_null_degs = readRDS(file = here("tables", "Differential gene expression", "duchenne_mouse_dge_limma_degs.rds")) %>% 
   select(-comparison) %>% 
   rename(mean_log2fc = mean_l2fc, 
@@ -128,7 +129,7 @@ null_df <- biological_null_degs %>%
          model_type = "Control") %>% 
   # Compute expression divergence and volatility metrics
   mutate(
-    # Cross-species effect size delta 
+    # Cross-species effect size delta
     mean_log2fc_diff = mean_log2fc_1 - mean_log2fc_2,
     
     # Coefficient of Variation - CV
@@ -147,7 +148,7 @@ null_df <- biological_null_degs %>%
 # 3. Return combined rows
 human_mouse_log2fc_avg_wide_interspecies_bionull = bind_rows(target_df,
                                                              null_df) %>% 
-    #Rename 1 and 2 as human and mouse, respectively
+    # Rename 1 and 2 as human and mouse, respectively
      rename_with(
     ~ str_replace(.x, "_1$", "_human"), 
     ends_with("_1")
@@ -161,9 +162,9 @@ human_mouse_log2fc_avg_wide_interspecies_bionull = bind_rows(target_df,
          timepoint_comparison = str_replace_all(timepoint_comparison, "\n", " "), 
          pathogen_comparison = paste0(pathogen_human, "-", pathogen_mouse)) %>% 
   
-  #Standardize factors
+  # Standardize factors
      mutate(
-       #Human
+       # Human
          timepoint_human = str_replace(timepoint_human,"Early hours", "Early\nhours"),
          timepoint_human = str_replace(timepoint_human,"Day ", "Day\n"),
          timepoint_human = fct_relevel(timepoint_human, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day\n1", "Day\n3", "Day\n7")),
@@ -178,7 +179,7 @@ human_mouse_log2fc_avg_wide_interspecies_bionull = bind_rows(target_df,
                                T ~ pathogen_human),
          treatment_human = fct_relevel(treatment_human, "Vaccination", "Infection", "Injury"),
          
-      #Mouse
+      # Mouse
          timepoint_mouse = str_replace(timepoint_mouse,"Early hours", "Early\nhours"),
          timepoint_mouse = str_replace(timepoint_mouse,"Day ", "Day\n"),
          timepoint_mouse = fct_relevel(timepoint_mouse, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day\n1", "Day\n3", "Day\n7")),
@@ -192,7 +193,7 @@ human_mouse_log2fc_avg_wide_interspecies_bionull = bind_rows(target_df,
                                pathogen_mouse %in% c( "Burn", "Trauma") ~ "Injury",
                                T ~ pathogen_mouse),
          treatment_mouse = fct_relevel(treatment_mouse, "Vaccination", "Infection", "Injury")) %>% 
-  #Categorize in difference in log2fc and sign difference
+  # Categorize in difference in log2fc and sign difference
     
    mutate(  
     sign_human = case_when(
@@ -208,7 +209,7 @@ human_mouse_log2fc_avg_wide_interspecies_bionull = bind_rows(target_df,
     diff_sign_binary =  if_else(sign_human == sign_mouse, "Same", "Different"),
     diff_sign        = stringr::str_c(sign_human, "_", sign_mouse))
 
-#Check
+# Check
 human_mouse_log2fc_avg_wide_interspecies_bionull %>% 
   dplyr::count(pathogen_human, pathogen_mouse, timepoint_human, timepoint_mouse, comparison_set)
 
@@ -218,21 +219,21 @@ human_mouse_log2fc_avg_wide_interspecies_bionull %>%
   filter(human_symbol == "IL7R") %>% 
   arrange(pathogen_human, pathogen_mouse)
 
-#Get immune and non immune genes ==========
+# Get immune and non immune genes ==========
 human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune = 
   
   bind_rows(
     
-  #All genes
+  # All genes
   human_mouse_log2fc_avg_wide_interspecies_bionull %>%
   mutate(gene_set = "All genes"),
     
-  #Same DEGs
+  # Same DEGs
   human_mouse_log2fc_avg_wide_interspecies_bionull %>%
   filter(p_adj_human <= 0.05 & p_adj_mouse <= 0.05) %>% 
   mutate(gene_set = "DEGs"), 
   
-  #Classify as immune or non_immune 
+  # Classify as immune or non_immune
   human_mouse_log2fc_avg_wide_interspecies_bionull %>% 
   mutate(gene_set = if_else(human_symbol %in% c(btm_annotation_genes  %>% 
                                pull(module_member_genes)),
@@ -246,7 +247,7 @@ human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune =
 human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune %>% 
   dplyr::count(pathogen_human, pathogen_mouse, comparison_set, model_type)
 
-# #Save
+# Save table
 human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune %>%
   saveRDS(here("tables", "Differential gene expression", "human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune.rds"))
 
@@ -258,11 +259,11 @@ human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune %>%
 
 #### Log2FC differences
 ```{r fig.height=3, fig.width=12, message=FALSE, warning=FALSE}
-#Import
+# Import
 human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune = 
   readRDS(here("tables", "Differential gene expression", "human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune.rds"))
 
-#### Difference in means vs. status
+# ## Difference in means vs. status
 log2fc_wide_allconditions_control =  
   
   bind_rows(
@@ -322,7 +323,7 @@ stat_results <- log2fc_wide_allconditions_control %>%
 # Inspect statistical summary table
 print(stat_results)
 
-#Plot
+# Plot
 log2fc_distribution_control_condition_plot = log2fc_wide_allconditions_control %>%
   filter(p_adj_human <= 0.05) %>% 
   inner_join(stat_results,
@@ -374,10 +375,10 @@ log2fc_distribution_control_condition_plot = log2fc_wide_allconditions_control %
        fill = "Model",
        color = "Model")
 
-#Print
+# Print
 log2fc_distribution_control_condition_plot 
 
-#Save
+# Save plot
 log2fc_distribution_control_condition_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_log2fcdiff_distribution.png"),
          width = 12,
@@ -388,7 +389,7 @@ log2fc_distribution_control_condition_plot %>%
 
 
 ```{r fig.height=3, fig.width=12}
-#Plot as boxplot + violin
+# Plot as boxplot + violin
 log2fc_distribution_control_condition_boxplot = log2fc_wide_allconditions_control %>%
   filter(p_adj_human <= 0.05) %>% 
   inner_join(stat_results,
@@ -396,7 +397,7 @@ log2fc_distribution_control_condition_boxplot = log2fc_wide_allconditions_contro
   ggplot() +
   aes(
     y     = abs(mean_log2fc_diff),
-    # y     = mean_log2fc_diff,
+    # y = mean_log2fc_diff,
     x = model_type,
     color = model_type,
     fill = model_type
@@ -472,7 +473,7 @@ log2fc_wide_effect_error_plot_df_pooled <- log2fc_wide_effect_error_plot_df %>%
   ) %>%
   mutate(treatment = fct_relevel(treatment, "Vaccination", "Infection", "Injury", "Pooled"))
 
-## Filter
+# Filter
 df_base <- log2fc_wide_effect_error_plot_df_pooled %>% 
   select(treatment, pathogen, timepoint_comparison, is_deg, diff_sign_binary, mean_log2fc_diff, se_mouse, weight_se_inverse_combined) %>%
   distinct() %>% 
@@ -559,7 +560,7 @@ log2fc_wide_effect_error_plot <- df_base %>%
 
 log2fc_wide_effect_error_plot 
 
-#Save
+# Save plot
 log2fc_wide_effect_error_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_se_log2fc_scatter.png"),
          width = 4,
@@ -572,7 +573,7 @@ log2fc_wide_effect_error_plot %>%
 
 Boxplots
 ```{r fig.height=3, fig.width=12}
-#Plot as boxplot + violin
+# Plot as boxplot + violin
 # 1. Compute BH-adjusted p-values per facet/group
 stat_test <- log2fc_wide_effect_error_plot_df_pooled %>%
   mutate(inverse_se_mouse = 1/se_mouse) %>% 
@@ -621,10 +622,10 @@ error_plot_df_boxplot = log2fc_wide_effect_error_plot_df_pooled %>%
     y = "1/SE, Mouse"
   )
 
-#Print
+# Print
 error_plot_df_boxplot
 
-#Save
+# Save plot
 error_plot_df_boxplot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_se_condition.png"),
          width = 12,
@@ -637,7 +638,7 @@ error_plot_df_boxplot %>%
 
 #### Ranks
 ```{r fig.height=4, fig.width=12}
-#### Ranks
+# ## Ranks
 log2fc_wide_allconditions %>% 
   filter(
     (pathogen == "E. coli" & timepoint_comparison == "24h-12h") |
@@ -680,7 +681,7 @@ log2fc_wide_allconditions %>%
 
 #### Log2FC vs Log2FC
 ```{r fig.height=4, fig.width=12}
-#### Log2FC vs Log2FC
+# ## Log2FC vs Log2FC
 log2fc_wide_allconditions %>% 
   filter(
     (pathogen == "E. coli" & timepoint_comparison == "24h-12h") |
@@ -723,10 +724,10 @@ log2fc_wide_allconditions %>%
 
 ### Volcano plot
 ```{r fig.height=16, fig.width=16}
-#Import
+# Import
 all_degs_human_mouse = readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds"))
 
-#Volcano plot -------
+# Volcano plot -------
 volcano_data <- all_degs_human_mouse %>% 
    filter((pathogen == "E. coli" & timepoint_comparison == "24h-12h" |
             pathogen == "S. aureus" & timepoint_comparison == "24h-12h" |
@@ -782,13 +783,13 @@ ggplot() +
   guides(fill = guide_legend(override.aes = list(size = 4)),
          color = "none")
 
-#Save
+# Save plot
 volcano_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_qc_volcano_plot_raw.png"),
          width = 16,
          height = 16)
 
-#Print
+# Print
 volcano_plot
 ```
 
@@ -798,7 +799,7 @@ volcano_plot
 ### Overlapping DEGs
 
 ```{r}
-#Import datasets
+# Import datasets
 all_degs_human_mouse = readRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs_matched.rds"))
 
 all_degs_human_mouse_unmatched = readRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds"))
@@ -824,7 +825,7 @@ all_degs_human_mouse_unmatched_ndegs = degs_summary %>%
   group_by(pathogen, organism,  timepoint) %>% 
   summarise(n_genes = n())
 
-# 2. Identify overlap 
+# 2. Identify overlap
 # Create a table that indicates if a gene is a DEG in each organism
 degs_human_mouse_overlap_genes_summary = degs_summary %>%
   filter(organism == "Human") %>%
@@ -846,7 +847,7 @@ degs_human_mouse_overlap_genes_summary = degs_summary %>%
     mutate(timepoint_mouse = if_else(is.na(timepoint_mouse), "Not\nShared", timepoint_mouse),
          timepoint_human = if_else(is.na(timepoint_human), "Not\nShared", timepoint_human))
   
-#Calculate background number of genes
+# Calculate background number of genes
 background_n <- all_degs_human_mouse_unmatched %>%
   select(human_symbol, organism, pathogen) %>%
   distinct() %>%
@@ -855,7 +856,7 @@ background_n <- all_degs_human_mouse_unmatched %>%
   nrow()
 
 
-#Unite human
+# Unite human
   
 # 1. Build the totals table in a single pass
 total_genes <- all_degs_human_mouse_unmatched_ndegs %>%
@@ -889,7 +890,7 @@ all_degs_human_mouse_unmatched_shared <- shared_genes %>%
          n_genes_total_mouse) %>% 
   mutate(pct_shared_mouse = ((n_genes_shared/n_genes_total_mouse) *100) %>% round(0),
          pct_shared_human = ((n_genes_shared/n_genes_total_human) *100) %>% round(0)) %>% 
-  #Factor cleaning
+  # Factor cleaning
   mutate(pathogen = fct_relevel(pathogen, "Influenza", "Hepatitis B", 
                                   "S. aureus", "E. coli", 
                                   "Burn", "Trauma"),
@@ -899,7 +900,7 @@ all_degs_human_mouse_unmatched_shared <- shared_genes %>%
                                T ~ pathogen),
          treatment = fct_relevel(treatment, "Vaccination", "Infection", "Injury"), 
        
-       #Break timepoint spaces
+       # Break timepoint spaces
          timepoint_comparison = paste0(timepoint_mouse,  sep = "-", timepoint_human),
          timepoint_mouse = as.character(timepoint_mouse),
          timepoint_human = as.character(timepoint_human),
@@ -908,7 +909,7 @@ all_degs_human_mouse_unmatched_shared <- shared_genes %>%
          timepoint_human = fct_relevel(timepoint_human, c("Human\nonly", "Early\nhours", 
                                                           "2h", "4h", "6h", "12h", "24h",
                                                           "Day\n1", "Day\n3", "Day\n7")),
-#Mouse
+# Mouse
          timepoint_mouse = str_replace(timepoint_mouse,"Early hours", "Early\nhours"),
          timepoint_mouse = str_replace(timepoint_mouse,"Day ", "Day\n"),
          timepoint_mouse = fct_relevel(timepoint_mouse, c("Mouse\nonly", "Early\nhours", 
@@ -951,7 +952,7 @@ all_degs_human_mouse_unmatched_shared_heatmap = all_degs_human_mouse_unmatched_s
           raster = FALSE
         )
       ) +
-  #Theme
+  # Theme
   theme_vaxgo() +
   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =8),
         axis.text.y = element_text(size = 8),
@@ -978,10 +979,10 @@ all_degs_human_mouse_unmatched_shared_heatmap = all_degs_human_mouse_unmatched_s
             size = 2.5, color = "white", fontface = "bold",
             data = . %>% filter(treatment != "Vaccination",
                                 pct_shared_human >= 20))
-#Display
+# Display
 all_degs_human_mouse_unmatched_shared_heatmap
 
-#Save
+# Save plot
 all_degs_human_mouse_unmatched_shared_heatmap %>% 
   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_heatmap_horizontal.png"),
          width = 10, height = 2.5)
@@ -1026,7 +1027,7 @@ all_degs_human_mouse_unmatched_ndegs
 
 
 ```{r fig.height=2, fig.width=10}
-##### Total DEGs
+# ### Total DEGs
 all_degs_human_mouse_unmatched_ndegs_plot = 
   all_degs_human_mouse_unmatched_ndegs %>% 
   ggplot() +
@@ -1052,7 +1053,7 @@ all_degs_human_mouse_unmatched_ndegs_plot =
              stroke = 0.5) + 
   geom_text_repel(aes(label = n_genes), 
                   size = 2.5, 
-                  # direction = "y", 
+                  # direction = "y",
                   segment.alpha = 1) +
 
   scale_x_discrete(expand = c(0.05, 0.05)) +
@@ -1084,11 +1085,11 @@ all_degs_human_mouse_unmatched_ndegs_plot =
     ) +
   guides(color = "none")
 
-#Display
+# Display
 all_degs_human_mouse_unmatched_ndegs_plot 
 
 
-#Inverse SE
+# Inverse SE
 all_degs_human_mouse_unmatched_inverseSE_plot = 
   all_degs_human_mouse_unmatched_ndegs %>% 
   ggplot() +
@@ -1113,7 +1114,7 @@ all_degs_human_mouse_unmatched_inverseSE_plot =
              stroke = 0.5) + 
   geom_text_repel(aes(label = n_genes), 
                   size = 2.5, 
-                  # direction = "y", 
+                  # direction = "y",
                   segment.alpha = 1) +
 
   scale_x_discrete(expand = c(0.05, 0.05)) +
@@ -1152,7 +1153,7 @@ all_degs_human_mouse_unmatched_inverseSE_plot
 
 Merge plots
 ```{r fig.height=4, fig.width=10}
-#Merge plots
+# Merge plots
 all_degs_human_mouse_nDEGs_InverseSE = (all_degs_human_mouse_unmatched_ndegs_plot/
 all_degs_human_mouse_unmatched_inverseSE_plot) +
   plot_layout(axes = "collect",
@@ -1210,7 +1211,7 @@ overlap_status <- degs_summary %>%
 degs_human_mouse_overlap_genes_summary <- overlap_status %>%
   filter(!c(pathogen == "Staphylococcus aureus" & timepoint_mouse == "24h")) %>% 
   
-  #Factor cleaning
+  # Factor cleaning
   mutate(condition_new = fct_relevel(condition_new,  "Human only",  "Mouse only", "Shared"),
          pathogen = fct_relevel(pathogen, "Influenza", "Hepatitis B", 
                                   "Staphylococcus aureus", "Escherichia coli", 
@@ -1273,7 +1274,7 @@ degs_human_mouse_overlap_lineplot_horizontal = degs_human_mouse_overlap_genes_su
              stroke = 0.5) + 
   geom_text_repel(aes(label = n), 
                   size = 2, 
-                  # direction = "y", 
+                  # direction = "y",
                   segment.alpha = 1) +
 
   scale_x_discrete(expand = c(0.05, 0.05)) +
@@ -1309,7 +1310,7 @@ degs_human_mouse_overlap_lineplot_horizontal = degs_human_mouse_overlap_genes_su
 
 degs_human_mouse_overlap_lineplot_horizontal
 
-# Save
+# Save plot
 degs_human_mouse_overlap_lineplot_horizontal %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_overlap_lineplot_horizontal.png"),
          width = 10,
@@ -1325,19 +1326,19 @@ degs_human_mouse_overlap_lineplot_horizontal %>%
 
 #### Pivot DEGs table
 ```{r fig.height=20, fig.width=20}
-#Import datasets ==============
-#DEGs (matched)
+# Import datasets ==============
+# DEGs (matched)
 all_degs_human_mouse =
   readRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs_matched.rds"))
-#DEGs (unmatched)
+# DEGs (unmatched)
 all_degs_human_mouse_unmatched =
   readRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds"))
 
-#Check
+# Check
 all_degs_human_mouse %>% 
   dplyr::count(timepoint, organism, treatment, pathogen) 
 
-#Functional modules
+# Functional modules
 btm_annotation_genes = read_csv(file = here("tables", "Gene sets", "btm_annotation_genes.csv"))
 
 human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune =
@@ -1349,9 +1350,9 @@ human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune =
 
 #### Compute correlation
 ```{r fig.height=20, fig.width=20}
-#####################
-#Correlation (Weighted)
-#####################
+# ###################
+# Correlation (Weighted)
+# ###################
 
 # Inter-species ==========
 correlation_filtered_inter_weighted =      
@@ -1376,7 +1377,7 @@ correlation_filtered_inter_weighted =
     )
   }, .groups = 'drop')  %>% 
   mutate(
-    #Significance
+    # Significance
     p_adj = p.adjust(p, method = "BH"),
     p_adj_label = case_when(
       is.na(p_adj)      ~ "ns",
@@ -1388,14 +1389,14 @@ correlation_filtered_inter_weighted =
     label = paste0("rho=", round(rho, 2), ", n=", n_genes, ", ", p_adj_label)
   ) %>% 
   
-  #Standardize factors
+  # Standardize factors
      mutate(
        comparison = "Human vs. Mouse",
        timepoint_comparison = paste0(timepoint_human, sep = "-", timepoint_mouse),
        timepoint_comparison = str_replace_all(timepoint_comparison, "\n", " "),
        pathogen_comparison = paste0(pathogen_human, "-", pathogen_mouse),
        
-       #Human
+       # Human
          timepoint_human = str_replace(timepoint_human,"Early hours", "Early\nhours"),
          timepoint_human = str_replace(timepoint_human,"Day ", "Day\n"),
          timepoint_human = fct_relevel(timepoint_human, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day\n1", "Day\n3", "Day\n7")),
@@ -1410,7 +1411,7 @@ correlation_filtered_inter_weighted =
                                T ~ pathogen_human),
          treatment_human = fct_relevel(treatment_human, "Vaccination", "Infection", "Injury"),
          
-      #Mouse
+      # Mouse
          timepoint_mouse = str_replace(timepoint_mouse,"Early hours", "Early\nhours"),
          timepoint_mouse = str_replace(timepoint_mouse,"Day ", "Day\n"),
          timepoint_mouse = fct_relevel(timepoint_mouse, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day\n1", "Day\n3", "Day\n7")),
@@ -1425,21 +1426,21 @@ correlation_filtered_inter_weighted =
                                T ~ pathogen_mouse),
          treatment_mouse = fct_relevel(treatment_mouse, "Vaccination", "Infection", "Injury")) 
 
-#Check
+# Check
 correlation_filtered_inter_weighted %>% 
   dplyr::count(pathogen_human, pathogen_mouse, timepoint_human, timepoint_mouse)
 
-#Save
+# Save table
 correlation_filtered_inter_weighted %>% 
   saveRDS(file = here("tables", "Differential gene expression", "all_human_mouse_correlation_filtered_inter_weighted.rds"))
 
-#Summary
+# Summary
 degs_immune_nonimmune_summary = human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune %>%
   filter(comparison_set == "Inter-species") %>%  
   group_by(pathogen_human, pathogen_mouse, timepoint_comparison, gene_set) %>% 
   summarise(n_genes = n(), .groups = "drop")
 
-#Filter comparisons with highest correlation ==============
+# Filter comparisons with highest correlation ==============
 correlation_filtered_inter_weighted_top = correlation_filtered_inter_weighted %>% 
   filter(gene_set == "DEGs") %>% 
   group_by(treatment_human, treatment_mouse, 
@@ -1454,12 +1455,12 @@ correlation_filtered_inter_weighted_filtered = correlation_filtered_inter_weight
              by = join_by(pathogen_human, pathogen_mouse, 
                           timepoint_human, timepoint_mouse))
 
-#Save
+# Save table
 correlation_filtered_inter_weighted_filtered %>% 
   saveRDS(file = here("tables", "Differential gene expression", "all_human_mouse_correlation_filtered_inter_weighted_filtered.rds"))
 
 
-#Annotate facets  ==============
+# Annotate facets ==============
 cor_data_facetted <- correlation_filtered_inter_weighted_filtered %>% 
   mutate(
     gene_set = factor(gene_set, levels = c("All genes", "DEGs", "Not-immune", "Immune")),
@@ -1476,7 +1477,7 @@ cor_data_facetted <- correlation_filtered_inter_weighted_filtered %>%
          pathogen_comparison = paste0(pathogen_human, " vs. ", pathogen_mouse)) %>% 
   arrange(pathogen_human) 
 
-#Join with Expression data
+# Join with Expression data
 human_mouse_log2fc_avg_wide_labels = human_mouse_log2fc_avg_wide_interspecies_bionull %>% 
   select(-pathogen_comparison) %>% 
   inner_join(cor_data_facetted , 
@@ -1484,7 +1485,7 @@ human_mouse_log2fc_avg_wide_labels = human_mouse_log2fc_avg_wide_interspecies_bi
   mutate(pathogen_human = fct_relevel(pathogen_human, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma")) %>% 
   distinct() 
 
-#Save
+# Save table
 human_mouse_log2fc_avg_wide_labels %>% 
   saveRDS(file = here("tables", "Differential gene expression", "all_human_mouse_log2fc_avg_wide_labels.rds"))
 
@@ -1503,7 +1504,7 @@ human_mouse_log2fc_avg_wide_labels %>%
 
 ###### All genes + DEGs + Immune + Not-Immune
 ```{r fig.height=10, fig.width=11}
-#Import correlation
+# Import correlation
 correlation_filtered_inter_weighted = 
   readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_correlation_filtered_inter_weighted.rds"))
 correlation_filtered_inter_weighted_filtered =
@@ -1519,7 +1520,7 @@ correlation_heatmap_all = correlation_filtered_inter_weighted %>%
   ggplot() +
   aes(x = timepoint_mouse,
       y = timepoint_human) +
-  #Facet
+  # Facet
     facet_nested_wrap(~gene_set+treatment_mouse+pathogen_mouse,
                     scales = "free",
                     nrow = 4, 
@@ -1545,7 +1546,7 @@ correlation_heatmap_all = correlation_filtered_inter_weighted %>%
           raster = FALSE
         )
       ) +
-  #Theme
+  # Theme
   theme_vaxgo() +
   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
         axis.text.y = element_text(size = 10),
@@ -1573,14 +1574,14 @@ correlation_heatmap_all %>%
 
 ###### All Genes + DEGs
 ```{r fig.height=6, fig.width=12}
-#Except immune
+# Except immune
 correlation_heatmap_all_degs = correlation_filtered_inter_weighted %>% 
   filter(pathogen_mouse != "DMD") %>% 
   filter(!(gene_set %in% c("Immune", "Not-immune"))) %>% 
   ggplot() +
   aes(x = timepoint_mouse,
       y = timepoint_human) +
-  #Facet
+  # Facet
   facet_nested_wrap(~gene_set+treatment_mouse+pathogen_mouse,
                     scales = "free",
                     ncol = 6, 
@@ -1606,7 +1607,7 @@ correlation_heatmap_all_degs = correlation_filtered_inter_weighted %>%
           raster = FALSE
         )
       ) +
-  #Theme
+  # Theme
   theme_vaxgo() +
   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
         axis.text.y = element_text(size = 10),
@@ -1630,14 +1631,14 @@ correlation_heatmap_all_degs
 
 ###### Only DEGs
 ```{r fig.height=3, fig.width=12}
-#Only DEGs
+# Only DEGs
 correlation_heatmap_degs = correlation_filtered_inter_weighted %>% 
   filter(gene_set == "DEGs") %>% 
   filter(pathogen_mouse != "DMD") %>% 
   ggplot() +
   aes(x = timepoint_mouse,
       y = timepoint_human) +
-  #Facet
+  # Facet
   facet_nested_wrap(~gene_set+treatment_mouse+pathogen_mouse,
                     scales = "free",
                     nrow = 1, 
@@ -1665,7 +1666,7 @@ correlation_heatmap_degs = correlation_filtered_inter_weighted %>%
           raster = FALSE
         )
       ) +
-  #Theme
+  # Theme
   theme_vaxgo() +
   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
         axis.text.y = element_text(size = 10),
@@ -1693,7 +1694,7 @@ correlation_heatmap_degs %>%
 
 ###### Only DEGs
 ```{r fig.height=3, fig.width=12}
-#Only DEGs
+# Only DEGs
 correlation_dotplot_degs = correlation_filtered_inter_weighted %>% 
   filter(gene_set == "DEGs") %>% 
   filter(pathogen_mouse != "DMD") %>% 
@@ -1703,7 +1704,7 @@ correlation_dotplot_degs = correlation_filtered_inter_weighted %>%
   ggplot() +
   aes(x = timepoint_mouse,
       y = timepoint_human) +
-  #Facet
+  # Facet
   facet_nested_wrap(~gene_set+treatment_mouse+pathogen_mouse,
                     scales = "free",
                     nrow = 1, 
@@ -1731,7 +1732,7 @@ correlation_dotplot_degs = correlation_filtered_inter_weighted %>%
           raster = FALSE
         )
       ) +
-  #Theme
+  # Theme
   theme_vaxgo() +
   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
         axis.text.y = element_text(size = 10),
@@ -1746,22 +1747,22 @@ correlation_dotplot_degs = correlation_filtered_inter_weighted %>%
         plot.margin = margin(0, 0, 0, 0, unit = "cm"),
         ggh4x.facet.nestline = element_line(colour = "black", linetype = 1))  +
   # Headers
-  #Vaccination
+  # Vaccination
     geom_text(aes(label = round(rho, 2) %>% str_remove(., "0")), fontface = "bold", 
                   size = 3, 
                   vjust = -1.5,
                   color = "black",
               data = . %>% filter(treatment_human == "Vaccination")) +
-  #Other
+  # Other
   geom_text(aes(label = round(rho, 2) %>% str_remove(., "0")), fontface = "bold", 
                   size = 3, 
                   color = "black",
             data = . %>% filter(treatment_human != "Vaccination")) 
 
-#Print
+# Print
 correlation_dotplot_degs
 
-#Save
+# Save plot
 correlation_dotplot_degs %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_correlation_interspecies_dotplot_degs_weighted.png"),
          width = 10, height = 3)
@@ -1787,221 +1788,221 @@ correlation_dotplot_degs %>%
 
 All
 ```{r fig.height=12, fig.width=18}
-# # Intra-species ==========
+# Intra-species ==========
 # correlation_filtered_intra_weighted <- human_mouse_log2fc_avg_wide_degs_all_immune_nonimmune %>%
-#   filter(comparison_set == "Intra-species") %>% 
-#   group_by(
-#     comparison_set, organism_1, treatment, pathogen,
-#     timepoint_1, timepoint_2, gene_set
-#   ) %>%
-#   summarise({
-#     # Capture the data for the current group
-#     d <- cur_data()
+# filter(comparison_set == "Intra-species") %>%
+# group_by(
+# comparison_set, organism_1, treatment, pathogen,
+# timepoint_1, timepoint_2, gene_set
+# ) %>%
+# summarise({
+# Capture the data for the current group
+# d <- cur_data()
 #     
-#     # Clean: filter out NAs and invalid weights
-#     valid_data <- d %>% 
-#       filter(!is.na(mean_log2fc_1), 
+# Clean: filter out NAs and invalid weights
+# valid_data <- d %>%
+# filter(!is.na(mean_log2fc_1),
 #              !is.na(mean_log2fc_2), 
-#              weight_se_inverse > 0)
+# weight_se_inverse > 0)
 #     
-#     # Check if we have enough observations (e.g., at least 3)
-#     if (nrow(valid_data) >= 3) {
-#       res <- wtd.cor(
-#         x = rank(valid_data$mean_log2fc_1), 
-#         y = rank(valid_data$mean_log2fc_2), 
-#         weight = valid_data$weight_se_inverse
-#       )
+# Check if we have enough observations (e.g., at least 3)
+# if (nrow(valid_data) >= 3) {
+# res <- wtd.cor(
+# x = rank(valid_data$mean_log2fc_1),
+# y = rank(valid_data$mean_log2fc_2),
+# weight = valid_data$weight_se_inverse
+# )
 #       
-#       data.frame(
-#         rho = res[1, "correlation"],
-#         se  = res[1, "std.err"],
-#         t   = res[1, "t.value"],
-#         p   = res[1, "p.value"]
-#       )
-#     } else {
-#       # Return NAs if the group is too small or invalid
-#       data.frame(rho = NA, se = NA, t = NA, p = NA)
-#     }
-#   }, .groups = 'drop') %>% 
-#   mutate(comparison = paste0(organism_1, " vs. ", organism_1),
-#          timepoint_comparison = paste0(timepoint_1, "-", timepoint_2)) %>%
+# data.frame(
+# rho = res[1, "correlation"],
+# se = res[1, "std.err"],
+# t = res[1, "t.value"],
+# p = res[1, "p.value"]
+# )
+# } else {
+# Return NAs if the group is too small or invalid
+# data.frame(rho = NA, se = NA, t = NA, p = NA)
+# }
+# }, .groups = 'drop') %>%
+# mutate(comparison = paste0(organism_1, " vs. ", organism_1),
+# timepoint_comparison = paste0(timepoint_1, "-", timepoint_2)) %>%
 # 
-#   #Standardize factors
-#   mutate(timepoint_label = if_else(pathogen %in% c("Staphylococcus aureus", "Escherichia coli"),
-#                                    timepoint_2, timepoint_1),
-#          timepoint_label = as.character(timepoint_label),
-#          timepoint_label = str_replace(timepoint_label,"Early hours", "Early\nhours"),
-#          timepoint_1 = str_replace(timepoint_1,"Early hours", "Early\nhours"),
-#          timepoint_2 = str_replace(timepoint_2,"Early hours", "Early\nhours"),
-#          timepoint_2 = str_replace(timepoint_2,"Day ", "Day\n"),
-#          timepoint = fct_relevel(timepoint_label, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day 1", "Day 3", "Day 7")),
-#          timepoint_1 = fct_relevel(timepoint_1, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day 1", "Day 3", "Day 7")),
-#          timepoint_2 = fct_relevel(timepoint_2, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day\n1", "Day\n3", "Day\n7")),
-#          pathogen = as.character(pathogen),
-#          pathogen = case_when(pathogen == "Hepatitis B" ~ "HepB",
-#                               pathogen == "Staphylococcus aureus" ~ "S. aureus",
-#                               pathogen == "Escherichia coli" ~ "E. coli",
-#                               T ~pathogen),
-#           pathogen = fct_relevel(pathogen, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma"),
-#          treatment = case_when(pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
-#                                pathogen %in% c( "S. aureus", "E. coli") ~ "Infection",
-#                                pathogen %in% c( "Burn", "Trauma") ~ "Injury",
-#                                T ~ pathogen),
-#          treatment = fct_relevel(treatment, "Vaccination", "Infection", "Injury"))
+# Standardize factors
+# mutate(timepoint_label = if_else(pathogen %in% c("Staphylococcus aureus", "Escherichia coli"),
+# timepoint_2, timepoint_1),
+# timepoint_label = as.character(timepoint_label),
+# timepoint_label = str_replace(timepoint_label,"Early hours", "Early\nhours"),
+# timepoint_1 = str_replace(timepoint_1,"Early hours", "Early\nhours"),
+# timepoint_2 = str_replace(timepoint_2,"Early hours", "Early\nhours"),
+# timepoint_2 = str_replace(timepoint_2,"Day ", "Day\n"),
+# timepoint = fct_relevel(timepoint_label, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day 1", "Day 3", "Day 7")),
+# timepoint_1 = fct_relevel(timepoint_1, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day 1", "Day 3", "Day 7")),
+# timepoint_2 = fct_relevel(timepoint_2, c("Early\nhours", "2h", "4h", "6h", "12h", "24h", "Day\n1", "Day\n3", "Day\n7")),
+# pathogen = as.character(pathogen),
+# pathogen = case_when(pathogen == "Hepatitis B" ~ "HepB",
+# pathogen == "Staphylococcus aureus" ~ "S. aureus",
+# pathogen == "Escherichia coli" ~ "E. coli",
+# T ~pathogen),
+# pathogen = fct_relevel(pathogen, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma"),
+# treatment = case_when(pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
+# pathogen %in% c( "S. aureus", "E. coli") ~ "Infection",
+# pathogen %in% c( "Burn", "Trauma") ~ "Injury",
+# T ~ pathogen),
+# treatment = fct_relevel(treatment, "Vaccination", "Infection", "Injury"))
 ```
 
 
 ```{r fig.height=12, fig.width=18}
-# #Matrix plot for intraspecies correlation =======
-# #Human vs Human
-# correlation_heatmap_intra_human_all = correlation_filtered_intra_weighted %>% 
-#   # filter(!(pathogen %in% c("S. aureus", "E. coli") & organism_1 == "Human")) %>%
-#   filter(organism_1 == "Human",
-#          # gene_set != "Immune"
-#          ) %>% 
-#   ggplot() +
-#   aes(x = timepoint_2,
-#       y = timepoint_1) +
-#   labs(x = "Timepoint",
-#        y = "Timepoint") +
-#   #Facet
-#   facet_nested_wrap(~organism_1+gene_set+treatment+pathogen,
-#                     scales = "free", trim_blank = F, ncol = 6,
-#                     strip = strip_nested(size = "variable")) +
-#   geom_tile(aes(fill = rho),
-#             color = "white",
-#             size = 0.5) +
-#     geom_text(aes(label = round(rho, 2), 
-#               color = ifelse(abs(rho) > 0.5, "white", "black")), 
-#           size = 4, 
-#           fontface = "bold") +
-#   scale_color_identity() +
-#   scale_x_discrete(expand = c(0,0)) +
-#   scale_y_discrete(expand = c(0,0)) +
-#   scale_fill_gradientn(
-#         colors = c("#4DBBD5FF", "white","#4361ee"),
-#         na.value = "white",
-#         values = scales::rescale(seq(-0.999999, 0.999999, length.out = 10)),
-#         limits = c(-0.999999, 0.99999),
-#         name = "Spearman's rho",
-#         guide = guide_colorbar(
-#           barwidth = 15,
-#           barheight = 0.5,
-#           nbin = 10,
-#           raster = FALSE
-#         )
-#       ) +
-#   #Theme
-#   theme_vaxgo() +
-#   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
-#         axis.text.y = element_text(size = 10),
-#         strip.text.x = element_text(size = 10),
-#         strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
-#         legend.position = "top",
-#         legend.direction = "horizontal",
-#         legend.margin=margin(0,0,0,0),
-#         legend.box.margin=margin(0,0,-10,0),
-#         panel.spacing.y = unit(0, "lines"),
-#         panel.spacing.x = unit(0.2, "lines"),
-#         plot.margin = margin(0, 0, 0, 0, unit = "cm"),
-#         ggh4x.facet.nestline = element_line(colour = "black", linetype = 1)) 
-# #Print
+# Matrix plot for intraspecies correlation =======
+# Human vs Human
+# correlation_heatmap_intra_human_all = correlation_filtered_intra_weighted %>%
+# filter(!(pathogen %in% c("S. aureus", "E. coli") & organism_1 == "Human")) %>%
+# filter(organism_1 == "Human",
+# gene_set != "Immune"
+# ) %>%
+# ggplot() +
+# aes(x = timepoint_2,
+# y = timepoint_1) +
+# labs(x = "Timepoint",
+# y = "Timepoint") +
+# Facet
+# facet_nested_wrap(~organism_1+gene_set+treatment+pathogen,
+# scales = "free", trim_blank = F, ncol = 6,
+# strip = strip_nested(size = "variable")) +
+# geom_tile(aes(fill = rho),
+# color = "white",
+# size = 0.5) +
+# geom_text(aes(label = round(rho, 2),
+# color = ifelse(abs(rho) > 0.5, "white", "black")),
+# size = 4,
+# fontface = "bold") +
+# scale_color_identity() +
+# scale_x_discrete(expand = c(0,0)) +
+# scale_y_discrete(expand = c(0,0)) +
+# scale_fill_gradientn(
+# colors = c("#4DBBD5FF", "white","#4361ee"),
+# na.value = "white",
+# values = scales::rescale(seq(-0.999999, 0.999999, length.out = 10)),
+# limits = c(-0.999999, 0.99999),
+# name = "Spearman's rho",
+# guide = guide_colorbar(
+# barwidth = 15,
+# barheight = 0.5,
+# nbin = 10,
+# raster = FALSE
+# )
+# ) +
+# Theme
+# theme_vaxgo() +
+# theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
+# axis.text.y = element_text(size = 10),
+# strip.text.x = element_text(size = 10),
+# strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+# legend.position = "top",
+# legend.direction = "horizontal",
+# legend.margin=margin(0,0,0,0),
+# legend.box.margin=margin(0,0,-10,0),
+# panel.spacing.y = unit(0, "lines"),
+# panel.spacing.x = unit(0.2, "lines"),
+# plot.margin = margin(0, 0, 0, 0, unit = "cm"),
+# ggh4x.facet.nestline = element_line(colour = "black", linetype = 1))
+# Print
 # correlation_heatmap_intra_human_all
 # 
-# #Save
+# Save plot
 # correlation_heatmap_intra_human_all %>%
-#   ggsave(filename = here("Figures", "all_human_mouse_dge_correlation_intraspecies_matrixplot_human_weighted.png"),
-#          width = 18, height = 10)
+# ggsave(filename = here("Figures", "all_human_mouse_dge_correlation_intraspecies_matrixplot_human_weighted.png"),
+# width = 18, height = 10)
 # 
 # 
-# #Mouse vs. Mouse
-# correlation_heatmap_intra_mouse_all = correlation_filtered_intra_weighted %>% 
-#   filter(!(pathogen %in% c("S. aureus", "E. coli") & organism_1 == "Human")) %>% 
-#   filter(organism_1 == "Mouse",
-#           # gene_set != "Immune"
-#          ) %>% 
-#   # View()
-#   ggplot() +
-#   aes(x = timepoint_2,
-#       y = timepoint_1) +
-#   labs(x = "Timepoint",
-#        y = "Timepoint") +
-#   #Facet
-#   facet_nested_wrap(~organism_1+gene_set+treatment+pathogen,
-#                     scales = "free",
-#                     trim_blank = F,
-#                     ncol = 6,
-#                     strip = strip_nested(size = "variable")) +
-#   geom_tile(aes(fill = rho),
-#             color = "white",
-#             size = 0.5) +
-#   geom_text(aes(label = round(rho, 2), 
-#               color = ifelse(abs(rho) > 0.5, "white", "black")), 
-#           size = 4, 
-#           fontface = "bold") +
-#   scale_color_identity() +
-#   scale_x_discrete(expand = c(0,0)) +
-#   scale_y_discrete(expand = c(0,0)) +
-#   scale_fill_gradientn(
-#         colors = c("#4DBBD5FF", "white","#4361ee"),
-#         na.value = "white",
-#         values = scales::rescale(seq(-0.999999, 0.999999, length.out = 10)),
-#         limits = c(-0.999999, 0.99999),
-#         name = "Spearman's rho",
-#         guide = guide_colorbar(
-#           barwidth = 15,
-#           barheight = 0.5,
-#           nbin = 10,
-#           raster = FALSE
-#         )
-#       ) +
-#   #Theme
-#   theme_vaxgo() +
-#   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
-#         axis.text.y = element_text(size = 10),
-#         strip.text.x = element_text(size = 10),
-#         strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
-#         legend.position = "top",
-#         legend.direction = "horizontal",
-#         legend.margin=margin(0,0,0,0),
-#         legend.box.margin=margin(0,0,-10,0),
-#         panel.spacing.y = unit(0, "lines"),
-#         panel.spacing.x = unit(0.2, "lines"),
-#         plot.margin = margin(0, 0, 0, 0, unit = "cm"),
-#         ggh4x.facet.nestline = element_line(colour = "black", linetype = 1)) 
-# #Print
+# Mouse vs. Mouse
+# correlation_heatmap_intra_mouse_all = correlation_filtered_intra_weighted %>%
+# filter(!(pathogen %in% c("S. aureus", "E. coli") & organism_1 == "Human")) %>%
+# filter(organism_1 == "Mouse",
+# gene_set != "Immune"
+# ) %>%
+# View()
+# ggplot() +
+# aes(x = timepoint_2,
+# y = timepoint_1) +
+# labs(x = "Timepoint",
+# y = "Timepoint") +
+# Facet
+# facet_nested_wrap(~organism_1+gene_set+treatment+pathogen,
+# scales = "free",
+# trim_blank = F,
+# ncol = 6,
+# strip = strip_nested(size = "variable")) +
+# geom_tile(aes(fill = rho),
+# color = "white",
+# size = 0.5) +
+# geom_text(aes(label = round(rho, 2),
+# color = ifelse(abs(rho) > 0.5, "white", "black")),
+# size = 4,
+# fontface = "bold") +
+# scale_color_identity() +
+# scale_x_discrete(expand = c(0,0)) +
+# scale_y_discrete(expand = c(0,0)) +
+# scale_fill_gradientn(
+# colors = c("#4DBBD5FF", "white","#4361ee"),
+# na.value = "white",
+# values = scales::rescale(seq(-0.999999, 0.999999, length.out = 10)),
+# limits = c(-0.999999, 0.99999),
+# name = "Spearman's rho",
+# guide = guide_colorbar(
+# barwidth = 15,
+# barheight = 0.5,
+# nbin = 10,
+# raster = FALSE
+# )
+# ) +
+# Theme
+# theme_vaxgo() +
+# theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
+# axis.text.y = element_text(size = 10),
+# strip.text.x = element_text(size = 10),
+# strip.text.y = element_text(angle = 0, hjust = 0, vjust = 0.5, size = 10),
+# legend.position = "top",
+# legend.direction = "horizontal",
+# legend.margin=margin(0,0,0,0),
+# legend.box.margin=margin(0,0,-10,0),
+# panel.spacing.y = unit(0, "lines"),
+# panel.spacing.x = unit(0.2, "lines"),
+# plot.margin = margin(0, 0, 0, 0, unit = "cm"),
+# ggh4x.facet.nestline = element_line(colour = "black", linetype = 1))
+# Print
 # correlation_heatmap_intra_mouse_all
 # 
-# #Save
+# Save plot
 # correlation_heatmap_intra_mouse_all %>%
-#   ggsave(filename = here("Figures", "all_human_mouse_dge_correlation_intraspecies_matrixplot_mouse_weighted.png"),
-#          width = 18, height = 10)
+# ggsave(filename = here("Figures", "all_human_mouse_dge_correlation_intraspecies_matrixplot_mouse_weighted.png"),
+# width = 18, height = 10)
 # 
 # 
-# correlation_filtered_intra_weighted %>% 
-#   filter(!(pathogen %in% c("S. aureus", "E. coli") & organism_1 == "Human")) %>% 
-#   filter(organism_1 == "Mouse",
-#           gene_set != "Immune") 
+# correlation_filtered_intra_weighted %>%
+# filter(!(pathogen %in% c("S. aureus", "E. coli") & organism_1 == "Human")) %>%
+# filter(organism_1 == "Mouse",
+# gene_set != "Immune")
 # 
-# ######### Wrap plots
-# design <- 
+# ####### Wrap plots
+# design <-
 # "
 # AAAABBBB
 # AAAABBBB
-# AAAA    
+# AAAA
 # "
-# correlation_heatmap_intra_human_mouse_all = wrap_plots(A = correlation_heatmap_intra_mouse_all, 
-#            B = correlation_heatmap_intra_human_all, 
-#            design = design) +
-#   plot_layout(guides = "collect") +
-#   plot_annotation(theme = theme(legend.position = "top"))
+# correlation_heatmap_intra_human_mouse_all = wrap_plots(A = correlation_heatmap_intra_mouse_all,
+# B = correlation_heatmap_intra_human_all,
+# design = design) +
+# plot_layout(guides = "collect") +
+# plot_annotation(theme = theme(legend.position = "top"))
 #   
 # correlation_heatmap_intra_human_mouse_all
 # 
-# #Save
+# Save plot
 # correlation_heatmap_intra_human_mouse_all %>%
-#   ggsave(filename = here("Figures", "all_human_mouse_dge_correlation_intraspecies_matrixplot_all_weighted.png"),
-#          width = 18, height = 10)
+# ggsave(filename = here("Figures", "all_human_mouse_dge_correlation_intraspecies_matrixplot_all_weighted.png"),
+# width = 18, height = 10)
 
 
 ```
@@ -2010,8 +2011,8 @@ All
 
 DEGs only
 ```{r fig.height=6, fig.width=12}
-#Matrix plot for intraspecies correlation =======
-#Human vs Human
+# Matrix plot for intraspecies correlation =======
+# Human vs Human
 correlation_heatmap_intra_human = correlation_filtered_intra %>% 
   filter(!(pathogen %in% c("S. aureus", "E. coli") & organism1 == "Human")) %>% 
   filter(organism1 == "Human") %>% 
@@ -2022,7 +2023,7 @@ correlation_heatmap_intra_human = correlation_filtered_intra %>%
       y = timepoint1) +
   labs(x = "Timepoint",
        y = "Timepoint") +
-  #Facet
+  # Facet
   facet_nested_wrap(~organism1+treatment+pathogen,
                     scales = "free",
                     nrow = 1, trim_blank = F,
@@ -2049,7 +2050,7 @@ correlation_heatmap_intra_human = correlation_filtered_intra %>%
           raster = FALSE
         )
       ) +
-  #Theme
+  # Theme
   theme_vaxgo() +
   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
         axis.text.y = element_text(size = 10),
@@ -2066,7 +2067,7 @@ correlation_heatmap_intra_human = correlation_filtered_intra %>%
 
 # correlation_heatmap_intra_human
 
-#Mouse vs. Mouse
+# Mouse vs. Mouse
 correlation_heatmap_intra_mouse = correlation_filtered_intra %>% 
   filter(!(pathogen %in% c("S. aureus", "E. coli") & organism1 == "Human")) %>% 
   filter(organism1 == "Mouse") %>% 
@@ -2077,7 +2078,7 @@ correlation_heatmap_intra_mouse = correlation_filtered_intra %>%
       y = timepoint1) +
   labs(x = "Timepoint",
        y = "Timepoint") +
-  #Facet
+  # Facet
   facet_nested_wrap(~organism1+treatment+pathogen,
                     scales = "free",
                     nrow = 1, trim_blank = F,
@@ -2104,7 +2105,7 @@ correlation_heatmap_intra_mouse = correlation_filtered_intra %>%
           raster = FALSE
         )
       ) +
-  #Theme
+  # Theme
   theme_vaxgo() +
   theme(axis.text.x = element_text(angle = 0, hjust = 0.5, size =10),
         axis.text.y = element_text(size = 10),
@@ -2121,7 +2122,7 @@ correlation_heatmap_intra_mouse = correlation_filtered_intra %>%
 
 # correlation_heatmap_intra_mouse
 
-######### Wrap plots
+# ####### Wrap plots
 design <- "
   AAAAAA
   BBBB##
@@ -2134,7 +2135,7 @@ correlation_heatmap_intra_human_mouse = wrap_plots(A = correlation_heatmap_intra
   
 correlation_heatmap_intra_human_mouse
 
-#Save
+# Save plot
 correlation_heatmap_intra_human_mouse %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_correlation_intraspecies_matrixplot_degs.png"),
          width = 12, height = 6)
@@ -2151,24 +2152,24 @@ correlation_heatmap_intra_human_mouse %>%
 ##### Log2FC vs Log2fc
 
 ```{r fig.height=12, fig.width=12}
-#Unite gene data and correlation/facets
+# Unite gene data and correlation/facets
 human_mouse_log2fc_avg_wide_labels_filters = 
   bind_rows(
-    #All genes
+    # All genes
     human_mouse_log2fc_avg_wide_labels %>% 
   mutate(color_group = "All genes"),
 
-    #All DEGs
+    # All DEGs
    human_mouse_log2fc_avg_wide_labels %>% 
   filter(p_adj_human <= 0.05 | p_adj_mouse <= 0.05) %>% 
   mutate(color_group = "All DEGs"),
 
-   #Shared DEGs
+   # Shared DEGs
    human_mouse_log2fc_avg_wide_labels %>% 
   filter(p_adj_human <= 0.05 & p_adj_mouse <= 0.05) %>% 
   mutate(color_group = "Shared DEGs"),
 
-  #Immune DEGs
+  # Immune DEGs
     human_mouse_log2fc_avg_wide_labels %>% 
   filter(human_symbol %in% c(btm_annotation_genes %>% 
                                clean_names() %>% 
@@ -2187,16 +2188,16 @@ human_mouse_log2fc_log2fc_avg_wide_scatterplot = human_mouse_log2fc_avg_wide_lab
   mutate(comparison_facet = if_else(str_detect(pathogen_comparison, "DMD"), "Control", "Experiment"),
          comparison_facet = fct_relevel(comparison_facet, "Experiment", "Control")) %>% 
   
-  #Plot
+  # Plot
   ggplot() +
   aes(x = mean_log2fc_mouse,
       y = mean_log2fc_human) +
-  #Facet
+  # Facet
   facet_nested_wrap(~comparison_facet+treatment_human+pathogen_human+facet_label,
                     # scales = "free",
                     ncol = 6, axes = "x",
                     strip = strip_nested(size = "variable")) +
-  #Points 
+  # Points
   geom_point(aes(fill = color_group),
              alpha = 0.2,
              stroke = 0,
@@ -2223,8 +2224,8 @@ human_mouse_log2fc_log2fc_avg_wide_scatterplot = human_mouse_log2fc_avg_wide_lab
     mapping = aes(color = color_group, fill = color_group),
     se = TRUE
   ) +
-  #Marginal plots
-  # TOP SIDE 
+  # Marginal plots
+  # TOP SIDE
   geom_violin(
     mapping = aes(
       color = color_group, fill = color_group,
@@ -2249,7 +2250,7 @@ human_mouse_log2fc_log2fc_avg_wide_scatterplot = human_mouse_log2fc_avg_wide_lab
     width = 4,
     show.legend = FALSE
   ) +
-  # Right SIDE 
+  # Right SIDE
   geom_violin(
     mapping = aes(
       color = color_group, fill = color_group,
@@ -2277,11 +2278,11 @@ human_mouse_log2fc_log2fc_avg_wide_scatterplot = human_mouse_log2fc_avg_wide_lab
   guides(fill = guide_legend(override.aes = list(size = 4))) +
   scale_fill_manual(values =  colors$shared) +
   scale_color_manual(values =  colors$shared) +
-  #Add lines
+  # Add lines
   geom_abline(alpha = 0.2, linetype = 2) +
   geom_hline(yintercept = 0, alpha = 1, linetype = 2) +
   geom_vline(xintercept = 0, alpha = 1, linetype = 2) +
-  #Theme
+  # Theme
   theme_vaxgo() +
   theme(legend.position = "top",
         legend.direction = "horizontal",
@@ -2300,10 +2301,10 @@ human_mouse_log2fc_log2fc_avg_wide_scatterplot = human_mouse_log2fc_avg_wide_lab
 human_mouse_log2fc_log2fc_avg_wide_scatterplot
   
 
-#Save
+# Save plot
 # human_mouse_log2fc_log2fc_avg_wide_scatterplot %>%
-#   ggsave(filename = here("Figures", "all_human_mouse_dge_degs_scatterplot_withControl.png"),
-#          width = 16, height = 10)
+# ggsave(filename = here("Figures", "all_human_mouse_dge_degs_scatterplot_withControl.png"),
+# width = 16, height = 10)
 
 ```
 

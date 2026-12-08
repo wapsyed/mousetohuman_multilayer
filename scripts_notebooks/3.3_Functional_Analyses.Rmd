@@ -33,15 +33,15 @@ consistent column names and pathogen labels.
 # Import annotation tables for BTMs and Hallmark gene sets
 btm_annotation_genes <- read_csv(here("tables", "Gene sets", "btm_annotation_genes.csv"))
 
-#Load DGE results
+# Load DGE results
 all_degs <- readRDS(here("tables", "Differential gene expression", "all_human_mouse_dge_limma_degs.rds"))
 
-# Extract unique condition labels 
+# Extract unique condition labels
 annotation_conditions <- all_degs %>%
   select(condition, timepoint, model = organism) %>%
   distinct()
 
-#Filter timepoints combinations
+# Filter timepoints combinations
 conditions_filtered <- readRDS(file = here("tables", "Differential gene expression", "all_human_mouse_correlation_filtered_inter_weighted_filtered.rds")) %>% 
   mutate(pathogen_human = case_when(pathogen_human == "Hepatitis B" ~ "HepB",
                               pathogen_human == "Staphylococcus aureus" ~ "S. aureus",
@@ -52,7 +52,7 @@ conditions_filtered <- readRDS(file = here("tables", "Differential gene expressi
          pathogen_comparison, timepoint_comparison,
          timepoint_human, timepoint_mouse) %>% 
   distinct() %>% 
-  #Define control
+  # Define control
   select(pathogen = pathogen_human, timepoint_comparison) %>% 
   distinct()
 
@@ -144,11 +144,11 @@ cor_labels_Mouse_Human <- dge_btm_gsea_mean_wide %>%
     group_cols = c("pathogen", "timepoint_comparison")
   )
 
-#Bind to one df
+# Bind to one df
 cor_labels_mean_long = bind_rows(cor_labels %>% mutate(filter = "All"), 
                                 cor_labels_Mouse %>% mutate(filter = "Mouse"), 
                                 cor_labels_Mouse_Human %>% mutate(filter = "Mouse and Human")) %>% 
-  #Refactor
+  # Refactor
   mutate(pathogen = fct_relevel(pathogen, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma"),
          treatment = case_when(pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
                                pathogen %in% c("S. aureus", "E. coli") ~ "Infection",
@@ -189,11 +189,11 @@ cor_labels_Mouse_Human_control <- dge_btm_gsea_mean_wide %>%
     group_cols = c("pathogen", "timepoint_comparison")
   )
 
-#Bind to one df
+# Bind to one df
 cor_labels_mean_long_control = bind_rows(cor_labels_control %>% mutate(filter = "All"), 
                                 cor_labels_Mouse_control %>% mutate(filter = "Mouse"), 
                                 cor_labels_Mouse_Human_control %>% mutate(filter = "Mouse and Human")) %>% 
-  #Refactor
+  # Refactor
   mutate(pathogen = fct_relevel(pathogen, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma"),
          treatment = case_when(pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
                                pathogen %in% c("S. aureus", "E. coli") ~ "Infection",
@@ -224,7 +224,7 @@ dge_btm_mean_group_correlation_df <- dge_btm_gsea_mean_wide %>%
                 .cols = cor_value:cor_label
               ), by = join_by(pathogen, timepoint_comparison)) %>%
   
-  #Add controls
+  # Add controls
   inner_join(cor_labels_control %>% 
                dplyr::rename_with(
                 .fn = ~ stringr::str_c(.x, "_Control"),
@@ -267,7 +267,7 @@ dge_btm_mean_group_correlation_df %>%
 ###### Heatmap of summary results
 ```{r fig.height=3, fig.width=14}
 
-#Merge to one DF
+# Merge to one DF
 cor_labels_mean_long_condition_control = bind_rows(cor_labels_mean_long,
                                                   cor_labels_mean_long_control %>% 
                                                     mutate(timepoint_comparison = "Control"))
@@ -341,7 +341,7 @@ correlation_long_all_btm_mouse_human_timepoints_summary_heatmap_mean
    
  
 
-# Save
+# Save plot
 correlation_long_all_btm_mouse_human_timepoints_summary_heatmap_mean %>%
   ggsave(filename = here("Figures",  "all_human_mouse_mean_btm_correlation_all_timepoints_summary_heatmap_filtered.png"),
          width = 14,
@@ -434,7 +434,7 @@ dge_btm_mean_group_correlation_plot <- dge_btm_mean_group_correlation_df_plot %>
 # Render plot
 dge_btm_mean_group_correlation_plot
 
-# Save
+# Save plot
 dge_btm_mean_group_correlation_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_btm_mean_group_correlation_plot_filtered.png"),
          width = 14, height = 4)
@@ -527,7 +527,7 @@ dge_btm_mean_group_correlation_plot_control <- dge_btm_mean_group_correlation_df
 # Render plot
 dge_btm_mean_group_correlation_plot_control
 
-# Save
+# Save plot
 dge_btm_mean_group_correlation_plot_control %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_btm_mean_group_correlation_plot_filtered_Control.png"),
          width = 14, height = 4)
@@ -569,7 +569,7 @@ cor_labels_nes_Mouse <- dge_btm_gsea_mean_wide %>%
     group_cols = c("pathogen", "timepoint_comparison")
   )
 
-# Correlation for both Mouse and Human significant modules 
+# Correlation for both Mouse and Human significant modules
 cor_labels_nes_Mouse_Human <- dge_btm_gsea_mean_wide %>%
   filter(p_adjust_Mouse <= 0.25, p_adjust_Human <= 0.25) %>% 
   calculate_correlation_pearson(
@@ -578,7 +578,7 @@ cor_labels_nes_Mouse_Human <- dge_btm_gsea_mean_wide %>%
     group_cols = c("pathogen", "timepoint_comparison")
   )
 
-######## Control
+# ###### Control
 # Correlation for all modules
 cor_labels_nes_control <- dge_btm_gsea_mean_wide %>%
   calculate_correlation_pearson(
@@ -596,7 +596,7 @@ cor_labels_nes_control_Control <- dge_btm_gsea_mean_wide %>%
     group_cols = c("pathogen", "timepoint_comparison")
   )
 
-# Correlation for both Mouse and Human significant modules 
+# Correlation for both Mouse and Human significant modules
 cor_labels_nes_control_Control_Human <- dge_btm_gsea_mean_wide %>%
   filter(p_adjust_Control <= 0.25, p_adjust_Human <= 0.25) %>% 
   calculate_correlation_pearson(
@@ -605,14 +605,14 @@ cor_labels_nes_control_Control_Human <- dge_btm_gsea_mean_wide %>%
     group_cols = c("pathogen", "timepoint_comparison")
   )
 
-#Bind to one df
+# Bind to one df
 cor_labels_nes_long = bind_rows(
-                                #Mouse
+                                # Mouse
                                 cor_labels_nes %>% mutate(filter = "All"), 
                                 cor_labels_nes_Mouse %>% mutate(filter = "Mouse"), 
                                 cor_labels_nes_Mouse_Human %>% mutate(filter = "Mouse and Human")
                                 ) %>% 
-  #Refactor
+  # Refactor
   mutate(pathogen = fct_relevel(pathogen, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma"),
          treatment = case_when(pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
                                pathogen %in% c("S. aureus", "E. coli") ~ "Infection",
@@ -620,12 +620,12 @@ cor_labels_nes_long = bind_rows(
                                TRUE ~ pathogen),
          treatment = fct_relevel(treatment, "Vaccination", "Infection", "Injury"))
 
-#Bind to one df
+# Bind to one df
 cor_labels_nes_long_control = bind_rows(cor_labels_nes_control %>% mutate(filter = "All"), 
                                 cor_labels_nes_control_Control %>% mutate(filter = "Mouse"), 
                                 cor_labels_nes_control_Control_Human %>% mutate(filter = "Mouse and Human")) %>% 
                                                     mutate(timepoint_comparison = "Control") %>% 
-  #Refactor
+  # Refactor
   mutate(pathogen = fct_relevel(pathogen, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma"),
          treatment = case_when(pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
                                pathogen %in% c("S. aureus", "E. coli") ~ "Infection",
@@ -658,7 +658,7 @@ dge_btm_nes_group_correlation_df = dge_btm_gsea_mean_wide %>%
                 .cols = cor_value:cor_label
               ), by = join_by(pathogen, timepoint_comparison)) %>%
   
-  #Add controls
+  # Add controls
   inner_join(cor_labels_nes_control %>% 
                dplyr::rename_with(
                 .fn = ~ stringr::str_c(.x, "_Control"),
@@ -679,10 +679,10 @@ dge_btm_nes_group_correlation_df = dge_btm_gsea_mean_wide %>%
   # Combine the three correlation labels into a single facet annotation
   mutate(cor_labels_all_filtered = paste0("All: ", cor_label, ",\nM: ", cor_label_filter_Mouse, ",\nM&H: ", cor_label_filter_Mouse_Human),
          facet_name = paste0(timepoint_comparison, "\n", cor_labels_all_filtered),
-         #Add control
+         # Add control
          cor_labels_all_filtered_control = paste0("All: ", cor_label_Control, ",\nC: ", cor_label_filter_Control, ",\nC&H: ", cor_label_filter_Control_Human),
          facet_name_control = paste0(timepoint_comparison, "\n", cor_labels_all_filtered_control),
-         #Rearrange factors
+         # Rearrange factors
          pathogen = fct_relevel(pathogen, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma"),
          treatment = case_when(pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
                                pathogen %in% c("S. aureus", "E. coli") ~ "Infection",
@@ -699,7 +699,7 @@ dge_btm_nes_group_correlation_df %>% dplyr::count(pathogen, timepoint_comparison
 
 ```{r fig.height=3, fig.width=12}
 
-#Merge to one DF
+# Merge to one DF
 cor_labels_nes_long_condition_control = bind_rows(cor_labels_nes_long,
                                                   cor_labels_nes_long_control) %>% 
   filter(treatment %in% c("Infection", "Injury"))
@@ -772,7 +772,7 @@ correlation_long_all_btm_mouse_human_timepoints_summary_heatmap
    
  
 
-# Save
+# Save plot
 correlation_long_all_btm_mouse_human_timepoints_summary_heatmap %>%
   ggsave(filename = here("Figures",  "all_human_mouse_NES_btm_correlation_all_timepoints_summary_heatmap_filtered.png"),
          width = 10,
@@ -786,7 +786,7 @@ correlation_long_all_btm_mouse_human_timepoints_summary_heatmap %>%
 ```{r fig.height=3, fig.width=6}
 # Data preparation
 correlation_long_all_btm_mouse_human_timepoints_summary_barplot = dge_btm_nes_group_correlation_df %>%
-  # Reshape 
+  # Reshape
   pivot_longer(cols = c(cor_value, cor_value_filter_Mouse, cor_value_filter_Mouse_Human),
                names_to = "correlation_filter",
                values_to = "correlation") %>%
@@ -840,7 +840,7 @@ correlation_long_all_btm_mouse_human_timepoints_summary_barplot = dge_btm_nes_gr
 # Render plot
 correlation_long_all_btm_mouse_human_timepoints_summary_barplot
 
-#Save
+# Save plot
 correlation_long_all_btm_mouse_human_timepoints_summary_barplot %>%
   ggsave(filename = here("Figures",  "all_human_mouse_NES_btm_correlation_all_timepoints_summary_barplot_filtered.png"),
          width = 6,
@@ -853,7 +853,7 @@ correlation_long_all_btm_mouse_human_timepoints_summary_barplot %>%
 
 # Data preparation
 correlation_long_all_btm_mouse_human_timepoints_summary_lineplot = dge_btm_nes_group_correlation_df %>%
-  # Reshape 
+  # Reshape
   pivot_longer(cols = c(cor_value, cor_value_filter_Mouse, cor_value_filter_Mouse_Human),
                names_to = "correlation_filter",
                values_to = "correlation") %>%
@@ -911,10 +911,10 @@ correlation_long_all_btm_mouse_human_timepoints_summary_lineplot = dge_btm_nes_g
 # Render plot
 correlation_long_all_btm_mouse_human_timepoints_summary_lineplot
 
-# correlation_long_all_btm_mouse_human_timepoints_summary_lineplot %>% 
-#   ggsave(filename = here("Figures", paste0(filename, "_NES_btm_correlation_all_timepoints_summary_lineplot.png")),
-#          width = 10,
-#          height = 3)
+# correlation_long_all_btm_mouse_human_timepoints_summary_lineplot %>%
+# ggsave(filename = here("Figures", paste0(filename, "_NES_btm_correlation_all_timepoints_summary_lineplot.png")),
+# width = 10,
+# height = 3)
 ```
 
 ###### Scatter plot
@@ -1123,7 +1123,7 @@ dge_btm_nes_group_correlation_control_plot
 
 
 
-#Save plot
+# Save plot
 dge_btm_nes_group_correlation_control_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_dge_btm_nes_group_correlation_plot_Control_filtered.png"),
          width = 10,
@@ -1270,49 +1270,49 @@ correlation_processes_bypathogen_time_df <- dge_btm_process_genes_correlation %>
 correlation_processes_bypathogen_time_df %>%
   dplyr::count(pathogen, timepoint_comparison)
 
-#Save
+# Save table
 correlation_processes_bypathogen_time_df %>%
   saveRDS(file = here("tables", "Functional analysis", "all_human_mouse_dge_btm_process_genes_correlation.rds"))
 
-# # Compute per-gene Spearman correlation across conditions
+# Compute per-gene Spearman correlation across conditions
 # dge_btm_process_genes_correlation_bygene <- dge_btm_process_genes_wide %>%
-#   # Select relevant columns; exclude Influenza and Hepatitis B
-#   select(symbol, pathogen, timepoint_comparison, Mouse = mean_l2fc_Mouse, Human = mean_l2fc_Human) %>%
-#   filter(!pathogen %in% c("Influenza", "Hepatitis B")) %>%
-#   distinct() %>%
-#   # Group by gene symbol
-#   group_by(symbol) %>%
-#   summarise(
-#     n_pathogens = n(),
-#       test_result = list(safe_cor_test(x = Human, y = Mouse, method = "spearman")),
-#     .groups = "drop"
-#   ) %>%
-#   # Extract correlation estimate and p-value
-#   mutate(
-#     cor_value = map_dbl(test_result, ~ .x$estimate %||% NA_real_),
-#     p_value   = map_dbl(test_result, ~ .x$p.value   %||% NA_real_)
-#   ) %>%
-#   # Compute R-squared and significance label
-#   mutate(
-#     r_squared = cor_value^2,
-#     p_label = case_when(
-#       p_value <= 0.01 ~ "***",
-#       p_value <= 0.05 ~ "**",
-#       p_value <= 0.10 ~ "*",
-#       TRUE            ~ "ns"
-#     ),
-#     cor_label = sprintf("r=%.2f, RÂ²=%.2f, %s", cor_value, r_squared, p_label)
-#   ) %>%
-#   # Remove nested column and sort by correlation strength
-#   select(-test_result) %>%
-#   arrange(cor_value) %>%
-#   distinct()
+# Select relevant columns; exclude Influenza and Hepatitis B
+# select(symbol, pathogen, timepoint_comparison, Mouse = mean_l2fc_Mouse, Human = mean_l2fc_Human) %>%
+# filter(!pathogen %in% c("Influenza", "Hepatitis B")) %>%
+# distinct() %>%
+# Group by gene symbol
+# group_by(symbol) %>%
+# summarise(
+# n_pathogens = n(),
+# test_result = list(safe_cor_test(x = Human, y = Mouse, method = "spearman")),
+# groups = "drop"
+# ) %>%
+# Extract correlation estimate and p-value
+# mutate(
+# cor_value = map_dbl(test_result, ~ .x$estimate %||% NA_real_),
+# p_value = map_dbl(test_result, ~ .x$p.value %||% NA_real_)
+# ) %>%
+# Compute R-squared and significance label
+# mutate(
+# r_squared = cor_value^2,
+# p_label = case_when(
+# p_value <= 0.01 ~ "***",
+# p_value <= 0.05 ~ "**",
+# p_value <= 0.10 ~ "*",
+# TRUE ~ "ns"
+# ),
+# cor_label = sprintf("r=%.2f, RÂ²=%.2f, %s", cor_value, r_squared, p_label)
+# ) %>%
+# Remove nested column and sort by correlation strength
+# select(-test_result) %>%
+# arrange(cor_value) %>%
+# distinct()
 # 
-# # Inspect and save per-gene correlation
+# Inspect and save per-gene correlation
 # dge_btm_process_genes_correlation_bygene
 # 
 # dge_btm_process_genes_correlation_bygene %>%
-#   saveRDS(file = here("tables", "Functional analysis", "all_human_mouse_dge_btm_process_genes_correlation_bygene.rds"))
+# saveRDS(file = here("tables", "Functional analysis", "all_human_mouse_dge_btm_process_genes_correlation_bygene.rds"))
 ```
 
 ###### Violinplot: Distribution of Correlation values
@@ -1453,7 +1453,7 @@ btm_correlation_process_heatmap_df =
     timepoint = as.factor(timepoint_comparison),
     group = fct_relevel(group, immune_order)
   ) %>% 
-  #Refactor
+  # Refactor
   mutate(pathogen = fct_relevel(pathogen, "Influenza", "HepB", "S. aureus", "E. coli", "Burn", "Trauma"),
          treatment = case_when(pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
                                pathogen %in% c("S. aureus", "E. coli") ~ "Infection",
@@ -1510,7 +1510,7 @@ btm_correlation_process_heatmap
 Compare the leading-edge genes (LEGs): classify each gene as shared, Human-only, or Mouse-only.
 
 ```{r}
-#Import
+# Import
 
 
 # Split core enrichment genes into separate rows
@@ -1562,7 +1562,7 @@ gsea_btm_results_core_joined =
 gsea_btm_results_core_joined %>%
   dplyr::count(pathogen, timepoint_comparison, status)
 
-#Save
+# Save table
 gsea_btm_results_core_joined %>%
   saveRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_core_joined.rds"))
 ```
@@ -1571,11 +1571,11 @@ Compute the percentage of leading-edge genes shared between organisms,
 stratified by status, process, pathogen, and timepoint.
 
 ```{r fig.height = 12, fig.width=4}
-#Import
+# Import
 gsea_btm_results_core_joined =
   readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_core_joined.rds"))
 
-#Filter genes analysed in both species
+# Filter genes analysed in both species
 matching_genes = dge_btm_process_genes_wide %>%
   select(pathogen, human_symbol = symbol) %>% 
   distinct() 
@@ -1593,11 +1593,11 @@ legs_perc <- gsea_btm_results_core_joined %>%
                    group = dplyr::first(group)) %>%
   # Calculate overall metrics and Mouse-specific denominator
   dplyr::mutate(
-    #All in the denominator
+    # All in the denominator
     percent       = (n / sum(n)) * 100,
     ntotal        = sum(n),
     percent       = round(percent, 0),
-    #Mouse total LEGs in the denominator
+    # Mouse total LEGs in the denominator
     n_mouse_total = sum(n[status %in% c("Mouse only", "Shared")]),
     percent_mouse = dplyr::case_when(
       status %in% c("Mouse only", "Shared") & n_mouse_total > 0 ~ (n / n_mouse_total) * 100,
@@ -1618,7 +1618,7 @@ legs_perc <- gsea_btm_results_core_joined %>%
   ) %>%
   dplyr::arrange(timepoint_comparison)
 
-# # Save summary table
+# Save summary table
 legs_perc %>%
   saveRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_core_summary.rds"))
 
@@ -1643,7 +1643,7 @@ across processes, pathogens, and timepoints with violin-boxplots,
 annotating extreme processes.
 
 ```{r fig.height = 4, fig.width=10}
-#Import
+# Import
 legs_perc = readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_core_summary.rds"))
 
 # Prepare plot data
@@ -1662,7 +1662,7 @@ shared_perc_plot_df = legs_perc %>%
     group = fct_relevel(group, c(immune_order))
   )
 
-#Labels
+# Labels
 top_bottom_shared_modules <- dplyr::bind_rows(
   # Extract top 5 process modules per pathogen and timepoint
   shared_perc_plot_df %>%
@@ -1909,7 +1909,7 @@ df_legs <- dge_btm_process_genes_wide %>%
          ) %>%
   ungroup()
 
-#Fix facet label to match only Shared LEGs
+# Fix facet label to match only Shared LEGs
 df_legs = df_legs %>% 
   filter(status == "Shared") %>% 
   select(facet_label, pathogen, timepoint_comparison, process, group) %>% 
@@ -1918,7 +1918,7 @@ df_legs = df_legs %>%
                select(!facet_label),
              by = join_by(pathogen, timepoint_comparison, process, group))
 
-#Save
+# Save table
 df_legs %>% 
   saveRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_legs.rds"))
 
@@ -1945,8 +1945,8 @@ df_legs_ranked = df_legs %>%
   # Refine labels and categorical grouping (Vaccination, Infection, Injury)
   mutate(
     # facet_label = sprintf(
-    #   "%s\n%s\nShared = %s%%\nNES M=%.2f, H=%.2f",
-    #   timepoint_comparison, cor_label, n_status_perc, nes_Mouse, nes_Human
+    # "%s\n%s\nShared = %s%%\nNES M=%.2f, H=%.2f",
+    # timepoint_comparison, cor_label, n_status_perc, nes_Mouse, nes_Human
     # ),
     treatment = case_when(
       pathogen %in% c("HepB", "Influenza") ~ "Vaccination",
@@ -1966,11 +1966,11 @@ df_legs_ranked
 ##### %Shared LEGs: Barplot 
 
 ```{r fig.height=2.5, fig.width=8}
-#Import
+# Import
 df_legs = readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_legs.rds"))
 legs_perc = readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_core_summary.rds"))
 
-#Define process
+# Define process
 process_selected <- "cell cycle and transcription"
 # process_selected = "immune activation - generic cluster"
 ```
@@ -1978,7 +1978,7 @@ process_selected <- "cell cycle and transcription"
 
 ```{r fig.height=2.5, fig.width=8}
 # Plot percent of shared Leading Edge genes per condition
-# 1. Prepare data 
+# 1. Prepare data
 legs_perc_barplot = legs_perc %>%
   
   # Filter to target process and exclude Vaccination and Trauma
@@ -2111,7 +2111,7 @@ dge_btm_process_genes_diff_bygene_clean = dge_btm_process_genes_diff_bygene %>%
   ungroup()
   
 
-#LEGs
+# LEGs
 all_human_mouse_gsea_btm_results_core_joined = readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_core_joined.rds"))
 
 gsea_btm_legs_clean =
@@ -2123,7 +2123,7 @@ gsea_btm_legs_clean =
   mutate(status = if_else(status == "Shared", "Shared", "Not-shared"))
 
 
-#Filter timepoints
+# Filter timepoints
 
 selected_timepoints = gsea_btm_legs_clean %>% 
   select(pathogen, timepoint_comparison) %>% 
@@ -2132,7 +2132,7 @@ selected_timepoints = gsea_btm_legs_clean %>%
 dge_btm_process_genes_diff_bygene_clean_filtered = 
   bind_rows(
     
-  #LEGs categorized
+  # LEGs categorized
   dge_btm_process_genes_diff_bygene_clean %>% 
   inner_join(selected_timepoints,
                by = join_by(pathogen, timepoint_comparison)) %>% 
@@ -2143,7 +2143,7 @@ dge_btm_process_genes_diff_bygene_clean_filtered =
   ) %>% 
   mutate(status = if_else(is.na(status), "Not LEG", status)),
   
-  #Bind all genes
+  # Bind all genes
   dge_btm_process_genes_diff_bygene_clean %>% 
     inner_join(selected_timepoints,
                by = join_by(pathogen, timepoint_comparison)) %>% 
@@ -2157,7 +2157,7 @@ dge_btm_process_genes_diff_bygene_clean_filtered =
 
 dge_btm_process_genes_diff_bygene_clean_filtered %>% dplyr::count(pathogen, timepoint_comparison, process, status, status_original)
 
-#Save
+# Save table
 dge_btm_process_genes_diff_bygene_clean_filtered %>% 
   saveRDS(file = here("tables", "Functional analysis", "dge_btm_process_genes_diff_bygene_clean_filtered.rds"))
 
@@ -2222,10 +2222,10 @@ legs_divergence_plot = dge_btm_process_genes_diff_bygene_clean_filtered %>%
         axis.text.x = element_blank(),
         axis.ticks.x = element_blank()) 
 
-#Print
+# Print
 legs_divergence_plot
 
-#Save plot
+# Save plot
 legs_divergence_plot %>% 
   ggsave(filename = here("Figures", "all_human_mouse_legs_divergence_plot.png"),
          height = 2.5, width = 8)
@@ -2237,7 +2237,7 @@ legs_divergence_plot %>%
 
 ```{r fig.height=3, fig.width=8, message=FALSE, warning=FALSE}
 
-##### Difference in means vs. status
+# ### Difference in means vs. status
 stat_results <- dge_btm_process_genes_diff_bygene_clean_filtered %>%
   filter(status %in% c("Shared", "Not-shared"),
          treatment %in% c("Infection", "Injury")) %>%
@@ -2270,7 +2270,7 @@ stat_results <- dge_btm_process_genes_diff_bygene_clean_filtered %>%
     label_facet   = sprintf("padj=%s, r=%.2f", fdr_wilcox_sci, effect_size_r)
   )
 
-#Plot
+# Plot
 difflog2fc_distribution_legs_plot = dge_btm_process_genes_diff_bygene_clean_filtered %>% 
   filter(status %in% c("Shared", "Not-shared"),
          treatment %in% c("Infection", "Injury")) %>%
@@ -2387,10 +2387,10 @@ legs_error_plot = dge_btm_process_genes_diff_bygene_clean_filtered %>%
     size = 2.5, tip.length = 0,
   ) 
 
-#Plot
+# Plot
 legs_error_plot
 
-#Save
+# Save plot
 legs_error_plot %>% 
   ggsave(filename = here("Figures", "all_human_mouse_legs_error_plot.png"),
          height = 2.5, width = 8)
@@ -2426,59 +2426,59 @@ legs_error_divergence_plot = dge_btm_process_genes_diff_bygene_clean_filtered %>
     se = TRUE
   ) +
   
-  # #Marginal Boxplot
-  # # TOP  
+  # Marginal Boxplot
+  # TOP
   # geom_violin(
-  #   mapping = aes(
-  #     x = inverse_se_mouse,         
-  #     y = 3.5,
-  #   ),
-  #   outliers = FALSE,
-  #   outlier.shape = NA,
-  #   alpha = 0.5,
-  #   width = 0.75,
-  #   color = NA,
-  #   show.legend = T
+  # mapping = aes(
+  # x = inverse_se_mouse,
+  # y = 3.5,
+  # ),
+  # outliers = FALSE,
+  # outlier.shape = NA,
+  # alpha = 0.5,
+  # width = 0.75,
+  # color = NA,
+  # show.legend = T
   # ) +
   # geom_boxplot(
-  #   mapping = aes(
-  #     x = inverse_se_mouse,         
-  #     y = 3.5,
-  #   ),
-  #   outliers = FALSE,
-  #   outlier.shape = NA,
-  #   alpha = 0, linewidth = 0.2,
-  #   color = "black",
-  #   width = 0.75,
-  #   show.legend = FALSE
+  # mapping = aes(
+  # x = inverse_se_mouse,
+  # y = 3.5,
+  # ),
+  # outliers = FALSE,
+  # outlier.shape = NA,
+  # alpha = 0, linewidth = 0.2,
+  # color = "black",
+  # width = 0.75,
+  # show.legend = FALSE
   # ) +
-  # # RIGHT
+  # RIGHT
   # geom_violin(
-  #   mapping = aes(
-  #     x = 18,         
-  #     y = abs_log2fc_diff,
-  #   ),
-  #   outliers = FALSE,
-  #   outlier.shape = NA,
-  #   alpha = 0.5,
-  #   width = 4,
-  #   color = NA,
-  #   show.legend = FALSE
+  # mapping = aes(
+  # x = 18,
+  # y = abs_log2fc_diff,
+  # ),
+  # outliers = FALSE,
+  # outlier.shape = NA,
+  # alpha = 0.5,
+  # width = 4,
+  # color = NA,
+  # show.legend = FALSE
   # ) +
   # geom_boxplot(
-  #   mapping = aes(
-  #     x = 18,         
-  #     y = abs_log2fc_diff,
-  #   ),
-  #   outliers = FALSE,
-  #   outlier.shape = NA,
-  #   alpha = 0, 
-  #   linewidth = 0.2,
-  #   color = "black",
-  #   width = 4,
-  #   show.legend = FALSE
-  # )  +
-               #Add correlation stats
+  # mapping = aes(
+  # x = 18,
+  # y = abs_log2fc_diff,
+  # ),
+  # outliers = FALSE,
+  # outlier.shape = NA,
+  # alpha = 0,
+  # linewidth = 0.2,
+  # color = "black",
+  # width = 4,
+  # show.legend = FALSE
+  # ) +
+               # Add correlation stats
   stat_cor( 
     data = . %>% filter(status == "All genes"),
     method = "spearman",
@@ -2515,10 +2515,10 @@ legs_error_divergence_plot = dge_btm_process_genes_diff_bygene_clean_filtered %>
 
 legs_error_divergence_plot
 
-# # #Save
+# Save
 # legs_error_divergence_plot %>%
-#   ggsave(filename = here("Figures", "all_human_mouse_legs_error_divergence_plot_pooled.png"),
-#          height = 3, width = 16)
+# ggsave(filename = here("Figures", "all_human_mouse_legs_error_divergence_plot_pooled.png"),
+# height = 3, width = 16)
 
 
 ```
@@ -2530,7 +2530,7 @@ legs_error_divergence_plot
 ##### Is divergence in Log2FC associated with groups of processes?
 
 ```{r fig.height=3, fig.width=6}
-##### Is divergence in Log2FC associated with groups of processes?
+# ### Is divergence in Log2FC associated with groups of processes?
 dge_btm_process_genes_diff_bygene_process = dge_btm_process_genes_diff_bygene_clean_filtered %>% 
   mutate(process = if_else(is.na(process), "Not BTM", process),
          group = if_else(is.na(group), "Not BTM", group))
@@ -2588,9 +2588,9 @@ dge_btm_process_genes_diff_bygene_process_pooled_plot <- ggplot(
   theme_vaxgo() +
   theme(legend.position = "none")
 
-#Display plot
+# Display plot
 dge_btm_process_genes_diff_bygene_process_pooled_plot +
-               #Add correlation stats
+               # Add correlation stats
   stat_cor( 
     data = . %>% filter(status == "All genes"),
     method = "spearman",
@@ -2603,7 +2603,7 @@ dge_btm_process_genes_diff_bygene_process_pooled_plot +
     show.legend = F
   ) 
 
-#Save
+# Save plot
 dge_btm_process_genes_diff_bygene_process_pooled_plot %>% 
   ggsave(filename = here("Figures", "all_human_mouse_dge_btm_process_genes_diff_bygene_process_pooled.png"),
          height = 4, width = 6)
@@ -2620,7 +2620,7 @@ This section answers Referee 1, Comment 1, second part: the shared-LEG fraction 
 
 ## Denominators of the shared-LEG fraction
 
-The denominator definitions are stated explicitly: the mouse-LEG denominator is Shared + Mouse only, and the total-LEG denominator adds Human only. The two fractions therefore answer different questions and are reported side by side.
+Denominator definitions are stated explicitly: the mouse-LEG denominator is Shared + Mouse only, and the total-LEG denominator adds Human only. The two fractions therefore answer different questions and are reported side by side
 
 ```{r round2_shared_denominators}
 # Load the leading-edge table and collapse to one count per module and status
@@ -2650,7 +2650,7 @@ denominators_round2 <- modules_round2 %>%
 
 ## Bootstrap interval over modules
 
-The 200 downsampling iterations described above produce the distribution of the DEG estimates. For the shared-LEG fraction, the uncertainty is dominated by which modules are represented, so the interval is obtained by resampling modules with replacement and recomputing both fractions.
+200 downsampling iterations described above produce the distribution of the DEG estimates. For the shared-LEG fraction, the uncertainty is dominated by which modules are represented, so the interval is obtained by resampling modules with replacement and recomputing both fractions
 
 ```{r round2_shared_bootstrap}
 # Bootstrap both fractions by resampling modules within each condition
@@ -2709,7 +2709,7 @@ pooled_round2 <- pooled_modules_round2 %>%
          lower_total = quantile(pooled_boot_round2$frac_total_leg, 0.025),
          upper_total = quantile(pooled_boot_round2$frac_total_leg, 0.975))
 
-#Save
+# Save table
 write_csv(denominators_round2, here("tables", "Functional analysis",
                                     "round2_shared_leg_denominators.csv"))
 write_csv(pooled_round2, here("tables", "Functional analysis",
@@ -2721,7 +2721,7 @@ pooled_round2
 
 ## Comparison of the two versions
 
-The previous round reported roughly one third, which is the total-LEG denominator; the revised manuscript reported 67.5 to 79 percent, which is the mouse-LEG denominator. The table below puts both on the same page so that the change of denominator is explicit and the two rounds can be compared directly.
+Previous round reported roughly one third, which is the total-LEG denominator; the revised manuscript reported 67.5 to 79 percent, which is the mouse-LEG denominator. The table below puts both on the same page so that the change of denominator is explicit and the two rounds can be compared directly
 
 ```{r round2_shared_comparison}
 # Side-by-side comparison of the two denominators

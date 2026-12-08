@@ -37,7 +37,7 @@ gsea_btm_results_core_joined =
   readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_results_core_joined.rds")) %>%
   distinct()
 
-#Import modules and LEGs
+# Import modules and LEGs
 dge_btm_process_module_diff_and_legs = 
   readRDS(file = here("tables", "Functional analysis", "all_human_mouse_gsea_btm_legs.rds"))
 
@@ -76,7 +76,7 @@ alignments_human2mouse = alignments_human2mouse_all %>%
              by = join_by(gene == symbol))  %>% 
   mutate(status = if_else(status == "Shared", status, "Not-shared"))
 
-#Group by process
+# Group by process
 protein_identity_process = alignments_human2mouse %>% 
   group_by(treatment, pathogen, timepoint_comparison, process, status) %>% 
   summarise(facet_label = dplyr::first(facet_label), group = dplyr::first(group),
@@ -85,7 +85,7 @@ protein_identity_process = alignments_human2mouse %>%
 # Import pre-computed human gene information and join with alignment data
 gene_info_human =
   alignments_human2mouse_all %>% 
-  #Add difference in log2FC
+  # Add difference in log2FC
   inner_join(dge_btm_process_genes_diff_bygene_clean_filtered,
              by = join_by(gene == hgnc_symbol)) 
 
@@ -98,23 +98,23 @@ gene_info_human %>%
 ### Protein id% vs. Diff. in means
 
 ```{r fig.height=3, fig.width=8, message=FALSE, warning=FALSE}
-#### Difference in means vs. status
+# ## Difference in means vs. status
 gene_info_human_clean_dge <- gene_info_human %>%
-  # filter(treatment != "Vaccination") %>% 
+  # filter(treatment != "Vaccination") %>%
   select(treatment, pathogen, status, timepoint_comparison, gene, identity_human2mouse, abs_log2fc_diff, inverse_se_mouse) %>% 
   distinct()
 
-#Save
+# Save table
 gene_info_human_clean_dge %>% 
   saveRDS(here("tables", "Gene and Protein sequences", "human_mouse_gene_info_dge_clean.rds"))
 ```
 
 ```{r fig.height=3, fig.width=8, message=FALSE, warning=FALSE}
-#Import
+# Import
 gene_info_human_clean_dge =
   readRDS(here("tables", "Gene and Protein sequences", "human_mouse_gene_info_dge_clean.rds"))
 
-#Plot
+# Plot
 alignments_human2mouse_legs_identity_log2fc_plot = gene_info_human_clean_dge %>% 
 
   filter(status != "Not LEG",
@@ -142,8 +142,8 @@ alignments_human2mouse_legs_identity_log2fc_plot = gene_info_human_clean_dge %>%
     mapping = aes(color = status, fill = status),
     se = TRUE
   ) +
-  #Marginal Boxplot
-  # TOP  
+  # Marginal Boxplot
+  # TOP
   geom_violin(
     mapping = aes(
       x = identity_human2mouse,         
@@ -207,7 +207,7 @@ alignments_human2mouse_legs_identity_log2fc_plot %>%
 ```{r fig.height=3, fig.width=3, message=FALSE, warning=FALSE}
 
 
-#Plot
+# Plot
 alignments_human2mouse_legs_identity_log2fc_pooled_plot = gene_info_human_clean_dge %>% 
     filter(status == "All genes",
          treatment %in% c("Infection", "Injury")) %>% 
@@ -225,8 +225,8 @@ alignments_human2mouse_legs_identity_log2fc_pooled_plot = gene_info_human_clean_
     mapping = aes(color = status, fill = status),
     se = TRUE,
   ) +
-    #Marginal Boxplot
-  # TOP  
+    # Marginal Boxplot
+  # TOP
   geom_violin(
     mapping = aes(
       x = identity_human2mouse,         
@@ -252,7 +252,7 @@ alignments_human2mouse_legs_identity_log2fc_pooled_plot = gene_info_human_clean_
     width = 0.1,
     show.legend = FALSE
   ) +
-    #Add correlation stats
+    # Add correlation stats
   stat_cor( 
     method = "spearman",
     cor.coef.name = "rho", 
@@ -295,7 +295,7 @@ alignments_human2mouse_legs_identity_log2fc_pooled_plot = gene_info_human_clean_
 
 alignments_human2mouse_legs_identity_log2fc_pooled_plot 
 
-# Save 
+# Save plot
 alignments_human2mouse_legs_identity_log2fc_pooled_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_gsea_btms_legs_identity_vs_meanlog2fc_pooled.png"),
          width = 3,
@@ -333,7 +333,7 @@ protein_identity_genes_distribution = gene_info_human_clean_dge %>%
     width    = 0.3,
     alpha    = 0,
     outliers = FALSE,
-    # color    = "black"
+    # color = "black"
   ) +
   # Apply project custom palettes and labels
   scale_fill_manual(values = colors$comparison) +
@@ -376,7 +376,7 @@ protein_identity_genes_distribution = gene_info_human_clean_dge %>%
 protein_identity_genes_distribution
 
 
-#Save
+# Save plot
 protein_identity_genes_distribution %>%
   ggsave(filename = here("Figures", "all_human_mouse_gsea_btms_legs_proteinsequenceidentity.png"),
          width = 8,
@@ -386,51 +386,51 @@ protein_identity_genes_distribution %>%
 Statistical analysis
 
 ```{r fig.width=8, fig.height= 4}
-# # NON-PARAMETRIC TEST (Wilcoxon) + EFFECT SIZE (r)
-# # Calculate Wilcoxon test + manual r effect size
-# # 1. Run the Wilcoxon test
+# NON-PARAMETRIC TEST (Wilcoxon) + EFFECT SIZE (r)
+# Calculate Wilcoxon test + manual r effect size
+# 1. Run the Wilcoxon test
 # stat_test <- protein_identity_process %>%
-#   group_by(treatment, pathogen, timepoint_comparison) %>%
-#   wilcox_test(mean_identity ~ status) %>%
-#   add_significance()
+# group_by(treatment, pathogen, timepoint_comparison) %>%
+# wilcox_test(mean_identity ~ status) %>%
+# add_significance()
 # 
-# # 2. Calculate the Effect Size (r)
+# 2. Calculate the Effect Size (r)
 # eff_size <- protein_identity_process %>%
-#   group_by(treatment, pathogen, timepoint_comparison) %>%
-#   wilcox_effsize(mean_identity ~ status)
+# group_by(treatment, pathogen, timepoint_comparison) %>%
+# wilcox_effsize(mean_identity ~ status)
 # 
-# # 3. Combine both results and create the custom label
+# 3. Combine both results and create the custom label
 # stat_test_group <- stat_test %>%
-#   left_join(
-#     eff_size %>% select(treatment, pathogen, timepoint_comparison, effsize, magnitude),
-#     by = c("treatment", "pathogen", "timepoint_comparison")
-#   ) %>%
-#   mutate(
-#     label_custom = paste0(p.signif, " (r = ", round(effsize, 2), ")")
-#   )
+# left_join(
+# eff_size %>% select(treatment, pathogen, timepoint_comparison, effsize, magnitude),
+# by = c("treatment", "pathogen", "timepoint_comparison")
+# ) %>%
+# mutate(
+# label_custom = paste0(p.signif, " (r = ", round(effsize, 2), ")")
+# )
 # 
-# # NON-PARAMETRIC TEST (Wilcoxon) + EFFECT SIZE (r)
-# # Calculate Wilcoxon test + manual r effect size
-# # 1. Run the Wilcoxon test
+# NON-PARAMETRIC TEST (Wilcoxon) + EFFECT SIZE (r)
+# Calculate Wilcoxon test + manual r effect size
+# 1. Run the Wilcoxon test
 # stat_test <- protein_identity_process %>%
-#   group_by(treatment, pathogen, timepoint_comparison) %>%
-#   wilcox_test(mean_identity ~ status) %>%
-#   add_significance()
+# group_by(treatment, pathogen, timepoint_comparison) %>%
+# wilcox_test(mean_identity ~ status) %>%
+# add_significance()
 # 
-# # 2. Calculate the Effect Size (r)
+# 2. Calculate the Effect Size (r)
 # eff_size <- protein_identity_process %>%
-#   group_by(treatment, pathogen, timepoint_comparison) %>%
-#   wilcox_effsize(mean_identity ~ status)
+# group_by(treatment, pathogen, timepoint_comparison) %>%
+# wilcox_effsize(mean_identity ~ status)
 # 
-# # 3. Combine both results and create the custom label
+# 3. Combine both results and create the custom label
 # stat_test_group <- stat_test %>%
-#   left_join(
-#     eff_size %>% select(treatment, pathogen, timepoint_comparison, effsize, magnitude),
-#     by = c("treatment", "pathogen", "timepoint_comparison")
-#   ) %>%
-#   mutate(
-#     label_custom = paste0(p.signif, " (r = ", round(effsize, 2), ")")
-#   )
+# left_join(
+# eff_size %>% select(treatment, pathogen, timepoint_comparison, effsize, magnitude),
+# by = c("treatment", "pathogen", "timepoint_comparison")
+# ) %>%
+# mutate(
+# label_custom = paste0(p.signif, " (r = ", round(effsize, 2), ")")
+# )
 
 
 ```
@@ -583,7 +583,7 @@ target_map <- ortholog_map %>%
 Functions
 
 ```{r}
-#Functions =============
+# Functions =============
 # Helper function to process gene chunks safely
 fetch_cds_chunked <- function(df_part, part_label, chunk_size = 100) {
   message(stringr::str_c("=== Starting Part ", part_label, " ==="))
@@ -645,7 +645,7 @@ fetch_mouse_cds_chunked <- function(df_part, part_label, chunk_size = 100) {
 Download sequences
 
 ```{r}
-#Download Human sequences ====================
+# Download Human sequences ====================
 message("Downloading Mouse coding sequences in 3 batches")
 # Split target map into 3 balanced partition objects
 target_map_split <- target_map %>%
@@ -656,12 +656,12 @@ target_map_part1 <- target_map_split[[1]]
 target_map_part2 <- target_map_split[[2]]
 target_map_part3 <- target_map_split[[3]]
 
-# Download 
+# Download
 human_cds_raw_part1 <- fetch_cds_chunked(target_map_part1, part_label = "1/3")
 human_cds_raw_part2 <- fetch_cds_chunked(target_map_part2, part_label = "2/3")
 human_cds_raw_part3 <- fetch_cds_chunked(target_map_part3, part_label = "3/3")
 
-#Save temporarily. Connection may be lost during the process
+# Save temporarily. Connection may be lost during the process
 human_cds_raw_part1 %>% saveRDS(file = here("tables", "human_cds_raw_part1.rds"))
 human_cds_raw_part2 %>% saveRDS(file = here("tables", "human_cds_raw_part2.rds"))
 human_cds_raw_part3 %>% saveRDS(file = here("tables", "human_cds_raw_part3.rds"))
@@ -683,8 +683,8 @@ notify(
 )
 
 # Filter for Longest Canonical/Isoform CDS per Gene ----
-# BioMart returns multiple rows per gene due to alternative splicing transcripts.
-# We pick the longest sequence per stable gene ID to avoid truncation artifacts.
+# BioMart returns multiple rows per gene due to alternative splicing transcripts
+# We pick the longest sequence per stable gene ID to avoid truncation artifacts
 human_cds_clean <- human_cds_raw %>%
   filter(coding != "Sequence unavailable") %>%
   mutate(seq_len = nchar(coding)) %>%
@@ -693,12 +693,12 @@ human_cds_clean <- human_cds_raw %>%
   ungroup() %>%
   select(ensembl_gene_id, human_cds = coding)
 
-# Save
+# Save table
 saveRDS(human_cds_clean, file = here::here("tables", "Gene and Protein sequences", "human_cds_clean.rds"))
 ```
 
 ```{r}
-#Download Mouse ==========================
+# Download Mouse ==========================
 # Prepare valid mouse homolog target map and split into 3 balanced partitions
 message("Downloading Mouse coding sequences in 3 batches...")
 
@@ -714,12 +714,12 @@ target_map_mouse_part1 <- target_map_mouse_split[[1]]
 target_map_mouse_part2 <- target_map_mouse_split[[2]]
 target_map_mouse_part3 <- target_map_mouse_split[[3]]
 
-# Download 
+# Download
 mouse_cds_raw_part1 <- fetch_mouse_cds_chunked(target_map_mouse_part1, part_label = "1/3", chunk_size = 100)
 mouse_cds_raw_part2 <- fetch_mouse_cds_chunked(target_map_mouse_part2, part_label = "2/3", chunk_size = 100)
 mouse_cds_raw_part3 <- fetch_mouse_cds_chunked(target_map_mouse_part3, part_label = "3/3", chunk_size = 100)
 
-#Save temporarily. Connection may be lost during the process
+# Save temporarily. Connection may be lost during the process
 mouse_cds_raw_part1 %>% saveRDS(file = here("tables", "mouse_cds_raw_part1.rds"))
 mouse_cds_raw_part2 %>% saveRDS(file = here("tables", "mouse_cds_raw_part2.rds"))
 mouse_cds_raw_part3 %>% saveRDS(file = here("tables", "mouse_cds_raw_part3.rds"))
@@ -736,8 +736,8 @@ mouse_cds_raw <- dplyr::bind_rows(
 )
 
 # Filter for Longest Canonical/Isoform CDS per Gene ----
-# BioMart returns multiple rows per gene due to alternative splicing transcripts.
-# We pick the longest sequence per stable gene ID to avoid truncation artifacts.
+# BioMart returns multiple rows per gene due to alternative splicing transcripts
+# We pick the longest sequence per stable gene ID to avoid truncation artifacts
 
 mouse_cds_clean <- mouse_cds_raw %>%
   filter(coding != "Sequence unavailable") %>%
@@ -747,7 +747,7 @@ mouse_cds_clean <- mouse_cds_raw %>%
   ungroup() %>%
   select(mmusculus_homolog_ensembl_gene = ensembl_gene_id, mouse_cds = coding)
 
-# Save
+# Save table
 saveRDS(mouse_cds_clean, file = here::here("tables", "Gene and Protein sequences", "mouse_cds_clean.rds"))
 
 # Send completion notification
@@ -758,7 +758,7 @@ notify(
 ```
 
 ```{r}
-#Import
+# Import
 mouse_cds_clean = readRDS(file = here::here("tables", "Gene and Protein sequences", "mouse_cds_clean.rds"))
 human_cds_clean = readRDS(file = here::here("tables", "Gene and Protein sequences", "human_cds_clean.rds"))
 
@@ -789,7 +789,7 @@ human_mouse_cds_distance <- mouse_human_cds_distance_matrix %>%
 
 print(head(human_mouse_cds_distance))
 
-#Save
+# Save table
 saveRDS(human_mouse_cds_distance, file = here::here("tables", "Gene and Protein sequences", "human_mouse_cds_distance.rds"))
 notify(title = "Alignment done", msg = "Check it out!")
 
@@ -798,16 +798,16 @@ notify(title = "Alignment done", msg = "Check it out!")
 ### Is LEG status explaned by the evolutionary distance in the CDS?
 
 ```{r fig.height=3, fig.width=3}
-#Import
+# Import
 # Gene expression
 dge_btm_process_genes_diff_bygene_clean_filtered =  readRDS(file = here("tables", "Functional analysis", "dge_btm_process_genes_diff_bygene_clean_filtered.rds"))
 
 human_mouse_cds_distance = 
   readRDS(file = here::here("tables", "Gene and Protein sequences", "human_mouse_cds_distance.rds"))
 
-#Merge
+# Merge
 human_mouse_cds_distance_dge = 
-  #LEGs
+  # LEGs
   human_mouse_cds_distance %>% 
   inner_join(dge_btm_process_genes_diff_bygene_clean_filtered,
              by = "hgnc_symbol")
@@ -820,7 +820,7 @@ human_mouse_cds_distance_dge %>%
 Is LEG status explaned by the evolutionary distance in the CDS?
 
 ```{r fig.height=3, fig.width=8}
-#Is LEG status explaned by the evolutionary distance in the CDS?
+# Is LEG status explaned by the evolutionary distance in the CDS?
 distance_legs_plot =  human_mouse_cds_distance_dge %>% 
   filter(status != "Not LEG",
          treatment %in% c("Infection", "Injury")) %>% 
@@ -846,7 +846,7 @@ distance_legs_plot =  human_mouse_cds_distance_dge %>%
     width    = 0.3,
     alpha    = 0,
     outliers = FALSE,
-    # color    = "black"
+    # color = "black"
   ) +
   # Apply project custom palettes and labels
   scale_fill_manual(values = colors$comparison) +
@@ -878,10 +878,10 @@ distance_legs_plot =  human_mouse_cds_distance_dge %>%
     hide.ns = F
   ) 
 
-#Save
+# Save table
 distance_legs_plot
 
-#Save
+# Save plot
 distance_legs_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_gsea_btms_legs_kimuradistance.png"),
          width = 8,
@@ -903,8 +903,8 @@ difflog2fc_distance_scatter_plot <- human_mouse_cds_distance_dge %>%
   ) +
   geom_smooth(method = "lm", se = TRUE,
               show.legend = F) +
-    #Marginal Boxplot
-  # TOP  
+    # Marginal Boxplot
+  # TOP
   geom_violin(
     mapping = aes(
       x = dist_k80,         
@@ -929,7 +929,7 @@ difflog2fc_distance_scatter_plot <- human_mouse_cds_distance_dge %>%
     width = 0.1,
     show.legend = FALSE
   ) +
-  #Add correlation stats
+  # Add correlation stats
   stat_cor( 
     method = "spearman",
     cor.coef.name = "rho", 
@@ -966,7 +966,7 @@ difflog2fc_distance_scatter_plot  +
   
 
 
-#Save
+# Save plot
 difflog2fc_distance_scatter_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_gsea_btms_legs_kimuradistance_divergence.png"),
          width = 3,
@@ -992,8 +992,8 @@ difflog2fc_distance_scatter_condition_plot <- human_mouse_cds_distance_dge %>%
   ) +
   facet_nested_wrap(~treatment+pathogen, nrow = 1) +
   geom_smooth(method = "lm", se = TRUE) +
-    #Marginal Boxplot
-  # TOP  
+    # Marginal Boxplot
+  # TOP
   geom_violin(
     mapping = aes(
       x = dist_k80,         
@@ -1035,7 +1035,7 @@ difflog2fc_distance_scatter_condition_plot <- human_mouse_cds_distance_dge %>%
 
 difflog2fc_distance_scatter_condition_plot 
 
-#Save
+# Save plot
 difflog2fc_distance_scatter_condition_plot %>%
   ggsave(filename = here("Figures", "all_human_mouse_gsea_btms_legs_kimuradistance_divergence_byCondition.png"),
          width = 8,

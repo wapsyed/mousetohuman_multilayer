@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>6 Statistical Modelling v2 (consolidated): shared LEGs + rank and direction transfer</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{margin:0;background:#0b0b0b;color:#e8e8e8;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:40px 28px 80px}
+  h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+  h1{font-size:2.2rem;margin:0 0 .4rem}
+  h2{margin:2.4rem 0 .8rem;border-bottom:1px solid #2a2a2a;padding-bottom:.4rem}
+  h3{margin:1.8rem 0 .6rem;color:#cfcfcf}
+  p{color:#cfcfcf}
+  a{color:#8fd3ff}
+  pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow:auto;border-radius:4px}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.86em}
+  pre code{font-size:.82rem;line-height:1.5}
+  .chunk{margin:1.4rem 0}
+  .chunk-head{color:#7d7d7d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .35rem}
+  .meta{color:#7d7d7d;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">6 Statistical Modelling v2 (consolidated): shared LEGs
++ rank and direction transfer</h1>
+</header>
+<h1 id="setup">Setup</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r setup, message=FALSE, warning=FALSE
+</p>
+<pre><code>
+# Setup
+# Consolidated modelling pipeline for mouse-to-human transfer
+# - two nested feature layers (DGE baseline -&gt; Full + BTM)
+# - leave-one-condition-out (LOCO) cross-validation instead of in-sample metrics
+# - human-DEG universe with ranks recomputed inside the universe
+# - two mouse-LEG scopes: all DEGs (Rank, Direction) and mouse LEGs (Shared)
+
+library(here)
+# loads packages, colors, theme_vaxgo
+source(here(&quot;scripts_notebooks&quot;, &quot;required.R&quot;))
+library(tidyverse)
+library(tidymodels)
+
+# Output folders for the modelling pipeline
+dir.create(here(&quot;Modelling&quot;, &quot;Models&quot;),  showWarnings = FALSE, recursive = TRUE)
+dir.create(here(&quot;Modelling&quot;, &quot;Figures&quot;), showWarnings = FALSE, recursive = TRUE)
+dir.create(here(&quot;Modelling&quot;, &quot;Tables&quot;),  showWarnings = FALSE, recursive = TRUE)</code></pre>
+</div>
+<h1 id="input-parameters">Input parameters</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Scope: Infection + Injury only -&gt; 4 conditions -&gt; 4 LOCO folds
+treatments_keep &lt;- c(&quot;Infection&quot;, &quot;Injury&quot;)
+seed &lt;- 123</code></pre>
+</div>
+<h1 id="prepare-data">Prepare data</h1>
+<h2 id="load-data">Load data</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Gene-level feature layers (sequence evolution, TFs, cCREs, BTMs) per gene
+gene_annotated_layers &lt;- readRDS(here(&quot;tables&quot;, &quot;human_mouse_statsmodelling_gene_annotated_layers.rds&quot;)) %&gt;%
+  distinct(hgnc_symbol, .keep_all = TRUE)
+
+# Per-gene expression statistics across conditions and BTM processes
+dge_btm_process_genes_diff_bygene_clean_filtered &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;, &quot;dge_btm_process_genes_diff_bygene_clean_filtered.rds&quot;))</code></pre>
+</div>
+<h2 id="feature-dictionary">Feature dictionary</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Single source of truth for feature labels: raw column name -&gt; readable label
+# Use `feature_name_original` for selecting columns from the data; use
+# `feature_name` (via clean_feat()) only for plot labels
+feature_dictionary &lt;- tibble(
+  feature_name_original = c(
+    # --- DGE baseline (mouse) ---
+    &quot;inverse_se_mouse&quot;, &quot;mean_log2fc_mouse&quot;, &quot;abs_rank_log2fc_mouse&quot;,
+    &quot;rank_mouse&quot;, &quot;rank_mouse_btm&quot;, &quot;dual_rank&quot;, &quot;sign_mouse&quot;,
+    # --- Sequence evolution ---
+    &quot;dist_k80&quot;, &quot;identity_human2mouse&quot;,
+    # --- Transcription factors ---
+    &quot;n_tf_total&quot;, &quot;pct_tf_shared&quot;,
+    # --- cCRE counts ---
+    &quot;n_total_cres_gene&quot;, &quot;n_type_PLS&quot;, &quot;n_type_pELS&quot;, &quot;n_type_dELS&quot;,
+    # --- cCRE type match ---
+    &quot;pct_match_type_PLS&quot;, &quot;pct_match_type_pELS&quot;, &quot;pct_match_type_dELS&quot;,
+    # --- cCRE CTCF match ---
+    &quot;pct_match_ctcf_PLS_CTCF-bound&quot;, &quot;pct_match_ctcf_pELS_CTCF-bound&quot;,
+    &quot;pct_match_ctcf_dELS_CTCF-bound&quot;,
+    # --- BTMs ---
+    &quot;Not-BTM&quot;, &quot;INNATE RESPONSE&quot;, &quot;B CELLS&quot;, &quot;T CELLS&quot;, &quot;PLATELETS&quot;,
+    &quot;ECM AND MIGRATION&quot;, &quot;ENERGY METABOLISM&quot;, &quot;MONOCYTES&quot;, &quot;CELL CYCLE&quot;,
+    &quot;IFN&quot;, &quot;SIGNAL TRANSDUCTION&quot;, &quot;NK CELLS&quot;, &quot;NEUTROPHILS&quot;
+  ),
+  feature_name = c(
+    &quot;1/SE&quot;, &quot;Log2FC (Mouse)&quot;, &quot;|Absolute rank (mouse)|&quot;,
+    &quot;|Absolute rank (mouse)|&quot;, &quot;|Absolute rank (mouse) BTM|&quot;, &quot;Dual absolute rank&quot;, &quot;Sign (Mouse)&quot;,
+    &quot;Kimura&quot;, &quot;%Protein identity&quot;,
+    &quot;nTotal TFs&quot;, &quot;%Shared TFs&quot;,
+    &quot;nTotal cCREs&quot;, &quot;PLS nCREs&quot;, &quot;pELS nCREs&quot;, &quot;dELS nCREs&quot;,
+    &quot;PLS %Match&quot;, &quot;pELS %Match&quot;, &quot;dELS %Match&quot;,
+    &quot;PLS CTCF&quot;, &quot;pELS CTCF&quot;, &quot;dELS CTCF&quot;,
+    &quot;Not-BTM&quot;, &quot;INNATE RESPONSE&quot;, &quot;B CELLS&quot;, &quot;T CELLS&quot;, &quot;PLATELETS&quot;,
+    &quot;ECM AND MIGRATION&quot;, &quot;ENERGY METABOLISM&quot;, &quot;MONOCYTES&quot;, &quot;CELL CYCLE&quot;,
+    &quot;IFN&quot;, &quot;SIGNAL TRANSDUCTION&quot;, &quot;NK CELLS&quot;, &quot;NEUTROPHILS&quot;
+  ),
+  feature_group = c(
+    rep(&quot;DGE baseline&quot;, 7),
+    rep(&quot;Sequence evolution&quot;, 2),
+    rep(&quot;Transcription factors&quot;, 2),
+    rep(&quot;cCRE counts&quot;, 4),
+    rep(&quot;cCRE type match&quot;, 3),
+    rep(&quot;cCRE CTCF match&quot;, 3),
+    rep(&quot;BTM&quot;, 13)
+  )
+)</code></pre>
+</div>
+<h2 id="feature-sets">Feature sets</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># --- Building blocks (same categories as the original) ---
+feat_base_experiment &lt;- c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;)
+# measurement precision (noise covariate)
+feat_noise  &lt;- c(&quot;inverse_se_mouse&quot;)             
+# sequence evolution
+feat_seq    &lt;- c(&quot;dist_k80&quot;, &quot;identity_human2mouse&quot;) 
+# transcription factor features
+feat_tfs    &lt;- c(&quot;n_tf_total&quot;, &quot;pct_tf_shared&quot;)
+# cis-regulatory element architecture
+# NOTE: use the ORIGINAL column names here (these are selected from the data),
+# not the readable labels produced by clean_feat() (used only for plots)
+feat_cre    &lt;- c(
+  &quot;n_total_cres_gene&quot;,
+  &quot;n_type_PLS&quot;,  &quot;pct_match_type_PLS&quot;,  &quot;pct_match_ctcf_PLS_CTCF-bound&quot;,
+  &quot;n_type_pELS&quot;, &quot;pct_match_type_pELS&quot;, &quot;pct_match_ctcf_pELS_CTCF-bound&quot;,
+  &quot;n_type_dELS&quot;, &quot;pct_match_type_dELS&quot;, &quot;pct_match_ctcf_dELS_CTCF-bound&quot;
+)
+# blood transcriptional modules
+feat_btms &lt;- c(                                      
+  &quot;Not-BTM&quot;, &quot;INNATE RESPONSE&quot;, &quot;B CELLS&quot;, &quot;T CELLS&quot;, &quot;PLATELETS&quot;,
+  &quot;ECM AND MIGRATION&quot;, &quot;ENERGY METABOLISM&quot;, &quot;MONOCYTES&quot;, &quot;CELL CYCLE&quot;,
+  &quot;IFN&quot;, &quot;SIGNAL TRANSDUCTION&quot;, &quot;NK CELLS&quot;, &quot;NEUTROPHILS&quot;
+)
+# Full + BTM adds all of these
+layers &lt;- c(feat_seq, feat_tfs, feat_cre, feat_btms)  
+
+# Mouse-rank scope for the Shared classification (BTM-only rank)
+feat_mouse_class &lt;- c(&quot;mean_log2fc_mouse&quot;, &quot;rank_mouse_btm&quot;)
+
+# Framing A = predictive (keeps mouse expression); Framing B = explanatory (no mouse magnitude)
+# Shared - classification of shared LEGs (BTM scope, BTM-only rank)
+shared_sets_A  &lt;- list(&quot;DGE Baseline&quot; = c(feat_base_experiment, feat_noise, feat_mouse_class),
+                &quot;Full + BTM&quot;   = c(feat_base_experiment, feat_noise, feat_mouse_class, layers))
+shared_sets_B  &lt;- list(&quot;DGE Baseline&quot; = c(feat_base_experiment, feat_noise),
+                &quot;Full + BTM&quot;   = c(feat_base_experiment, feat_noise, layers))
+# Rank - mouse-to-human rank transfer
+rank_sets &lt;- list(&quot;Mouse only&quot;     = c(feat_base_experiment, &quot;rank_mouse&quot;),
+                &quot;Mouse + layers&quot; = c(feat_base_experiment, &quot;rank_mouse&quot;, layers))
+# Direction - directional concordance
+direction_sets &lt;- list(&quot;Direction only&quot;     = c(feat_base_experiment, &quot;sign_mouse&quot;),
+                &quot;Direction + layers&quot; = c(feat_base_experiment, &quot;sign_mouse&quot;, layers))</code></pre>
+</div>
+<h1 id="build-modelling-table-targets">Build modelling table +
+targets</h1>
+<h1
+id="universe-human-degs-p_adj_human-0.05.-ranks-recomputed-within-the-universe.">Universe:
+human DEGs (p_adj_human &lt;= 0.05). Ranks recomputed WITHIN the
+universe.</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Build modelling table + targets
+# Two universes are used in this script
+# 1. All DEGs -&gt; Convergence, Rank and Direction (ranks across all DEGs)
+# 2. Mouse LEGs only -&gt; Shared classification (ranks within mouse LEGs)
+
+# primary; sensitivity: &quot;any&quot;, &quot;all&quot;
+deg_universe &lt;- &quot;human&quot;
+
+# Merge per-gene expression statistics with the biological feature layers
+base_tbl &lt;- dge_btm_process_genes_diff_bygene_clean_filtered %&gt;%
+  inner_join(gene_annotated_layers, by = &quot;hgnc_symbol&quot;) %&gt;%
+  filter(treatment %in% treatments_keep)
+
+# ------------------------------------------------------------------------------
+# 1. Select the DEG universe
+# ------------------------------------------------------------------------------
+# human = genes differentially expressed in humans (primary)
+# any = differentially expressed in either species (sensitivity)
+# all = no DEG filter (sensitivity)
+deg_filter &lt;- function(tbl, universe) {
+  switch(universe,
+         human = filter(tbl, p_adj_human &lt;= 0.05),
+         any   = filter(tbl, p_adj_mouse &lt;= 0.05 | p_adj_human &lt;= 0.05),
+         all   = tbl)
+}
+
+# UNIVERSE 1 - all DEGs (used by Convergence, Rank and Direction)
+base_deg &lt;- deg_filter(base_tbl, deg_universe)
+
+# ------------------------------------------------------------------------------
+# 2. Absolute ranks (all DEGs)
+# ------------------------------------------------------------------------------
+# Absolute rank = percentile (0-100) of |log2FC| x -log10(adjusted P), per condition
+# High rank = strong AND significant change (direction is ignored)
+# One value per gene per condition
+ranks_df &lt;- base_deg %&gt;%
+  distinct(treatment, pathogen, timepoint_comparison, hgnc_symbol,
+           mean_log2fc_mouse, mean_log2fc_human, p_adj_mouse, p_adj_human) %&gt;%
+  group_by(treatment, pathogen, timepoint_comparison) %&gt;%
+  mutate(
+    rank_mouse = percent_rank(abs(mean_log2fc_mouse) * -log10(pmax(p_adj_mouse, 1e-300))) * 100,
+    rank_human = percent_rank(abs(mean_log2fc_human) * -log10(pmax(p_adj_human, 1e-300))) * 100
+  ) %&gt;%
+  ungroup()
+
+# ------------------------------------------------------------------------------
+# 3. Attach ranks and define the targets (all DEGs)
+# ------------------------------------------------------------------------------
+# relevance = dual_rank = min(mouse rank, human rank)
+# high only when the gene is strong in BOTH species
+# convergence = rank_diff = |mouse rank - human rank|
+# low when the gene sits at a similar rank in both species
+# conv_rel = dual_rank * (1 - rank_diff/100)
+# combined: high relevance AND high convergence
+# sign_concordant = TRUE when mouse and human change in the SAME direction
+df_all &lt;- base_deg %&gt;%
+  inner_join(ranks_df %&gt;% select(treatment, pathogen, timepoint_comparison, hgnc_symbol, rank_mouse, rank_human),
+             by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;)) %&gt;%
+  mutate(
+    rank_diff = abs(rank_mouse - rank_human),
+    dual_rank = pmin(rank_mouse, rank_human),
+    conv_rel  = dual_rank * (1 - rank_diff / 100),
+    sign_mouse = sign(mean_log2fc_mouse),
+    sign_human = sign(mean_log2fc_human),
+    sign_concordant = factor(sign_mouse == sign_human, levels = c(FALSE, TRUE)),
+    status_original = if_else(is.na(status_original), &quot;Not LEG&quot;, as.character(status_original))
+  )
+
+# ------------------------------------------------------------------------------
+# 4. UNIVERSE 2 - mouse LEGs (used by the Shared classification)
+# ------------------------------------------------------------------------------
+# Keep only Shared and Mouse-only genes, so both classes are mouse LEGs
+# controls for mouse LEG status and isolates what makes a mouse LEG shared
+df_mouse_legs &lt;- df_all %&gt;%
+  filter(status_original %in% c(&quot;Shared&quot;, &quot;Mouse only&quot;))
+
+# Genes that belong to at least one blood transcriptional module (BTM)
+btm_gene_set &lt;- df_mouse_legs %&gt;%
+  filter(!is.na(process), process != &quot;Not-BTM&quot;) %&gt;%
+  distinct(hgnc_symbol) %&gt;%
+  pull(hgnc_symbol)
+
+# Absolute ranks recomputed WITHIN mouse LEGs (classification scope)
+btm_ranks &lt;- df_mouse_legs %&gt;%
+  filter(hgnc_symbol %in% btm_gene_set) %&gt;%
+  distinct(treatment, pathogen, timepoint_comparison, hgnc_symbol,
+           mean_log2fc_mouse, mean_log2fc_human, p_adj_mouse, p_adj_human) %&gt;%
+  group_by(treatment, pathogen, timepoint_comparison) %&gt;%
+  mutate(
+    rank_mouse_btm = percent_rank(abs(mean_log2fc_mouse) * -log10(pmax(p_adj_mouse, 1e-300))) * 100,
+    rank_human_btm = percent_rank(abs(mean_log2fc_human) * -log10(pmax(p_adj_human, 1e-300))) * 100
+  ) %&gt;%
+  ungroup() %&gt;%
+  select(treatment, pathogen, timepoint_comparison, hgnc_symbol, rank_mouse_btm, rank_human_btm)
+
+df_mouse_legs &lt;- df_mouse_legs %&gt;%
+  left_join(btm_ranks, by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;))
+
+# Attach the BTM-only rank to df_all, so all scores are computed in a single table
+df_all &lt;- df_all %&gt;%
+  left_join(df_mouse_legs %&gt;%
+              distinct(treatment, pathogen, timepoint_comparison, hgnc_symbol, rank_mouse_btm),
+            by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;))
+
+# Quick sanity check
+cat(&quot;universe:&quot;, deg_universe, &quot; | df_all rows:&quot;, nrow(df_all),
+    &quot; | mouse-LEG rows:&quot;, nrow(df_mouse_legs), &quot; | BTM genes:&quot;, length(btm_gene_set), &quot;\n&quot;)
+table(df_all$pathogen)</code></pre>
+</div>
+<h1 id="helpers">Helpers</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Helpers
+# Robust min-max scaling that tolerates zero-variance groups
+min_max &lt;- function(x) {
+  if (all(is.na(x))) return(rep(0, length(x)))
+  rng &lt;- max(x, na.rm = TRUE) - min(x, na.rm = TRUE)
+  if (is.na(rng) || rng == 0) return(rep(0, length(x)))
+  (x - min(x, na.rm = TRUE)) / rng
+}
+
+# ------------------------------------------------------------------------------
+# Generic LOCO regression: fit LM + Lasso + RF + NN, extract coefficients/importance,
+# evaluate with leave-one-condition-out, and return out-of-fold predictions
+# ------------------------------------------------------------------------------
+loco_regression &lt;- function(df, selection, target, set_name, framing) {
+  # 1. PREPARE DATASET
+  d &lt;- df %&gt;%
+    select(all_of(selection), all_of(target)) %&gt;%
+    drop_na(all_of(target)) %&gt;% distinct()
+
+  # 2. RECIPE (metadata as id; normalize numeric predictors)
+  rec &lt;- recipe(as.formula(paste(target, &quot;~ .&quot;)), data = d) %&gt;%
+    update_role(any_of(c(&quot;hgnc_symbol&quot;, &quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;)), new_role = &quot;id&quot;) %&gt;%
+    step_dummy(all_nominal_predictors()) %&gt;%
+    step_zv(all_predictors()) %&gt;%
+    step_normalize(all_numeric_predictors())
+
+  # glmnet requires &gt;= 2 predictors; skip lasso when only one is available
+  n_pred &lt;- prep(rec, training = d) %&gt;%
+    bake(new_data = NULL) %&gt;%
+    select(-all_of(target), -any_of(c(&quot;hgnc_symbol&quot;, &quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;))) %&gt;%
+    ncol()
+  use_lasso &lt;- n_pred &gt;= 2
+
+  # 3. MODEL FITTING (linear + lasso + random forest + neural network)
+  wf_lm &lt;- workflow() %&gt;%
+    add_recipe(rec) %&gt;%
+    add_model(linear_reg() %&gt;% set_engine(&quot;lm&quot;))
+
+  wf_lasso &lt;- workflow() %&gt;%
+    add_recipe(rec) %&gt;%
+    add_model(linear_reg(penalty = 0.01, mixture = 1) %&gt;%
+                set_engine(&quot;glmnet&quot;) %&gt;%
+                set_mode(&quot;regression&quot;))
+
+  wf_rf &lt;- workflow() %&gt;%
+    add_recipe(rec) %&gt;%
+    add_model(rand_forest(trees = 500, mtry = min(8, n_pred), min_n = 5) %&gt;%
+                set_engine(&quot;ranger&quot;, importance = &quot;impurity&quot;, num.threads = 1) %&gt;%
+                set_mode(&quot;regression&quot;))
+
+  wf_nn &lt;- workflow() %&gt;%
+    add_recipe(rec) %&gt;%
+    add_model(mlp(hidden_units = 10, epochs = 200, penalty = 0.01) %&gt;%
+                set_engine(&quot;nnet&quot;) %&gt;%
+                set_mode(&quot;regression&quot;))
+
+  fit_lm &lt;- fit(wf_lm, data = d)
+  fit_lasso &lt;- if (use_lasso) tryCatch(fit(wf_lasso, data = d), error = function(e) NULL) else NULL
+  fit_rf &lt;- fit(wf_rf, data = d)
+  fit_nn &lt;- fit(wf_nn, data = d)
+
+  # 4. EXTRACT COEFFICIENTS (standardized effects) &amp; GINI IMPORTANCE
+  coefs &lt;- tidy(extract_fit_engine(fit_lm), conf.int = TRUE) %&gt;%
+    filter(term != &quot;(Intercept)&quot;) %&gt;%
+    rename(feature_name_original = term) %&gt;%
+    mutate(feature_name_original = str_replace_all(feature_name_original, &quot;`&quot;, &quot;&quot;)) %&gt;%
+    mutate(feature_set = set_name, framing = framing)
+
+  rf_engine &lt;- extract_fit_engine(fit_rf)
+  imp &lt;- tibble(feature_name_original = names(rf_engine$variable.importance),
+                importance = as.numeric(rf_engine$variable.importance)) %&gt;%
+    mutate(feature_set = set_name, framing = framing)
+
+  # 5. LOCO CROSS-VALIDATION (4 folds by condition; save predictions)
+  set.seed(seed)
+  folds &lt;- group_vfold_cv(d, group = pathogen, v = 4)
+  cv_lm    &lt;- fit_resamples(wf_lm,    resamples = folds, control = control_resamples(save_pred = TRUE))
+  cv_lasso &lt;- if (use_lasso) {
+    tryCatch(fit_resamples(wf_lasso, resamples = folds, control = control_resamples(save_pred = TRUE)),
+             error = function(e) NULL)
+  } else NULL
+  cv_rf    &lt;- fit_resamples(wf_rf,    resamples = folds, control = control_resamples(save_pred = TRUE))
+  cv_nn    &lt;- fit_resamples(wf_nn,    resamples = folds, control = control_resamples(save_pred = TRUE))
+
+  cv_metrics &lt;- function(cv, model_name) {
+    m &lt;- collect_metrics(cv)
+    tibble(model = model_name,
+           rmse = m$mean[m$.metric == &quot;rmse&quot;],
+           rsq  = m$mean[m$.metric == &quot;rsq&quot;])
+  }
+  metrics &lt;- bind_rows(cv_metrics(cv_lm, &quot;Linear (LM)&quot;),
+                       if (!is.null(cv_lasso)) cv_metrics(cv_lasso, &quot;Lasso&quot;),
+                       cv_metrics(cv_rf, &quot;Random Forest&quot;),
+                       cv_metrics(cv_nn, &quot;Neural Network&quot;)) %&gt;%
+    mutate(feature_set = set_name, framing = framing, target = target, task = &quot;regression&quot;)
+
+  # 6. OUT-OF-FOLD PREDICTIONS (one per gene and condition)
+  d_indexed &lt;- d %&gt;%
+    mutate(.row = row_number()) %&gt;%
+    select(.row, any_of(c(&quot;hgnc_symbol&quot;, &quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;)))
+  pred_oof &lt;- d_indexed %&gt;%
+    left_join(collect_predictions(cv_lm) %&gt;% select(.row, pred_lm = .pred), by = &quot;.row&quot;)
+  if (!is.null(cv_lasso)) {
+    pred_oof &lt;- pred_oof %&gt;%
+      left_join(collect_predictions(cv_lasso) %&gt;% select(.row, pred_lasso = .pred), by = &quot;.row&quot;)
+  } else {
+    pred_oof &lt;- pred_oof %&gt;% mutate(pred_lasso = NA_real_)
+  }
+  pred_oof &lt;- pred_oof %&gt;%
+    left_join(collect_predictions(cv_rf) %&gt;% select(.row, pred_rf = .pred), by = &quot;.row&quot;) %&gt;%
+    left_join(collect_predictions(cv_nn) %&gt;% select(.row, pred_nn = .pred), by = &quot;.row&quot;) %&gt;%
+    mutate(feature_set = set_name, framing = framing, target = target)
+
+  list(metrics = metrics, coefficients = coefs, importance = imp,
+       fit_lm = fit_lm, fit_lasso = fit_lasso, fit_rf = fit_rf, fit_nn = fit_nn, pred_oof = pred_oof)
+}
+
+# ------------------------------------------------------------------------------
+# Generic LOCO classification
+# fit logistic + Lasso + RF + NN, extract log-odds/importance,
+# evaluate (ROC-AUC, PR-AUC) with leave-one-condition-out, and return
+# out-of-fold predictions
+# ------------------------------------------------------------------------------
+loco_classification &lt;- function(df, selection, target, set_name, framing) {
+  # 1. PREPARE DATASET (binary factor, FALSE &lt; TRUE)
+  d &lt;- df %&gt;%
+    select(all_of(selection), all_of(target)) %&gt;%
+    drop_na(all_of(target)) %&gt;%
+    distinct() %&gt;%
+    mutate(!!target := factor(.data[[target]], levels = c(FALSE, TRUE)))
+
+  # 2. RECIPE (drop near-zero variance and highly correlated predictors)
+  rec &lt;- recipe(as.formula(paste(target, &quot;~ .&quot;)), data = d) %&gt;%
+    update_role(any_of(c(&quot;hgnc_symbol&quot;, &quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;)), new_role = &quot;id&quot;) %&gt;%
+    step_dummy(all_nominal_predictors()) %&gt;%
+    step_nzv(all_predictors()) %&gt;%
+    step_corr(all_numeric_predictors(), threshold = 0.9) %&gt;%
+    step_normalize(all_numeric_predictors())
+
+  # glmnet requires &gt;= 2 predictors; skip lasso when only one is available
+  n_pred &lt;- prep(rec, training = d) %&gt;%
+    bake(new_data = NULL) %&gt;%
+    select(-all_of(target), -any_of(c(&quot;hgnc_symbol&quot;, &quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;))) %&gt;%
+    ncol()
+  use_lasso &lt;- n_pred &gt;= 2
+
+  # 3. MODEL FITTING (logistic + lasso + random forest + neural network)
+  wf_log &lt;- workflow() %&gt;%
+    add_recipe(rec) %&gt;%
+    add_model(logistic_reg() %&gt;% set_engine(&quot;glm&quot;))
+  wf_lasso &lt;- workflow() %&gt;%
+    add_recipe(rec) %&gt;%
+    add_model(logistic_reg(penalty = 0.01, mixture = 1) %&gt;%
+                set_engine(&quot;glmnet&quot;) %&gt;%
+                set_mode(&quot;classification&quot;))
+  wf_rf &lt;- workflow() %&gt;%
+    add_recipe(rec) %&gt;%
+    add_model(rand_forest(trees = 500, mtry = min(8, n_pred), min_n = 5) %&gt;%
+                set_engine(&quot;ranger&quot;, importance = &quot;impurity&quot;, num.threads = 1) %&gt;%
+                set_mode(&quot;classification&quot;))
+  wf_nn &lt;- workflow() %&gt;%
+    add_recipe(rec) %&gt;%
+    add_model(mlp(hidden_units = 10, epochs = 200, penalty = 0.01) %&gt;%
+                set_engine(&quot;nnet&quot;) %&gt;%
+                set_mode(&quot;classification&quot;))
+
+  fit_log &lt;- fit(wf_log, data = d)
+  fit_lasso &lt;- if (use_lasso) tryCatch(fit(wf_lasso, data = d), error = function(e) NULL) else NULL
+  fit_rf &lt;- fit(wf_rf, data = d)
+  fit_nn &lt;- fit(wf_nn, data = d)
+
+  # 4. EXTRACT LOG-ODDS &amp; GINI IMPORTANCE
+  coefs &lt;- tidy(extract_fit_engine(fit_log), conf.int = TRUE) %&gt;%
+    filter(term != &quot;(Intercept)&quot;) %&gt;%
+    rename(feature_name_original = term) %&gt;%
+    mutate(feature_name_original = str_replace_all(feature_name_original, &quot;`&quot;, &quot;&quot;)) %&gt;%
+    mutate(feature_set = set_name, framing = framing)
+
+  rf_engine &lt;- extract_fit_engine(fit_rf)
+  imp &lt;- tibble(feature_name_original = names(rf_engine$variable.importance),
+                importance = as.numeric(rf_engine$variable.importance)) %&gt;%
+    mutate(feature_set = set_name, framing = framing)
+
+  # Lasso (penalized) coefficients at the fitted penalty (0.01); no valid SE/CI
+  coefs_lasso &lt;- if (!is.null(fit_lasso)) {
+    m &lt;- as.matrix(coef(extract_fit_engine(fit_lasso), s = 0.01))
+    tibble(feature_name_original = rownames(m),
+           estimate = as.numeric(m[, 1])) %&gt;%
+      filter(feature_name_original != &quot;(Intercept)&quot;) %&gt;%
+      mutate(feature_name_original = str_replace_all(feature_name_original, &quot;`&quot;, &quot;&quot;)) %&gt;%
+      mutate(feature_set = set_name, framing = framing)
+  } else NULL
+
+  # 5. LOCO CROSS-VALIDATION (4 folds by condition; save predictions)
+  set.seed(seed)
+  folds &lt;- group_vfold_cv(d, group = pathogen, v = 4)
+  cv_log   &lt;- fit_resamples(wf_log,   resamples = folds, control = control_resamples(save_pred = TRUE))
+  cv_lasso &lt;- if (use_lasso) {
+    tryCatch(fit_resamples(wf_lasso, resamples = folds, control = control_resamples(save_pred = TRUE)),
+             error = function(e) NULL)
+  } else NULL
+  cv_rf    &lt;- fit_resamples(wf_rf,    resamples = folds, control = control_resamples(save_pred = TRUE))
+  cv_nn    &lt;- fit_resamples(wf_nn,    resamples = folds, control = control_resamples(save_pred = TRUE))
+
+  cv_metrics &lt;- function(cv, model_name) {
+    p &lt;- collect_predictions(cv)
+    tibble(model = model_name,
+           roc_auc = roc_auc(p, truth = !!sym(target), .pred_TRUE, event_level = &quot;second&quot;)$.estimate,
+           pr_auc  = pr_auc(p,  truth = !!sym(target), .pred_TRUE, event_level = &quot;second&quot;)$.estimate)
+  }
+  metrics &lt;- bind_rows(cv_metrics(cv_log, &quot;Logistic Regression&quot;),
+                       if (!is.null(cv_lasso)) cv_metrics(cv_lasso, &quot;Lasso&quot;),
+                       cv_metrics(cv_rf, &quot;Random Forest&quot;),
+                       cv_metrics(cv_nn, &quot;Neural Network&quot;)) %&gt;%
+    mutate(feature_set = set_name, framing = framing, target = target, task = &quot;classification&quot;)
+
+  # 6. OUT-OF-FOLD PREDICTIONS (probability of TRUE, one per gene and condition)
+  d_indexed &lt;- d %&gt;%
+    mutate(.row = row_number()) %&gt;%
+    select(.row, any_of(c(&quot;hgnc_symbol&quot;, &quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;)))
+  pred_oof &lt;- d_indexed %&gt;%
+    left_join(collect_predictions(cv_log) %&gt;% select(.row, pred_log = .pred_TRUE), by = &quot;.row&quot;)
+  if (!is.null(cv_lasso)) {
+    pred_oof &lt;- pred_oof %&gt;%
+      left_join(collect_predictions(cv_lasso) %&gt;% select(.row, pred_lasso = .pred_TRUE), by = &quot;.row&quot;)
+  } else {
+    pred_oof &lt;- pred_oof %&gt;% mutate(pred_lasso = NA_real_)
+  }
+  pred_oof &lt;- pred_oof %&gt;%
+    left_join(collect_predictions(cv_rf) %&gt;% select(.row, pred_rf = .pred_TRUE), by = &quot;.row&quot;) %&gt;%
+    left_join(collect_predictions(cv_nn) %&gt;% select(.row, pred_nn = .pred_TRUE), by = &quot;.row&quot;) %&gt;%
+    mutate(feature_set = set_name, framing = framing, target = target)
+
+  list(metrics = metrics, coefficients = coefs, importance = imp, coefs_lasso = coefs_lasso,
+       fit_log = fit_log, fit_lasso = fit_lasso, fit_rf = fit_rf, fit_nn = fit_nn, pred_oof = pred_oof)
+}</code></pre>
+</div>
+<h1 id="modelling">Modelling</h1>
+<h2 id="shared-vs.-mouse-only">Shared vs. Mouse-only</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Shared
+# status_original is module-specific (a gene can be Shared in one BTM and Mouse
+# only in another), so collapse to one row per gene and condition: a gene is
+# labelled Shared if it is a shared LEG in at least one module
+df_shared &lt;- df_mouse_legs %&gt;%
+  # BTM scope only
+  filter(hgnc_symbol %in% btm_gene_set) %&gt;%
+  group_by(treatment, pathogen, timepoint_comparison, hgnc_symbol) %&gt;%
+  mutate(shared = factor(any(status_original == &quot;Shared&quot;), levels = c(FALSE, TRUE))) %&gt;%
+  ungroup() %&gt;%
+  distinct(treatment, pathogen, timepoint_comparison, hgnc_symbol, .keep_all = TRUE)
+
+shared_res_A &lt;- imap(shared_sets_A, ~ loco_classification(df_shared, .x, &quot;shared&quot;, .y, &quot;A_predictive&quot;))
+shared_res_B &lt;- imap(shared_sets_B, ~ loco_classification(df_shared, .x, &quot;shared&quot;, .y, &quot;B_explanatory&quot;))
+
+shared_metrics   &lt;- bind_rows(map_dfr(shared_res_A, &quot;metrics&quot;), map_dfr(shared_res_B, &quot;metrics&quot;))
+shared_coefs     &lt;- bind_rows(map_dfr(shared_res_A, &quot;coefficients&quot;), map_dfr(shared_res_B, &quot;coefficients&quot;))
+shared_imp       &lt;- bind_rows(map_dfr(shared_res_A, &quot;importance&quot;),   map_dfr(shared_res_B, &quot;importance&quot;))
+shared_coefs_lasso &lt;- bind_rows(map_dfr(shared_res_A, &quot;coefs_lasso&quot;), map_dfr(shared_res_B, &quot;coefs_lasso&quot;))
+shared_pred_oof  &lt;- bind_rows(map_dfr(shared_res_A, &quot;pred_oof&quot;), map_dfr(shared_res_B, &quot;pred_oof&quot;))
+shared_metrics
+
+# Save tables
+saveRDS(shared_metrics,     here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;metrics_shared.rds&quot;))
+saveRDS(shared_coefs,       here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;coefs_shared.rds&quot;))
+saveRDS(shared_imp,         here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;imp_shared.rds&quot;))
+saveRDS(shared_coefs_lasso, here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;coefs_lasso_shared.rds&quot;))
+saveRDS(shared_pred_oof,    here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;pred_shared.rds&quot;))
+write_csv(shared_metrics, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;shared_loco.csv&quot;))
+
+# Save fitted models (framing A, Full + BTM) for reuse (butchered + compressed)
+saveRDS(butcher(shared_res_A[[&quot;Full + BTM&quot;]]$fit_rf),    here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;rf_model_shared.rds&quot;),    compress = &quot;xz&quot;)
+saveRDS(butcher(shared_res_A[[&quot;Full + BTM&quot;]]$fit_nn),    here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;nn_model_shared.rds&quot;),    compress = &quot;xz&quot;)
+saveRDS(butcher(shared_res_A[[&quot;Full + BTM&quot;]]$fit_lasso), here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;lasso_model_shared.rds&quot;), compress = &quot;xz&quot;)</code></pre>
+</div>
+<h2 id="rank">Rank</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Rank
+# Compute LOCO regression
+rank_res &lt;- imap(rank_sets, ~ loco_regression(df_all, .x, &quot;rank_human&quot;, .y, &quot;transfer&quot;))
+rank_metrics  &lt;- map_dfr(rank_res, &quot;metrics&quot;)
+rank_coefs    &lt;- map_dfr(rank_res, &quot;coefficients&quot;)
+rank_imp      &lt;- map_dfr(rank_res, &quot;importance&quot;)
+rank_pred_oof &lt;- map_dfr(rank_res, &quot;pred_oof&quot;)
+rank_metrics
+
+# Save tables
+saveRDS(rank_metrics,  here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;metrics_rank.rds&quot;))
+saveRDS(rank_coefs,    here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;coefs_rank.rds&quot;))
+saveRDS(rank_imp,      here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;imp_rank.rds&quot;))
+saveRDS(rank_pred_oof, here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;pred_rank.rds&quot;))
+write_csv(rank_metrics, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;rank_loco.csv&quot;))
+
+# Save fitted models (&quot;Mouse + layers&quot;) for reuse (butchered + compressed)
+saveRDS(butcher(rank_res[[&quot;Mouse + layers&quot;]]$fit_rf),  here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;rf_model_rank.rds&quot;),  compress = &quot;xz&quot;)
+saveRDS(butcher(rank_res[[&quot;Mouse + layers&quot;]]$fit_nn), here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;nn_model_rank.rds&quot;), compress = &quot;xz&quot;)</code></pre>
+</div>
+<h2 id="direction">Direction</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Direction
+direction_res &lt;- imap(direction_sets, ~ loco_classification(df_all, .x, &quot;sign_concordant&quot;, .y, &quot;transfer&quot;))
+direction_metrics  &lt;- map_dfr(direction_res, &quot;metrics&quot;)
+direction_coefs    &lt;- map_dfr(direction_res, &quot;coefficients&quot;)
+direction_imp      &lt;- map_dfr(direction_res, &quot;importance&quot;)
+direction_pred_oof &lt;- map_dfr(direction_res, &quot;pred_oof&quot;)
+direction_metrics
+
+# Direction — diagnostics
+cat(&quot;sign_mouse:\n&quot;); print(table(df_all$sign_mouse, useNA = &quot;ifany&quot;))
+cat(&quot;sign_human:\n&quot;); print(table(df_all$sign_human, useNA = &quot;ifany&quot;))
+cat(&quot;sign_concordant:\n&quot;); print(table(df_all$sign_concordant, useNA = &quot;ifany&quot;))
+
+df_all %&gt;%
+  group_by(sign_mouse) %&gt;%
+  summarise(n = n(), p_concordant = mean(sign_concordant == TRUE, na.rm = TRUE), .groups = &quot;drop&quot;) %&gt;%
+  print()
+
+# Save tables
+saveRDS(direction_metrics,  here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;metrics_direction.rds&quot;))
+saveRDS(direction_coefs,    here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;coefs_direction.rds&quot;))
+saveRDS(direction_imp,      here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;imp_direction.rds&quot;))
+saveRDS(direction_pred_oof, here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;pred_direction.rds&quot;))
+write_csv(direction_metrics, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;direction_loco.csv&quot;))
+
+# Save fitted models (&quot;Direction + layers&quot;) for reuse (butchered + compressed)
+saveRDS(butcher(direction_res[[&quot;Direction + layers&quot;]]$fit_rf),  here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;rf_model_direction.rds&quot;),  compress = &quot;xz&quot;)
+saveRDS(butcher(direction_res[[&quot;Direction + layers&quot;]]$fit_nn), here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;nn_model_direction.rds&quot;), compress = &quot;xz&quot;)</code></pre>
+</div>
+<h1 id="scores">SCORES</h1>
+<h2 id="scores-from-out-of-fold-predictions">Scores from out-of-fold
+predictions</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># SCORES - out-of-fold predictions from the best-performing model per task
+# Each score is a model prediction, computed out-of-fold (leave-one-condition-out)
+# every gene is predicted by a model trained without its condition
+# score_shared -&gt; probability of being Shared (vs Mouse only)
+# score_rank -&gt; predicted human absolute rank
+# score_direction -&gt; probability of concordant direction
+# score_translational -&gt; score_rank * score_direction (high rank AND concordant)
+
+# Best model per task (by out-of-fold metric)
+best_shared_model &lt;- shared_metrics %&gt;%
+  filter(framing == &quot;A_predictive&quot;, feature_set == &quot;Full + BTM&quot;) %&gt;%
+  slice_max(roc_auc, n = 1) %&gt;%
+  pull(model)
+
+best_rank_model &lt;- rank_metrics %&gt;%
+  filter(feature_set == &quot;Mouse + layers&quot;) %&gt;%
+  slice_max(rsq, n = 1) %&gt;%
+  pull(model)
+
+best_direction_model &lt;- direction_metrics %&gt;%
+  filter(feature_set == &quot;Direction + layers&quot;) %&gt;%
+  slice_max(roc_auc, n = 1) %&gt;%
+  pull(model)
+
+cat(&quot;Best models -&gt; shared:&quot;, best_shared_model,
+    &quot;| rank:&quot;, best_rank_model,
+    &quot;| direction:&quot;, best_direction_model, &quot;\n&quot;)
+
+# Map model name -&gt; out-of-fold prediction column
+model_col &lt;- function(name) {
+  case_when(
+    name == &quot;Logistic Regression&quot; ~ &quot;pred_log&quot;,
+    name == &quot;Linear (LM)&quot;         ~ &quot;pred_lm&quot;,
+    name == &quot;Lasso&quot;               ~ &quot;pred_lasso&quot;,
+    name == &quot;Random Forest&quot;       ~ &quot;pred_rf&quot;,
+    name == &quot;Neural Network&quot;      ~ &quot;pred_nn&quot;,
+    TRUE ~ NA_character_
+  )
+}
+
+# Extract the out-of-fold prediction of the chosen model and feature set
+pick_pred &lt;- function(pred_oof, model_name, framing_keep, set_keep) {
+  col &lt;- model_col(model_name)
+  pred_oof %&gt;%
+    filter(framing == framing_keep, feature_set == set_keep) %&gt;%
+    select(treatment, pathogen, timepoint_comparison, hgnc_symbol, pred = all_of(col))
+}
+
+score_shared_oof    &lt;- pick_pred(shared_pred_oof,    best_shared_model,    &quot;A_predictive&quot;, &quot;Full + BTM&quot;)
+score_rank_oof      &lt;- pick_pred(rank_pred_oof,      best_rank_model,      &quot;transfer&quot;,     &quot;Mouse + layers&quot;)
+score_direction_oof &lt;- pick_pred(direction_pred_oof, best_direction_model, &quot;transfer&quot;,     &quot;Direction + layers&quot;)</code></pre>
+</div>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Attach the scores to df_all (one row per gene and condition)
+score_tbl &lt;- df_all %&gt;%
+  left_join(score_shared_oof %&gt;%
+              rename(score_shared = pred),
+            by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;),
+            relationship = &quot;many-to-one&quot;) %&gt;%
+  left_join(score_rank_oof %&gt;%
+              rename(score_rank = pred),
+            by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;),
+            relationship = &quot;many-to-one&quot;) %&gt;%
+  left_join(score_direction_oof %&gt;%
+              rename(score_direction = pred),
+            by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;),
+            relationship = &quot;many-to-one&quot;) %&gt;%
+  mutate(score_translational = score_rank * score_direction)
+
+score_plot &lt;- score_tbl %&gt;%
+  bind_rows(score_tbl %&gt;% mutate(treatment = &quot;Pooled&quot;,
+                                 pathogen = &quot;&quot;,
+                                 timepoint_comparison = &quot;&quot;))
+
+# Save table
+saveRDS(score_plot, here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;score_table_v2.rds&quot;))</code></pre>
+</div>
+<h2 id="observed-vs-predicted-table">Observed vs predicted table</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># OBSERVED VS PREDICTED - table for exploration (plot, threshold, select genes)
+observed_vs_predicted &lt;- df_all %&gt;%
+  select(hgnc_symbol, treatment, pathogen, timepoint_comparison,
+         status_original, rank_mouse, rank_human, sign_mouse, sign_concordant,
+         mean_log2fc_mouse, mean_log2fc_human) %&gt;%
+  left_join(score_shared_oof %&gt;%
+              rename(pred_shared = pred),
+            by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;),
+            relationship = &quot;many-to-one&quot;) %&gt;%
+  left_join(score_rank_oof %&gt;%
+              rename(pred_rank = pred),
+            by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;),
+            relationship = &quot;many-to-one&quot;) %&gt;%
+  left_join(score_direction_oof %&gt;%
+              rename(pred_direction = pred),
+            by = c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;),
+            relationship = &quot;many-to-one&quot;) %&gt;%
+  distinct()
+
+observed_vs_predicted
+
+saveRDS(observed_vs_predicted, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;observed_vs_predicted.rds&quot;))
+write_csv(observed_vs_predicted, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;observed_vs_predicted.csv&quot;))</code></pre>
+</div>
+<h1 id="priority-list-strict-annotations">Priority list (strict) +
+annotations</h1>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code># Priority list - candidate genes (pooled)
+# table carries all scores, so the ranking can be defined later
+# Example filters (uncomment/adapt as needed)
+# filter(score_shared &gt;= 80) # by shared score
+# filter(score_rank &gt;= 80) # by predicted human rank
+# filter(score_direction &gt;= 80) # by directional concordance
+# filter(score_translational &gt;= 60) # by combined score
+# filter(score_shared &gt;= 80, score_translational &gt;= 60) # by several together
+# arrange(desc(score_translational)) # order by any score
+pooled &lt;- score_plot %&gt;% filter(treatment == &quot;Pooled&quot;)
+
+priority_list &lt;- pooled %&gt;%
+  filter(dual_rank &gt;= 75, rank_diff &lt;= 25, p_adj_mouse &lt;= 0.05) %&gt;%
+  distinct(hgnc_symbol, .keep_all = TRUE) %&gt;%
+  arrange(desc(conv_rel)) %&gt;%
+  slice_head(n = 20) %&gt;%
+  select(hgnc_symbol, process,
+         rank_mouse, rank_human, rank_diff, dual_rank, conv_rel,
+         mean_log2fc_mouse, mean_log2fc_human, sign_mouse, sign_human, sign_concordant,
+         score_shared, score_rank, score_direction, score_translational,
+         status_original, p_adj_mouse)
+
+priority_list
+write_csv(priority_list, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;priority_relevant_convergent_top20.csv&quot;))
+
+# Quick correlation diagnostics (Spearman rho + BH-adjusted p)
+diag_stats &lt;- function(x, y) {
+  ok &lt;- complete.cases(x, y)
+  x &lt;- x[ok]
+  y &lt;- y[ok]
+  tibble(rho = cor(x, y, method = &quot;spearman&quot;),
+         p_spearman = cor.test(x, y, method = &quot;spearman&quot;, exact = FALSE)$p.value)
+}
+bind_rows(
+  diag_stats(pooled$score_shared, pooled$rank_mouse) %&gt;% mutate(comparison = &quot;score_shared vs rank_mouse&quot;),
+  diag_stats(pooled$rank_mouse, pooled$rank_human) %&gt;% mutate(comparison = &quot;rank_mouse vs rank_human&quot;)
+) %&gt;%
+  mutate(padj = p.adjust(p_spearman, method = &quot;BH&quot;))</code></pre>
+</div>
+<h1 id="figures">Figures</h1>
+<h2 id="figure-helpers">Figure helpers</h2>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r
+</p>
+<pre><code>library(patchwork)
+
+# Colors for LEG status (Not LEG shown in white)
+comp_colors &lt;- c(colors$comparison, &quot;Not LEG&quot; = &quot;white&quot;)
+
+# Readable feature labels for plots
+# Derived from feature_dictionary (single source of truth) so labels never drift
+clean_feat &lt;- function(x) {
+  map &lt;- setNames(feature_dictionary$feature_name,
+                  feature_dictionary$feature_name_original)
+  out &lt;- unname(map[as.character(x)])
+  ifelse(is.na(out), as.character(x), out)
+}
+
+# Forest plot: log-odds or standardized effect with 95% CI
+forest_plot &lt;- function(coefs, title, xlab) {
+  coefs %&gt;%
+    mutate(feature = clean_feat(as.character(feature_name_original))) %&gt;%
+    filter(!is.na(feature),
+           !is.na(estimate),
+           !is.na(conf.low),
+           !is.na(conf.high)) %&gt;%
+    mutate(feature = make.unique(feature)) %&gt;%
+    ggplot() +
+    aes(x = estimate, y = fct_reorder(feature, estimate)) +
+    geom_vline(xintercept = 0,
+               linetype = &quot;dashed&quot;,
+               color = &quot;gray50&quot;) +
+    geom_errorbarh(aes(xmin = conf.low, xmax = conf.high),
+                   height = 0.2,
+                   alpha = 0.6) +
+    geom_point(size = 2,
+               pch = 21,
+               fill = &quot;#4DBBD5FF&quot;) +
+    theme_vaxgo() +
+    labs(x = xlab,
+         y = &quot;&quot;,
+         title = title)
+}
+
+# Gini importance bars (random forest)
+gini_plot &lt;- function(imp, title) {
+  imp %&gt;%
+    mutate(feature = clean_feat(as.character(feature_name_original))) %&gt;%
+    filter(!is.na(feature), !is.na(importance)) %&gt;%
+    mutate(feature = make.unique(feature)) %&gt;%
+    ggplot() +
+    aes(x = importance, y = fct_reorder(feature, importance)) +
+    geom_col(fill = &quot;#4cc9f0&quot;,
+             color = &quot;black&quot;,
+             linewidth = 0.3) +
+    theme_vaxgo() +
+    labs(x = &quot;Gini importance&quot;,
+         y = &quot;&quot;,
+         title = title)
+}
+
+# Lasso coefficients (points only; penalized estimates have no valid SE/CI)
+lasso_plot &lt;- function(coefs, title, xlab) {
+  coefs %&gt;%
+    mutate(feature = clean_feat(as.character(feature_name_original))) %&gt;%
+    filter(!is.na(feature), !is.na(estimate)) %&gt;%
+    mutate(feature = make.unique(feature)) %&gt;%
+    ggplot() +
+    aes(x = estimate, y = fct_reorder(feature, estimate)) +
+    geom_vline(xintercept = 0,
+               linetype = &quot;dashed&quot;,
+               color = &quot;gray50&quot;) +
+    geom_point(size = 2,
+               pch = 21,
+               fill = &quot;#4DBBD5FF&quot;) +
+    theme_vaxgo() +
+    labs(x = xlab,
+         y = &quot;&quot;,
+         title = title)
+}
+
+# Spearman rho + BH-adjusted p annotation
+cor_label &lt;- function(df, x, y) {
+  tibble(rho = cor(df[[x]], df[[y]], method = &quot;spearman&quot;, use = &quot;complete.obs&quot;),
+         p = cor.test(df[[x]], df[[y]], method = &quot;spearman&quot;, exact = FALSE)$p.value) %&gt;%
+    mutate(padj = p.adjust(p, method = &quot;BH&quot;),
+           label = sprintf(&quot;rho=%.2f\npadj=%.1e&quot;, rho, padj))
+}</code></pre>
+</div>
+<h2 id="multilayer-modelling">Multilayer modelling</h2>
+<h3 id="feature-layers-workflow">Feature layers workflow</h3>
+<h3 id="shared-leg-classification">Shared LEG classification</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width=8
+</p>
+<pre><code># Classification of Shared vs Mouse only (mouse-LEG universe), LOCO
+shared_performance_bars &lt;- shared_metrics %&gt;%
+  pivot_longer(c(roc_auc, pr_auc), names_to = &quot;metric&quot;, values_to = &quot;value&quot;) %&gt;%
+  mutate(metric = recode(metric, roc_auc = &quot;ROC-AUC&quot;, pr_auc = &quot;PR-AUC&quot;),
+         framing = factor(recode(framing, A_predictive = &quot;Predictive (A)&quot;, B_explanatory = &quot;Explanatory (B)&quot;),
+                          levels = c(&quot;Predictive (A)&quot;, &quot;Explanatory (B)&quot;)))
+
+shared_performance_plot &lt;- shared_performance_bars %&gt;%
+  ggplot() +
+  aes(x = feature_set, y = value, fill = model) +
+  geom_col(position = position_dodge(0.8),
+           width = 0.7,
+           color = &quot;black&quot;,
+           linewidth = 0.3) +
+  # Annotate the LOCO estimate on each bar
+  geom_text(aes(label = sprintf(&quot;%.2f&quot;, value)),
+            position = position_dodge(0.8),
+            vjust = 0.5,
+            hjust = 1.2,
+            angle = 90,
+            size = 3,
+            color = &quot;black&quot;) +
+  facet_nested_wrap(metric %&gt;% fct_rev() ~ framing,
+                    nrow = 1) +
+  scale_y_continuous(limits = c(0, 1), expand = c(0,0)) +
+  scale_x_discrete(expand = c(0,0)) +
+  scale_fill_manual(values = c(&quot;Random Forest&quot; = &quot;#4DBBD5FF&quot;,
+                               &quot;Logistic Regression&quot; = &quot;gray70&quot;,
+                               &quot;Lasso&quot; = &quot;#669bbc&quot;, &quot;Neural Network&quot; = &quot;#D0D8FB&quot;)) +
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;) +
+  labs(x = &quot;&quot;,
+       y = &quot;AUC&quot;,
+       fill = &quot;Algorithm&quot;,
+       title = &quot;Shared LEG classification&quot;) + 
+  guides(fill = guide_legend(nrow = 1))
+
+shared_performance_plot
+
+shared_performance_plot %&gt;% 
+ggsave(file = here(&quot;Modelling&quot;, &quot;Figures&quot;, &quot;Shared_Performance_bars.png&quot;),
+       width = 8,
+       height = 4)</code></pre>
+</div>
+<h3 id="rank-and-direction">Rank and direction</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=4, fig.width=8
+</p>
+<pre><code># LOCO performance for rank transfer (R2) and directional concordance (ROC-AUC)
+rank_bars &lt;- rank_metrics %&gt;%
+  transmute(metric = &quot;R2&quot;, task = &quot;Rank&quot;, model, step = feature_set, value = rsq)
+
+direction_bars &lt;- direction_metrics %&gt;%
+  pivot_longer(c(roc_auc, pr_auc), names_to = &quot;metric&quot;, values_to = &quot;value&quot;) %&gt;%
+  mutate(metric = recode(metric, roc_auc = &quot;ROC-AUC&quot;, pr_auc = &quot;PR-AUC&quot;),
+         task = &quot;Direction&quot;) %&gt;%
+  select(metric, task, model, step = feature_set, value)
+
+rank_direction_data &lt;- bind_rows(rank_bars, direction_bars) %&gt;%
+  mutate(task = fct_relevel(task, &quot;Direction&quot;, &quot;Rank&quot;),
+         metric = fct_relevel(metric,&quot;R2&quot;, &quot;ROC-AUC&quot;, &quot;PR-AUC&quot;))
+
+rank_direction_plot &lt;- rank_direction_data %&gt;%
+  ggplot() +
+  aes(x = step %&gt;% fct_rev(), y = value, fill = model) +
+  geom_col(position = position_dodge(0.8),
+           width = 0.7,
+           color = &quot;black&quot;,
+           linewidth = 0.3) +
+  # Annotate the LOCO estimate on each bar
+  geom_text(aes(label = sprintf(&quot;%.2f&quot;, value)),
+            position = position_dodge(0.8),
+            vjust = -0.4,
+            size = 3) +
+  facet_nested_wrap(~task+ metric, scales = &quot;free_x&quot;) +
+    scale_y_continuous(limits = c(0, 1), expand = c(0,0)) +
+  scale_x_discrete(expand = c(0,0)) +
+  scale_fill_manual(values = c(&quot;Random Forest&quot; = &quot;#4DBBD5FF&quot;,
+                               &quot;Logistic Regression&quot; = &quot;gray70&quot;,
+                               &quot;Lasso&quot; = &quot;#669bbc&quot;, &quot;Neural Network&quot; = &quot;#D0D8FB&quot;)) +
+  theme_vaxgo() +
+  theme(legend.position = &quot;top&quot;) +
+  labs(x = &quot;&quot;,
+       y = &quot;Estimate&quot;,
+       fill = &quot;Algorithm&quot;,
+       title = &quot;Rank transfer and direction&quot;)
+# Display
+rank_direction_plot
+
+# Save plot
+rank_direction_plot %&gt;% 
+ggsave(file = here(&quot;Modelling&quot;, &quot;Figures&quot;, &quot;Rank_Direction_Performance_bars.png&quot;),
+       width = 8,
+       height = 4)</code></pre>
+</div>
+<h3 id="shared-score-vs-absolute-rank">Shared score vs absolute
+rank</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=3, fig.width=5
+</p>
+<pre><code># score_shared vs absolute rank (mouse), layered points + marginals
+score_shared_data &lt;- pooled %&gt;%
+  filter(status_original %in% c(&quot;Mouse only&quot;, &quot;Shared&quot;))
+score_shared_label &lt;- cor_label(score_shared_data, &quot;score_shared&quot;, &quot;rank_mouse&quot;)
+
+score_shared_vs_rank &lt;- score_shared_data %&gt;%
+  ggplot() +
+  aes(x = score_shared, y = rank_mouse) +
+  geom_point(data = . %&gt;% filter(status_original %in% c(&quot;Mouse only&quot;)),
+             aes(fill = status_original),
+             shape = 21,
+             size = 2,
+             alpha = 0.5,
+             stroke = 0.3) +
+  geom_point(data = . %&gt;% filter(status_original %in% c(&quot;Shared&quot;)),
+             aes(fill = status_original),
+             shape = 21,
+             size = 2,
+             alpha = 1,
+             stroke = 0.3) +
+  # Right marginal
+  geom_violin(aes(y = rank_mouse, x = 1.1, 
+                  fill = status_original),
+              width = 0.1,
+              alpha = 0.5,
+              color = NA,
+              inherit.aes = FALSE) +
+  geom_boxplot(aes(y = rank_mouse, 
+                   fill = status_original,
+                   x = 1.1),
+               width = 0.1,
+               alpha = 0,
+               color = &quot;black&quot;,
+               outlier.shape = NA,
+               inherit.aes = FALSE) +
+  # Top marginal
+  geom_violin(aes(x = score_shared, 
+                  y = 105, 
+                  fill = status_original),
+              width = 5,
+              alpha = 0.5,
+              color = NA,
+              inherit.aes = FALSE) +
+  geom_boxplot(aes(x = score_shared,
+                   fill = status_original,
+                   y = 105),
+               width = 5,
+               alpha = 0,
+               color = &quot;black&quot;,
+               outlier.shape = NA,
+               inherit.aes = FALSE) +
+  scale_fill_manual(values = comp_colors) +
+  geom_text(data = score_shared_label,
+            aes(x = 0, y = Inf, label = label),
+            hjust = -0.05,
+            vjust = 1.2,
+            size = 3,
+            inherit.aes = FALSE) +
+  theme_vaxgo() +
+  labs(x = &quot;score_shared&quot;,
+       y = &quot;Absolute rank (mouse)&quot;,
+       fill = &quot;LEG status&quot;,
+       title = &quot;d  Shared LEG score&quot;)
+
+score_shared_vs_rank</code></pre>
+</div>
+<h3 id="dual-species-absolute-rank">Dual-species absolute rank</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Absolute rank (mouse) vs absolute rank (human), colored by LEG status
+rank_human_label &lt;- cor_label(pooled, &quot;rank_mouse&quot;, &quot;rank_human&quot;)
+
+rank_mouse_vs_rank_human &lt;- pooled %&gt;%
+  ggplot() +
+  aes(x = rank_mouse, y = rank_human, fill = status_original) +
+  geom_point(shape = 21,
+             size = 2,
+             alpha = 0.5,
+             stroke = 0) +
+  geom_abline(slope = 1,
+              intercept = 0,
+              linetype = &quot;dashed&quot;,
+              color = &quot;gray50&quot;) +
+  geom_violin(data = pooled,
+              aes(y = rank_human, x = 110, fill = status_original),
+              width = 15,
+              alpha = 0.5,
+              color = NA,
+              inherit.aes = FALSE) +
+  geom_boxplot(data = pooled,
+               aes(y = rank_human, 
+                   fill = status_original,
+                   x = 110),
+               width = 15,
+               alpha = 0,
+               color = &quot;black&quot;,
+               outlier.shape = NA,
+               inherit.aes = FALSE) +
+  geom_violin(data = pooled,
+              aes(x = rank_mouse, y = 110, 
+                  fill = status_original),
+              width = 15,
+              alpha = 0.5,
+              color = NA,
+              inherit.aes = FALSE) +
+  geom_boxplot(data = pooled,
+               aes(x = rank_mouse, y = 110,
+                   fill = status_original),
+               width = 15,
+               alpha = 0,
+               color = &quot;black&quot;,
+               outlier.shape = NA,
+               inherit.aes = FALSE) +
+  scale_fill_manual(values = comp_colors) +
+  geom_text(data = rank_human_label,
+            aes(x = 0, y = Inf, label = label),
+            hjust = -0.05,
+            vjust = 1.2,
+            size = 3,
+            inherit.aes = FALSE) +
+  theme_vaxgo() +
+  labs(x = &quot;Absolute rank (mouse)&quot;,
+       y = &quot;Absolute rank (human)&quot;,
+       fill = &quot;LEG status&quot;,
+       title = &quot;e  Dual-species absolute rank&quot;)
+
+rank_mouse_vs_rank_human</code></pre>
+</div>
+<h3 id="priority-genes-heatmap">Priority genes heatmap</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Clustered heatmap of the prioritized relevant-convergent genes
+heat_dat &lt;- pooled %&gt;%
+  filter(hgnc_symbol %in% priority_list$hgnc_symbol) %&gt;%
+  distinct(hgnc_symbol, .keep_all = TRUE) %&gt;%
+  transmute(
+    hgnc_symbol,
+    `1/SE` = inverse_se_mouse,
+    `%Protein identity` = identity_human2mouse,
+    `Kimura` = dist_k80,
+    `nTotal TFs` = n_tf_total,
+    `%Shared TFs` = pct_tf_shared,
+    `nTotal cCREs` = n_total_cres_gene,
+    `PLS nCREs` = n_type_PLS,
+    `pELS nCREs` = n_type_pELS,
+    `dELS nCREs` = n_type_dELS,
+    `%Match Type (PLS)` = `pct_match_type_PLS`,
+    `%Match Type (pELS)` = `pct_match_type_pELS`,
+    `%Match Type (dELS)` = `pct_match_type_dELS`,
+    `CTCF match` = `pct_match_ctcf_dELS_CTCF-bound`
+  )
+
+mat &lt;- heat_dat %&gt;%
+  column_to_rownames(&quot;hgnc_symbol&quot;) %&gt;%
+  as.matrix()
+mat_z &lt;- scale(mat)
+gene_levels &lt;- rownames(mat_z)[hclust(dist(mat_z))$order]
+feat_levels &lt;- colnames(mat_z)[hclust(dist(t(mat_z)))$order]
+
+heat_long &lt;- heat_dat %&gt;%
+  pivot_longer(-hgnc_symbol, names_to = &quot;feature&quot;, values_to = &quot;value&quot;) %&gt;%
+  group_by(feature) %&gt;%
+  mutate(z = as.numeric(scale(value))) %&gt;%
+  ungroup() %&gt;%
+  mutate(hgnc_symbol = factor(hgnc_symbol, levels = gene_levels),
+         feature = factor(feature, levels = feat_levels))
+
+priority_genes_heatmap &lt;- heat_long %&gt;%
+  ggplot() +
+  aes(x = feature, y = hgnc_symbol, fill = z) +
+  geom_tile(color = &quot;white&quot;, linewidth = 0.3) +
+  scale_fill_gradientn(colours = c(&quot;#4361ee&quot;, &quot;white&quot;, &quot;#e5383b&quot;),
+                       limits = c(-2.5, 2.5),
+                       oob = scales::squish) +
+  theme_vaxgo() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 7),
+        axis.text.y = element_text(size = 7)) +
+  labs(x = &quot;&quot;,
+       y = &quot;&quot;,
+       fill = &quot;z-score&quot;,
+       title = &quot;f  Prioritized relevant-convergent genes&quot;)
+
+priority_genes_heatmap</code></pre>
+</div>
+<h2 id="feature-contributions">Feature contributions</h2>
+<h3 id="shared-classification-lasso-coefficients">Shared classification
+(Lasso coefficients)</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Shared vs Mouse only: Lasso coefficients (best-performing model for this task)
+lasso_coefs_plot_shared &lt;- shared_coefs_lasso %&gt;%
+  filter(framing == &quot;A_predictive&quot;, feature_set == &quot;Full + BTM&quot;) %&gt;%
+  lasso_plot(&quot;Shared: Predictive&quot;, &quot;Lasso coefficient&quot;) +
+  scale_x_continuous(expand = c(0.01,0.01))
+
+lasso_coefs_plot_shared</code></pre>
+</div>
+<h3 id="rank-transfer-standardized-effect-gini">Rank transfer
+(standardized effect + Gini)</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Human rank prediction: standardized effects (linear) and Gini importance (random forest)
+linear_coefs_plot_rank &lt;- rank_coefs %&gt;%
+  filter(feature_set == &quot;Mouse + layers&quot;) %&gt;%
+  forest_plot(&quot;Rank: Mouse + layers&quot;, &quot;Std. effect size&quot;) +
+  scale_x_continuous(expand = c(0.01,0.01))
+
+rf_imp_plot_rank &lt;- rank_imp %&gt;%
+  filter(feature_set == &quot;Mouse + layers&quot;) %&gt;%
+  gini_plot(&quot;Rank: Mouse + layers&quot;) +
+  scale_x_continuous(expand = c(0.01,0.01))
+
+linear_coefs_plot_rank
+rf_imp_plot_rank</code></pre>
+</div>
+<h3 id="direction-log-odds-gini">Direction (log-odds + Gini)</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=6, fig.width=8
+</p>
+<pre><code># Directional concordance: log-odds (logistic) and Gini importance (random forest)
+log_coefs_plot_direction &lt;- direction_coefs %&gt;%
+  filter(feature_set == &quot;Direction + layers&quot;) %&gt;%
+  forest_plot(&quot;Direction + layers&quot;, xlab = &quot;Log-odds&quot;) +
+  scale_x_continuous(expand = c(0.01,0.01))
+
+rf_imp_plot_direction &lt;- direction_imp %&gt;%
+  filter(feature_set == &quot;Direction + layers&quot;) %&gt;%
+  gini_plot(&quot;Direction + layers&quot;) +
+  scale_x_continuous(expand = c(0.01,0.01))
+
+log_coefs_plot_direction
+rf_imp_plot_direction</code></pre>
+</div>
+<h3 id="assembly">Assembly</h3>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r fig.height=15, fig.width=13
+</p>
+<pre><code>feature_contributions_figure = 
+  (linear_coefs_plot_rank | rf_imp_plot_rank) /
+  (log_coefs_plot_direction | rf_imp_plot_direction) /
+  lasso_coefs_plot_shared +
+  plot_annotation(title = &quot;Feature contributions&quot;)
+
+ggsave(here(&quot;Modelling&quot;, &quot;Figures&quot;, &quot;Models_Coeff_Contributions.png&quot;),
+       feature_contributions_figure,
+       width = 13,
+       height = 15,
+       dpi = 300)
+feature_contributions_figure</code></pre>
+</div>
+<h1 id="round-2-reviewer-analyses">Round 2 reviewer analyses</h1>
+<p>This section answers the analyses requested in the second review
+round. Nothing above this point is modified: the section reloads the
+saved modelling table, so it can be run on its own, and it writes its
+outputs to <code>Modelling/Tables/round2_*</code>.</p>
+<p>The requests covered here are: the cumulative contribution of each
+biological layer (Referee 1.3a and Referee 2.2), the control for
+baseline expression and gene length (Referee 1.3b), the gene-blocked
+cross-validation and the gene-fingerprint control model (Referee 1.3c),
+and class prevalence with no-skill baselines for every PR-AUC (Referee
+1.4).</p>
+<h2 id="reload-the-modelling-table">Reload the modelling table</h2>
+<p>Score table stores one row per gene and condition, plus a duplicated
+Pooled block used only for plotting. The Pooled block is removed so the
+modelling universe matches the one used above</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_load, message=FALSE, warning=FALSE
+</p>
+<pre><code># Load the saved score table and rebuild the modelling universe without the Pooled block
+score_tbl_round2 &lt;- readRDS(here(&quot;Modelling&quot;, &quot;Models&quot;, &quot;score_table_v2.rds&quot;))
+
+df_all_round2 &lt;- score_tbl_round2 %&gt;%
+# Drop the Pooled rows: they duplicate every gene and would inflate the sample size
+  filter(treatment != &quot;Pooled&quot;) %&gt;%
+# Keep status_original as a character so the LEG labels compare as strings
+  mutate(status_original = as.character(status_original))
+
+cat(&quot;rows:&quot;, nrow(df_all_round2),
+    &quot;| genes:&quot;, n_distinct(df_all_round2$hgnc_symbol), &quot;\n&quot;)
+table(df_all_round2$status_original, useNA = &quot;ifany&quot;)</code></pre>
+</div>
+<h2 id="shared-leg-universe">Shared-LEG universe</h2>
+<p>Status is module-specific, so a gene is labelled Shared when it is a
+shared LEG in at least one BTM. The universe is restricted to genes
+annotated in at least one BTM, matching the classification above</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_shared
+</p>
+<pre><code># Genes annotated in at least one blood transcriptional module
+btm_gene_set_round2 &lt;- df_all_round2 %&gt;%
+  filter(status_original %in% c(&quot;Shared&quot;, &quot;Mouse only&quot;),
+         !is.na(process), process != &quot;Not-BTM&quot;) %&gt;%
+  distinct(hgnc_symbol) %&gt;%
+  pull(hgnc_symbol)
+
+# One row per gene and condition: Shared when the gene is shared in any module
+df_shared_round2 &lt;- df_all_round2 %&gt;%
+  filter(status_original %in% c(&quot;Shared&quot;, &quot;Mouse only&quot;),
+         hgnc_symbol %in% btm_gene_set_round2) %&gt;%
+  group_by(treatment, pathogen, timepoint_comparison, hgnc_symbol) %&gt;%
+  mutate(shared = factor(any(status_original == &quot;Shared&quot;), levels = c(FALSE, TRUE))) %&gt;%
+  ungroup() %&gt;%
+  distinct(treatment, pathogen, timepoint_comparison, hgnc_symbol, .keep_all = TRUE)
+
+cat(&quot;shared rows:&quot;, nrow(df_shared_round2),
+    &quot;| prevalence:&quot;, round(mean(df_shared_round2$shared == TRUE), 3), &quot;\n&quot;)</code></pre>
+</div>
+<h2 id="feature-blocks">Feature blocks</h2>
+<p>Feature blocks mirror the dictionary above, but the cis-regulatory
+layer is split into CRE counts and CRE type matching on one side, and
+CTCF matching on the other, because the reviewer asked for those
+contributions to be separated</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_features
+</p>
+<pre><code># Blocks reused to build the cumulative feature sets
+feat_base_round2 &lt;- c(&quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;, &quot;hgnc_symbol&quot;)
+feat_noise_round2 &lt;- c(&quot;inverse_se_mouse&quot;)
+feat_seq_round2 &lt;- c(&quot;dist_k80&quot;, &quot;identity_human2mouse&quot;)
+feat_tfs_round2 &lt;- c(&quot;n_tf_total&quot;, &quot;pct_tf_shared&quot;)
+feat_cre_counts_round2 &lt;- c(&quot;n_total_cres_gene&quot;, &quot;n_type_PLS&quot;, &quot;n_type_pELS&quot;, &quot;n_type_dELS&quot;)
+feat_cre_match_round2 &lt;- c(&quot;pct_match_type_PLS&quot;, &quot;pct_match_type_pELS&quot;, &quot;pct_match_type_dELS&quot;)
+feat_cre_round2 &lt;- c(feat_cre_counts_round2, feat_cre_match_round2)
+feat_ctcf_round2 &lt;- c(&quot;pct_match_ctcf_PLS_CTCF-bound&quot;,
+                      &quot;pct_match_ctcf_pELS_CTCF-bound&quot;,
+                      &quot;pct_match_ctcf_dELS_CTCF-bound&quot;)
+feat_btms_round2 &lt;- c(&quot;Not-BTM&quot;, &quot;INNATE RESPONSE&quot;, &quot;B CELLS&quot;, &quot;T CELLS&quot;, &quot;PLATELETS&quot;,
+                      &quot;ECM AND MIGRATION&quot;, &quot;ENERGY METABOLISM&quot;, &quot;MONOCYTES&quot;, &quot;CELL CYCLE&quot;,
+                      &quot;IFN&quot;, &quot;SIGNAL TRANSDUCTION&quot;, &quot;NK CELLS&quot;, &quot;NEUTROPHILS&quot;)
+
+# Each step adds one biological layer to the DGE baseline
+layers_cumulative_round2 &lt;- list(
+  &quot;+ sequence&quot; = feat_seq_round2,
+  &quot;+ TF&quot;       = feat_tfs_round2,
+  &quot;+ CRE&quot;      = feat_cre_round2,
+  &quot;+ CTCF&quot;     = feat_ctcf_round2,
+  &quot;+ BTM&quot;      = feat_btms_round2
+)
+
+# Build the six nested selections from a given baseline
+build_cumulative_sets &lt;- function(baseline) {
+  out &lt;- list(&quot;DGE baseline&quot; = baseline)
+  chosen &lt;- baseline
+  for (nm in names(layers_cumulative_round2)) {
+    chosen &lt;- c(chosen, layers_cumulative_round2[[nm]])
+    out[[nm]] &lt;- chosen
+  }
+  out
+}
+
+sets_rank_round2 &lt;- build_cumulative_sets(c(feat_base_round2, &quot;rank_mouse&quot;))
+sets_direction_round2 &lt;- build_cumulative_sets(c(feat_base_round2, &quot;sign_mouse&quot;))
+sets_shared_round2 &lt;- build_cumulative_sets(c(feat_base_round2, feat_noise_round2,
+                                              &quot;mean_log2fc_mouse&quot;, &quot;rank_mouse_btm&quot;))</code></pre>
+</div>
+<h2 id="cross-validated-fit">Cross-validated fit</h2>
+<p>Folds are rebuilt inside the subset that is modelled. This matters
+because <code>rsample</code> stores the data inside the split object:
+reusing a fold set built on a larger table would silently train on the
+wrong rows</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_fit_fun
+</p>
+<pre><code># Recipe used for every round-2 fit
+round2_recipe &lt;- function(d, target, classification = FALSE) {
+  base &lt;- recipe(as.formula(paste(target, &quot;~ .&quot;)), data = d) %&gt;%
+    update_role(any_of(c(&quot;hgnc_symbol&quot;, &quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;)),
+                new_role = &quot;id&quot;) %&gt;%
+    step_dummy(all_nominal_predictors())
+
+  if (classification) {
+    base &lt;- base %&gt;%
+      step_nzv(all_predictors()) %&gt;%
+      step_corr(all_numeric_predictors(), threshold = 0.9)
+  } else {
+    base &lt;- base %&gt;%
+      step_zv(all_predictors())
+  }
+
+  base %&gt;% step_normalize(all_numeric_predictors())
+}
+
+# Fit the three algorithms and return out-of-fold metrics
+round2_fit &lt;- function(df, selection, target, tag = &quot;&quot;,
+                       classification = FALSE,
+                       group_var = &quot;pathogen&quot;, v = 4, seed_use = 2026) {
+  d &lt;- df %&gt;%
+    select(all_of(selection), all_of(target)) %&gt;%
+    drop_na(all_of(target)) %&gt;%
+    distinct()
+
+  rec &lt;- round2_recipe(d, target, classification)
+
+# Number of predictors after preprocessing, cap mtry
+  n_pred &lt;- prep(rec, training = d) %&gt;%
+    bake(new_data = NULL) %&gt;%
+    select(-all_of(target),
+           -any_of(c(&quot;hgnc_symbol&quot;, &quot;treatment&quot;, &quot;pathogen&quot;, &quot;timepoint_comparison&quot;))) %&gt;%
+    ncol()
+  mtry_use &lt;- max(1, min(8, n_pred))
+
+  if (classification) {
+    d &lt;- d %&gt;% mutate(!!target := factor(.data[[target]], levels = c(FALSE, TRUE)))
+    wfs &lt;- list(
+      &quot;Logistic Regression&quot; = workflow() %&gt;% add_recipe(rec) %&gt;%
+        add_model(logistic_reg() %&gt;% set_engine(&quot;glm&quot;)),
+      &quot;Random Forest&quot; = workflow() %&gt;% add_recipe(rec) %&gt;%
+        add_model(rand_forest(trees = 500, mtry = mtry_use, min_n = 5) %&gt;%
+                    set_engine(&quot;ranger&quot;, importance = &quot;impurity&quot;, num.threads = 1) %&gt;%
+                    set_mode(&quot;classification&quot;))
+    )
+# glmnet needs at least two predictors
+    if (n_pred &gt;= 2) {
+      wfs[[&quot;Lasso&quot;]] &lt;- workflow() %&gt;% add_recipe(rec) %&gt;%
+        add_model(logistic_reg(penalty = 0.01, mixture = 1) %&gt;% set_engine(&quot;glmnet&quot;))
+    }
+  } else {
+    wfs &lt;- list(
+      &quot;Linear (LM)&quot; = workflow() %&gt;% add_recipe(rec) %&gt;%
+        add_model(linear_reg() %&gt;% set_engine(&quot;lm&quot;) %&gt;% set_mode(&quot;regression&quot;)),
+      &quot;Random Forest&quot; = workflow() %&gt;% add_recipe(rec) %&gt;%
+        add_model(rand_forest(trees = 500, mtry = mtry_use, min_n = 5) %&gt;%
+                    set_engine(&quot;ranger&quot;, importance = &quot;impurity&quot;, num.threads = 1) %&gt;%
+                    set_mode(&quot;regression&quot;))
+    )
+    if (n_pred &gt;= 2) {
+      wfs[[&quot;Lasso&quot;]] &lt;- workflow() %&gt;% add_recipe(rec) %&gt;%
+        add_model(linear_reg(penalty = 0.01, mixture = 1) %&gt;%
+                    set_engine(&quot;glmnet&quot;) %&gt;% set_mode(&quot;regression&quot;))
+    }
+  }
+
+# Rebuild the folds inside the modelled subset
+  set.seed(seed_use)
+  folds &lt;- group_vfold_cv(d, group = !!sym(group_var), v = v)
+
+  imap_dfr(wfs, function(wf, nm) {
+# tune 2.1.0 does not expose a seed argument in control_resamples(); resetting
+# the RNG state immediately before each fit_resamples() call is the equivalent
+# and makes every workflow reproducible across runs
+    set.seed(seed_use)
+    cv &lt;- fit_resamples(wf, resamples = folds,
+                        control = control_resamples(save_pred = TRUE))
+
+    if (classification) {
+      p &lt;- collect_predictions(cv)
+      tibble(model = nm,
+             roc_auc = roc_auc(p, truth = !!sym(target), .pred_TRUE,
+                               event_level = &quot;second&quot;)$.estimate,
+             pr_auc = pr_auc(p, truth = !!sym(target), .pred_TRUE,
+                             event_level = &quot;second&quot;)$.estimate,
+             prevalence = mean(p[[target]] == TRUE))
+    } else {
+      m &lt;- collect_metrics(cv)
+      tibble(model = nm,
+             rmse = m$mean[m$.metric == &quot;rmse&quot;],
+             rsq = m$mean[m$.metric == &quot;rsq&quot;])
+    }
+  }) %&gt;%
+    mutate(feature_set = tag, n_rows = nrow(d), .before = 1)
+}</code></pre>
+</div>
+<h2 id="cumulative-layer-ablation">Cumulative layer ablation</h2>
+<p>This is the table requested by both referees: out-of-fold performance
+for the DGE baseline and for each cumulative addition, across the three
+modelling tasks.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_ablation
+</p>
+<pre><code># Rank transfer: R2 per cumulative feature set
+ablation_rank_round2 &lt;- imap_dfr(sets_rank_round2, function(sel, nm) {
+  round2_fit(df_all_round2, sel, &quot;rank_human&quot;, tag = nm, classification = FALSE)
+})
+
+# Directional concordance: ROC-AUC and PR-AUC per cumulative feature set
+ablation_direction_round2 &lt;- imap_dfr(sets_direction_round2, function(sel, nm) {
+  round2_fit(df_all_round2, sel, &quot;sign_concordant&quot;, tag = nm, classification = TRUE)
+})
+
+# Shared-LEG classification per cumulative feature set
+ablation_shared_round2 &lt;- imap_dfr(sets_shared_round2, function(sel, nm) {
+  round2_fit(df_shared_round2, sel, &quot;shared&quot;, tag = nm, classification = TRUE)
+})
+
+ablation_round2 &lt;- bind_rows(
+  ablation_rank_round2 %&gt;% mutate(task = &quot;Rank transfer&quot;),
+  ablation_direction_round2 %&gt;% mutate(task = &quot;Directional concordance&quot;),
+  ablation_shared_round2 %&gt;% mutate(task = &quot;Shared-LEG classification&quot;)
+)
+
+# Save table
+write_csv(ablation_round2, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;round2_ablation_cumulative.csv&quot;))
+
+ablation_round2 %&gt;% filter(model == &quot;Random Forest&quot;)</code></pre>
+</div>
+<h2 id="gene-blocked-cross-validation">Gene-blocked
+cross-validation</h2>
+<p>Folds are grouped by gene so that no gene appears in both training
+and test sets. This tests whether the annotations generalise to genes
+absent from training.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_gene_blocked
+</p>
+<pre><code># Rank transfer with gene-blocked folds
+gb_rank_round2 &lt;- round2_fit(df_all_round2, sets_rank_round2[[&quot;+ BTM&quot;]], &quot;rank_human&quot;,
+                             tag = &quot;All layers&quot;, classification = FALSE,
+                             group_var = &quot;hgnc_symbol&quot;, v = 10)
+
+# Shared-LEG classification with gene-blocked folds
+gb_shared_round2 &lt;- round2_fit(df_shared_round2, sets_shared_round2[[&quot;+ BTM&quot;]], &quot;shared&quot;,
+                               tag = &quot;All layers&quot;, classification = TRUE,
+                               group_var = &quot;hgnc_symbol&quot;, v = 10)
+
+gene_blocked_round2 &lt;- bind_rows(
+  gb_rank_round2 %&gt;% mutate(task = &quot;Rank transfer&quot;),
+  gb_shared_round2 %&gt;% mutate(task = &quot;Shared-LEG classification&quot;)
+)
+
+# Save table
+write_csv(gene_blocked_round2, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;round2_gene_blocked_cv.csv&quot;))
+
+gene_blocked_round2</code></pre>
+</div>
+<h2 id="gene-fingerprint-control-model">Gene-fingerprint control
+model</h2>
+<p>Only predictor is the mean human rank of a gene in the training
+folds. If this model approaches the full model, the annotations act as a
+gene identifier rather than as a biological explanation</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_control_model
+</p>
+<pre><code># Control under condition-blocked folds: the gene&#x27;s mean human rank in the other conditions
+control_loco_round2 &lt;- function(df, seed_use = 2026) {
+  d &lt;- df %&gt;%
+    select(treatment, pathogen, timepoint_comparison, hgnc_symbol, rank_human) %&gt;%
+    drop_na(rank_human) %&gt;%
+    distinct()
+
+  set.seed(seed_use)
+  folds &lt;- group_vfold_cv(d, group = pathogen, v = 4)
+
+  preds &lt;- map_dfr(folds$splits, function(s) {
+    tr &lt;- analysis(s)
+    te &lt;- assessment(s)
+
+# Mean human rank learned from the training conditions only
+    gene_mean &lt;- tr %&gt;%
+      group_by(hgnc_symbol) %&gt;%
+      summarise(ctrl_rank = mean(rank_human, na.rm = TRUE), .groups = &quot;drop&quot;)
+
+    te %&gt;%
+      left_join(gene_mean, by = &quot;hgnc_symbol&quot;) %&gt;%
+      mutate(pred_ctrl = ctrl_rank)
+  })
+
+  tibble(n = nrow(preds),
+         rsq = rsq_vec(preds$rank_human, preds$pred_ctrl),
+         rho = cor(preds$rank_human, preds$pred_ctrl,
+                   method = &quot;spearman&quot;, use = &quot;complete.obs&quot;))
+}
+
+# Control under gene-blocked folds: no information about the test gene is available
+control_gene_blocked_round2 &lt;- function(df, seed_use = 2026) {
+  d &lt;- df %&gt;%
+    select(treatment, pathogen, timepoint_comparison, hgnc_symbol, rank_human) %&gt;%
+    drop_na(rank_human) %&gt;%
+    distinct()
+
+  set.seed(seed_use)
+  folds &lt;- group_vfold_cv(d, group = hgnc_symbol, v = 10)
+
+  preds &lt;- map_dfr(folds$splits, function(s) {
+    tr &lt;- analysis(s)
+    te &lt;- assessment(s)
+
+    global_mean &lt;- mean(tr$rank_human, na.rm = TRUE)
+
+    te %&gt;% mutate(pred_ctrl = global_mean)
+  })
+
+  tibble(n = nrow(preds),
+         rsq = rsq_vec(preds$rank_human, preds$pred_ctrl),
+         rho = cor(preds$rank_human, preds$pred_ctrl,
+                   method = &quot;spearman&quot;, use = &quot;complete.obs&quot;))
+}
+
+control_round2 &lt;- bind_rows(
+  control_loco_round2(df_all_round2) %&gt;% mutate(folds = &quot;LOCO (condition-blocked)&quot;),
+  control_gene_blocked_round2(df_all_round2) %&gt;% mutate(folds = &quot;gene-blocked&quot;)
+)
+
+# Save table
+write_csv(control_round2, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;round2_control_model.csv&quot;))
+
+control_round2</code></pre>
+</div>
+<h2 id="partial-correlations">Partial correlations</h2>
+<p>Reviewer asked for expression level and gene length to be controlled.
+The covariates are the limma mean expression, the CDS length and the CDS
+GC content</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_partial
+</p>
+<pre><code># Mean baseline expression per gene, averaged over the human conditions
+expr_cov_round2 &lt;- readRDS(here(&quot;tables&quot;, &quot;Functional analysis&quot;,
+                                &quot;all_human_mouse_dge_btm_process_genes.rds&quot;)) %&gt;%
+  filter(organism == &quot;Human&quot;) %&gt;%
+  distinct(symbol, condition, ave_expr) %&gt;%
+  group_by(symbol) %&gt;%
+  summarise(mean_ave_expr = mean(ave_expr, na.rm = TRUE), .groups = &quot;drop&quot;) %&gt;%
+  rename(hgnc_symbol = symbol)
+
+# CDS length and GC content from the CDS sequences already used for Kimura distances
+cds_seq_round2 &lt;- readRDS(here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;, &quot;human_cds_clean.rds&quot;))
+
+cds_map_round2 &lt;- readRDS(here(&quot;tables&quot;, &quot;Gene and Protein sequences&quot;,
+                               &quot;human_mouse_cds_distance.rds&quot;)) %&gt;%
+  select(hgnc_symbol, human_ensembl)
+
+seq_cov_round2 &lt;- cds_map_round2 %&gt;%
+  inner_join(cds_seq_round2, by = c(&quot;human_ensembl&quot; = &quot;ensembl_gene_id&quot;)) %&gt;%
+  mutate(cds_length = nchar(human_cds),
+         gc_content = str_count(human_cds, &quot;[GC]&quot;) / cds_length * 100) %&gt;%
+  select(hgnc_symbol, cds_length, gc_content) %&gt;%
+  distinct(hgnc_symbol, .keep_all = TRUE)
+
+# Gene-level table with the mean divergence and the covariates
+gene_level_round2 &lt;- df_all_round2 %&gt;%
+  group_by(hgnc_symbol) %&gt;%
+  summarise(rank_diff_mean = mean(rank_diff, na.rm = TRUE),
+            identity_human2mouse = first(identity_human2mouse),
+            dist_k80 = first(dist_k80),
+            n_tf_total = first(n_tf_total),
+            pct_tf_shared = first(pct_tf_shared),
+            n_type_PLS = first(n_type_PLS),
+            n_type_pELS = first(n_type_pELS),
+            n_type_dELS = first(n_type_dELS),
+            .groups = &quot;drop&quot;) %&gt;%
+  inner_join(expr_cov_round2, by = &quot;hgnc_symbol&quot;) %&gt;%
+  inner_join(seq_cov_round2, by = &quot;hgnc_symbol&quot;) %&gt;%
+  filter(cds_length &gt; 0)
+
+# Partial Spearman correlation of a feature with divergence, controlling for the three covariates
+partial_rho &lt;- function(d, x, y, covariates) {
+  dd &lt;- d %&gt;%
+    select(all_of(c(x, y, covariates))) %&gt;%
+    drop_na()
+
+  rx &lt;- rank(dd[[x]])
+  ry &lt;- rank(dd[[y]])
+  zz &lt;- as.data.frame(lapply(dd[covariates], rank))
+
+  ex &lt;- resid(lm(rx ~ ., data = zz))
+  ey &lt;- resid(lm(ry ~ ., data = zz))
+
+  r &lt;- cor(ex, ey)
+  n &lt;- nrow(dd)
+  df_res &lt;- n - length(covariates)
+
+  tibble(feature = x,
+         n = n,
+         rho_raw = cor(rx, ry),
+         rho_partial = r,
+         p_partial = 2 * pt(abs(r) * sqrt(df_res / (1 - r^2)),
+                            df = df_res, lower.tail = FALSE))
+}
+
+features_test_round2 &lt;- c(&quot;identity_human2mouse&quot;, &quot;dist_k80&quot;, &quot;n_tf_total&quot;, &quot;pct_tf_shared&quot;,
+                          &quot;n_type_PLS&quot;, &quot;n_type_pELS&quot;, &quot;n_type_dELS&quot;)
+covariates_round2 &lt;- c(&quot;mean_ave_expr&quot;, &quot;cds_length&quot;, &quot;gc_content&quot;)
+
+partial_round2 &lt;- map_dfr(features_test_round2, ~ partial_rho(gene_level_round2, .x,
+                                                              &quot;rank_diff_mean&quot;, covariates_round2))
+
+# Bootstrap interval for the partial correlation
+boot_partial &lt;- function(d, x, y, covariates, n_boot = 500) {
+  dd &lt;- d %&gt;% select(all_of(c(x, y, covariates))) %&gt;% drop_na()
+
+  map_dfr(1:n_boot, function(i) {
+    s &lt;- dd[sample(nrow(dd), replace = TRUE), ]
+    tryCatch(partial_rho(s, x, y, covariates) %&gt;% select(rho_partial),
+             error = function(e) tibble(rho_partial = NA_real_))
+  }) %&gt;%
+    summarise(lower = quantile(rho_partial, 0.025, na.rm = TRUE),
+              upper = quantile(rho_partial, 0.975, na.rm = TRUE))
+}
+
+set.seed(2026)
+partial_round2 &lt;- partial_round2 %&gt;%
+  bind_cols(map_dfr(partial_round2$feature, function(f) {
+    boot_partial(gene_level_round2, f, &quot;rank_diff_mean&quot;, covariates_round2)
+  }))
+
+# Save table
+write_csv(partial_round2, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;round2_partial_correlations.csv&quot;))
+
+partial_round2</code></pre>
+</div>
+<h2 id="prevalence-and-no-skill-baselines">Prevalence and no-skill
+baselines</h2>
+<p>Every PR-AUC is reported with the positive-class prevalence, which is
+the no-skill baseline, and with the lift over that baseline.</p>
+<div class="chunk">
+<p class="chunk-head">
+Chunk: r round2_prevalence
+</p>
+<pre><code># Prevalence, no-skill baseline and lift for every classification metric
+prevalence_round2 &lt;- ablation_round2 %&gt;%
+  filter(!is.na(pr_auc)) %&gt;%
+  mutate(no_skill = prevalence,
+         lift = pr_auc / prevalence) %&gt;%
+  select(task, feature_set, model, roc_auc, pr_auc, prevalence, no_skill, lift)
+
+# Save table
+write_csv(prevalence_round2, here(&quot;Modelling&quot;, &quot;Tables&quot;, &quot;round2_prevalence.csv&quot;))
+
+prevalence_round2 %&gt;% filter(model == &quot;Random Forest&quot;, feature_set == &quot;+ BTM&quot;)</code></pre>
+</div>
+</body>
+</html>
